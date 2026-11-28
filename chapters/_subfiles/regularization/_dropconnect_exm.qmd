@@ -1,0 +1,103 @@
+::: {#exm-dropconnect}
+
+#### DropConnect on the hidden layer of the digits network
+
+Take the first test image
+and the [hidden layer](feedforward-networks.qmd#def-hidden-layer) of `plain_net`,
+the network trained without [regularization](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-regularization) in @sol-overfit-curves.
+The code draws $10{,}000$ pairs of keep masks for [DropConnect](#def-dropconnect) at rate $p = 0.5$,
+near the rate at which both DropConnect and [dropout](#def-dropout) did best in an MNIST experiment of @wan2013regularization [section 6.1],
+and computes the $256$ [pre-activations](feedforward-networks.qmd#def-pre-activation) of @eq-dropconnect for each pair.
+It draws the masks $1{,}000$ pairs at a time,
+since all $10{,}000$ weight masks at once would take about 650 MB.
+
+```{python}
+layer = plain_net[0]
+image = x_test[0]
+p_drop = 0.5
+n_chunks, chunk_size = 10, 1000
+generator = torch.Generator().manual_seed(2537)
+with torch.no_grad():
+    weights, biases = layer.weight, layer.bias
+    full_pre = weights @ image + biases  # every connection kept
+    mean_formula = (1 - p_drop) * full_pre  # eq-dropconnect-mean
+    var_formula = p_drop * (1 - p_drop) * ((weights**2) @ (image**2) + biases**2)
+    chunks = []
+    for _ in range(n_chunks):
+        keep_weights = torch.bernoulli(
+            torch.full((chunk_size, *weights.shape), 1 - p_drop), generator=generator
+        )
+        keep_biases = torch.bernoulli(
+            torch.full((chunk_size, len(biases)), 1 - p_drop), generator=generator
+        )
+        chunks.append((keep_weights * weights) @ image + keep_biases * biases)
+    dropped_pre = torch.cat(chunks)  # 10,000 draws of the 256 pre-activations
+mean_error = (dropped_pre.mean(dim=0) - mean_formula).abs().max().item()
+var_error = ((dropped_pre.var(dim=0) - var_formula).abs() / var_formula).max().item()
+print(mean_error, var_error)
+```
+
+Over the $256$ units,
+the average of the draws is within `{r} round(py$mean_error, 3)` of the mean in @eq-dropconnect-mean,
+and their [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) is within `{r} round(100 * py$var_error, 1)`% of the variance in @eq-dropconnect-variance.
+
+The next chunk puts the draws through the ReLU,
+and compares the average of the results with the ReLU of the mean pre-activation,
+for the unit at which the two differ most.
+
+```{python}
+with torch.no_grad():
+    relu_of_draws = torch.relu(dropped_pre).mean(dim=0)
+    relu_of_mean = torch.relu(mean_formula)
+    gap_unit = int((relu_of_draws - relu_of_mean).abs().argmax())
+    normal_draws = mean_formula + var_formula.sqrt() * torch.randn(
+        1000, len(biases), generator=generator
+    )
+    relu_of_normal = torch.relu(normal_draws).mean(dim=0)
+gap_mean = mean_formula[gap_unit].item()
+gap_sd = var_formula[gap_unit].sqrt().item()
+gap_relu_draws = relu_of_draws[gap_unit].item()
+gap_relu_mean = relu_of_mean[gap_unit].item()
+gap_relu_normal = relu_of_normal[gap_unit].item()
+print(gap_unit, gap_mean, gap_sd, gap_relu_draws, gap_relu_mean, gap_relu_normal)
+```
+
+Unit `{r} py$gap_unit` has mean pre-activation `{r} sprintf("%.3f", py$gap_mean)`
+and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) `{r} sprintf("%.3f", py$gap_sd)` under DropConnect.
+Its ReLU averages `{r} sprintf("%.3f", py$gap_relu_draws)` over the draws,
+but the ReLU of its mean pre-activation is `{r} sprintf("%.3f", py$gap_relu_mean)`,
+because the ReLU is not linear.
+@fig-dropconnect shows its draws:
+the ReLU sends the negative half to zero,
+and keeps the positive half.
+Drawing $1{,}000$ values from a [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with the same mean and variance,
+and averaging their ReLU,
+gives `{r} sprintf("%.3f", py$gap_relu_normal)`,
+close to the average over the masks.
+@rem-dropconnect says how @wan2013regularization use that at prediction time.
+
+```{python}
+#| label: fig-dropconnect
+#| fig-cap: >-
+#|   Pre-activations of one hidden unit of the digits network at the first
+#|   test image, over 10,000 DropConnect masks at rate 0.5, with the normal
+#|   density of the same mean and variance.
+#| fig-alt: >-
+#|   A histogram of the pre-activations of one hidden unit, roughly
+#|   bell-shaped and centered near zero, with a normal density curve that
+#|   follows its outline. A dashed vertical line at zero marks where the
+#|   ReLU starts to pass values through.
+#| code-fold: true
+draws = dropped_pre[:, gap_unit].numpy()
+grid = np.linspace(draws.min(), draws.max(), 200)
+density = np.exp(-((grid - gap_mean) ** 2) / (2 * gap_sd**2)) / (gap_sd * np.sqrt(2 * np.pi))
+fig, ax = plt.subplots(figsize=(6, 3), layout="constrained")
+ax.hist(draws, bins=50, density=True, color="lightgray");
+ax.plot(grid, density);
+ax.axvline(0, color="black", linestyle="--");
+ax.set_xlabel("pre-activation under DropConnect");
+ax.set_ylabel("density");
+plt.show()
+```
+
+:::

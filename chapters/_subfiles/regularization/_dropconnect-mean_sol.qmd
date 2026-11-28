@@ -1,0 +1,32 @@
+::: {#sol-dropconnect-mean}
+
+Only the keep indicators are random,
+and each one has the [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) distribution $\dBernf{1 - p}$.
+So
+
+$$
+\begin{aligned}
+\E{u_k}
+&= \sum_{j=1}^{L} W_{kj} x_j \E{m_{kj}} + b_k \E{m_{k0}}
+&& \text{(linearity of expectation)}
+\\
+&= \sum_{j=1}^{L} W_{kj} x_j (1 - p) + b_k (1 - p)
+&& \text{(the mean of a Bernoulli variable is its success probability)}
+\\
+&= (1 - p) \paren{\sum_{j=1}^{L} W_{kj} x_j + b_k}
+&& \text{(factor out } 1 - p \text{)}
+\\
+&= (1 - p) \, a_k
+&& \text{(the pre-activation with every term kept)}.
+\end{aligned}
+$$ {#eq-dropconnect-mean}
+
+The second step uses the [mean of a Bernoulli variable](https://morrison-lab.github.io/pds/expectation.html#thm-bernoulli-mean).
+Without a rescaling,
+the dropped connections shrink the unit's expected [pre-activation](feedforward-networks.qmd#def-pre-activation) to the share $1 - p$ of its full value.
+@wan2013regularization, who introduced the method,
+keep each weight and each bias with probability $1 - p$,
+and do not rescale the kept ones
+[@wan2013regularization, section 3.1].
+
+:::

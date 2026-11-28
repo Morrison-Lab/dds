@@ -1,0 +1,30 @@
+::: {#rem-dropconnect}
+
+#### DropConnect at prediction time, and its tie to dropout
+
+- At prediction time, @wan2013regularization draw no masks.
+  To stand in for the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) over the keep masks,
+  they treat each [pre-activation](feedforward-networks.qmd#def-pre-activation) as a [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) variable
+  with the mean and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of @sol-dropconnect-mean and @sol-dropconnect-variance,
+  draw $1000$ values from it,
+  put each through the [activation function](feedforward-networks.qmd#def-activation-function),
+  and pass on the average of the results
+  [@wan2013regularization, section 3.2; @wan2013regularization, section 6].
+  They put the draws through the activation function before averaging because,
+  as @exm-dropconnect shows,
+  putting the expected pre-activation through it gives a different value.
+- Sources write the rate two ways.
+  These notes give the probability $p$ that a connection is dropped,
+  as for [dropout](#def-dropout).
+  @wan2013regularization write $p$ for the probability that it is kept.
+- The ReLU sends $0$ to $0$,
+  so zeroing a [unit](feedforward-networks.qmd#def-unit)'s value gives the same value as zeroing every weight and the bias into that unit.
+  So, apart from the rescaling by $1 / (1 - p)$ in @def-dropout,
+  dropout on a [hidden layer](feedforward-networks.qmd#def-hidden-layer)'s values trains the same way as [DropConnect](#def-dropconnect) with the keep indicators of each unit tied together.
+  The two still differ at prediction time.
+  @wan2013regularization [section 2.2] call DropConnect a generalization of dropout. <!-- check-term-links: allow: ordinary sense, a broader method, not generalization to new data -->
+  @goodfellow2016deep [section 7.12] list it among the methods that dropout inspired,
+  and frame it the other way round:
+  as dropout in which each weight, multiplied by the hidden value it carries, counts as a unit that can be dropped.
+
+:::

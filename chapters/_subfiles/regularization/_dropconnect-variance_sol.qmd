@@ -1,0 +1,31 @@
+::: {#sol-dropconnect-variance}
+
+The keep indicators are drawn [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+and each term of @eq-dropconnect-unit is a fixed number times a different indicator,
+so the terms are independent too.
+So
+
+$$
+\begin{aligned}
+\Var{u_k}
+&= \sum_{j=1}^{L} \Var{m_{kj} W_{kj} x_j} + \Var{m_{k0} b_k}
+&& \text{(the variance of a sum of independent terms)}
+\\
+&= \sum_{j=1}^{L} W_{kj}^2 x_j^2 \Var{m_{kj}} + b_k^2 \Var{m_{k0}}
+&& \text{(a constant factor comes out of a variance squared)}
+\\
+&= \sum_{j=1}^{L} W_{kj}^2 x_j^2 \, p (1 - p) + b_k^2 \, p (1 - p)
+&& \text{(the variance of } \dBernf{1 - p} \text{ is } p (1 - p) \text{)}
+\\
+&= p (1 - p) \paren{\sum_{j=1}^{L} W_{kj}^2 x_j^2 + b_k^2}
+&& \text{(factor out } p (1 - p) \text{)}.
+\end{aligned}
+$$ {#eq-dropconnect-variance}
+
+The third step uses the [variance of a Bernoulli variable](https://morrison-lab.github.io/pds/variance-covariance.html#exm-variance-bernoulli).
+@wan2013regularization give the same mean and variance,
+@eq-dropconnect-mean and @eq-dropconnect-variance,
+written for a whole layer at once
+[@wan2013regularization, section 3.2].
+
+:::
