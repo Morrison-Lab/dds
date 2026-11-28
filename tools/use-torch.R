@@ -10,6 +10,8 @@ use_torch <- function(
   packages = character(),
   patch = "../tools/reticulate_logging_patch.py"
 ) {
+  # DIAGNOSTIC (dds#66): skip asserts so the whole site renders once.
+  Sys.setenv(PYTHONOPTIMIZE = "1")
   reticulate::py_require(c(packages, "torch"))
   reticulate::py_run_file(patch, local = TRUE)
   # DIAGNOSTIC (dds#66): R's BLAS, then torch loaded with RTLD_DEEPBIND.

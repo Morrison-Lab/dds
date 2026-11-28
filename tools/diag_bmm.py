@@ -40,3 +40,18 @@ k = torch.randn(1000, 64, 512, generator=g)
 print("DIAG deepbind bmm start", file=err, flush=True)
 torch.bmm(q, k.transpose(1, 2))
 print("DIAG deepbind bmm ok", file=err, flush=True)
+print("DIAG optimize flag", sys.flags.optimize, file=err, flush=True)
+
+import builtins  # noqa: E402
+
+_print = builtins.print
+
+
+def _tee_print(*args, **kwargs):
+    # Echo every chunk's print to the job log as well.
+    _print(*args, **kwargs)
+    if kwargs.get("file") is None:
+        _print("DIAG print:", *args, file=err, flush=True)
+
+
+builtins.print = _tee_print
