@@ -4,8 +4,10 @@
 
 <!-- no-figure: the printed gradient next to its finite differences is the check -->
 
-Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $10$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $L = \hidvalof{10,1}$, the first coordinate of the last state.
-Compute $\derivf{L}{\matr{W}_h}$ by BPTT, and compare it with a central finite difference in each of the four entries of $\matr{W}_h$. <!-- check-term-links: allow: finite difference names a method, not a finite measure -->
+Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $10$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \hidvalof{10,1}$, the first coordinate of the last state.
+@exm-bptt-gradient-check checked the recursion of @thm-bptt on a random layer with three steps. <!-- check-term-links: allow: random weights, in the ordinary sense -->
+This example runs the whole [algorithm](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-algorithm) of @def-bptt on real returns, over ten steps. <!-- check-term-links: allow: real means observed data here, not the real numbers -->
+Compute $\derivf{\loss}{\matr{W}_h}$ by BPTT, and compare it with a central finite difference in each of the four entries of $\matr{W}_h$. <!-- check-term-links: allow: finite difference names a method, not a finite measure -->
 
 ```{python}
 #| code-fold: false

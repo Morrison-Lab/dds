@@ -130,6 +130,14 @@ and that reuse is also what makes the [gradient](https://morrison-lab.github.io/
 
 {{< slidebreak >}}
 
+{{< include _subfiles/rnns/_exr-jacobian-bound-part1b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_sol-jacobian-bound-part1b.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/rnns/_exr-jacobian-bound-part2.qmd >}}
 
 {{< slidebreak >}}
@@ -167,6 +175,14 @@ and that reuse is also what makes the [gradient](https://morrison-lab.github.io/
 {{< slidebreak >}}
 
 {{< include _subfiles/rnns/_sol-bptt-weight.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_exr-bptt-weight-part1b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_sol-bptt-weight-part1b.qmd >}}
 
 {{< slidebreak >}}
 

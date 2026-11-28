@@ -1,0 +1,9 @@
+::: {#exr-jacobian-bound-part1b}
+
+#### Why the gradient vanishes or explodes (part 1b)
+
+Use the setup of @exr-jacobian-bound and the bound on $\norm{\matr{D}_t}$ from @sol-jacobian-bound. <!-- check-term-links: allow: the bound of the first part, an upper limit in its ordinary sense -->
+
+Bound $\norm{\derivf{\vhidval_T}{\vhidval_k}}$ in terms of $\norm{\matr{W}_h}$. <!-- check-term-links: allow: bound used as a verb, in its ordinary sense -->
+
+:::

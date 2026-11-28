@@ -14,5 +14,5 @@ $$\derivf{\loss}{\matr{W}_h} = \sum_{t=1}^{T} \vg_t\, \tp{\vhidval_{t-1}}.$$
 :::
 
 ::: proof
-By @sol-bptt-weight and @sol-bptt-weight-part2. <!-- check-solution-citations: allow -->
+By @sol-bptt-weight, @sol-bptt-weight-part1b and @sol-bptt-weight-part2. <!-- check-solution-citations: allow -->
 :::

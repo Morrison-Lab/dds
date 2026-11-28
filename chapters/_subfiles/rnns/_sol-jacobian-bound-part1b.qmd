@@ -1,0 +1,8 @@
+::: {#sol-jacobian-bound-part1b}
+
+By @thm-state-jacobian, $\derivf{\vhidval_T}{\vhidval_k}$ is a [product](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matrix-mult) of the factors $\matr{D}_t \matr{W}_h$.
+The spectral [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of a product is at most the product of the [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm), and $\norm{\matr{D}_t} \le 1$ by @sol-jacobian-bound, so
+
+$$\norm{\derivf{\vhidval_T}{\vhidval_k}} \le \prod_{t=k+1}^{T} \norm{\matr{D}_t}\,\norm{\matr{W}_h} \le \norm{\matr{W}_h}^{T-k}.$$
+
+:::
