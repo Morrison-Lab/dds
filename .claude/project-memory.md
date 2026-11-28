@@ -36,3 +36,19 @@ Learned while writing the dl-experiments, applications and ethics chapters.
   **Don't:** answer a "link this term" finding from memory;
   mds defines `def-rank` and lds `def-reinforcement` (on anatomy.html).
   Mechanism: https://github.com/Morrison-Lab/ai-config/issues/4949
+
+## Torch crashes only inside R (2026-11-28, dds#66)
+
+- R loads the system BLAS with global scope, and OpenBLAS 0.3.32 (Ubuntu 26.04 runners)
+  exports `cblas_sgemm_batch` and the other batched GEMM names that torch's bundled MKL uses.
+  A plain `import torch` inside R then binds to OpenBLAS, and `torch.bmm` segfaults at 0x170.
+  The same code runs fine in a child Python process, so a reprex must run inside R's process.
+  `tools/import_torch.py` imports torch with `RTLD_DEEPBIND`.
+- To see which library provides a symbol in R's process,
+  call `dladdr` through ctypes on `ctypes.CDLL(None)` before torch loads.
+- Changing the BLAS changes trained numbers.
+  Chaotic examples (the GAN on Old Faithful, the pixel-by-pixel RNN) can change their story, not just their digits,
+  and only an `assert` stops the render; prose with no assert goes wrong silently.
+  Diff the rendered text of every torch page against the published site after any change to the torch environment.
+- Do not replace `builtins.print` in a page to copy output to the job log:
+  reticulate's output capture then fails with `'NotImplementedError' object has no attribute 'write'`.
