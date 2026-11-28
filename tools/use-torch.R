@@ -19,7 +19,15 @@ use_torch <- function(
     "print('torch', torch.__version__, torch.get_num_threads(),",
     "      torch.backends.cpu.get_cpu_capability(), file=sys.__stderr__)",
     "print(torch.__config__.parallel_info(), file=sys.__stderr__)",
-    "torch.set_num_threads(1)  # TEST (dds#66): does one intra-op thread avoid the crash?",
+    "def _diag(m): print('DIAG', m, flush=True, file=sys.__stderr__)",
+    "_g = torch.Generator().manual_seed(0)",
+    "_q = torch.randn(1000, 1, 512, generator=_g); _diag('a randn q')",
+    "_k = torch.randn(1000, 64, 512, generator=_g); _diag('b randn k')",
+    "_kt = _k.transpose(1, 2); _diag('c transpose')",
+    "_p = torch.bmm(_q, _kt); _diag('d bmm')",
+    "_p = _q @ _kt; _diag('e matmul')",
+    "_s = torch.softmax(_p.squeeze(1), dim=1); _diag('f softmax')",
+    "_diag(('g', _s.max(dim=1).values.mean().item()))",
     sep = "\n"
   ))
   invisible(NULL)
