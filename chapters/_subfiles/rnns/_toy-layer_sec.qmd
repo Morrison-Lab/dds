@@ -1,0 +1,29 @@
+Each example in this section reuses the [toy recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes,
+which reads the daily returns of the S&P 500 index from the `Smarket` data
+[@james2023introduction, Chapter 4].
+The file [`data/smarket.csv`](data/smarket.csv) is a local copy of those data.
+The [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) has two [unit](feedforward-networks.qmd#def-unit)s, $\matr{W}_h = \begin{bmatrix} 0.5 & -0.4 \\ 0.3 & 0.6 \end{bmatrix}$ and $\vw_x = (1.0, -0.5)$,
+and its [input](https://morrison-lab.github.io/pds/expectation.html#def-input) is each day's return divided by the [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of all of them.
+
+```{python}
+#| code-fold: true
+#| code-summary: "Code: the toy layer and its input"
+import numpy as np
+import pandas as pd
+
+smarket = pd.read_csv("data/smarket.csv")
+today_py = smarket["Today"].to_numpy()
+z_py = today_py / today_py.std(ddof=1)        # standardize by the full-data sd
+W_h = np.array([[0.5, -0.4], [0.3, 0.6]])
+w_x = np.array([1.0, -0.5])
+
+def rnn_run(z, W_h, w_x):
+    h = np.zeros(len(w_x))
+    states = []
+    for z_t in z:
+        h = np.tanh(W_h @ h + w_x * z_t)
+        states.append(h)
+    return np.array(states)
+
+print(z_py[:3].round(3))
+```

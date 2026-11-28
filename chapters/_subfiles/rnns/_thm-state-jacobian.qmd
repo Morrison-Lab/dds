@@ -1,0 +1,18 @@
+::: {#thm-state-jacobian}
+
+#### The Jacobian of a tanh recurrent layer's state is a product of one factor $\matr{D}_t \matr{W}_h$ per step
+
+For a [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $f = \tanh$ and $\va_t = \matr{W}_x \vx_t + \matr{W}_h \vh_{t-1} + \vecf{b}$, let $\matr{D}_t = \diagf{1 - h_{t,1}^2, \dots, 1 - h_{t,H}^2}$.
+Then the Jacobian of the state $\vh_t$ with respect to the previous state $\vh_{t-1}$ is $\matr{D}_t \matr{W}_h$:
+
+$$\derivf{\vh_t}{\vh_{t-1}} = \matr{D}_t \matr{W}_h,$$
+
+and for $k < T$, the Jacobian of $\vh_T$ with respect to $\vh_k$ is a [product](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-mult) of one factor $\matr{D}_t \matr{W}_h$ per step:
+
+$$\derivf{\vh_T}{\vh_k} = \matr{D}_T \matr{W}_h\, \matr{D}_{T-1} \matr{W}_h \cdots \matr{D}_{k+1} \matr{W}_h.$$
+
+:::
+
+::: proof
+By @sol-state-jacobian and @sol-state-jacobian-part2. <!-- check-solution-citations: allow -->
+:::

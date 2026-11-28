@@ -1,0 +1,9 @@
+::: {#exr-jacobian-bound-part2}
+
+#### Why the gradient vanishes or explodes (part 2)
+
+Use the setup of @exr-jacobian-bound.
+
+What does the bound say if $\norm{\matr{W}_h} < 1$? <!-- check-term-links: allow: the bound of the first part, an upper limit in its ordinary sense -->
+
+:::

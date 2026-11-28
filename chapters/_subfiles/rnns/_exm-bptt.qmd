@@ -1,0 +1,42 @@
+::: {#exm-bptt}
+
+#### Checking BPTT against finite differences
+
+<!-- no-figure: the printed gradient next to its finite differences is the check -->
+
+Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $10$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $L = \hidvalof{10,1}$, the first coordinate of the last state.
+Compute $\derivf{L}{\matr{W}_h}$ by BPTT, and compare it with a central finite difference in each of the four entries of $\matr{W}_h$. <!-- check-term-links: allow: finite difference names a method, not a finite measure -->
+
+```{python}
+#| code-fold: false
+def last_state(z, W_h, w_x):
+    return rnn_run(z, W_h, w_x)[-1]
+
+def bptt_grad(z, W_h, w_x):
+    states = rnn_run(z, W_h, w_x)
+    prev = np.vstack([np.zeros(2), states[:-1]])   # h_{t-1} for each t
+    dL_dh = np.array([1.0, 0.0])                   # L = first coordinate of h_T
+    grad = np.zeros_like(W_h)
+    for t in range(len(z) - 1, -1, -1):
+        g = (1 - states[t] ** 2) * dL_dh           # g_t = D_t dL/dh_t
+        grad += np.outer(g, prev[t])               # one outer product per step
+        dL_dh = W_h.T @ g                          # dL/dh_{t-1}
+    return grad
+
+grad_bptt = bptt_grad(z_py[:10], W_h, w_x)
+grad_fd = np.zeros((2, 2))
+for i in range(2):
+    for j in range(2):
+        E_ij = np.zeros((2, 2))
+        E_ij[i, j] = 1e-6
+        grad_fd[i, j] = (last_state(z_py[:10], W_h + E_ij, w_x)[0]
+                         - last_state(z_py[:10], W_h - E_ij, w_x)[0]) / 2e-6
+print(grad_bptt.round(5))
+bptt_fd_gap = np.abs(grad_bptt - grad_fd).max()
+print(bptt_fd_gap)
+```
+
+The two methods agree to `{r} format(py$bptt_fd_gap, digits = 1)`.
+BPTT needed one backward pass, whereas the finite differences needed two extra forward passes for each of the four entries of $\matr{W}_h$. <!-- check-term-links: allow: finite differences names a method, not a finite measure -->
+
+:::

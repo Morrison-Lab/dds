@@ -1,0 +1,18 @@
+::: {#thm-bptt}
+
+#### Backpropagation through time: the gradient for the shared weight matrix is a sum of one outer product per step
+
+Suppose the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $L$ depends on a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) only through the last state $\vh_T$, and let $\vg_t = \derivf{L}{\va_t}$.
+Then
+
+$$\vg_t = \matr{D}_t\, \derivf{L}{\vh_t}, \qquad \derivf{L}{\vh_{t-1}} = \tp{\matr{W}_h}\, \vg_t,$$
+
+and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) for the [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) shared across steps is
+
+$$\derivf{L}{\matr{W}_h} = \sum_{t=1}^{T} \vg_t\, \tp{\vh_{t-1}}.$$
+
+:::
+
+::: proof
+By @sol-bptt-weight and @sol-bptt-weight-part2. <!-- check-solution-citations: allow -->
+:::

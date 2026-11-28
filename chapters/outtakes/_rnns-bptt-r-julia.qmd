@@ -1,0 +1,101 @@
+<!--
+Outtake: the R and Julia tabs of the pages moved here from the lds
+cnn-rnn chapter (dds#59). dds gives code in Python only (AUTHORING.md),
+so these were kept for reuse rather than deleted.
+-->
+
+<!-- From _subfiles/cnn-rnn/_exm-jacobian-bound.qmd, R tab -->
+
+```{r}
+#| code-fold: false
+rot_r <- function(a) matrix(c(cos(a), sin(a), -sin(a), cos(a)), nrow = 2)
+Q4_r <- rbind(cbind(rot_r(0.7), matrix(0, 2, 2)), cbind(matrix(0, 2, 2), rot_r(1.9)))
+w_x4_r <- c(0.5, -0.3, 0.4, 0.2)
+lags_r <- c(1, 5, 10, 20, 30)
+rhos_r <- c(0.5, 0.9, 1.0, 1.5)
+
+jacobian_norms_r <- function(rho, z) {
+  W <- rho * Q4_r
+  h <- numeric(4)
+  J <- diag(4)
+  norms <- numeric(length(z))
+  for (t in seq_along(z)) {
+    h <- drop(tanh(W %*% h + w_x4_r * z[t]))
+    J <- diag(1 - h^2) %*% W %*% J           # d h_m / d h_0, one factor per step
+    norms[t] <- svd(J)$d[1]
+  }
+  norms
+}
+
+norms_r <- t(sapply(rhos_r, function(rho) jacobian_norms_r(rho, z_r[1:30])[lags_r]))
+bound_r <- outer(rhos_r, lags_r, "^")
+dimnames(norms_r) <- dimnames(bound_r) <- list(rho = rhos_r, lag = lags_r)
+noquote(format(norms_r, digits = 2, scientific = TRUE))
+noquote(format(bound_r, digits = 2, scientific = TRUE))
+```
+
+<!-- From _subfiles/cnn-rnn/_exm-bptt-gradient-check.qmd, R tab -->
+
+```{r}
+#| label: exm-bptt-gradient-check-r
+#| code-fold: false
+set.seed(571)
+Wh_g <- matrix(rnorm(4), 2) * 0.8
+Wx_g <- rnorm(2)
+x_g <- rnorm(3)
+
+forward_g <- function(Wh) {
+  h <- list(c(0, 0))
+  for (x in x_g) h[[length(h) + 1]] <- tanh(Wx_g * x + Wh %*% h[[length(h)]])
+  h
+}
+
+h_g <- forward_g(Wh_g)
+dL_dh <- c(1, 1)                        # dL/dh_T for L = sum(h_T)
+grad_g <- matrix(0, 2, 2)
+for (t in 3:1) {
+  g <- (1 - h_g[[t + 1]]^2) * dL_dh    # g_t = D_t dL/dh_t
+  grad_g <- grad_g + g %*% t(h_g[[t]])
+  dL_dh <- t(Wh_g) %*% g               # dL/dh_{t-1}
+}
+
+eps <- 1e-6
+num_g <- matrix(0, 2, 2)
+for (i in 1:2) for (j in 1:2) {
+  d <- matrix(0, 2, 2); d[i, j] <- eps
+  num_g[i, j] <- (sum(forward_g(Wh_g + d)[[4]]) - sum(forward_g(Wh_g - d)[[4]])) / (2 * eps)
+}
+max(abs(grad_g - num_g))
+```
+
+<!-- From _subfiles/cnn-rnn/_exm-bptt.qmd, R tab -->
+
+```{r}
+#| code-fold: false
+bptt_grad_r <- function(z, W_h, w_x) {
+  states <- rnn_run_r(z, W_h, w_x)
+  prev <- rbind(0, states[-nrow(states), ])         # h_{t-1} for each t
+  dL_dh <- c(1, 0)                                  # L = first coordinate of h_T
+  grad <- matrix(0, 2, 2)
+  for (t in rev(seq_along(z))) {
+    g <- (1 - states[t, ]^2) * dL_dh                # g_t = D_t dL/dh_t
+    grad <- grad + outer(g, prev[t, ])              # one outer product per step
+    dL_dh <- drop(t(W_h) %*% g)                     # dL/dh_{t-1}
+  }
+  grad
+}
+
+last_state_r <- function(z, W_h, w_x) rnn_run_r(z, W_h, w_x)[length(z), ]
+grad_bptt_r <- bptt_grad_r(z_r[1:10], W_h_r, w_x_r)
+grad_fd_r <- matrix(0, 2, 2)
+for (i in 1:2) {
+  for (j in 1:2) {
+    E_ij <- matrix(0, 2, 2)
+    E_ij[i, j] <- 1e-6
+    grad_fd_r[i, j] <- (last_state_r(z_r[1:10], W_h_r + E_ij, w_x_r)[1] -
+                          last_state_r(z_r[1:10], W_h_r - E_ij, w_x_r)[1]) / 2e-6
+  }
+}
+round(grad_bptt_r, 5)
+max(abs(grad_bptt_r - grad_fd_r))
+```

@@ -1,0 +1,11 @@
+::: {#rem-exploding-recurrent}
+
+#### Repairs for exploding gradients
+
+When the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) explodes, [gradient clipping](training-deep-networks.qmd#def-gradient-clipping) rescales it before the update.
+Clipping does not help a [vanishing gradient](backpropagation.qmd#def-vanishing-gradient), which is too small to rescale usefully.
+Initializing $\matr{W}_h$ near an orthogonal matrix keeps $\norm{\matr{W}_h}$ near $1$ at the start of training, <!-- check-term-links: allow: an orthogonal matrix, which this page does not define -->
+as the initializations of [Training Deep Networks](training-deep-networks.qmd#def-he-initialization) do for [fully connected layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected).
+The more lasting fix changed the architecture, as the next section describes.
+
+:::

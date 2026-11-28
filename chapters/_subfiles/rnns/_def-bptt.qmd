@@ -1,0 +1,13 @@
+::: {#def-bptt}
+
+#### Backpropagation through time
+
+**Backpropagation through time** (BPTT) is [backpropagation](backpropagation.qmd#def-backpropagation) on the [unrolled](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-unrolling) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)
+[@wikipedia_backpropagation_through_time].
+It runs the forward pass over all $T$ steps, storing the states,
+then passes $\derivf{L}{\vhidval_t}$ backwards from $t = T$ to $t = 1$ by the rules of @thm-bptt,
+and adds each step's contribution to the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the shared [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter).
+The cost grows linearly in $T$ in both time and memory. <!-- check-term-links: allow: computer memory, not the hidden state -->
+When the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) also depends on the states at earlier steps, the direct term $\derivf{L_t}{\vhidval_t}$ is added to $\derivf{L}{\vhidval_t}$ at each step.
+
+:::

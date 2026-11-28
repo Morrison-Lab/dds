@@ -1,0 +1,11 @@
+::: {#sol-bptt-weight-part2}
+
+The [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) depends on $\matr{W}_h$ through each $\va_t$, and $(\va_t)_i = \sum_j (\matr{W}_h)_{ij}\, \hidvalof{t-1,j} + \cdots$, so
+
+$$\derivf{\loss}{(\matr{W}_h)_{ij}} = \sum_{t=1}^{T} \derivf{\loss}{(\va_t)_i}\, \hidvalof{t-1,j} = \sum_{t=1}^{T} (\vg_t)_i\, \hidvalof{t-1,j},
+  \qquad\text{that is,}\qquad
+  \derivf{\loss}{\matr{W}_h} = \sum_{t=1}^{T} \vg_t\, \tp{\vhidval_{t-1}}.$$
+
+Each step contributes one [outer product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-outer-product), and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is their sum. <!-- check-term-links: allow: a sum of matrices, in the ordinary sense -->
+
+:::

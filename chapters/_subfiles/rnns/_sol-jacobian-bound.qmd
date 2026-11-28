@@ -1,0 +1,8 @@
+::: {#sol-jacobian-bound}
+
+$\matr{D}_t$ is [diagonal](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) with entries $1 - \hidvalof{t,i}^2 \in (0, 1]$, so $\norm{\matr{D}_t} \le 1$.
+The spectral [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of a [product](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matrix-mult) is at most the product of the [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm), so
+
+$$\norm{\derivf{\vhidval_T}{\vhidval_k}} \le \prod_{t=k+1}^{T} \norm{\matr{D}_t}\,\norm{\matr{W}_h} \le \norm{\matr{W}_h}^{T-k}.$$
+
+:::

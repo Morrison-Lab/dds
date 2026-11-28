@@ -1,0 +1,9 @@
+::: {#exr-jacobian-bound-part4}
+
+#### Why the gradient vanishes or explodes (part 4)
+
+Use the setup of @exr-jacobian-bound.
+
+With the identity activation, what happens to the [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of $\derivf{\vhidval_T}{\vhidval_k}$ if $\matr{W}_h$ has an eigenvalue of absolute value greater than $1$? <!-- check-term-links: allow: the identity function, which has no definition div -->
+
+:::

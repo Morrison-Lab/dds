@@ -1,0 +1,7 @@
+::: {#sol-jacobian-bound-part4}
+
+If $\matr{W}_h$ has an eigenvalue $\lambda$ with $\abs{\lambda} > 1$ and eigenvector $\vv$, then $\matr{W}_h^{T-k}\vv = \lambda^{T-k}\vv$, which grows geometrically, <!-- check-term-links: allow: eigenvalue and eigenvector, linked in the exercise -->
+so $\norm{\matr{W}_h^{T-k}} \ge \abs{\lambda}^{T-k}$ and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can explode.
+With $\tanh$, the factors $\matr{D}_t$ shrink the product, and the bound of @sol-jacobian-bound does not rule out growth: it only limits it. <!-- check-term-links: allow: the product of the Jacobian factors, in the ordinary sense -->
+
+:::
