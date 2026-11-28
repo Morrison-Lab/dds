@@ -2,14 +2,14 @@
 
 #### Penalize activations instead of weights
 
-Weight decay adds a penalty on the size of a network's [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) to the [loss](https://morrison-lab.github.io/lds/chapters/generalization.html#def-objective-function).
-Write a loss whose penalty instead pushes most of a [hidden layer](feedforward-networks.qmd#def-hidden-layer)'s values toward zero at each training image.
+[Weight decay](https://morrison-lab.github.io/lds/chapters/regularization.html#def-weight-decay) adds a [penalty](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization) on the size of a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)'s [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) to the [loss](https://morrison-lab.github.io/lds/chapters/generalization.html#def-objective-function).
+Write a loss whose penalty instead pushes most of a [hidden layer](feedforward-networks.qmd#def-hidden-layer)'s values toward zero at each [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) image. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 
 ::: {.callout-tip}
 
 #### Hint
 
-The [lasso](https://morrison-lab.github.io/lds/chapters/regularization.html#def-lasso) penalizes the absolute values of a linear model's slopes, and drives many of them to exactly zero.
+The [lasso](https://morrison-lab.github.io/lds/chapters/regularization.html#def-lasso) penalizes the [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of a [linear model](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-linear-model)'s [slopes](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-slope), and drives many of them to exactly zero.
 
 :::
 

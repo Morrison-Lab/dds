@@ -2,7 +2,7 @@
 
 #### Sparse representation
 
-A [hidden layer](feedforward-networks.qmd#def-hidden-layer) gives a **sparse representation** of an input $\vx$
+A [hidden layer](feedforward-networks.qmd#def-hidden-layer) gives a **sparse representation** of an [input](https://morrison-lab.github.io/pds/expectation.html#def-input) $\vx$
 when many of its [units](feedforward-networks.qmd#def-unit) are zero or close to zero at $\vx$
 [@goodfellow2016deep, section 7.10].
 *Deep Learning* contrasts it with a sparse parametrization, <!-- check-term-links: allow: Deep Learning's name for a contrast, defined in the next line, not a term these notes define -->

@@ -13,13 +13,13 @@ plain_fewest, plain_most = int(plain_active.min()), int(plain_active.max())
 print(plain_zero_share, plain_fewest, plain_most)
 ```
 
-`plain_net[:2]` is the network's first two layers,
+`plain_net[:2]` is the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)'s first two [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer),
 so it returns the [hidden layer](feedforward-networks.qmd#def-hidden-layer) of `plain_net`,
 the network trained without [regularization](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization) in @sol-overfit-curves.
-On the `r format(py$n_test, big.mark = ",")` test images,
+On the `r format(py$n_test, big.mark = ",")` [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 `r sprintf("%.0f%%", 100 * py$plain_zero_share)` of its [ReLU](feedforward-networks.qmd#def-relu) [units](feedforward-networks.qmd#def-unit) are exactly zero,
-and each image leaves between `r py$plain_fewest` and `r py$plain_most` of the 256 units nonzero.
+and each image leaves between `r py$plain_fewest` and `r py$plain_most` of the 256 units nonzero. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 A ReLU unit is zero wherever its [pre-activation](feedforward-networks.qmd#def-pre-activation) is negative,
-so a ReLU layer gives a partly [sparse representation](#def-sparse-representation) with no penalty at all.
+so a ReLU layer gives a partly [sparse representation](#def-sparse-representation) with no [penalty](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization) at all.
 
 :::

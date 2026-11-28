@@ -37,25 +37,26 @@ sparse_table = pd.DataFrame(sparse_rows)
 print(sparse_table.round(4).to_string())
 ```
 
-Without the penalty,
+Without the [penalty](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization),
 `r sprintf("%.0f%%", 100 * py$sparse_table$zero_share[1])` of the hidden values are zero,
-and the median test image leaves `r py$sparse_table$median_nonzero[1]` of the 256 [units](feedforward-networks.qmd#def-unit) nonzero.
+and the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) image leaves `r py$sparse_table$median_nonzero[1]` of the 256 [units](feedforward-networks.qmd#def-unit) nonzero. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 The [penalty weight](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) $0.001$ raises the zero share to `r sprintf("%.0f%%", 100 * py$sparse_table$zero_share[2])`,
 with a median of `r py$sparse_table$median_nonzero[2]` nonzero units,
-and its final validation loss is `r sprintf("%.3f", py$sparse_table$val_loss[2])`,
+and its final validation [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) is `r sprintf("%.3f", py$sparse_table$val_loss[2])`,
 against `r sprintf("%.3f", py$sparse_table$val_loss[1])` without the penalty.
-At $0.01$ the median image uses `r py$sparse_table$median_nonzero[3]` units,
-and `r py$sparse_table$never_nonzero[3]` of the 256 are zero on every test image,
+At $0.01$ the median image uses `r py$sparse_table$median_nonzero[3]` units, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+and `r py$sparse_table$never_nonzero[3]` of the 256 are zero on every test image, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 with validation loss `r sprintf("%.3f", py$sparse_table$val_loss[3])`.
-At $0.1$ the penalty outweighs the fit:
+At $0.1$,
 `r sprintf("%.2f%%", 100 * py$sparse_table$zero_share[4])` of the values are zero,
 and test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) falls to `r sprintf("%.3f", py$sparse_table$test_accuracy[4])`,
-against `r sprintf("%.3f", py$sparse_table$test_accuracy[1])` without the penalty.
-At $0.001$ no test image has more than `r py$sparse_table$most_nonzero[2]` of the 256 units nonzero,
+against `r sprintf("%.3f", py$sparse_table$test_accuracy[1])` without the penalty,
+so at that [weight](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) the penalty outweighs the fit.
+At $0.001$ no test image has more than `r py$sparse_table$most_nonzero[2]` of the 256 units nonzero, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 against up to `r py$sparse_table$most_nonzero[1]` without the penalty,
-so that penalty weight gives a [sparse representation](#def-sparse-representation) of every test image,
+so that penalty weight gives a [sparse representation](#def-sparse-representation) of every test image, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 with test accuracy `r sprintf("%.3f", py$sparse_table$test_accuracy[2])`.
-@fig-activation-penalty shows the number of nonzero units per test image for those two fits.
+@fig-activation-penalty shows the number of nonzero units per test image for those two fits. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 
 ```{python}
 #| label: fig-activation-penalty
@@ -65,10 +66,10 @@ with test accuracy `r sprintf("%.3f", py$sparse_table$test_accuracy[2])`.
 #|   0.001 on its hidden values.
 #| fig-alt: >-
 #|   Two histograms of the number of nonzero hidden units per test image.
-#|   Without the penalty, every image has between about 160 and 210 nonzero
-#|   units, and the tallest bar is just under 200. With the penalty weight
-#|   0.001, every image has between about 10 and 55, and most have between
-#|   16 and 40. The two histograms do not overlap.
+#|   Without the penalty, every image has most of its 256 units nonzero, in a
+#|   narrow peak toward the right of the axis. With the penalty weight 0.001,
+#|   every image has only a small share of its units nonzero, in a narrow peak
+#|   near the left, well apart from the first histogram.
 #| code-fold: true
 fig, axes = plt.subplots(1, 2, figsize=(6, 2.8), sharey=True, layout="constrained")
 for ax, penalty in zip(axes, [0, 0.001]):
