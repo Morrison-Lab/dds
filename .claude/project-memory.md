@@ -52,3 +52,15 @@ Learned while writing the dl-experiments, applications and ethics chapters.
   Diff the rendered text of every torch page against the published site after any change to the torch environment.
 - Do not replace `builtins.print` in a page to copy output to the job log:
   reticulate's output capture then fails with `'NotImplementedError' object has no attribute 'write'`.
+- A local render first needs `git submodule update --init latex-macros`;
+  without it, the pre-render step stops before any page runs.
+  A cloud container may also lack R's `rmarkdown`, and then the PR preview is the render check.
+- The push hook runs `check-term-links`, which reads "percentage points" and "row reader" as defined terms.
+  Mark such a line with `<!-- check-term-links: allow: <reason> -->`, as `_grad-norms_sol.qmd` does (dds#74).
+
+## Merging tooling PRs (2026-11-28, dds#72)
+
+- The ai-config merge hook does not count `tools/` as an infra path,
+  so a PR that changes only `tools/`, `CLAUDE.md` and `.claude/` still needs Ezra's merge line or a card tap,
+  even though this file's `CLAUDE.md` says tooling merges once clean.
+  Report the PR FINAL to the coordinator instead of retrying the merge.
