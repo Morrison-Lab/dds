@@ -57,6 +57,12 @@ Learned while writing the dl-experiments, applications and ethics chapters.
   A cloud container may also lack R's `rmarkdown`, and then the PR preview is the render check.
 - The push hook runs `check-term-links`, which reads "percentage points" and "row reader" as defined terms.
   Mark such a line with `<!-- check-term-links: allow: <reason> -->`, as `_grad-norms_sol.qmd` does (dds#74).
+- Capping MKL and oneDNN at AVX2 was not enough for the same seed to train the same numbers on every runner:
+  dds#74's first build failed an assert written from dds#72's preview.
+  `tools/import_torch.py` also sets `ATEN_CPU_CAPABILITY=avx2`, since ATen picks its own kernels by CPU.
+  Before writing an assert from one render, check that a second render on another runner gives the same numbers.
+- In a cloud session the job-log download URL (`*.blob.core.windows.net`) is refused by the proxy.
+  Read a log with `get_job_logs` and `return_content: true`; `tail_lines: 260` reached a knitr traceback.
 
 ## Merging tooling PRs (2026-11-28, dds#72)
 
