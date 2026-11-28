@@ -1,15 +1,13 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#def-he-initialization}
 
 #### He initialization
 
-**He initialization** draws each [weight](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) feeding a layer that applies the [ReLU](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu) from
-$\mathcal{N}(0, 2/n)$, where $n$ is the layer's fan-in.
-It keeps the mean square of the vector passing through a layer as wide as
-its input unchanged, on the forward pass and on the backward pass
-[@he2015delving, section 2.2].
-He and colleagues set the biases to zero.
-The experiment in @exr-exploding-gradient draws them too, and its
-$s = \sqrt 2$ is the same rule with the bias counted in the fan-in.
+**He initialization** draws each [weight](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) feeding a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) that applies the [ReLU](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu) from $\ndist{0, 2/n}$,
+where $n$ is the layer's fan-in.
+It keeps the [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) square of the vector passing through a layer as wide as its [input](https://morrison-lab.github.io/pds/expectation.html#def-input) unchanged, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+on the forward pass and on the backward pass [@he2015delving, section 2.2].
+He and colleagues set the [biases](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) to zero. <!-- check-term-links: allow: a verb here -->
+The experiment in @exr-exploding-gradient draws them too,
+and its $s = \sqrt 2$ is the same rule with the bias counted in the fan-in.
 
 :::

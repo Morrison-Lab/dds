@@ -1,12 +1,12 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exm-saliency-map}
 
 #### Which pixels decide a 3 versus an 8
 
-Scikit-learn's `digits` data [@pedregosa2011scikit] are $8 \times 8$ gray-scale images of handwritten digits.
-Fit a logistic regression that tells 3s from 8s, and take one 8.
-The gradient of its predicted probability of "8" with respect to the 64 pixels is the saliency map of @def-saliency-map.
-For a logistic regression, $p = \sigmoidf{\dprod{\vw}{\vx} + b}$, so $\grad_{\vx}\, p = p(1 - p)\,\vw$:
+Scikit-learn's `digits` data [@pedregosa2011scikit] are $8 \times 8$ gray-scale images of handwritten digits. <!-- check-term-links: allow: pictures, not images of a function -->
+Fit a [logistic regression](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-logistic-regression) that tells 3s from 8s, and take one 8.
+The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of its [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) of "8" with respect to the 64 pixels is the [saliency map](#def-saliency-map) of @def-saliency-map.
+For a logistic regression, $p = \sigmoidf{\dprod{\vw}{\vx} + b}$,
+so $\grad_{\vx}\, p = p(1 - p)\,\vw$:
 
 ```{python}
 #| code-fold: show
@@ -42,11 +42,11 @@ for ax in axes:
 plt.show()
 ```
 
-The model gives this image a probability of `r sprintf("%.3f", py$p_sm)` of being an 8.
+The [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) gives this image a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of `r sprintf("%.3f", py$p_sm)` of being an 8. <!-- check-term-links: allow: a picture, not the image of a function -->
 Because the model's [log odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) are [affine](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function) in the pixels,
-the map is the weight vector times the scalar $p(1 - p)$,
-so its pattern is the same for every image and only its size changes with the confidence:
-it is largest for images the model is unsure about, and nearly zero for images it is sure of.
-For a deep network, where the gradient depends on the image, the map differs from image to image.
+the map is the [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) vector times the [scalar](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-scalar) $p(1 - p)$,
+so its pattern is the same for every image and only its size changes with the confidence: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+it is largest for images the model is unsure about, and nearly zero for images it is sure of. <!-- check-term-links: allow: pictures, not images of a function -->
+For a [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network), where the gradient depends on the image, the map differs from image to image. <!-- check-term-links: allow: a picture, not the image of a function -->
 
 :::

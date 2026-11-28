@@ -1,12 +1,11 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#def-saturation}
 
 #### Saturated unit
 
-A unit is **saturated** when its pre-activation lies where the derivative of
-its non-linearity is close to $0$, so that almost no gradient passes back
-through it.
-$\sigmoid$ and $\tanh$ saturate when $|a|$ is large; [ReLU](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu) is saturated
-completely for $a < 0$, where its derivative is $0$.
+A [unit](feedforward-networks.qmd#def-unit) is **saturated** when its [pre-activation](feedforward-networks.qmd#def-pre-activation) lies where the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of its non-linearity is close to $0$,
+so that almost no [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) passes back through it.
+$\sigmoid$ and $\tanh$ saturate when $|a|$ is large;
+[ReLU](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu) is saturated completely for $a < 0$,
+where its derivative is $0$.
 
 :::

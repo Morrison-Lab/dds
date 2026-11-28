@@ -1,10 +1,9 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exr-relu-fix-part2b}
 
 #### Change the activation function and see what moves (part 2b)
 
 Use the setup of @exr-relu-fix.
 
-What replaces the $4^{-K}$ bound, given what each activation factor does in @exr-relu-fix-part2?
+What replaces the $4^{-K}$ bound, given what each [activation](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation) factor does in @exr-relu-fix-part2? <!-- check-term-links: allow: a bound in its ordinary sense, an upper limit -->
 
 :::

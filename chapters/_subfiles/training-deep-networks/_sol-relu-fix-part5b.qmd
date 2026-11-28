@@ -1,7 +1,6 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-relu-fix-part5b}
 
-Following the explanation of @sol-relu-fix-part5, XOR in two units, on binary [inputs](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):
+Following the explanation of @sol-relu-fix-part5, XOR in two [units](feedforward-networks.qmd#def-unit), on binary [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input):
 
 $$\hidvalof{1} = \max(x_1 + x_2,\; 0), \qquad
   \hidvalof{2} = \max(x_1 + x_2 - 1,\; 0), \qquad

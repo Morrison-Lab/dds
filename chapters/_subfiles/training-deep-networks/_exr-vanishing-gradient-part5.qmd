@@ -1,18 +1,14 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exr-vanishing-gradient-part5}
 
 #### Find out what the recursion does to the size of a gradient (part 5)
 
 Use the setup of @exr-vanishing-gradient.
 
-@sec-vanishing-experiment measures exactly this shrinkage, on $200$ freshly
-initialized [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) with $10$ hidden layers of $20$ units,
+@sec-vanishing-experiment measures exactly this shrinkage, <!-- check-term-links: allow: a verb here -->
+on $200$ freshly initialized [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with $10$ [hidden layers](feedforward-networks.qmd#def-hidden-layer) of $20$ [units](feedforward-networks.qmd#def-unit),
 $20$ [input](https://morrison-lab.github.io/pds/expectation.html#def-input)s and $3$ [classes](https://morrison-lab.github.io/sds/classification.html#def-class).
-Averaged over the $200$, the [Frobenius norm](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-frobenius-norm) of
-$\partial \mathcal{L}/\partial W^{(k)}$ runs from $`r sci(sig$first, 2)`$ at
-layer $1$ to $`r round(sig$last, 2)`$ at the output --- a ratio of
-$`r sci(sig$ratio, 1)`$ --- and the ratio between consecutive layers has
-geometric [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $`r round(sig$geomean, 2)`$.
+Averaged over the $200$,
+the [Frobenius norm](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-frobenius-norm) of $\derivf{\loss}{W^{(k)}}$ runs from $`r sci(sig$first, 2)`$ at layer $1$ to $`r round(sig$last, 2)`$ at the output --- a ratio of $`r sci(sig$ratio, 1)`$ --- and the ratio between consecutive layers has geometric [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $`r round(sig$geomean, 2)`$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 Say which of those numbers is the $1/4$ of @exr-vanishing-gradient-part2 reappearing.
 
 :::

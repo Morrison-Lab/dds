@@ -1,12 +1,10 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#def-leaky-relu}
 
 #### Leaky ReLU (leaky rectifier)
 
-The **leaky ReLU**, or **leaky rectifier**, is $f(a) = \max(a, \leak a)$ for
-a small $\leak > 0$, often $0.01$.
-Its derivative is $1$ for $a > 0$ and $\leak$ for $a < 0$, so no unit can
-die [@goodfellow2016deep, section 6.3.1;
+The **leaky ReLU**, or **leaky rectifier**, is $f(a) = \max(a, \leak a)$ for a small $\leak > 0$, often $0.01$.
+Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $1$ for $a > 0$ and $\leak$ for $a < 0$,
+so no [unit](feedforward-networks.qmd#def-unit) can die [@goodfellow2016deep, section 6.3.1;
 @wikipedia_rectified_linear_unit].
 
 :::

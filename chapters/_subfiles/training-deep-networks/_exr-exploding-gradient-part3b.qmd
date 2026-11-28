@@ -4,7 +4,6 @@
 
 Use the setup of @exr-exploding-gradient.
 
-Say what keeps the $s = 1$ figure of @exr-exploding-gradient-part3 from falling as far as
-[predicted](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction).
+Say what keeps the $s = 1$ figure of @exr-exploding-gradient-part3 from falling as far as [predicted](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction).
 
 :::

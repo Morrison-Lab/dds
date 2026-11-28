@@ -1,13 +1,9 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#def-exploding-gradient}
 
 #### Exploding gradient
 
-An **exploding gradient** is one whose size grows geometrically with the
-number of layers it passes back through, because the factors of the chain
-in @exr-vanishing-gradient are larger than one.
-A gradient step that large overshoots the region where the gradient
-describes the loss
-[@wikipedia_vanishing_gradient_problem].
+An **exploding gradient** is one whose size grows geometrically with the number of [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) it passes back through,
+because the factors of the chain in @exr-vanishing-gradient are larger than one.
+A [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) step that large overshoots the region where the gradient describes the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) [@wikipedia_vanishing_gradient_problem].
 
 :::

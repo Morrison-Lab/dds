@@ -4,7 +4,6 @@
 
 Use the setup of @exr-relu-fix.
 
-Say whether the remaining decay is the same phenomenon as the one the fix of
-@exr-relu-fix-part3 was aimed at.
+Say whether the remaining decay is the same phenomenon as the one the fix of @exr-relu-fix-part3 was aimed at.
 
 :::

@@ -1,11 +1,9 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exr-relu-fix-part5b}
 
 #### Change the activation function and see what moves (part 5b)
 
 Use the setup of @exr-relu-fix.
 
-Check your explanation of @exr-relu-fix-part5 by building the exclusive-or (XOR) function
-from two ReLU units.
+Check your explanation of @exr-relu-fix-part5 by building the exclusive-or (XOR) function from two [ReLU units](feedforward-networks.qmd#def-relu).
 
 :::

@@ -1,11 +1,9 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-relu-fix-part5}
 
-Because ReLU is piecewise linear rather than linear.
-[The neural networks chapter](https://morrison-lab.github.io/lds/chapters/neural-nets.html#exr-why-nonlinear)'s collapse
-needed one affine map valid everywhere; ReLU gives a different affine map on
-each side of the [hyperplane](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-hyperplane) $\dprod{\vw_j}{\vx} = 0$, and with $L$ units
-the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) can cut the plane into as many as $1 + L + \binom{L}{2}$ pieces,
+Because [ReLU](feedforward-networks.qmd#def-relu) is piecewise linear rather than linear.
+[The neural networks chapter](https://morrison-lab.github.io/lds/chapters/neural-nets.html#exr-why-nonlinear)'s collapse needed one [affine map](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-affine-map) valid everywhere;
+ReLU gives a different affine map on each side of the [hyperplane](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-hyperplane) $\dprod{\vw_j}{\vx} = 0$,
+and with $L$ [units](feedforward-networks.qmd#def-unit) the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) can cut the plane into as many as $1 + L + \binom{L}{2}$ pieces, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 with a different [affine function](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function) on each.
 
 :::

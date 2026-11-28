@@ -1,19 +1,15 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exr-residual-connection-part4}
 
 #### Give the gradient a path around the chain (part 4)
 
 Use the setup of @exr-residual-connection.
 
-Repeating @sec-vanishing-experiment on the same $200$ [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth),
-with a [residual connection](#def-residual-connection) around each of hidden layers $2$ to $10$,
-moves the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) at layer $1$ from $`r sci(sig$first, 2)`$ to
-$`r round(res$first, 2)`$.
-The geometric-mean ratio between consecutive hidden layers, leaving out
-the output layer, falls from
-$`r sprintf("%.2f", sig_hidden_geomean)`$ to $`r sprintf("%.2f", res_hidden_geomean)`$,
-and the gradient norm at the output layer rises from
-$`r round(sig$last, 2)`$ to $`r round(res$last, 1)`$.
+Repeating @sec-vanishing-experiment on the same $200$ [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network),
+with a [residual connection](#def-residual-connection) around each of [hidden layers](feedforward-networks.qmd#def-hidden-layer) $2$ to $10$,
+moves the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) at [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $1$ from $`r sci(sig$first, 2)`$ to $`r round(res$first, 2)`$.
+The geometric-mean ratio between consecutive hidden layers, leaving out the [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer), <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+falls from $`r sprintf("%.2f", sig_hidden_geomean)`$ to $`r sprintf("%.2f", res_hidden_geomean)`$,
+and the gradient norm at the output layer rises from $`r round(sig$last, 2)`$ to $`r round(res$last, 1)`$.
 Say which of these numbers @exr-residual-connection-part2b [predicted](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction).
 
 :::

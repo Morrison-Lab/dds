@@ -1,7 +1,6 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-vanishing-gradient-part5b}
 
-In the measurement of @sol-vanishing-gradient-part5, [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) such a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) moves the last layer or two and leaves the rest
-where initialization put them.
+In the measurement of @sol-vanishing-gradient-part5,
+[training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) such a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) moves the last [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) or two and leaves the rest where initialization put them.
 
 :::

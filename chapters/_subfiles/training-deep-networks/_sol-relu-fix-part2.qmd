@@ -1,7 +1,5 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-relu-fix-part2}
 
-Each factor is now $1$ or $0$: the derivative either passes through
-unchanged or is switched off entirely.
+Each factor is now $1$ or $0$: the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) either passes through unchanged or is switched off entirely.
 
 :::

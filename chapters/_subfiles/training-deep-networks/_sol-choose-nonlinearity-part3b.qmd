@@ -1,12 +1,10 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-choose-nonlinearity-part3b}
 
-In the table of @exr-choose-nonlinearity-part3, on each [input](https://morrison-lab.github.io/pds/expectation.html#def-input) about half of [ReLU](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu)'s [units](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-unit) are on,
-with derivative $1$,
+In the table of @exr-choose-nonlinearity-part3,
+on each [input](https://morrison-lab.github.io/pds/expectation.html#def-input) about half of [ReLU](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu)'s [units](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-unit) are on,
+with [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $1$,
 and half are off, with derivative $0$.
-The mean square of the derivatives is $1/2$, <!-- check-term-links: allow -->
-so the root mean square is
-$1/\sqrt 2 \approx `r sig3(1 / sqrt(2))`$:
+The [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) square of the derivatives is $1/2$, so the root mean square is $1/\sqrt 2 \approx `r sig3(1 / sqrt(2))`$: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 the $s/\sqrt 2$ of @sol-exploding-gradient-part1c at $s = 1$.
 
 :::

@@ -1,10 +1,9 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exm-saturation}
 
 #### How much gradient passes through a unit
 
-A non-linearity's derivative is the factor that multiplies the gradient on its way back through the unit.
-Compute it for the sigmoid, $\tanh$ and ReLU at several pre-activations $a$:
+A non-linearity's [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is the factor that multiplies the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) on its way back through the [unit](feedforward-networks.qmd#def-unit).
+Compute it for the [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function), $\tanh$ and [ReLU](feedforward-networks.qmd#def-relu) at several [pre-activations](feedforward-networks.qmd#def-pre-activation) $a$:
 
 ```{python}
 #| code-fold: false
@@ -22,7 +21,8 @@ print(np.column_stack([a_sat, d_sigmoid_sat, d_tanh_sat, d_relu_sat]).round(5))
 
 At $a = 0$ the sigmoid passes a quarter of the gradient and $\tanh$ passes all of it.
 By $|a| = 5$ the sigmoid passes `r sprintf("%.4f", (1 / (1 + exp(-5))) * (1 - 1 / (1 + exp(-5))))` and $\tanh$ passes `r sprintf("%.5f", 1 - tanh(5)^2)`,
-so a unit whose pre-activation sits there is saturated: almost nothing flows back, and the weights feeding it barely learn.
+so a unit whose pre-activation sits there is [saturated](#def-saturation): almost nothing flows back,
+and the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) feeding it barely learn.
 ReLU never shrinks the gradient for $a > 0$, but for every $a < 0$ the factor is exactly $0$.
 
 :::

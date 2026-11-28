@@ -1,6 +1,6 @@
 ::: {#sol-exploding-gradient-part2}
 
-With $K = 10$, $(s/\sqrt 2)^K$ is $2^{-5} = 1/32$ at $s = 1$, exactly $1$ at
-$s = \sqrt 2$, and $2^{5} = 32$ at $s = 2$.
+With $K = 10$, $(s/\sqrt 2)^K$ is $2^{-5} = 1/32$ at $s = 1$, exactly $1$ at $s = \sqrt 2$,
+and $2^{5} = 32$ at $s = 2$.
 
 :::

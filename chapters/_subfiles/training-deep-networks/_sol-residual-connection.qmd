@@ -1,13 +1,11 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-residual-connection}
 
-Write $W^{(k)}_{1:L,:}$ for $W^{(k)}$ without its bias row, as in
-@sol-vanishing-gradient, and $F^{(k)} = \diag(f'(\va^{(k)}))$.
-The output of the block depends on its input twice: directly, and through
-$\va^{(k)}$.
+Write $W^{(k)}_{1:L,:}$ for $W^{(k)}$ without its [bias](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row), as in @sol-vanishing-gradient,
+and $F^{(k)} = \diag(f'(\va^{(k)}))$.
+The output of the block depends on its [input](https://morrison-lab.github.io/pds/expectation.html#def-input) twice: directly, and through $\va^{(k)}$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 So
 
-$$\frac{\partial \vhidval^{(k)}}{\partial \vhidval^{(k-1)}}
+$$\derivf{\vhidval^{(k)}}{\vhidval^{(k-1)}}
   = I + F^{(k)} \pt{W^{(k)}_{1:L,:}},$$
 
 and the chain rule gives the recursion

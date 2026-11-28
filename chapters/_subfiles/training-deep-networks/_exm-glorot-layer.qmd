@@ -1,9 +1,9 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exm-glorot-layer}
 
 #### A layer from 784 inputs to 256 units
 
-Take a layer with $n_{\text{in}} = 784$ inputs, the pixels of a $28 \times 28$ image, and $n_{\text{out}} = 256$ units.
+Take a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with $n_{\text{in}} = 784$ [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input), the pixels of a $28 \times 28$ image, <!-- check-term-links: allow: a picture, not the image of a function -->
+and $n_{\text{out}} = 256$ [units](feedforward-networks.qmd#def-unit).
 
 ```{r}
 # The Glorot variance, the standard deviation of the normal version,
@@ -20,10 +20,10 @@ he_var <- 2 / n_in
 stopifnot(isTRUE(all.equal(glorot_bound^2 / 3, glorot_var)))
 ```
 
-Glorot initialization draws each of the $784 \times 256$ weights with variance $2/(784 + 256) =$ `{r} signif(glorot_var, 3)`,
-so a normal draw has standard deviation `{r} signif(glorot_sd, 3)`,
+[Glorot initialization](#def-glorot-initialization) draws each of the $784 \times 256$ [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $2/(784 + 256) =$ `{r} signif(glorot_var, 3)`,
+so a [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) draw has [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) `{r} signif(glorot_sd, 3)`,
 and a uniform draw is on $(-a, a)$ with $a =$ `{r} signif(glorot_bound, 3)`.
-He initialization, which counts only the inputs, would use variance $2/784 =$ `{r} signif(he_var, 3)`.
-Glorot's is smaller, because its denominator counts the $256$ outputs as well as the inputs.
+[He initialization](#def-he-initialization), which counts only the inputs, would use variance $2/784 =$ `{r} signif(he_var, 3)`.
+Glorot's is smaller, because its denominator counts the $256$ outputs as well as the inputs. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 :::

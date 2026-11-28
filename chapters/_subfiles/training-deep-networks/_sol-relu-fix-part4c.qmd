@@ -1,19 +1,13 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-relu-fix-part4c}
 
-The unit of @sol-relu-fix-part4 is **dead**:
-it has no output and no prospect of recovering one,
-and it will consume memory and arithmetic for the rest of [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) without <!-- check-term-links: allow -->
-contributing anything.
+The [unit](feedforward-networks.qmd#def-unit) of @sol-relu-fix-part4 is **dead**: it has no output and no prospect of recovering one,
+and it will consume memory and arithmetic for the rest of [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) without contributing anything. <!-- check-term-links: allow: computer memory, not a hidden state -->
 You have lost the guarantee,
 which the [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) did give,
-that every [parameter](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) receives some gradient from every example. <!-- check-term-links: allow -->
-The leaky variants --- $f(a) = \max(a, \leak a)$ for a small
-$\leak > 0$,
-which Maas, Hannun and Ng introduced in 2013 --- exist for
-exactly this reason:
-a negative pre-activation still passes a small gradient,
+that every [parameter](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) receives some [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) from every example.
+ The leaky variants --- $f(a) = \max(a, \leak a)$ for a small $\leak > 0$,
+which Maas, Hannun and Ng introduced in 2013 --- exist for exactly this reason: a negative [pre-activation](feedforward-networks.qmd#def-pre-activation) still passes a small gradient,
 so no unit can be permanently stuck.
-They give up the exact zeros that make ReLU fast.
+They give up the exact zeros that make [ReLU](feedforward-networks.qmd#def-relu) fast. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 :::

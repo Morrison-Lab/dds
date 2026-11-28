@@ -1,8 +1,6 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-vanishing-gradient-part2b}
 
-From the maximum in @sol-vanishing-gradient-part2, each activation factor therefore multiplies the size of $\vbackerr$ by at
-most $1/4$, and by less than that whenever any unit is away from the middle
-of its range.
+From the maximum in @sol-vanishing-gradient-part2, each [activation](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation) factor therefore multiplies the size of $\vbackerr$ by at most $1/4$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and by less than that whenever any [unit](feedforward-networks.qmd#def-unit) is away from the middle of its [range](https://morrison-lab.github.io/mcs/functions.html#def-range).
 
 :::

@@ -1,12 +1,9 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-relu-fix-part6b}
 
-For the property of @sol-relu-fix-part6, ReLU gives up the probabilistic reading.
-A sigmoid output is in $(0,1)$ and we can report it as a probability.
+For the property of @sol-relu-fix-part6, [ReLU](feedforward-networks.qmd#def-relu) gives up the probabilistic reading. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+A [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) output is in $(0,1)$ and we can report it as a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 A ReLU output is any non-negative number and [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) nothing on its own.
-So we use ReLU for hidden layers and the output layer keeps
-$g$ = softmax or $g$ = $\sigmoid$: <!-- check-term-links: allow -->
-the network computes in unbounded units and <!-- check-term-links: allow -->
-converts to probabilities once, at the end.
+So we use ReLU for [hidden layers](feedforward-networks.qmd#def-hidden-layer) and the [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer) keeps $g$ = [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) or $g$ = $\sigmoid$:
+ the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) computes in unbounded [units](feedforward-networks.qmd#def-unit) and converts to probabilities once, at the end.
 
 :::

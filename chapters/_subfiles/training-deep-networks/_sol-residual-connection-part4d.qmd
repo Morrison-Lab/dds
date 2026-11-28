@@ -1,11 +1,7 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-residual-connection-part4d}
 
-To stop that rise (@sol-residual-connection-part4c), a transformer follows each [residual connection](#def-residual-connection) with a layer
-normalization,
-which rescales each position's vector to [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $0$ and
-[variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1$ before a learned scale and shift;
-this pairing is the "Add & Norm" of <!-- check-term-links: allow -->
-[Attention and Transformers](attention-transformers.qmd).
+To stop that rise (@sol-residual-connection-part4c), a transformer follows each [residual connection](#def-residual-connection) with a [layer normalization](normalization.qmd#def-layer-norm),
+which rescales each position's vector to [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1$ before a learned scale and shift;
+this pairing is the "Add & [Norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm)" of [Attention and Transformers](attention-transformers.qmd).
 
 :::

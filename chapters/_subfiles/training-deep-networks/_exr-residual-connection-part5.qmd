@@ -1,11 +1,10 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exr-residual-connection-part5}
 
 #### Give the gradient a path around the chain (part 5)
 
 Use the setup of @exr-residual-connection.
 
-The sum in @def-residual-connection needs $L_{k-1} = L_k$.
-Suggest how to keep a path around a layer that changes the [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width).
+The sum in @def-residual-connection needs $L_{k-1} = L_k$. <!-- check-term-links: allow: a sum of numbers, in the ordinary sense -->
+Suggest how to keep a path around a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) that changes the [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width).
 
 :::

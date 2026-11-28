@@ -1,11 +1,10 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exr-choose-nonlinearity-part2b}
 
 #### Compare four non-linearities (part 2b)
 
 Use the setup of @exr-choose-nonlinearity.
 
-For each of the four functions, say what happens to a unit whose pre-activation is
-negative for every [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) example.
+For each of the four [functions](https://morrison-lab.github.io/mcs/functions.html#def-function),
+say what happens to a [unit](feedforward-networks.qmd#def-unit) whose [pre-activation](feedforward-networks.qmd#def-pre-activation) is negative for every [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) example.
 
 :::

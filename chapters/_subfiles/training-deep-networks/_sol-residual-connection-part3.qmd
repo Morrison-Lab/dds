@@ -1,14 +1,10 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-residual-connection-part3}
 
-With $f = \mathrm{ReLU}$ and $W^{(k)} = 0$, each block has
-$\va^{(k)} = \vzero$ and $f(\vzero) = \vzero$, so
-$\vhidval^{(k)} = \vhidval^{(k-1)}$: every block is the identity, and the
-[network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) computes exactly what its first hidden layer and output layer
-compute on their own.
-A [residual](#def-residual-connection) network can start as a shallow one and use its extra [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) only
-where they help.
-A plain stack has no such default: to pass its [input](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) through unchanged,
-each layer would have to learn the identity from its [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
+With $f = \mathrm{ReLU}$ and $W^{(k)} = 0$, each block has $\va^{(k)} = \vzero$ and $f(\vzero) = \vzero$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so $\vhidval^{(k)} = \vhidval^{(k-1)}$: every block is the identity, <!-- check-term-links: allow: the identity map, which has no definition div -->
+and the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) computes exactly what its first [hidden layer](feedforward-networks.qmd#def-hidden-layer) and [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer) compute on their own.
+A [residual](#def-residual-connection) network can start as a shallow one and use its extra [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) only where they help.
+A plain stack has no such default: to pass its [input](https://morrison-lab.github.io/pds/expectation.html#def-input) through unchanged,
+each layer would have to learn the identity from its [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter). <!-- check-term-links: allow: the identity map, which has no definition div -->
 
 :::

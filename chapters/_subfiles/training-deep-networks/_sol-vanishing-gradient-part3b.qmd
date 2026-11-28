@@ -1,14 +1,10 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-vanishing-gradient-part3b}
 
-From the table of @sol-vanishing-gradient-part3, at twenty layers the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) reaching layer $1$ is smaller than the one at
-the output by twelve orders of magnitude **in the most favorable case
-available** --- every unit sitting exactly at $\hidval = 1/2$,
-which is also the
-case where the units are carrying the least information.
+From the table of @sol-vanishing-gradient-part3,
+at twenty [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) reaching layer $1$ is smaller than the one at the output by twelve orders of magnitude **in the most favorable case available** --- every [unit](feedforward-networks.qmd#def-unit) sitting exactly at $\hidval = 1/2$,
+which is also the case where the units are carrying the least information.
 In double [precision](https://morrison-lab.github.io/lds/chapters/metrics.html#def-precision) it is not yet zero;
-in the single precision used for
-[training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training),
+in the single precision used for [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training),
 and against the [noise](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-noise) of a stochastic gradient, it is effectively zero.
 
 :::

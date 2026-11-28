@@ -12,7 +12,6 @@ resources:
   - data/auto.csv
 ---
 
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 
 ```{r}
 # The Python chunks on this page import numpy, pandas, matplotlib and scikit-learn; reticulate provisions them.
@@ -23,51 +22,44 @@ py_require(c("numpy", "pandas", "matplotlib", "scikit-learn"))
 ::: {.callout-note appearance='simple' collapse=true}
 # Source
 
-Converted from the "Training deep networks" part of Brian Hutchinson's Fall 2025 lecture notes for DATA 471/571:
-the sections on exploding gradients, choosing the hidden non-linearity and residual connections,
-and the remark on shattered gradients,
-with measurements and He initialization added.
-The section on gradients with respect to the input comes from Logan Sizemore's Spring 2025 lecture on backpropagation.
+Converted from the "[Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)" part of Brian Hutchinson's Fall 2025 lecture notes for DATA 471/571:
+the sections on [exploding gradients](#def-exploding-gradient), choosing the hidden non-linearity and [residual connections](#def-residual-connection),
+and the remark on shattered [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient), with measurements and [He initialization](#def-he-initialization) added.
+The section on gradients with respect to the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) comes from Logan Sizemore's Spring 2025 lecture on [backpropagation](backpropagation.qmd#def-backpropagation).
 
-We computed every number in the solutions rather than quoting it.
+We computed every number in the solutions rather than quoting it. <!-- check-term-links: allow: exercise solutions -->
 :::
 
-[Backpropagation](https://morrison-lab.github.io/lds/chapters/backpropagation.html) in the DATA 571 notes
-computes the gradient of a network's loss one layer at a time, from the output down.
-This chapter asks what that recursion does to the gradient in a deep network,
+[Backpropagation](https://morrison-lab.github.io/lds/chapters/backpropagation.html) in the DATA 571 notes computes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)'s [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) one [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) at a time,
+from the output down.
+This chapter asks what that recursion does to the gradient in a [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) network,
 and works through the fixes.
 
 # What depth costs {#sec-depth-cost}
 
-The arithmetic stays linear in the parameter count however deep the network
-is, which makes depth look free.
+The arithmetic stays linear in the [parameter](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) count however [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) is,
+which makes [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) look free.
 It is not.
 
-The recursion multiplies $\vbackerr$ by a derivative of the activation
-function at every layer it passes, and the logistic sigmoid's derivative is
-never larger than $1/4$.
+The recursion multiplies $\vbackerr$ by a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [activation function](feedforward-networks.qmd#def-activation-function) at every [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) it passes,
+and the logistic [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function)'s derivative is never larger than $1/4$.
 Over ten layers that is a factor of $10^{-6}$.
-This shrinkage is a large part of
-why networks deeper than two or three layers resisted training from the
-1980s until the late 2000s, when better initialization, unsupervised
-pre-training and then the rectified linear unit (ReLU) each addressed one part of it.
+This shrinkage is a large part of why networks deeper than two or three layers resisted [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) from the 1980s until the late 2000s,
+when better initialization, [unsupervised](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-unsupervised) pre-training and then the [rectified linear unit](feedforward-networks.qmd#def-relu) ([ReLU](feedforward-networks.qmd#def-relu)) each addressed one part of it.
 
 {{< slidebreak >}}
 
 # Measuring it {#sec-vanishing-experiment}
 
-The bound of @sec-depth-cost is for the worst case.
-Whether it matters in practice is a question about real initialized networks,
-so we measure it on $200$ sigmoid networks with $10$ hidden layers
-of $20$ units, $20$ inputs and $3$ classes, each weight drawn from
-$\mathcal{N}(0, 1/(\text{fan-in} + 1))$, each fed one standard normal input
-against one uniformly chosen one-hot target under softmax and cross-entropy.
-We report the Frobenius norm of
-$\partial \mathcal{L}/\partial W^{(k)}$, averaged over the $200$ networks,
-together with the geometric mean of the ratios between consecutive layers.
+The bound of @sec-depth-cost is for the worst case. <!-- check-term-links: allow: a bound in its ordinary sense, an upper limit -->
+Whether it matters in practice is a question about real initialized [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network), <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so we measure it on $200$ [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) networks with $10$ [hidden layers](feedforward-networks.qmd#def-hidden-layer) of $20$ [units](feedforward-networks.qmd#def-unit), $20$ [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input) and $3$ [classes](https://morrison-lab.github.io/sds/classification.html#def-class), <!-- check-term-links: allow: a verb here -->
+each [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) drawn from $\ndist{0, 1/(\text{fan-in} + 1)}$,
+each fed one standard [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) input against one uniformly chosen one-hot [target](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable) under [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) and [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+We report the [Frobenius norm](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-frobenius-norm) of $\derivf{\loss}{W^{(k)}}$, averaged over the $200$ networks,
+together with the geometric [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of the ratios between consecutive [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
-Replacing the sigmoid with $\max(a, 0)$ gives the ReLU figures of
-@exr-relu-fix.
+Replacing the sigmoid with $\max(a, 0)$ gives the [ReLU](feedforward-networks.qmd#def-relu) figures of @exr-relu-fix.
 
 ```{python}
 #| code-fold: false
@@ -285,9 +277,7 @@ relu <- summarize_norms(py$relu_norms)
 
 {{< slidebreak >}}
 
-The diagnosis names the cause precisely enough to suggest a remedy:
-if $\max_a f'(a)$ is small, use a function whose
-derivative is not.
+The diagnosis names the cause precisely enough to suggest a remedy: if $\max_a f'(a)$ is small, use a function whose [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is not.
 
 {{< slidebreak >}}
 
@@ -404,8 +394,8 @@ GeeksforGeeks explains:
 
 # Exploding gradients {#sec-exploding-gradients}
 
-ReLU took away the $1/4$ cap on each factor of $f'$.
-The weights now decide each factor's size.
+[ReLU](feedforward-networks.qmd#def-relu) took away the $1/4$ cap on each factor of $f'$.
+The [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) now decide each factor's size.
 
 ```{python}
 #| label: exploding-measure
@@ -678,7 +668,7 @@ measured_rms <- sqrt(c(
 
 # Choosing the hidden non-linearity {#sec-choosing-nonlinearity}
 
-$\sigmoid$ and ReLU are two of several functions in use for hidden units.
+$\sigmoid$ and [ReLU](feedforward-networks.qmd#def-relu) are two of several [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) in use for hidden [units](feedforward-networks.qmd#def-unit).
 The measurement can compare them too.
 
 ```{python}
@@ -873,8 +863,8 @@ slope_table <- list(
 
 # Residual connections {#sec-residual-connections}
 
-ReLU and He initialization keep each factor of the chain near one.
-The other way out is to give the gradient a route that avoids the chain.
+[ReLU](feedforward-networks.qmd#def-relu) and [He initialization](#def-he-initialization) keep each factor of the chain near one.
+The other way out is to give the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) a route that avoids the chain.
 
 ```{python}
 #| label: residual-measure
@@ -1062,24 +1052,24 @@ res_stream <- py$res_stream
 
 # Gradients with respect to the input
 
-Back-propagation differentiates the loss with respect to the *weights*,
+Back-propagation differentiates the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) with respect to the *[weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter)*,
 but the chain rule works for any variable it is applied to.
 Run the same backward sweep one step further, across $W$,
-and it returns the gradient with respect to the **input**:
+and it returns the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) with respect to the **[input](https://morrison-lab.github.io/pds/expectation.html#def-input)**:
 
-$$\frac{\partial \mathcal{L}}{\partial \vx_{1:\ninputvars}}
+$$\derivf{\loss}{\vx_{1:\ninputvars}}
   = W_{1:\ninputvars,\,:}\;\vbackerr^{\,a}.$$
 
 That crossing is the one the
 [hidden-gradient exercise](https://morrison-lab.github.io/lds/chapters/backpropagation.html#exr-hidden-gradient)
 of the DATA 571 notes made across $\matr{U}$,
-with the row for the constant dropped for the same reason:
-the constant is not an input anyone can change.
+with the [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) for the constant dropped for the same reason: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+the constant is not an input anyone can change. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
-That derivative answers a different question ---
-not "how should the model change?"
-but "which parts of *this input* is the prediction sensitive to?"
-Starting the sweep from the indicator of one class in place of
+That [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) answers a different question ---
+not "how should the [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) change?"
+but "which parts of *this input* is the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) sensitive to?"
+Starting the sweep from the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of one [class](https://morrison-lab.github.io/sds/classification.html#def-class) in place of
 $\vy - \vt$ gives the gradient of that class's score instead of the
 loss's.
 
@@ -1097,9 +1087,8 @@ GeeksforGeeks explains [saliency maps](https://www.geeksforgeeks.org/machine-lea
 
 {{< slidebreak >}}
 
-A saliency map costs one backward sweep and one extra matrix-vector
-product,
-because the computation already exists for training.
+A [saliency map](#def-saliency-map) costs one backward sweep and one extra [matrix-vector product](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matvec-mult),
+because the computation already exists for [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 # References
 

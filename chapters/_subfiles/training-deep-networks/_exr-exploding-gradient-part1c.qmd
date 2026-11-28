@@ -1,4 +1,3 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exr-exploding-gradient-part1c}
 
 #### Turn the weights up (part 1c)
@@ -6,7 +5,6 @@
 Use the setup of @exr-exploding-gradient.
 
 From @sol-exploding-gradient-part1b, deduce that,
-when the layer is as wide as its input, it multiplies the <!-- check-term-links: allow -->
-typical size of $\vhidval$ by about $s / \sqrt 2$.
+when the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) is as wide as its [input](https://morrison-lab.github.io/pds/expectation.html#def-input), it multiplies the typical size of $\vhidval$ by about $s / \sqrt 2$.
 
 :::
