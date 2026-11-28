@@ -1,10 +1,13 @@
-::: {#fig-gradient-norms fig-alt="Line plot of average gradient norm
-against [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) number on a logarithmic vertical axis.
-The [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) rises steadily from the layer nearest the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) to the [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer),
-so on the log axis the points form a nearly straight line rising to the right, spanning many orders of magnitude."} <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+::: {#fig-gradient-norms}
 
 ```{python}
 #| label: gradient-norms-plot
+#| fig-alt: >
+#|   Line plot of average gradient norm
+#|   against layer number on a logarithmic vertical axis.
+#|   The norm rises steadily from the layer nearest the input to the output layer,
+#|   so on the log axis the points form a nearly straight line rising to the right,
+#|   spanning many orders of magnitude.
 #| fig-width: 7
 #| fig-height: 4
 # The norms are the measurement above,
@@ -21,7 +24,7 @@ ax.set_ylabel("average gradient norm (log scale)");
 fig.tight_layout();
 ```
 
-[Frobenius norm](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-frobenius-norm) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) with respect to each layer's [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter),
-averaged over the 200 [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of the measurement, from the layer nearest the input to the output layer.
+[Frobenius norm](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-frobenius-norm) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) with respect to each [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter),
+averaged over the 200 [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of the measurement, from the layer nearest the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) to the [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer).
 The vertical axis is logarithmic.
 :::
