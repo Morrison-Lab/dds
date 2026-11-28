@@ -1,10 +1,12 @@
 ::: {#sol-sparse-representation}
 
 Let $\vhidval_i$ be the [hidden layer](feedforward-networks.qmd#def-hidden-layer) at the $i$th [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) image, for $i = 1, \ldots, n$. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
-Add a [penalty weight](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) $\regpar \ge 0$ times the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of their $\lpnorm{1}$ [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) to the [loss](https://morrison-lab.github.io/lds/chapters/generalization.html#def-objective-function) $\objfnf{\param}$:
+Add a [penalty weight](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) $\regpar \ge 0$ times the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of their $\lpnorm{1}$ [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) to the [loss](https://morrison-lab.github.io/lds/chapters/generalization.html#def-objective-function) $\objfnf{\param}$.
+The $\lpnorm{1}$ norm of $\vhidval_i$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of its entries $\hidvalof{ij}$,
+so the penalized loss is
 
 $$
-\objfnf{\param} + \regpar \avgin {\norm{\vhidval_i}}_1 .
+\objfnf{\param} + \regpar \avgin \sum_{j} \abs{\hidvalof{ij}} .
 $$ {#eq-activation-penalty}
 
 The $\lpnorm{1}$ norm charges for every entry of $\vhidval_i$ that is not zero.
