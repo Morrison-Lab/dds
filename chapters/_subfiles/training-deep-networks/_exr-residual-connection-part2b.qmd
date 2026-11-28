@@ -4,6 +4,6 @@
 
 Use the setup of @exr-residual-connection.
 
-In the expansion of the product of @exr-residual-connection-part2, find the term that carries no factor of $f'$ at all. <!-- check-term-links: allow: an ordinary word here, not the defined term; a product of numbers, in the ordinary sense -->
+In the expansion of the product of @exr-residual-connection-part2, find the term that carries no factor of $f'$ at all. <!-- check-term-links: allow: ordinary words here, a term of a sum and a product of numbers -->
 
 :::
