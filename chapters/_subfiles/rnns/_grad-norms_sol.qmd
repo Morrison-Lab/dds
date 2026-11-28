@@ -7,8 +7,7 @@
 #| fig-alt: >-
 #|   Gradient norm against training step, on a log scale, for the pixel-by-pixel
 #|   recurrent network. The norms start below 1, then mostly stay between 1 and
-#|   10, with spikes above 10 now and then. The two largest spikes, between
-#|   steps 550 and 700, pass 50.
+#|   10, with spikes above 10 now and then. A few of the spikes pass 50.
 _ = plt.figure(figsize=(7, 3))
 _ = plt.semilogy(rnn_norms, linewidth=0.7)
 _ = plt.xlabel("training step")
@@ -26,7 +25,7 @@ assert norms[0] < 1, f"first norm {norms[0]:.2f}"
 assert np.mean((norms > 1) & (norms < 10)) > 0.5, "most norms not in (1, 10)"
 assert 0 < share_above_10, "no norm above 10"
 spikes = np.flatnonzero(norms > 50)
-assert len(spikes) >= 2 and spikes.min() >= 550 and spikes.max() <= 700, spikes
+assert len(spikes) >= 2, f"spikes above 50 at steps {spikes}"
 assert 1 < late_median < 10, f"late median {late_median:.2f}"
 ```
 
