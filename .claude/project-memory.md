@@ -56,7 +56,7 @@ Learned while writing the dl-experiments, applications and ethics chapters.
   without it, the pre-render step stops before any page runs.
   A cloud container may also lack R's `rmarkdown`, and then the PR preview is the render check.
 - The push hook runs `check-term-links`, which reads "percentage points" and "row reader" as defined terms.
-  Mark such a line with `<!-- check-term-links: allow: <reason> -->`, as `_grad-norms_sol.qmd` does (dds#74).
+  Mark such a line with `<!-- check-term-links: allow: <reason> -->`, as dds#74 does in `_grad-norms_sol.qmd`.
 - Capping MKL and oneDNN at AVX2 was not enough for the same seed to train the same numbers on every runner:
   dds#74's first build failed an assert written from dds#72's preview.
   `tools/import_torch.py` also sets `ATEN_CPU_CAPABILITY=avx2`, since ATen picks its own kernels by CPU.
