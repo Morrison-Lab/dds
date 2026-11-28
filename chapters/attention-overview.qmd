@@ -127,7 +127,8 @@ $$c_t = \frac{1}{2k+1}\sum_{j=t-k}^{t+k} x_j$$
     In "the crane by the lake", the token that disambiguates `crane` is `lake`, three positions away,
     while the two tokens in between contribute nothing
 
--   Attention, the subject of [the next section](#sec-attention), replaces the fixed positional weights with weights the [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) computes from the content of the tokens themselves [@wikipedia_attention_machine_learning]
+-   Attention, the subject of [the next section](#sec-attention), replaces the fixed positional weights
+    with weights the [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) computes from the content of the tokens themselves [@wikipedia_attention_machine_learning]
 
 # Attention {#sec-attention}
 
