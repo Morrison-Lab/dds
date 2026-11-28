@@ -2,7 +2,7 @@
 
 #### Find how much a dropped-connection pre-activation varies
 
-For the unit of @exr-dropconnect-mean,
+For the [unit](feedforward-networks.qmd#def-unit) of @exr-dropconnect-mean,
 whose [pre-activation](feedforward-networks.qmd#def-pre-activation) during training is $u_k$ of @eq-dropconnect-unit,
 treat the input as fixed again.
 Find how much $u_k$ spreads around its mean: its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).

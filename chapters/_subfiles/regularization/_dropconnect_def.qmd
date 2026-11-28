@@ -18,7 +18,7 @@ where every entry of the keep masks $\matr{M}$ and $\vecf{m}$ is drawn from $\dB
 afresh at each step,
 and $\odot$ multiplies entry by entry.
 @wan2013regularization draw a new mask for each training example,
-and write $p$ for the probability of keeping a connection rather than dropping it.
+and let $p$ denote the probability of keeping a connection rather than dropping it.
 PyTorch has no DropConnect layer.
 
 :::

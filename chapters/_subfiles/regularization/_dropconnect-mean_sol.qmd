@@ -23,7 +23,7 @@ $$ {#eq-dropconnect-mean}
 
 The second step uses the [mean of a Bernoulli variable](https://morrison-lab.github.io/pds/expectation.html#thm-bernoulli-mean).
 Without a rescaling,
-the dropped connections shrink the unit's expected [pre-activation](feedforward-networks.qmd#def-pre-activation) to the share $1 - p$ of its full value.
+the dropped connections shrink the [unit](feedforward-networks.qmd#def-unit)'s expected [pre-activation](feedforward-networks.qmd#def-pre-activation) to the share $1 - p$ of its full value.
 @wan2013regularization, who introduced the method,
 keep each weight and each bias with probability $1 - p$,
 and do not rescale the kept ones

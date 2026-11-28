@@ -10,7 +10,7 @@ weights $W_{k1}, \ldots, W_{kL}$ and bias $b_k$,
 so its [pre-activation](feedforward-networks.qmd#def-pre-activation) is $a_k = \sum_{j=1}^{L} W_{kj} x_j + b_k$.
 At each [training step](pytorch-basics.qmd#def-training-step),
 keep each weight and the bias with probability $1 - p$,
-independently of one another,
+[independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of one another,
 and zero the rest.
 The keep indicators $m_{k1}, \ldots, m_{kL}$ and $m_{k0}$, each 1 for a kept term and 0 for a dropped one,
 then give the pre-activation
@@ -20,7 +20,7 @@ u_k = \sum_{j=1}^{L} m_{kj} W_{kj} x_j + m_{k0} b_k .
 $$ {#eq-dropconnect-unit}
 
 Treat the input as fixed.
-Find the expected value of $u_k$.
+Find the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $u_k$.
 
 ::: {.callout-tip}
 
