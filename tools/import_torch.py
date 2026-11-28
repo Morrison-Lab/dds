@@ -13,11 +13,18 @@ as they do when torch runs in a plain Python process.
 
 MKL, oneDNN and torch's own ATen kernels each pick their code path from
 the CPU, and the runners have AVX2 and AVX-512 CPUs,
-so the same seed can train to different numbers.
-Capping all three at AVX2 keeps a page's numbers the same on either kind:
-with only MKL and oneDNN capped, two renders of the pixel-by-pixel RNN
-in `rnns.qmd` still trained to different gradient norms (dds#74).
-All three settings must be in place before torch loads.
+so all three are capped at AVX2.
+These settings must be in place before torch loads.
+
+The number of threads changes the trained numbers too,
+because each thread sums its own share of a batch.
+On one CPU, the pixel-by-pixel RNN in `rnns.qmd` reached a largest
+gradient norm of 87.4 with 1 thread, 69.9 with 2 and 120.6 with 4,
+while two runs with the same count matched (dds#74).
+Torch starts as many threads as the machine has cores,
+so this file fixes the count at 2 after the import.
+That is the count GitHub's runners used:
+dds#74's build there also reached 69.9.
 
 `tools/use-torch.R` runs this file once per page, before any chunk.
 """
@@ -37,8 +44,10 @@ if _deepbind and hasattr(sys, "getdlopenflags"):
     _flags = sys.getdlopenflags()
     sys.setdlopenflags(os.RTLD_NOW | os.RTLD_GLOBAL | _deepbind)
     try:
-        import torch  # noqa: F401
+        import torch
     finally:
         sys.setdlopenflags(_flags)
 else:
-    import torch  # noqa: F401
+    import torch
+
+torch.set_num_threads(2)
