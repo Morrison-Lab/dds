@@ -37,26 +37,31 @@ sparse_table = pd.DataFrame(sparse_rows)
 print(sparse_table.round(4).to_string())
 ```
 
-Without the [penalty](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization),
-`r sprintf("%.0f%%", 100 * py$sparse_table$zero_share[1])` of the hidden values are zero,
-and the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) image leaves `r py$sparse_table$median_nonzero[1]` of the 256 [units](feedforward-networks.qmd#def-unit) nonzero. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
-The [penalty weight](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) $0.001$ raises the zero share to `r sprintf("%.0f%%", 100 * py$sparse_table$zero_share[2])`,
-with a median of `r py$sparse_table$median_nonzero[2]` nonzero units,
-and its final validation [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) is `r sprintf("%.3f", py$sparse_table$val_loss[2])`,
-against `r sprintf("%.3f", py$sparse_table$val_loss[1])` without the penalty.
-At $0.01$ the median image uses `r py$sparse_table$median_nonzero[3]` units, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
-and `r py$sparse_table$never_nonzero[3]` of the 256 are zero on every test image, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
-with validation loss `r sprintf("%.3f", py$sparse_table$val_loss[3])`.
-At $0.1$,
-`r sprintf("%.2f%%", 100 * py$sparse_table$zero_share[4])` of the values are zero,
-and test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) falls to `r sprintf("%.3f", py$sparse_table$test_accuracy[4])`,
-against `r sprintf("%.3f", py$sparse_table$test_accuracy[1])` without the penalty,
-so at that [weight](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) the penalty outweighs the fit.
-At $0.001$ no test image has more than `r py$sparse_table$most_nonzero[2]` of the 256 units nonzero, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
-against up to `r py$sparse_table$most_nonzero[1]` without the penalty,
-so that penalty weight gives a [sparse representation](#def-sparse-representation) of every test image, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
-with test accuracy `r sprintf("%.3f", py$sparse_table$test_accuracy[2])`.
-@fig-activation-penalty shows the number of nonzero units per test image for those two fits. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+The fits at the four [penalty weights](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) compare as follows.
+
+- **No [penalty](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization):**
+  `r sprintf("%.0f%%", 100 * py$sparse_table$zero_share[1])` of the hidden values are zero.
+  The [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) image leaves `r py$sparse_table$median_nonzero[1]` of the 256 [units](feedforward-networks.qmd#def-unit) nonzero. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+  Some test image leaves `r py$sparse_table$most_nonzero[1]` of them nonzero. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+- **Penalty weight $0.001$:**
+  `r sprintf("%.0f%%", 100 * py$sparse_table$zero_share[2])` of the hidden values are zero.
+  The median image leaves `r py$sparse_table$median_nonzero[2]` units nonzero. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+  No test image leaves more than `r py$sparse_table$most_nonzero[2]` nonzero. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+  The final validation [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) is `r sprintf("%.3f", py$sparse_table$val_loss[2])`,
+  against `r sprintf("%.3f", py$sparse_table$val_loss[1])` without the penalty.
+  Test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) is `r sprintf("%.3f", py$sparse_table$test_accuracy[2])`,
+  against `r sprintf("%.3f", py$sparse_table$test_accuracy[1])` without the penalty.
+- **Penalty weight $0.01$:**
+  The median image uses `r py$sparse_table$median_nonzero[3]` units. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+  Of the 256 units, `r py$sparse_table$never_nonzero[3]` are zero on every test image. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+  The validation loss is `r sprintf("%.3f", py$sparse_table$val_loss[3])`.
+- **Penalty weight $0.1$:**
+  `r sprintf("%.2f%%", 100 * py$sparse_table$zero_share[4])` of the hidden values are zero.
+  Test accuracy falls to `r sprintf("%.3f", py$sparse_table$test_accuracy[4])`.
+  At this [weight](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) the penalty outweighs the fit.
+
+So the penalty weight $0.001$ gives a [sparse representation](#def-sparse-representation) of every test image. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+@fig-activation-penalty shows the number of nonzero units per test image for the fits without the penalty and at $0.001$. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 
 ```{python}
 #| label: fig-activation-penalty
