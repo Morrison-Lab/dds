@@ -10,6 +10,8 @@ use_torch <- function(
   packages = character(),
   patch = "../tools/reticulate_logging_patch.py"
 ) {
+  # TEST (dds#66): take torch from PyTorch's CPU-only index, not PyPI's CUDA build.
+  Sys.setenv(UV_INDEX = "pytorch-cpu=https://download.pytorch.org/whl/cpu")
   reticulate::py_require(c(packages, "torch"))
   reticulate::py_run_file(patch, local = TRUE)
   # DIAGNOSTIC (dds#66): print a native traceback if a chunk crashes the process.
