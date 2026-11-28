@@ -10,8 +10,6 @@ use_torch <- function(
   packages = character(),
   patch = "../tools/reticulate_logging_patch.py"
 ) {
-  # TEST (dds#66): take torch from PyTorch's CPU-only index, not PyPI's CUDA build.
-  Sys.setenv(UV_INDEX = "pytorch-cpu=https://download.pytorch.org/whl/cpu")
   reticulate::py_require(c(packages, "torch"))
   reticulate::py_run_file(patch, local = TRUE)
   # DIAGNOSTIC (dds#66): print a native traceback if a chunk crashes the process.
@@ -21,6 +19,7 @@ use_torch <- function(
     "print('torch', torch.__version__, torch.get_num_threads(),",
     "      torch.backends.cpu.get_cpu_capability(), file=sys.__stderr__)",
     "print(torch.__config__.parallel_info(), file=sys.__stderr__)",
+    "torch.set_num_threads(1)  # TEST (dds#66): does one intra-op thread avoid the crash?",
     sep = "\n"
   ))
   invisible(NULL)
