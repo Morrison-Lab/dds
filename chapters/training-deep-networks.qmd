@@ -22,7 +22,7 @@ py_require(c("numpy", "pandas", "matplotlib", "scikit-learn"))
 ::: {.callout-note appearance='simple' collapse=true}
 # Source
 
-Converted from the "[Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)" part of Brian Hutchinson's Fall 2025 lecture notes for DATA 471/571:
+Converted from the "Training deep networks" part of Brian Hutchinson's Fall 2025 lecture notes for DATA 471/571: <!-- check-term-links: allow: the title of a lecture, not a use of its terms -->
 the sections on [exploding gradients](#def-exploding-gradient), choosing the hidden non-linearity and [residual connections](#def-residual-connection),
 and the remark on shattered [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient), with measurements and [He initialization](#def-he-initialization) added.
 The section on gradients with respect to the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) comes from Logan Sizemore's Spring 2025 lecture on [backpropagation](backpropagation.qmd#def-backpropagation).
