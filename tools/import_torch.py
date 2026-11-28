@@ -25,9 +25,16 @@ import sys
 os.environ.setdefault("MKL_CBWR", "AVX2")
 os.environ.setdefault("ONEDNN_MAX_CPU_ISA", "AVX2")
 
-_flags = sys.getdlopenflags()
-sys.setdlopenflags(os.RTLD_NOW | os.RTLD_GLOBAL | os.RTLD_DEEPBIND)
-try:
+# RTLD_DEEPBIND and sys.getdlopenflags exist only on Linux (glibc).
+# macOS two-level namespaces and Windows per-DLL imports already keep
+# torch bound to its own libraries, so a plain import is enough there.
+_deepbind = getattr(os, "RTLD_DEEPBIND", 0)
+if _deepbind and hasattr(sys, "getdlopenflags"):
+    _flags = sys.getdlopenflags()
+    sys.setdlopenflags(os.RTLD_NOW | os.RTLD_GLOBAL | _deepbind)
+    try:
+        import torch  # noqa: F401
+    finally:
+        sys.setdlopenflags(_flags)
+else:
     import torch  # noqa: F401
-finally:
-    sys.setdlopenflags(_flags)
