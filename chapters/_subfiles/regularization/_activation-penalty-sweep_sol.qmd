@@ -1,0 +1,83 @@
+::: {#sol-activation-penalty-sweep}
+
+```{python}
+#| code-fold: show
+def fit_sparse(net, penalty, n_epochs=300):
+    # fit() with the activation penalty of eq-activation-penalty added to the loss.
+    optimizer = torch.optim.AdamW(net.parameters(), lr=0.01, weight_decay=0.0)
+    for epoch in range(n_epochs):
+        net.train()
+        optimizer.zero_grad()
+        hidden = net[:2](x_train)
+        loss = loss_fn(net[2](hidden), y_train)
+        penalty_term = penalty * hidden.abs().sum(dim=1).mean()
+        (loss + penalty_term).backward()
+        optimizer.step()
+    return net
+
+
+sparse_rows, sparse_hidden = [], {}
+for penalty in [0, 0.001, 0.01, 0.1]:
+    sparse_net = fit_sparse(make_net(), penalty)
+    _ = sparse_net.eval()
+    with torch.no_grad():
+        hidden = sparse_net[:2](x_test)
+        val_loss = loss_fn(sparse_net(x_val), y_val).item()
+    sparse_hidden[penalty] = hidden
+    sparse_rows.append({
+        "penalty": penalty,
+        "zero_share": (hidden == 0).float().mean().item(),
+        "median_nonzero": (hidden > 0).sum(dim=1).median().item(),
+        "most_nonzero": (hidden > 0).sum(dim=1).max().item(),
+        "never_nonzero": int(((hidden > 0).sum(dim=0) == 0).sum()),
+        "val_loss": val_loss,
+        "test_accuracy": accuracy(sparse_net, x_test, y_test),
+    })
+sparse_table = pd.DataFrame(sparse_rows)
+print(sparse_table.round(4).to_string())
+```
+
+Without the penalty,
+`r sprintf("%.0f%%", 100 * py$sparse_table$zero_share[1])` of the hidden values are zero,
+and the median test image leaves `r py$sparse_table$median_nonzero[1]` of the 256 [units](feedforward-networks.qmd#def-unit) nonzero.
+The [penalty weight](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) $0.001$ raises the zero share to `r sprintf("%.0f%%", 100 * py$sparse_table$zero_share[2])`,
+with a median of `r py$sparse_table$median_nonzero[2]` nonzero units,
+and its final validation loss is `r sprintf("%.3f", py$sparse_table$val_loss[2])`,
+against `r sprintf("%.3f", py$sparse_table$val_loss[1])` without the penalty.
+At $0.01$ the median image uses `r py$sparse_table$median_nonzero[3]` units,
+and `r py$sparse_table$never_nonzero[3]` of the 256 are zero on every test image,
+with validation loss `r sprintf("%.3f", py$sparse_table$val_loss[3])`.
+At $0.1$ the penalty outweighs the fit:
+`r sprintf("%.2f%%", 100 * py$sparse_table$zero_share[4])` of the values are zero,
+and test accuracy falls to `r sprintf("%.3f", py$sparse_table$test_accuracy[4])`,
+against `r sprintf("%.3f", py$sparse_table$test_accuracy[1])` without the penalty.
+At $0.001$ no test image has more than `r py$sparse_table$most_nonzero[2]` of the 256 units nonzero,
+against up to `r py$sparse_table$most_nonzero[1]` without the penalty,
+so that penalty weight gives a [sparse representation](#def-sparse-representation) of every test image,
+with test accuracy `r sprintf("%.3f", py$sparse_table$test_accuracy[2])`.
+@fig-activation-penalty shows the number of nonzero units per test image for those two fits.
+
+```{python}
+#| label: fig-activation-penalty
+#| fig-cap: >-
+#|   Number of nonzero hidden units, out of 256, at each test image,
+#|   for the digits network trained without and with a penalty weight of
+#|   0.001 on its hidden values.
+#| fig-alt: >-
+#|   Two histograms of the number of nonzero hidden units per test image.
+#|   Without the penalty, every image has between about 160 and 210 nonzero
+#|   units, and the tallest bar is just under 200. With the penalty weight
+#|   0.001, every image has between about 10 and 55, and most have between
+#|   16 and 40. The two histograms do not overlap.
+#| code-fold: true
+fig, axes = plt.subplots(1, 2, figsize=(6, 2.8), sharey=True, layout="constrained")
+for ax, penalty in zip(axes, [0, 0.001]):
+    counts = (sparse_hidden[penalty] > 0).sum(dim=1).numpy()
+    ax.hist(counts, bins=range(0, 257, 8));
+    ax.set_title(f"penalty weight {penalty}");
+    ax.set_xlabel("nonzero units");
+axes[0].set_ylabel("test images");
+plt.show()
+```
+
+:::

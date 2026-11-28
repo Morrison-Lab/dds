@@ -1,0 +1,22 @@
+::: {#sol-sparse-representation}
+
+Let $\vhidval_i$ be the [hidden layer](feedforward-networks.qmd#def-hidden-layer) at the $i$th training image, for $i = 1, \ldots, n$.
+Add a [penalty weight](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) $\regpar \ge 0$ times the average of their $\lpnorm{1}$ norms to the [loss](https://morrison-lab.github.io/lds/chapters/generalization.html#def-objective-function) $\objfnf{\param}$:
+
+$$
+\objfnf{\param} + \regpar \avgin {\norm{\vhidval_i}}_1 .
+$$ {#eq-activation-penalty}
+
+The $\lpnorm{1}$ norm charges for every entry of $\vhidval_i$ that is not zero.
+As with the [lasso](https://morrison-lab.github.io/lds/chapters/regularization.html#def-lasso),
+[units](feedforward-networks.qmd#def-unit) that can give exactly zero,
+such as [ReLU](feedforward-networks.qmd#def-relu) units, which give $\maxf{0, z}$,
+are pushed to exactly zero at many images.
+Units whose values are always positive, such as logistic units,
+can only be pushed toward zero.
+The hidden values depend on the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter),
+so the penalty on them is still a penalty on the parameters,
+but an indirect and complicated one
+[@goodfellow2016deep, section 7.10].
+
+:::
