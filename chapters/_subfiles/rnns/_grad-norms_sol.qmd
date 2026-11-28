@@ -34,6 +34,6 @@ but the largest is `r sprintf("%.0f", py$max_norm_seen)`,
 `r sprintf("%.0f%%", 100 * py$share_above_10)` of the steps have a norm above 10.
 Over the last `r py$last_steps` steps the median norm is `r sprintf("%.1f", py$late_median)`,
 and the reader ends at `r sprintf("%.1f%%", 100 * py$pixel_acc)` test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy),
-`r sprintf("%.1f", 100 * (py$row_acc - py$pixel_acc))` percentage points below the row reader of @sol-rows.
+`r sprintf("%.1f", 100 * (py$row_acc - py$pixel_acc))` percentage points below the row reader of @sol-rows. <!-- check-term-links: allow: "percentage points" is a unit and "row reader" names the model of sol-rows, as in the clipped solution -->
 
 :::
