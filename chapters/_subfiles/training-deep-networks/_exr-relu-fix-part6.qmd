@@ -1,14 +1,11 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exr-relu-fix-part6}
 
 #### Change the activation function and see what moves (part 6)
 
 Use the setup of @exr-relu-fix.
 
-The construction in @exr-relu-fix-part5b is exact,
-where the [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) version in
-[the neural networks chapter](https://morrison-lab.github.io/lds/chapters/neural-nets.html#exr-xor-network) was only
-accurate to about $4.5 \times 10^{-5}$.
-Say which property of ReLU gives that accuracy.
+The construction in @exr-relu-fix-part5b is exact, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+where the [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) version in [the neural networks chapter](https://morrison-lab.github.io/lds/chapters/neural-nets.html#exr-xor-network) was only accurate to about $4.5 \times 10^{-5}$.
+Say which property of [ReLU](feedforward-networks.qmd#def-relu) gives that accuracy. <!-- check-term-links: allow: classification accuracy, linked where the exercise first reports it -->
 
 :::

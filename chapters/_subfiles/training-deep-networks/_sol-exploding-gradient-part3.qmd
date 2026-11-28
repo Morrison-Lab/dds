@@ -1,8 +1,7 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-exploding-gradient-part3}
 
 The measurement uses the same draws as @sec-vanishing-experiment.
-At $s = 1$ it reproduces the ReLU [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of @sol-relu-fix-part3,
+At $s = 1$ it reproduces the [ReLU](feedforward-networks.qmd#def-relu) [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of @sol-relu-fix-part3,
 which the page checks before quoting any of these figures.
 
 ```{python}
@@ -11,11 +10,8 @@ which the page checks before quoting any of these figures.
 #| code-fold: false
 ```
 
-The ordering is right, with $s = \sqrt 2$ holding the size steady and
-$s = 2$ growing it by a factor of
-$`r sig3(scaled$two$forward[n_hidden + 1] / scaled$two$forward[1])`$.
-But $s = 1$ shrinks it by a factor of only
-$`r sig3(scaled$one$forward[1] / scaled$one$forward[n_hidden + 1])`$, where @sol-exploding-gradient-part2
-[predicted](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) $32$.
+The ordering is right, with $s = \sqrt 2$ holding the size steady and $s = 2$ growing it by a factor of $`r sig3(scaled$two$forward[n_hidden + 1] / scaled$two$forward[1])`$.
+But $s = 1$ shrinks it by a factor of only $`r sig3(scaled$one$forward[1] / scaled$one$forward[n_hidden + 1])`$,
+where @sol-exploding-gradient-part2 [predicted](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) $32$.
 
 :::

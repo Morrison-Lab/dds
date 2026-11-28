@@ -1,8 +1,5 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-exploding-gradient}
 
-Without the bias, $a_j = \sumin w_{ij} \hidvalof{i}$, a sum of [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) <!-- check-term-links: allow -->
-terms with [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $0$,
-so $\Ep[a_j] = 0$.
+Without the [bias](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), $a_j = \sumin w_{ij} \hidvalof{i}$, a sum of [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) terms with [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $0$, so $\Ep[a_j] = 0$. <!-- check-term-links: allow: a sum of numbers, in the ordinary sense -->
 
 :::

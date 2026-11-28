@@ -1,11 +1,9 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exr-residual-connection-part4b}
 
 #### Give the gradient a path around the chain (part 4b)
 
 Use the setup of @exr-residual-connection.
 
-Say why the hidden layers' [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of
-@exr-residual-connection-part4 are still not all equal.
+Say why the [hidden layers](feedforward-networks.qmd#def-hidden-layer)' [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of @exr-residual-connection-part4 are still not all equal. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 :::

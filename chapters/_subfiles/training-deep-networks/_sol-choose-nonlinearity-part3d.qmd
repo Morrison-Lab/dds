@@ -1,9 +1,8 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-choose-nonlinearity-part3d}
 
-Compared with ReLU in @sol-choose-nonlinearity-part3b, the [leaky ReLU](#def-leaky-relu) differs from ReLU only through the units that are off.
-At initialization each of those units is off for one input, not dead, <!-- check-term-links: allow -->
-and $\leak$ adds only $`r leak_alpha * 100`$% of the gradient through it, <!-- check-term-links: allow -->
-so the figures barely move.
+Compared with [ReLU](feedforward-networks.qmd#def-relu) in @sol-choose-nonlinearity-part3b, the [leaky ReLU](#def-leaky-relu) differs from ReLU only through the [units](feedforward-networks.qmd#def-unit) that are off.
+At initialization each of those units is off for one [input](https://morrison-lab.github.io/pds/expectation.html#def-input), not dead,
+ and $\leak$ adds only $`r leak_alpha * 100`$% of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) through it,
+ so the figures barely move.
 
 :::

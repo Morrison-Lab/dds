@@ -1,15 +1,11 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-residual-connection-part4b}
 
-In the measurement of @sol-residual-connection-part4, the hidden layers' [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) still differ, for two reasons.
-Each $\partial \mathcal{L} / \partial W^{(k)}
-= [1;\, \vhidval^{(k-1)}] \pt{\vbackerr^{(k)}}$
-still has its own factor of $f'$ in $\vbackerr^{(k)}$,
-which @sol-residual-connection-part2b cannot
-remove because it sits inside the block, not on the path around it.
+In the measurement of @sol-residual-connection-part4,
+the [hidden layers](feedforward-networks.qmd#def-hidden-layer)' [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) still differ, for two reasons.
+Each $\derivf{\loss}{W^{(k)}} = [1;\, \vhidval^{(k-1)}] \pt{\vbackerr^{(k)}}$ still has its own factor of $f'$ in $\vbackerr^{(k)}$,
+which @sol-residual-connection-part2b cannot remove because it sits inside the block, not on the path around it. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 And its other factor, $\vhidval^{(k-1)}$, gets larger towards the output.
-Layer $1$ is the exception:
-its [input](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is $\vx$ itself,
+[Layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $1$ is the exception: its [input](https://morrison-lab.github.io/pds/expectation.html#def-input) is $\vx$ itself,
 whose entries are not squashed into $(0, 1)$.
 
 :::

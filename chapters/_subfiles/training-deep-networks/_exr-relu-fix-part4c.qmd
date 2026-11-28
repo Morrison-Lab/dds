@@ -1,10 +1,9 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exr-relu-fix-part4c}
 
 #### Change the activation function and see what moves (part 4c)
 
 Use the setup of @exr-relu-fix.
 
-What have you lost with the unit of @exr-relu-fix-part4?
+What have you lost with the [unit](feedforward-networks.qmd#def-unit) of @exr-relu-fix-part4?
 
 :::

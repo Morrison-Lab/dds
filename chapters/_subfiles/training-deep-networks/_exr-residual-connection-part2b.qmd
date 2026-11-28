@@ -1,12 +1,9 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exr-residual-connection-part2b}
 
 #### Give the gradient a path around the chain (part 2b)
 
 Use the setup of @exr-residual-connection.
 
-In the expansion of the product of @exr-residual-connection-part2,
-find the term that carries no
-factor of $f'$ at all.
+In the expansion of the product of @exr-residual-connection-part2, find the term that carries no factor of $f'$ at all. <!-- check-term-links: allow: an ordinary word here, not the defined term; a product of numbers, in the ordinary sense -->
 
 :::

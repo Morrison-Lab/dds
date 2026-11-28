@@ -1,15 +1,9 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-relu-fix-part1b}
 
-At $a = 0$ the function of @sol-relu-fix is not differentiable:
-the left [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope) is $0$ and the
-right slope is $1$.
+At $a = 0$ the function of @sol-relu-fix is not [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable):
+the left [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope) is $0$ and the right slope is $1$.
 Implementations pick one by convention, usually $0$.
-This ambiguity is less troubling than it sounds --- the set of parameters for which
-any pre-activation falls exactly on $0$ has measure zero --- but it is worth
-knowing that the "gradient" your library returns is a **subgradient**, <!-- check-term-links: allow -->
-and that the convergence guarantees of
-[gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#exr-error-recursion) were not
-written for it.
+This ambiguity is less troubling than it sounds --- the set of [parameters](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) for which any [pre-activation](feedforward-networks.qmd#def-pre-activation) falls exactly on $0$ has [measure zero](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero) --- but it is worth knowing that the "[gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient)" your library returns is a **subgradient**, <!-- check-term-links: allow: a verb here -->
+ and that the convergence guarantees of [gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#exr-error-recursion) were not written for it. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 :::

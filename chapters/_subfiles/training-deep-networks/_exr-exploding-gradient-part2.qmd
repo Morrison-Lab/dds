@@ -1,12 +1,10 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exr-exploding-gradient-part2}
 
 #### Turn the weights up (part 2)
 
 Use the setup of @exr-exploding-gradient.
 
-With $K = `r n_hidden`$ hidden layers, by what factor does @sol-exploding-gradient-part1c
-[predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) $\norm{\vhidval^{(K)}}$ to differ from $\norm{\vx}$ at $s = 1$,
-$\sqrt 2$ and $2$?
+With $K = `r n_hidden`$ [hidden layers](feedforward-networks.qmd#def-hidden-layer),
+by what factor does @sol-exploding-gradient-part1c [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) $\norm{\vhidval^{(K)}}$ to differ from $\norm{\vx}$ at $s = 1$, $\sqrt 2$ and $2$?
 
 :::

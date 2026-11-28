@@ -1,8 +1,6 @@
 ::: {#sol-residual-connection-part2}
 
-Substituting the first equation into the second,
-$\vhidgrad^{(k-1)} = \paren{I + W^{(k)}_{1:L,:} F^{(k)}} \vhidgrad^{(k)}$,
-so
+Substituting the first equation into the second, $\vhidgrad^{(k-1)} = \paren{I + W^{(k)}_{1:L,:} F^{(k)}} \vhidgrad^{(k)}$, so
 
 $$\vhidgrad^{(1)}
   = \paren{I + W^{(2)}_{1:L,:} F^{(2)}}

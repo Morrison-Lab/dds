@@ -4,6 +4,6 @@
 
 Use the setup of @exr-vanishing-gradient.
 
-Given @sol-vanishing-gradient-part5b, say what the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) effectively becomes.
+Given @sol-vanishing-gradient-part5b, say what the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) effectively becomes.
 
 :::

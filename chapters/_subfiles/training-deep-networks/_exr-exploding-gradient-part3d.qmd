@@ -1,10 +1,11 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exr-exploding-gradient-part3d}
 
 #### Turn the weights up (part 3d)
 
 Use the setup of @exr-exploding-gradient.
 
-Compare the recursion of @sol-exploding-gradient-part3b, started from the measured mean square of $\vx$, with the measured norms of $\vhidval^{(K)}$ in @exr-exploding-gradient-part3. <!-- check-term-links: allow -->
+Compare the recursion of @sol-exploding-gradient-part3b, started from the measured [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) square of $\vx$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+with the measured [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of $\vhidval^{(K)}$ in @exr-exploding-gradient-part3.
+
 
 :::

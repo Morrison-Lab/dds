@@ -1,18 +1,15 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-exploding-gradient-part3b}
 
 The $s = 1$ figure of @sol-exploding-gradient-part3 falls less than [predicted](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) because @sol-exploding-gradient left out the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias).
-Every layer's [input](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is $[1;\, \vhidval]$,
-so every pre-activation keeps a term
-with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $s^2/(L+1)$ however small $\vhidval$ gets.
-With it, the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) square $m_k = \Ep\norm{\vhidval^{(k)}}^2$ obeys
+Every [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [input](https://morrison-lab.github.io/pds/expectation.html#def-input) is $[1;\, \vhidval]$,
+so every [pre-activation](feedforward-networks.qmd#def-pre-activation) keeps a term with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $s^2/(L+1)$ however small $\vhidval$ gets.
+With it, the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) square $m_k = \Ep\norm{\vhidval^{(k)}}^2$ obeys <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 $$m_k = r\,(m_{k-1} + 1), \qquad r = \frac{L s^2}{2(L+1)}.$$
 
 At $s = 1$, $r = `r frac_str(width, 2 * (width + 1))`$,
-and $m_k$ settles at the fixed
-point $r/(1-r) = `r frac_str(width, width + 2)`$,
+and $m_k$ settles at the fixed point $r/(1-r) = `r frac_str(width, width + 2)`$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 a [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of about $`r sig3(sqrt(width / (width + 2)))`$,
-at which the norm of the $s = 1$ [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) stops falling.
+at which the norm of the $s = 1$ [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) stops falling.
 
 :::

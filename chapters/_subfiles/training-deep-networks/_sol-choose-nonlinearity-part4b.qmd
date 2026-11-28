@@ -1,9 +1,6 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-choose-nonlinearity-part4b}
 
-For the choice of @sol-choose-nonlinearity-part4, ReLU takes [He initialization](#def-he-initialization)
-[@he2015delving, section 2.2],
-and $\tanh$ takes Glorot and Bengio's
-initialization [@glorot2010understanding, section 4.2].
+For the choice of @sol-choose-nonlinearity-part4, [ReLU](feedforward-networks.qmd#def-relu) takes [He initialization](#def-he-initialization) [@he2015delving, section 2.2],
+and $\tanh$ takes Glorot and Bengio's initialization [@glorot2010understanding, section 4.2].
 
 :::

@@ -4,8 +4,7 @@
 
 Use the setup of @exr-residual-connection.
 
-How many factors of $f'$ does $\vbackerr^{(1)}$ then carry along the term of
-@exr-residual-connection-part2b,
+How many factors of $f'$ does $\vbackerr^{(1)}$ then carry along the term of @exr-residual-connection-part2b,
 compared with the $K$ of @sol-vanishing-gradient-part1b?
 
 :::

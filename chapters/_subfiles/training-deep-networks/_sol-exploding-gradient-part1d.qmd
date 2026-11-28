@@ -1,19 +1,12 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-exploding-gradient-part1d}
 
 In the setting of @sol-exploding-gradient, the backward pass has the same two ingredients:
-$\vbackerr^{(k)} = \matr{F}^{(k)} \matr{W}^{(k+1)}_{1:L,:} \vbackerr^{(k+1)}$ multiplies
-by a matrix of the same independent weights, <!-- check-term-links: allow -->
-then by $\matr{F}^{(k)}$,
-whose diagonal is $1$ for the units that are on and $0$ for the rest.
-Treating $\vbackerr^{(k+1)}$ as independent of $\matr{W}^{(k+1)}$,
-and about half
-the units as on,
-as He and colleagues do [@he2015delving, section 2.2],
-the same count gives the same factor, $s/\sqrt 2$.
-Going backward the bias row is dropped, <!-- check-term-links: allow -->
-so the factor there is in fact
-$\frac{s}{\sqrt 2}\sqrt{L/(L+1)}$, just under $1$ at $s = \sqrt 2$:
-part of why the gradient at $s = \sqrt 2$ still falls a little towards layer $1$. <!-- check-term-links: allow -->
+$\vbackerr^{(k)} = \matr{F}^{(k)} \matr{W}^{(k+1)}_{1:L,:} \vbackerr^{(k+1)}$ multiplies by a matrix of the same independent [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter), <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+ then by $\matr{F}^{(k)}$, whose diagonal is $1$ for the [units](feedforward-networks.qmd#def-unit) that are on and $0$ for the rest.
+Treating $\vbackerr^{(k+1)}$ as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\matr{W}^{(k+1)}$,
+and about half the units as on, as He and colleagues do [@he2015delving, section 2.2], the same count gives the same factor, $s/\sqrt 2$.
+Going backward the [bias](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) is dropped, so the factor there is in fact $\frac{s}{\sqrt 2}\sqrt{L/(L+1)}$,
+just under $1$ at $s = \sqrt 2$: part of why the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at $s = \sqrt 2$ still falls a little towards [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $1$.
+
 
 :::

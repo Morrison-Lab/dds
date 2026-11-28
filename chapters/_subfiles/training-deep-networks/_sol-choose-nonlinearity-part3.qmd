@@ -1,26 +1,21 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-choose-nonlinearity-part3}
 
-These figures come from the measurement of @sec-vanishing-experiment, run
-once for each function on the same draws.
+These figures come from the measurement of @sec-vanishing-experiment, run once for each function on the same draws.
 
 ```{python}
 #| ref.label: activation-measure
 #| eval: false
 ```
 
-Each layer multiplies $\vbackerr$ by $F^{(k)}$, the [diagonal](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) matrix of its
-units' derivatives, so
-$\norm{F^{(k)} \vbackerr}^2 = \sum_j f'(a_j)^2 \backerr_j^2$.
-With the derivatives [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\vbackerr$, that multiplies the size
-of $\vbackerr$ by about the root [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) square of the derivatives, not their
-mean.
+Each [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) multiplies $\vbackerr$ by $F^{(k)}$,
+the [diagonal matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) of its [units](feedforward-networks.qmd#def-unit)' [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative),
+so $\norm{F^{(k)} \vbackerr}^2 = \sum_j f'(a_j)^2 \backerr_j^2$.
+With the derivatives [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\vbackerr$,
+that multiplies the size of $\vbackerr$ by about the root [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) square of the derivatives, not their mean. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
-At this initialization the pre-activations are small, and almost no unit of
-$\sigmoid$ or $\tanh$ is [saturated](#def-saturation)
-($`r pct(acts$sigmoid$flat)`$% and $`r pct(acts$tanh$flat)`$%).
-Near $a = 0$, though, $\sigmoid'$ is about $1/4$ and $\tanh'$ is about $1$:
-$\sigmoid$ loses most of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at every layer even unsaturated, and
-$\tanh$ keeps most of it.
+At this initialization the [pre-activations](feedforward-networks.qmd#def-pre-activation) are small,
+and almost no unit of $\sigmoid$ or $\tanh$ is [saturated](#def-saturation) ($`r pct(acts$sigmoid$flat)`$% and $`r pct(acts$tanh$flat)`$%).
+Near $a = 0$, though, $\sigmoid'$ is about $1/4$ and $\tanh'$ is about $1$: $\sigmoid$ loses most of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at every layer even unsaturated,
+and $\tanh$ keeps most of it.
 
 :::

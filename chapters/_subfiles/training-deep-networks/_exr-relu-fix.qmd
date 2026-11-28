@@ -1,12 +1,9 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exr-relu-fix}
 
 #### Change the activation function and see what moves
 
-@exr-vanishing-gradient traced the problem to a single number: the largest
-value $\sigmoid'$ can take.
-That number suggests a simple fix --- use an activation function whose
-derivative is not small.
+@exr-vanishing-gradient traced the problem to a single number: the largest value $\sigmoid'$ can take.
+That number suggests a simple fix --- use an [activation function](feedforward-networks.qmd#def-activation-function) whose [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is not small.
 
 The [rectified linear unit (ReLU)](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu) activation function is
 

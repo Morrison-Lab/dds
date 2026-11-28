@@ -1,18 +1,17 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-vanishing-gradient-part6}
 
-No, and it fails in both directions at once.
+No, and it fails in both [directions](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction) at once.
 
-A [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) large enough to move the early layers is
+A [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) large enough to move the early [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) is
 $10^{`r floor(log10(1 / sig$ratio))`}$ times too
 large for the last layer, which will diverge immediately.
 A learning rate that keeps the last layer stable leaves the early layers
 unchanged.
 There is no single number that serves both.
-Fixing that needs either a per-layer step size --- the direction the
+Fixing that needs either a per-layer [step size](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) --- the direction the
 adaptive optimizers of
 [gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#exr-condition-number) take --- or an
-activation function that does not shrink the gradient at all.
+[activation function](feedforward-networks.qmd#def-activation-function) that does not shrink the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at all.
 @exr-relu-fix takes the second route.
 
 :::

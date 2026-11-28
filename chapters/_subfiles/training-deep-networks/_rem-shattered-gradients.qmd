@@ -1,18 +1,14 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#rem-shattered-gradients}
 
 #### Shattered gradients
 
-A gradient can be the right size and still be useless.
-Balduzzi and colleagues compared the gradients of deep rectifier networks
-at nearby inputs.
-In a plain network the correlation between them falls like $2^{-L}$ with
-depth $L$, until the gradient resembles white noise.
-Residual connections like those of @def-residual-connection slow this decay to
-$(3/4)^{L}$, and with batch normalization added the correlation falls only
-like $1/\sqrt{L}$ [@balduzzi2017shattered, sections 3.1--3.3].
-Descent on such a gradient makes no consistent progress, and checking the
-gradient's norm, which catches vanishing and exploding gradients, does not
-catch this shattering.
+A [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can be the right size and still be useless.
+Balduzzi and colleagues compared the gradients of [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) rectifier [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) at nearby [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input).
+In a plain network the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between them falls like $2^{-L}$ with [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) $L$,
+until the gradient resembles white [noise](https://morrison-lab.github.io/lds/chapters/first-model.html#def-noise).
+[Residual connections](#def-residual-connection) like those of @def-residual-connection slow this decay to $(3/4)^{L}$,
+and with [batch normalization](normalization.qmd#def-batch-norm) added the correlation falls only like $1/\sqrt{L}$ [@balduzzi2017shattered, sections 3.1--3.3].
+Descent on such a gradient makes no consistent progress, and checking the gradient's [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm), <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+which catches vanishing and [exploding gradients](#def-exploding-gradient), does not catch this shattering. <!-- check-term-links: allow: shattered gradients, not VC shattering -->
 
 :::

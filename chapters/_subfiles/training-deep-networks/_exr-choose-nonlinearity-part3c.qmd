@@ -1,10 +1,9 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#exr-choose-nonlinearity-part3c}
 
 #### Compare four non-linearities (part 3c)
 
 Use the setup of @exr-choose-nonlinearity.
 
-Say whether the comparison in @exr-choose-nonlinearity-part3 is fair to ReLU.
+Say whether the comparison in @exr-choose-nonlinearity-part3 is fair to [ReLU](feedforward-networks.qmd#def-relu).
 
 :::

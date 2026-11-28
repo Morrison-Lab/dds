@@ -1,15 +1,11 @@
-<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
 ::: {#sol-relu-fix-part6}
 
-Exactness comes from ReLU being **unbounded above and exactly zero
-below**.
-The [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) can only approach $0$ and $1$ asymptotically, so its logic gates <!-- check-term-links: allow -->
-are always off by about $\sigmoid(-10) = 4.5 \times 10^{-5}$ at each unit, and
-no choice of finite [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) removes that fixed error.
-The error does not grow with [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) --- weights of $\pm 20$ push each
-pre-activation about $10$ away from the boundary, so every stage re-sharpens
-its [input](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and the final output of the sigmoid [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) is off by
-$4.5440 \times 10^{-5}$ against the $4.5398 \times 10^{-5}$ of a single unit.
-The error has a fixed size, and the ReLU construction has none.
+Exactness comes from [ReLU](feedforward-networks.qmd#def-relu) being **unbounded above and exactly zero below**.
+The [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) can only approach $0$ and $1$ asymptotically,
+so its logic [gates](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-gate) are always off by about $\sigmoid(-10) = 4.5 \times 10^{-5}$ at each [unit](feedforward-networks.qmd#def-unit),
+and no choice of finite [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) removes that fixed error. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+The error does not grow with [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) --- weights of $\pm 20$ push each [pre-activation](feedforward-networks.qmd#def-pre-activation) about $10$ away from the boundary, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so every stage re-sharpens its [input](https://morrison-lab.github.io/pds/expectation.html#def-input) and the final output of the sigmoid [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) is off by $4.5440 \times 10^{-5}$ against the $4.5398 \times 10^{-5}$ of a single unit.
+The error has a fixed size, and the ReLU construction has none. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 :::
