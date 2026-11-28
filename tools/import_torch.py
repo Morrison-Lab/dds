@@ -23,8 +23,11 @@ gradient norm of 87.4 with 1 thread, 69.9 with 2 and 120.6 with 4,
 while two runs with the same count matched (dds#74).
 Torch starts as many threads as the machine has cores,
 so this file fixes the count at 2 after the import.
-That is the count GitHub's runners used:
-dds#74's build there also reached 69.9.
+That removes one cause of change between machines, but not every cause:
+with 2 threads, GitHub's runners reached 177 in dds#72's build,
+where the CPU above reached 69.9.
+So a page should assert only what holds across machines,
+and take every trained number in its prose from inline code.
 
 `tools/use-torch.R` runs this file once per page, before any chunk.
 """
