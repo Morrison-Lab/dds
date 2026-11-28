@@ -1,0 +1,10 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-gradient-clipping}
+
+$$\vg \leftarrow \minf{1, \frac{\clipthresh}{\norm{\vg}}} \vg.$$
+
+The multiplier is positive, so the direction does not change.
+It is $1$ when $\norm{\vg} \le \clipthresh$, and otherwise it is
+$\clipthresh /\norm{\vg}$, which makes the length exactly $\clipthresh$.
+
+:::

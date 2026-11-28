@@ -1,0 +1,22 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#def-residual-connection}
+
+#### Residual connection (skip connection, shortcut connection)
+
+A **residual connection** around hidden layer $k$ adds the layer's input to
+its output, so that the layer computes
+
+$$\vhidval^{(k)} = \vhidval^{(k-1)} + f\paren{\va^{(k)}}
+  \qquad\text{instead of}\qquad
+  \vhidval^{(k)} = f\paren{\va^{(k)}},$$
+
+with $\va^{(k)}$ as before.
+The layer then learns a change to its input, the *residual*, rather than a
+replacement for it [@he2016resnet;
+@wikipedia_residual_neural_network].
+The sum needs the layer's input and output to have the same width,
+$L_{k-1} = L_k$.
+
+Other names: **skip connection**, **shortcut connection**.
+
+:::

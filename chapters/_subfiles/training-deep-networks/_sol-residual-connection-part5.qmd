@@ -1,0 +1,17 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-residual-connection-part5}
+
+Replace the identity on the path around the layer with a matrix:
+
+$$\vhidval^{(k)} = P^{(k)} \vhidval^{(k-1)} + f\paren{\va^{(k)}},$$
+
+where $P^{(k)}$ is $L_k \times L_{k-1}$, either learned or fixed.
+He and colleagues describe a learned linear projection of this kind and a
+fixed one that pads the shorter vector with zeros, keeping the identity
+wherever the [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) does not change [@he2016resnet, sections 3.2--3.3], and
+find the learned projection only slightly better [@he2016resnet, section 4.1].
+The path around the layer then multiplies the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) by
+$\pt{P^{(k)}}$ once, rather than by a chain of matrices and
+$f'$ factors.
+
+:::

@@ -1,0 +1,12 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-exploding-gradient-part4b}
+
+Given the step of @sol-exploding-gradient-part4, the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) describes the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) only near the current [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter),
+as the [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope)
+of its linear (strictly, [affine](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function)) approximation there.
+A step that size lands where the approximation no longer holds:
+units switch on and off, the loss can rise instead of fall,
+and a few such steps in a row
+can overflow to `Inf` and then `NaN`.
+
+:::

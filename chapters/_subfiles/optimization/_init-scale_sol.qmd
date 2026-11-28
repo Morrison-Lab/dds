@@ -32,7 +32,7 @@ Each layer multiplies the typical size of the values by about $\sigma \sqrt{n_{\
 the weighted sum of $n_{\text{in}}$ values has variance proportional to $n_{\text{in}} \sigma^2$,
 and the [ReLU](feedforward-networks.qmd#def-relu) zeroes about half of the results.
 That factor is 1 for $\sigma^2 = 2 / n_{\text{in}}$,
-which is [He initialization](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-he-initialization) [@he2015delving].
+which is [He initialization](training-deep-networks.qmd#def-he-initialization) [@he2015delving].
 Since [backpropagation](backpropagation.qmd#def-backpropagation) multiplies by the same weight matrices on the way back,
 the [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) shrink or grow layer by layer in the same way.
 

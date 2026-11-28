@@ -1,0 +1,19 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-relu-fix-part4c}
+
+The unit of @sol-relu-fix-part4 is **dead**:
+it has no output and no prospect of recovering one,
+and it will consume memory and arithmetic for the rest of [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) without <!-- check-term-links: allow -->
+contributing anything.
+You have lost the guarantee,
+which the [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) did give,
+that every [parameter](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) receives some gradient from every example. <!-- check-term-links: allow -->
+The leaky variants --- $f(a) = \max(a, \leak a)$ for a small
+$\leak > 0$,
+which Maas, Hannun and Ng introduced in 2013 --- exist for
+exactly this reason:
+a negative pre-activation still passes a small gradient,
+so no unit can be permanently stuck.
+They give up the exact zeros that make ReLU fast.
+
+:::

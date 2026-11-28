@@ -1,0 +1,8 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-residual-connection-part3c}
+
+With $f = \sigmoid$ the zero weights of @sol-residual-connection-part3 give $\sigmoid(0) = 1/2$, <!-- check-term-links: allow -->
+so each block adds
+$1/2$ to every unit.
+
+:::

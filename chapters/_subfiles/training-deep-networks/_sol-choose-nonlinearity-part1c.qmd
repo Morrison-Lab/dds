@@ -1,0 +1,8 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-choose-nonlinearity-part1c}
+
+The largest value of @sol-choose-nonlinearity-part1b is four times $\sigmoid$'s.
+A factor of the chain in @exr-vanishing-gradient can now be as large as
+$1$, so the bound no longer forces the gradient to shrink.
+
+:::

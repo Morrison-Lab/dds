@@ -1,0 +1,10 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-exploding-gradient-part1e}
+
+#### Turn the weights up (part 1e)
+
+Use the setup of @exr-exploding-gradient.
+
+Say which $s$ makes the factor of @sol-exploding-gradient-part1c equal to $1$.
+
+:::

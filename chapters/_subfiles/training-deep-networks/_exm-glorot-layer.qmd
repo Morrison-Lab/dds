@@ -1,0 +1,29 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exm-glorot-layer}
+
+#### A layer from 784 inputs to 256 units
+
+Take a layer with $n_{\text{in}} = 784$ inputs, the pixels of a $28 \times 28$ image, and $n_{\text{out}} = 256$ units.
+
+```{r}
+# The Glorot variance, the standard deviation of the normal version,
+# and the half-width of the uniform version, which has the same variance.
+n_in <- 784
+n_out <- 256
+glorot_var <- 2 / (n_in + n_out)
+glorot_sd <- sqrt(glorot_var)
+glorot_bound <- sqrt(6 / (n_in + n_out))
+# The variance He initialization would use, which counts only the inputs.
+he_var <- 2 / n_in
+# A uniform distribution on (-a, a) has variance a^2 / 3,
+# so this equals glorot_var; it confirms the two versions match.
+stopifnot(isTRUE(all.equal(glorot_bound^2 / 3, glorot_var)))
+```
+
+Glorot initialization draws each of the $784 \times 256$ weights with variance $2/(784 + 256) =$ `{r} signif(glorot_var, 3)`,
+so a normal draw has standard deviation `{r} signif(glorot_sd, 3)`,
+and a uniform draw is on $(-a, a)$ with $a =$ `{r} signif(glorot_bound, 3)`.
+He initialization, which counts only the inputs, would use variance $2/784 =$ `{r} signif(he_var, 3)`.
+Glorot's is smaller, because its denominator counts the $256$ outputs as well as the inputs.
+
+:::

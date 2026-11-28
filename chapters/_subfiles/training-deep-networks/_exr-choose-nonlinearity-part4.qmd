@@ -1,0 +1,10 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-choose-nonlinearity-part4}
+
+#### Compare four non-linearities (part 4)
+
+Use the setup of @exr-choose-nonlinearity.
+
+Which would you use in the hidden layers of a deep [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth)? <!-- check-term-links: allow -->
+
+:::

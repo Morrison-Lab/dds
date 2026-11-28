@@ -1,0 +1,11 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-vanishing-gradient-part3}
+
+#### Find out what the recursion does to the size of a gradient (part 3)
+
+Use the setup of @exr-vanishing-gradient.
+
+Ignoring the weight matrices for a moment, evaluate the bound of @sol-vanishing-gradient-part2b, with the $K$ factors of $f'$ of @sol-vanishing-gradient-part1b, for
+$K = 2, 5, 10$ and $20$ hidden layers.
+
+:::

@@ -1,0 +1,12 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-vanishing-gradient-part3b}
+
+#### Find out what the recursion does to the size of a gradient (part 3b)
+
+Use the setup of @exr-vanishing-gradient.
+
+State plainly what the bound of @exr-vanishing-gradient-part3 says about the
+[gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) reaching layer $1$ of a twenty-layer
+[sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth).
+
+:::

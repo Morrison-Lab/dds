@@ -1,0 +1,10 @@
+::: {#exr-choose-nonlinearity-part1c}
+
+#### Compare four non-linearities (part 1c)
+
+Use the setup of @exr-choose-nonlinearity.
+
+Compare the largest value of $\tanh'$ from @exr-choose-nonlinearity-part1b with the $1/4$
+that @exr-vanishing-gradient-part2 found for $\sigmoid'$.
+
+:::

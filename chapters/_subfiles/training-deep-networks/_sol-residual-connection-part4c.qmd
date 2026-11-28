@@ -1,0 +1,16 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-residual-connection-part4c}
+
+The rise at the output layer in @sol-residual-connection-part4 is @sol-residual-connection-part3c's [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) case.
+Every block adds an output in $(0, 1)$ to the stream,
+and the $K - 1 = 9$ blocks of the measurement, each adding $1/2$ (@sol-residual-connection-part3c),
+add $4.5$ to each entry of $\vhidval^{(1)}$ between them,
+so the input to the <!-- check-term-links: allow -->
+output layer has average [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) $`r round(res_stream, 1)`$ with the residual
+connections,
+against $`r round(sig_stream, 1)`$ without them.
+The output layer's gradient is that input times $\vbackerr^{(K+1)}$, <!-- check-term-links: allow -->
+so it rises with it, from $`r round(sig$last, 2)`$ to $`r round(res$last, 1)`$.
+A deeper stack would push it further.
+
+:::

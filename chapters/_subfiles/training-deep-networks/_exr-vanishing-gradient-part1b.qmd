@@ -1,0 +1,10 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-vanishing-gradient-part1b}
+
+#### Find out what the recursion does to the size of a gradient (part 1b)
+
+Use the setup of @exr-vanishing-gradient.
+
+How many factors of $f'$ does $\vbackerr^{(1)}$ carry in the product of @exr-vanishing-gradient?
+
+:::

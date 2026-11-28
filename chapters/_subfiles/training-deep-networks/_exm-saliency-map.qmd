@@ -1,0 +1,52 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exm-saliency-map}
+
+#### Which pixels decide a 3 versus an 8
+
+Scikit-learn's `digits` data [@pedregosa2011scikit] are $8 \times 8$ gray-scale images of handwritten digits.
+Fit a logistic regression that tells 3s from 8s, and take one 8.
+The gradient of its predicted probability of "8" with respect to the 64 pixels is the saliency map of @def-saliency-map.
+For a logistic regression, $p = \sigmoidf{\dprod{\vw}{\vx} + b}$, so $\grad_{\vx}\, p = p(1 - p)\,\vw$:
+
+```{python}
+#| code-fold: show
+#| label: fig-saliency-map
+#| fig-cap: "One image of an 8 from the scikit-learn digits data (left) and its saliency map for the class 8 (right). Red pixels would raise the predicted probability of 8 if they were darker; blue pixels would lower it."
+#| fig-alt: "Two 8 by 8 pixel images side by side. The left shows a handwritten digit 8 in grey. The right shows a map of the same pixels in red and blue, where red marks pixels whose increase raises the probability of the class 8 and blue marks pixels whose increase lowers it."
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.datasets import load_digits
+from sklearn.linear_model import LogisticRegression
+
+digits_sm = load_digits()
+keep_sm = np.isin(digits_sm.target, [3, 8])
+X_sm = digits_sm.data[keep_sm] / 16.0        # pixel values scaled to [0, 1]
+y_sm = (digits_sm.target[keep_sm] == 8).astype(int)
+
+clf_sm = LogisticRegression(max_iter=1000).fit(X_sm, y_sm)
+
+# Take the first image of an 8, and compute p(1 - p) * w, the gradient of p with respect to the pixels.
+i_sm = int(np.flatnonzero(y_sm == 1)[0])
+p_sm = clf_sm.predict_proba(X_sm[i_sm:i_sm + 1])[0, 1]
+saliency_sm = p_sm * (1 - p_sm) * clf_sm.coef_[0]
+
+fig, axes = plt.subplots(1, 2, figsize=(6, 3), layout="constrained")
+axes[0].imshow(X_sm[i_sm].reshape(8, 8), cmap="Greys");
+axes[0].set_title("an 8");
+bound_sm = np.abs(saliency_sm).max()
+axes[1].imshow(saliency_sm.reshape(8, 8), cmap="coolwarm", vmin=-bound_sm, vmax=bound_sm);
+axes[1].set_title("saliency map");
+for ax in axes:
+    ax.set_xticks([]);
+    ax.set_yticks([]);
+plt.show()
+```
+
+The model gives this image a probability of `r sprintf("%.3f", py$p_sm)` of being an 8.
+Because the model's [log odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) are [affine](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function) in the pixels,
+the map is the weight vector times the scalar $p(1 - p)$,
+so its pattern is the same for every image and only its size changes with the confidence:
+it is largest for images the model is unsure about, and nearly zero for images it is sure of.
+For a deep network, where the gradient depends on the image, the map differs from image to image.
+
+:::

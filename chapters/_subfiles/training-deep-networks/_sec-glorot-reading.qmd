@@ -1,0 +1,18 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+[Glorot initialization](#def-glorot-initialization)'s denominator, $n_{\text{in}} + n_{\text{out}}$, is a compromise between two requirements that cannot both be met unless the layer is square.
+Holding the variance of the activations steady from one layer to the next asks for $1/n_{\text{in}}$;
+holding the variance of the back-propagated error steady asks for $1/n_{\text{out}}$.
+The Glorot variance is the harmonic mean of those two.
+[He initialization](#def-he-initialization) makes the same trade for ReLU units,
+but keeps only the forward requirement, with the factor of $2$ that the rectifier's discarded half calls for.
+
+The two schemes set the scale of the weights.
+Biases are a separate and less important choice,
+because a bias belongs to one unit and so breaks no symmetry by itself.
+Zero is the usual value.
+A common exception starts the biases of rectified linear units at a small positive number, $0.1$ say,
+so that the units begin on the active side of the rectifier where the derivative is not zero.
+
+::: {.reading}
+GeeksforGeeks explains [weight initialization techniques](https://www.geeksforgeeks.org/machine-learning/weight-initialization-techniques-for-deep-neural-networks/) [@gfg2025weightinit].
+:::

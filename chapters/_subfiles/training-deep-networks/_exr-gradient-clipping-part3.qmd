@@ -1,0 +1,10 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-gradient-clipping-part3}
+
+#### Cap the length of a step (part 3)
+
+Use the setup of @exr-gradient-clipping.
+
+How does that length compare with the step length of @exr-exploding-gradient-part4?
+
+:::

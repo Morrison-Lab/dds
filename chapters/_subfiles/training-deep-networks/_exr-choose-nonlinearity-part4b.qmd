@@ -1,0 +1,9 @@
+::: {#exr-choose-nonlinearity-part4b}
+
+#### Compare four non-linearities (part 4b)
+
+Use the setup of @exr-choose-nonlinearity.
+
+Which initialization would you use with your choice in @exr-choose-nonlinearity-part4?
+
+:::

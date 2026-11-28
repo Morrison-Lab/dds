@@ -1,0 +1,10 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-residual-connection-part4d}
+
+#### Give the gradient a path around the chain (part 4d)
+
+Use the setup of @exr-residual-connection.
+
+Say what a transformer [pairs](https://morrison-lab.github.io/mcs/sets.html#def-ordered-pair) with each [residual connection](#def-residual-connection) to stop the rise at the output layer in @exr-residual-connection-part4.
+
+:::

@@ -1,0 +1,20 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-vanishing-gradient}
+
+#### Find out what the recursion does to the size of a gradient
+
+The [deep-recursion exercise](https://morrison-lab.github.io/lds/chapters/backpropagation.html#exr-deep-recursion) of the DATA 571 notes says depth costs no extra arithmetic.
+It says nothing about whether the numbers coming back are useful when they
+arrive.
+
+Unroll the recursion from the output down to layer $1$:
+
+$$\vbackerr^{(1)}
+  = \sb{ \prod_{k=2}^{K+1} \text{(a matrix, then an elementwise } f'
+    \text{)} } \vbackerr^{(K+1)}.$$
+
+Write that product out in full, as an alternating chain of matrices
+$W^{(k)}_{1:L_{k-1},:}$ and [diagonal](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) matrices holding
+$f'(\va^{(k)})$.
+
+:::

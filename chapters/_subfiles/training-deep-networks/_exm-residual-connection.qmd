@@ -1,0 +1,32 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exm-residual-connection}
+
+#### Twenty layers with and without the skip
+
+Stack 20 hidden layers of width 4 with tanh units and small random weights, drawn with a fixed seed, and pass one input vector through them.
+Compare the layers $\vhidval^{(k)} = f\paren{\va^{(k)}}$ with the residual layers $\vhidval^{(k)} = \vhidval^{(k-1)} + f\paren{\va^{(k)}}$,
+using the same weights for both:
+
+```{python}
+#| code-fold: false
+import numpy as np
+
+rng_rc = np.random.default_rng(3)
+width_rc = 4
+# Small weights (sd 0.2), so each layer's change to its input is small.
+Ws_rc = [rng_rc.normal(0, 0.2, (width_rc, width_rc)) for _ in range(20)]
+x_rc = np.array([1, -0.5, 0.25, 2])
+
+h_plain_rc = h_resid_rc = x_rc
+for W in Ws_rc:
+    h_plain_rc = np.tanh(W @ h_plain_rc)               # replaces the input
+    h_resid_rc = h_resid_rc + np.tanh(W @ h_resid_rc)  # adds a change to the input
+print(np.linalg.norm(x_rc), np.linalg.norm(h_plain_rc), np.linalg.norm(h_resid_rc))
+```
+
+The input has norm `r sprintf("%.2f", sqrt(sum(py$x_rc^2)))`.
+After 20 plain layers it has norm `r sprintf("%.1e", sqrt(sum(py$h_plain_rc^2)))`: each layer shrank the signal, and little of the input survives.
+The residual stack still has norm `r sprintf("%.2f", sqrt(sum(py$h_resid_rc^2)))`, because every layer starts from its input and only adds a correction.
+The same holds for gradients going backward, since the identity path contributes a factor of $1$ at each layer.
+
+:::

@@ -1,0 +1,14 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-choose-nonlinearity-part4}
+
+ReLU is the usual default for the hidden layers of a deep [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) <!-- check-term-links: allow -->
+[@goodfellow2016deep, section 6.3]:
+its derivative is exactly $1$ wherever a unit
+is on, it is never [saturated](#def-saturation) on that side, and it takes one comparison to compute.
+The [leaky ReLU](#def-leaky-relu) is the fix when too many units die.
+Of the two functions that saturate on both sides, $\tanh$ is the better
+hidden unit [@goodfellow2016deep, section 6.3.2].
+$\sigmoid$ is now rarely used in hidden layers, and belongs at the output of
+a binary classifier.
+
+:::

@@ -1,0 +1,9 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-exploding-gradient-part4}
+
+At $s = 2$, a gradient step has length about
+$`r eta_example` \times `r sig3(scaled$two$norms[1])` = `r sig3(eta_example * scaled$two$norms[1])`$,
+against the [norm](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-euclidean-norm) $\norm{\matr{W}^{(1)}} \approx `r sig3(mean(scaled$two$first_weights))`$: <!-- check-macro-expansions: allow -->
+one step changes $\matr{W}^{(1)}$ by about as much as $\matr{W}^{(1)}$ is.
+
+:::

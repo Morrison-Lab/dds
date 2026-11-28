@@ -1,0 +1,15 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-choose-nonlinearity-part2}
+
+$\sigmoid$ and $\tanh$ are [saturated](#def-saturation) when $|a|$ is large, in either
+direction, and $\tanh$ more sharply: at $a = `r slope_points[3]`$ its
+derivative is $`r sig3(slope_table$tanh[3])`$ against $\sigmoid$'s
+$`r sig3(slope_table$sigmoid[3])`$.
+
+ReLU's derivative is exactly $1$ for $a > 0$, so it is never saturated
+there, and exactly $0$ for $a < 0$: by the definition, saturated
+completely.
+The [leaky ReLU](#def-leaky-relu)'s derivative is $\leak$ for $a < 0$: nearly saturated, but
+not completely.
+
+:::

@@ -1,0 +1,11 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-vanishing-gradient-part6}
+
+#### Find out what the recursion does to the size of a gradient (part 6)
+
+Use the setup of @exr-vanishing-gradient.
+
+Does making the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) larger fix it?
+Answer for the early layers and the late layers separately.
+
+:::

@@ -1,0 +1,10 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-relu-fix-part4b}
+
+#### Change the activation function and see what moves (part 4b)
+
+Use the setup of @exr-relu-fix.
+
+What will the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the unit in @exr-relu-fix-part4 be at the next step?
+
+:::

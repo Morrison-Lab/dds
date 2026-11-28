@@ -1,0 +1,18 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-gradient-clipping}
+
+#### Cap the length of a step
+
+He initialization (@def-he-initialization) chooses a good starting point,
+but training moves the weights away from it, and a gradient can still grow
+too large later on.
+A safeguard should touch only the steps that would do damage.
+
+Stack the gradient of every parameter into one vector $\vg$, and pick a
+threshold $\clipthresh > 0$.
+
+Write a rule that returns a vector pointing the same way as $\vg$,
+returns $\vg$ itself when $\norm{\vg} \le \clipthresh$, and otherwise
+returns a vector of length $\clipthresh$.
+
+:::

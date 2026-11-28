@@ -1,0 +1,9 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-exploding-gradient-part1c}
+
+In the setting of @sol-exploding-gradient,
+adding up the $n$ [units](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-unit) of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) as wide as its [input](https://morrison-lab.github.io/mcs/functions.html#def-argument) (using @sol-exploding-gradient-part1b),
+the output has mean square $s^2\norm{\vhidval}^2 / 2$,
+so the layer multiplies the typical size of $\vhidval$ by $s/\sqrt 2$.
+
+:::

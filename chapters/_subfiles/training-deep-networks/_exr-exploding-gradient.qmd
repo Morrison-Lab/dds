@@ -1,0 +1,21 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-exploding-gradient}
+
+#### Turn the weights up
+
+@exr-relu-fix replaced a factor of $f'$ that was at most $1/4$ with one that
+is $0$ or $1$.
+That leaves the weights alone to set how much each layer of the chain in the
+vanishing-gradient exercise (@exr-vanishing-gradient) multiplies a vector
+by, and nothing stops that from being more than one.
+
+Draw every weight of layer $k$ from $\mathcal{N}(0, s^2 / (L_{k-1} + 1))$,
+with ReLU units throughout.
+The measurement of @sec-vanishing-experiment used $s = 1$.
+
+Take a layer with [input](https://morrison-lab.github.io/mcs/functions.html#def-argument) $\vhidval$,
+ignore its [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias),
+and let $n$ denote its fan-in.
+Give the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of one pre-activation $a_j$.
+
+:::

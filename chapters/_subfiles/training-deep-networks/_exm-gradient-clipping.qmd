@@ -1,0 +1,35 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exm-gradient-clipping}
+
+#### Clipping a large gradient
+
+Fit `mpg` on standardized `horsepower` in the `Auto` data [@james2021islr] by gradient descent from $\vcoef = \vzero$.
+At the start the gradient of the sample mean squared error (sMSE) is large, because the fitted line is far from the data.
+Compute it, and clip it to norm $\clipthresh = 5$:
+
+```{python}
+#| code-fold: false
+import numpy as np
+import pandas as pd
+
+auto_gc = pd.read_csv("data/auto.csv")[["mpg", "horsepower"]].dropna()
+y_gc = auto_gc["mpg"].to_numpy(float)
+hp_gc = auto_gc["horsepower"]
+X_gc = np.column_stack([np.ones(len(y_gc)), ((hp_gc - hp_gc.mean()) / hp_gc.std()).to_numpy()])
+
+# Gradient of the mean squared error at beta = 0.
+g_gc = 2 * X_gc.T @ (X_gc @ np.zeros(2) - y_gc) / len(y_gc)
+
+# Clip by norm: shrink the gradient to length clip_gc if it is longer, keep its direction.
+clip_gc = 5
+g_clipped_gc = min(1, clip_gc / np.linalg.norm(g_gc)) * g_gc
+print(g_gc, np.linalg.norm(g_gc))
+print(g_clipped_gc, np.linalg.norm(g_clipped_gc))
+```
+
+The gradient has norm `r sprintf("%.1f", sqrt(sum(py$g_gc^2)))`, far above the threshold, so clipping multiplies it by `r sprintf("%.3f", py$clip_gc / sqrt(sum(py$g_gc^2)))`.
+The clipped gradient has norm `r sprintf("%.1f", sqrt(sum(py$g_clipped_gc^2)))` and points the same way.
+Clipping changes how far a step goes and not which way it goes.
+Once the fit improves and the gradient norm falls below 5, clipping leaves it alone.
+
+:::

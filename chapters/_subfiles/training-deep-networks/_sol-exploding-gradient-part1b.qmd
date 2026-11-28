@@ -1,0 +1,9 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-exploding-gradient-part1b}
+
+ReLU keeps the $a_j$ of @sol-exploding-gradient when it is positive and replaces it with $0$ otherwise.
+Since $a_j$ is symmetric about $0$, <!-- check-term-links: allow -->
+that keeps half the mean square $s^2\norm{\vhidval}^2 / n$ of @sol-exploding-gradient-part1f: <!-- check-term-links: allow -->
+$\Ep\sb{\max(a_j, 0)^2} = s^2\norm{\vhidval}^2 / (2n)$.
+
+:::

@@ -3,7 +3,7 @@
 #### Transformer block
 
 A **Transformer block** maps an $n \times d$ matrix $\matr{H}$ to another $n \times d$ matrix in two steps,
-each wrapped in a [residual connection](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-residual-connection):
+each wrapped in a [residual connection](training-deep-networks.qmd#def-residual-connection):
 
 $$
 \begin{aligned}

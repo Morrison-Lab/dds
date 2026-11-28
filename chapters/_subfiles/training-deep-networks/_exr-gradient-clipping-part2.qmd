@@ -1,0 +1,18 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-gradient-clipping-part2}
+
+#### Cap the length of a step (part 2)
+
+Use the setup of @exr-gradient-clipping.
+
+On the [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) of @exr-exploding-gradient, the [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of $\vg$ has
+median $`r sig3(median(scaled$one$total))`$,
+$`r sig3(median(scaled$root2$total))`$ and
+$`r sig3(median(scaled$two$total))`$ at $s = 1$, $\sqrt 2$ and $2$,
+and with $\clipthresh = `r tau_example`$ your rule would change
+$`r pct_clipped(scaled$one$total)`$%,
+$`r pct_clipped(scaled$root2$total)`$% and
+$`r pct_clipped(scaled$two$total)`$% of them.
+With $\learnrate = `r eta_example`$, how long can a step now be?
+
+:::

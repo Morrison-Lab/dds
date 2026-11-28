@@ -1,0 +1,26 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-residual-connection-part4}
+
+The measurement uses the same draws as @sec-vanishing-experiment,
+so the two runs see the same $200$ [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth), [inputs](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and [targets](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable).
+Without the [residual connections](#def-residual-connection),
+it reproduces the [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) printed there,
+which the page checks before quoting either set.
+
+```{python}
+#| ref.label: residual-measure
+#| eval: false
+```
+
+@sol-residual-connection-part2b [predicted](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) the first number.
+The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at layer $1$ grows by a factor of
+$`r sci(res$first / sig$first, 1)`$, from $`r sci(sig$first, 2)`$ to
+$`r round(res$first, 2)`$, and the ratio between consecutive hidden layers
+falls from $`r sprintf("%.2f", sig_hidden_geomean)`$, the $1/4$ of
+@exr-vanishing-gradient made visible, to $`r sprintf("%.2f", res_hidden_geomean)`$.
+These ratios leave out the output layer, so the first differs a little from
+the $`r round(sig$geomean, 2)`$ of @sec-vanishing-experiment; with the
+residual connections the output layer's gradient rises for a separate
+reason, explained in @sol-residual-connection-part4c.
+
+:::

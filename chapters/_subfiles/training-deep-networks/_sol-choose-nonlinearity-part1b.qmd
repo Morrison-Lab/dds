@@ -1,0 +1,5 @@
+::: {#sol-choose-nonlinearity-part1b}
+
+Since $\tanh'(a) = 4\sigmoid'(2a)$ (@sol-choose-nonlinearity), its largest value is $4 \times \tfrac14 = 1$, at $a = 0$.
+
+:::

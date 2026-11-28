@@ -1,0 +1,15 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-choose-nonlinearity-part2b}
+
+A unit of $\sigmoid$ or $\tanh$ whose pre-activation is negative on every example still
+has a nonzero derivative there,
+so it keeps [learning](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training), slowly if it sits far
+out in the tail (@sol-choose-nonlinearity-part2).
+
+That difference between [saturated](#def-saturation) and nearly saturated matters for a unit negative on every example.
+The ReLU unit is dead,
+with a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of $0$ that stays $0$ (@sol-relu-fix-part4b);
+the leaky one still receives $\leak$ of the gradient and
+can recover.
+
+:::

@@ -1,0 +1,9 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-choose-nonlinearity-part3e}
+
+Unlike at initialization (@sol-choose-nonlinearity-part3d), the two differ during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training),
+when a unit can end up negative on every
+example: the ReLU unit stops [learning](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training),
+and the leaky one does not.
+
+:::

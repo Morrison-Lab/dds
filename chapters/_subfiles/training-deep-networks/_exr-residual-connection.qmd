@@ -1,0 +1,20 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-residual-connection}
+
+#### Give the gradient a path around the chain
+
+@exr-vanishing-gradient found that $\vbackerr^{(1)}$ carries one factor of
+$f'$ for every hidden layer, and @exr-relu-fix made each factor larger.
+A residual connection (@def-residual-connection) attacks the count instead.
+
+Put a residual connection around every hidden layer from $k = 2$ to $K$,
+with all hidden widths equal to $L$, and write
+$\vhidgrad^{(k)} = \partial \mathcal{L} / \partial \vhidval^{(k)}$ for the
+gradient with respect to a layer's output.
+
+Differentiate $\vhidval^{(k)} = \vhidval^{(k-1)} + f(\va^{(k)})$ to
+get the recursion that takes $\vhidgrad^{(k)}$ to
+$\vhidgrad^{(k-1)}$, by way of
+$\vbackerr^{(k)} = \partial \mathcal{L} / \partial \va^{(k)}$.
+
+:::

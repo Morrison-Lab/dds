@@ -1,0 +1,9 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-relu-fix-part4b}
+
+Since the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) feeding the unit do not move (@sol-relu-fix-part4), the pre-activation is negative for every example at
+the next step too,
+and at every step after that,
+so the gradient vanishes again each time. <!-- check-term-links: allow -->
+
+:::

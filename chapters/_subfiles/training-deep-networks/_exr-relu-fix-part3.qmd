@@ -1,0 +1,14 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-relu-fix-part3}
+
+#### Change the activation function and see what moves (part 3)
+
+Use the setup of @exr-relu-fix.
+
+Repeating @sec-vanishing-experiment with ReLU in place of $\sigmoid$
+gives a first-to-last [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) ratio of $`r sci(relu$ratio, 1)`$ where the
+[sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) gave $`r sci(sig$ratio, 1)`$, and a geometric-mean per-layer ratio
+of $`r round(relu$geomean, 2)`$ against $`r round(sig$geomean, 2)`$.
+Say which of those four numbers is the one the fix was aimed at.
+
+:::

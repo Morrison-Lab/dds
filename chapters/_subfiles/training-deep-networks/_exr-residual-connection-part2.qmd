@@ -1,0 +1,11 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-residual-connection-part2}
+
+#### Give the gradient a path around the chain (part 2)
+
+Use the setup of @exr-residual-connection.
+
+Unroll your recursion from $\vhidgrad^{(K)}$ down to
+$\vhidgrad^{(1)}$ as a product of $K - 1$ matrix factors.
+
+:::

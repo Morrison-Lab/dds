@@ -1,0 +1,14 @@
+::: {#exm-tanh-derivative}
+
+#### Slope of the hyperbolic tangent at zero
+
+<!-- no-figure: a one-line evaluation of a single slope, with no data or model to plot -->
+
+Since $\tanhf{0} = 0$,
+@prp-tanh-derivative gives
+
+$$
+\tanh'(0) = 1 - \tanhf{0}^2 = 1.
+$$
+
+:::

@@ -1,0 +1,10 @@
+::: {#exr-residual-connection-part1b}
+
+#### Give the gradient a path around the chain (part 1b)
+
+Use the setup of @exr-residual-connection.
+
+Compare your recursion in @exr-residual-connection with the recursion for the same
+[network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) without the [residual connection](#def-residual-connection).
+
+:::

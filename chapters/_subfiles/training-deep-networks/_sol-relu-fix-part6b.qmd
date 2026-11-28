@@ -1,0 +1,12 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-relu-fix-part6b}
+
+For the property of @sol-relu-fix-part6, ReLU gives up the probabilistic reading.
+A sigmoid output is in $(0,1)$ and we can report it as a probability.
+A ReLU output is any non-negative number and [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) nothing on its own.
+So we use ReLU for hidden layers and the output layer keeps
+$g$ = softmax or $g$ = $\sigmoid$: <!-- check-term-links: allow -->
+the network computes in unbounded units and <!-- check-term-links: allow -->
+converts to probabilities once, at the end.
+
+:::

@@ -1,0 +1,11 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-vanishing-gradient-part2b}
+
+#### Find out what the recursion does to the size of a gradient (part 2b)
+
+Use the setup of @exr-vanishing-gradient.
+
+Deduce from your answer to @exr-vanishing-gradient-part2 a bound on how much each
+activation factor can multiply the size of $\vbackerr$ by.
+
+:::

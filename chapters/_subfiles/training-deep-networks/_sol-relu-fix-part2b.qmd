@@ -1,0 +1,11 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-relu-fix-part2b}
+
+From the factors of @sol-relu-fix-part2, the product of $K$ factors is therefore $1$ along any path whose units are
+all active, rather than $4^{-K}$.
+There is no shrinkage bound to replace it,
+because there is no shrinkage:
+the activation function selects which paths carry [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) and does not
+attenuate the gradient on the paths it selects.
+
+:::

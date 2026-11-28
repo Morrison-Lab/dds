@@ -88,7 +88,7 @@ The two have
 `r format(py$n_params(py$transformer), big.mark = ",")` and
 `r format(py$n_params(py$gru_lm), big.mark = ",")` [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
 `train_lm()` runs [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) on batches of `r py$batch_size` windows of `r py$seq_len` characters,
-with [gradient clipping](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-gradient-clipping) to 1.
+with [gradient clipping](training-deep-networks.qmd#def-gradient-clipping) to 1.
 `val_perplexity()` reads the validation text in windows of `r py$seq_len` characters,
 the longest the positional encoding covers,
 and returns the [perplexity](language-models.qmd#def-perplexity).

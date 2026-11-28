@@ -1,0 +1,9 @@
+::: {#sol-vanishing-gradient}
+
+Writing $F^{(k)} = \diagf{f'(\va^{(k)})}$,
+
+$$\vbackerr^{(1)} = F^{(1)} \paren{W^{(2)}_{1:L,:}}
+  F^{(2)} \paren{W^{(3)}_{1:L,:}} \cdots
+  F^{(K)} \paren{W^{(K+1)}_{1:L,:}} \vbackerr^{(K+1)}.$$
+
+:::

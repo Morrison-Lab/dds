@@ -1,0 +1,22 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-exploding-gradient-part3}
+
+#### Turn the weights up (part 3)
+
+Use the setup of @exr-exploding-gradient.
+
+Repeating @sec-vanishing-experiment with ReLU units at those three
+values of $s$ gives these averages over the same $200$ [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth):
+
+| | $s = 1$ | $s = \sqrt 2$ | $s = 2$ |
+| --- | --- | --- | --- |
+| $\norm{\vx}$ | $`r sig3(scaled$one$forward[1])`$ | $`r sig3(scaled$root2$forward[1])`$ | $`r sig3(scaled$two$forward[1])`$ |
+| $\norm{\vhidval^{(K)}}$ | $`r sig3(scaled$one$forward[n_hidden + 1])`$ | $`r sig3(scaled$root2$forward[n_hidden + 1])`$ | $`r sig3(scaled$two$forward[n_hidden + 1])`$ |
+| $\norm{\partial \mathcal{L} / \partial \matr{W}^{(1)}}$ | $`r sig3(scaled$one$norms[1])`$ | $`r sig3(scaled$root2$norms[1])`$ | $`r sig3(scaled$two$norms[1])`$ |
+| $\norm{\partial \mathcal{L} / \partial \matr{W}^{(K+1)}}$ | $`r sig3(scaled$one$norms[n_hidden + 1])`$ | $`r sig3(scaled$root2$norms[n_hidden + 1])`$ | $`r sig3(scaled$two$norms[n_hidden + 1])`$ |
+
+: Averages of four quantities at three values of the scale $s$. {#tbl-exploding-norms}
+
+Compare the second row with @exr-exploding-gradient-part2.
+
+:::

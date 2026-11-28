@@ -1,0 +1,17 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#def-glorot-initialization}
+
+#### Glorot initialization
+
+**Glorot initialization** takes the scale of a layer's random weights from the
+layer's shape rather than from experiment [@glorot2010understanding].
+For a layer with $n_{\text{in}}$ inputs and $n_{\text{out}}$ outputs,
+draw each weight with mean zero and
+
+$$\Var{w} = \frac{2}{n_{\text{in}} + n_{\text{out}}},$$
+
+which is a standard deviation of $\sqrt{2/(n_{\text{in}} + n_{\text{out}})}$
+for a normal draw, or bounds $\pm\sqrt{6/(n_{\text{in}} + n_{\text{out}})}$
+for the uniform draw the original paper states.
+
+:::

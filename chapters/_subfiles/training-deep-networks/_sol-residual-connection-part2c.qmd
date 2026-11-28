@@ -1,0 +1,8 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-residual-connection-part2c}
+
+Along the term of @sol-residual-connection-part2b, $\vbackerr^{(1)} = F^{(1)} \vhidgrad^{(1)}$ carries **one** factor of $f'$,
+where @exr-vanishing-gradient's $\vbackerr^{(1)}$ carried $K$.
+Along that term the bound $4^{-K}$ becomes $4^{-1}$, whatever the [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth).
+
+:::

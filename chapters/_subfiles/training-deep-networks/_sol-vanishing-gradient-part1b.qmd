@@ -1,0 +1,10 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-vanishing-gradient-part1b}
+
+In @sol-vanishing-gradient, $\vbackerr^{(1)}$ carries $K$ factors of $f'$ --- one per hidden layer
+it has passed through.
+The count is the whole story:
+every one of them is a number no larger than
+$\sigmoid$'s maximum slope.
+
+:::

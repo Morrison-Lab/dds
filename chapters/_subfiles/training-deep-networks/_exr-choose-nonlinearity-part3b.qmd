@@ -1,0 +1,10 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-choose-nonlinearity-part3b}
+
+#### Compare four non-linearities (part 3b)
+
+Use the setup of @exr-choose-nonlinearity.
+
+Using the table of @exr-choose-nonlinearity-part3, explain ReLU's RMS derivative, given that about half its units pass nothing.
+
+:::

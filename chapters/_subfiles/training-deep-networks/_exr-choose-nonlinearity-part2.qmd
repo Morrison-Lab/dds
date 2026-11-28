@@ -1,0 +1,22 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-choose-nonlinearity-part2}
+
+#### Compare four non-linearities (part 2)
+
+Use the setup of @exr-choose-nonlinearity.
+
+A unit is **[saturated](#def-saturation)** when its derivative is close to $0$, so that
+almost no [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) passes through it.
+The derivatives at $a = `r slope_points[1]`$, $`r slope_points[2]`$ and
+$`r slope_points[3]`$ are:
+
+| | $a = `r slope_points[1]`$ | $a = `r slope_points[2]`$ | $a = `r slope_points[3]`$ |
+| --- | --- | --- | --- |
+| $\sigmoid'(a)$ | $`r sig3(slope_table$sigmoid[1])`$ | $`r sig3(slope_table$sigmoid[2])`$ | $`r sig3(slope_table$sigmoid[3])`$ |
+| $\tanh'(a)$ | $`r sig3(slope_table$tanh[1])`$ | $`r sig3(slope_table$tanh[2])`$ | $`r sig3(slope_table$tanh[3])`$ |
+
+: How steep $\sigmoid$ and $\tanh$ are at three points. {#tbl-nonlinearity-slopes}
+
+For each of the four functions, say for which $a$ a unit is saturated.
+
+:::

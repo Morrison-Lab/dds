@@ -1,0 +1,5 @@
+::: {#sol-gradient-clipping-part2}
+
+A step is now at most $\learnrate \clipthresh = `r eta_example * tau_example`$ long.
+
+:::

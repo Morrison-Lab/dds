@@ -1,0 +1,15 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-vanishing-gradient-part3}
+
+At best, the product shrinks by $4^{-K}$:
+
+| $K$ | $4^{-K}$ |
+| --- | --- |
+| $2$ | $6.25 \times 10^{-2}$ |
+| $5$ | $9.8 \times 10^{-4}$ |
+| $10$ | $9.5 \times 10^{-7}$ |
+| $20$ | $9.1 \times 10^{-13}$ |
+
+: The best-case factor for four numbers of layers $K$. {#tbl-best-case-factor}
+
+:::

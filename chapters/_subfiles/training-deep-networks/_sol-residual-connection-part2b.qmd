@@ -1,0 +1,13 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-residual-connection-part2b}
+
+Expanding the product of @sol-residual-connection-part2 gives $2^{K-1}$ terms, one for each choice of which
+factors contribute their $W F$ part and which contribute $I$.
+Choosing $I$ every time gives $\vhidgrad^{(K)}$ itself,
+with no factor of $f'$ and no weight matrix:
+the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) arriving at the top of the stack
+reaches layer $1$ at full size.
+The other terms add to it;
+the shortest of them passes through one block.
+
+:::

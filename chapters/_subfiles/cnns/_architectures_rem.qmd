@@ -12,7 +12,7 @@
 - VGG networks stacked $3 \times 3$ convolutional layers,
   up to 19 weight layers deep [@simonyan2015vgg, section 2.3],
   for the reasons in @sol-two-small-filters.
-- ResNets added [residual connections](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-residual-connection) around pairs or triples of convolutional layers,
+- ResNets added [residual connections](training-deep-networks.qmd#def-residual-connection) around pairs or triples of convolutional layers, <!-- check-term-links: allow: "pairs" is the ordinary word for two layers -->
   and trained networks of more than 100 layers [@he2016resnet].
   The [normalization chapter](normalization.qmd#rem-residual-block) used residual connections around single fully connected layers.
 

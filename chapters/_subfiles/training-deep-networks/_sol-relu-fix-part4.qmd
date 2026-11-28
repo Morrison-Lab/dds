@@ -1,0 +1,7 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-relu-fix-part4}
+
+A dead unit's [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is zero, because $f'(a) = 0$ for every example, so
+$\backerr^{\,a}_j = 0$ and none of the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) feeding it move.
+
+:::

@@ -1,0 +1,11 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-vanishing-gradient-part4}
+
+#### Find out what the recursion does to the size of a gradient (part 4)
+
+Use the setup of @exr-vanishing-gradient.
+
+The bound is worst-case only if the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) do nothing.
+Say what a weight matrix could do to push in the opposite direction.
+
+:::

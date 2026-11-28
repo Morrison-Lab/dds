@@ -1,0 +1,10 @@
+::: {#exr-exploding-gradient-part4b}
+
+#### Turn the weights up (part 4b)
+
+Use the setup of @exr-exploding-gradient.
+
+Say why the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) that chose the step of @exr-exploding-gradient-part4 says
+little about where the step lands.
+
+:::

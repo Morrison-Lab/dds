@@ -1,0 +1,10 @@
+::: {#exr-relu-fix-part3b}
+
+#### Change the activation function and see what moves (part 3b)
+
+Use the setup of @exr-relu-fix.
+
+Say whether the remaining decay is the same phenomenon as the one the fix of
+@exr-relu-fix-part3 was aimed at.
+
+:::

@@ -1,0 +1,28 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exm-leaky-relu}
+
+#### A unit that would be dead on half the cars
+
+Let one hidden unit read standardized `horsepower` in the `Auto` data [@james2021islr], with weight $w = -1$ and bias $0$, so its pre-activation is $a = -z$.
+Count the cars that give the unit a zero gradient under ReLU, and the gradient each car passes under a leaky ReLU with $\leak = 0.01$:
+
+```{python}
+#| code-fold: false
+import numpy as np
+import pandas as pd
+
+hp_lr = pd.read_csv("data/auto.csv")["horsepower"].dropna()
+a_lr = -((hp_lr - hp_lr.mean()) / hp_lr.std()).to_numpy()   # pre-activation: weight -1, bias 0
+
+leak_lr = 0.01
+d_relu_lr = (a_lr > 0).astype(float)
+d_leaky_lr = np.where(a_lr > 0, 1.0, leak_lr)
+print(len(a_lr), (d_relu_lr == 0).sum(), np.unique(d_leaky_lr))
+```
+
+For `r length(py$a_lr)` cars, `r sum(py$d_relu_lr == 0)` have $a \le 0$.
+Under ReLU the unit passes no gradient for any of them, so training on those cars cannot move its weight.
+Under the leaky ReLU each of them still passes a gradient of `r py$leak_lr`, which is small but not zero,
+so the weight can recover.
+
+:::

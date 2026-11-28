@@ -1,0 +1,14 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-relu-fix-part3b}
+
+Compared with the number singled out in @sol-relu-fix-part3, the remaining decay is a different phenomenon.
+It comes from the weight matrices and from the units that happen to be
+inactive on a given [input](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), not from an upper limit on $f'$ --- so it depends on
+the initialization scale and can be tuned,
+where the sigmoid's $1/4$ could <!-- check-term-links: allow -->
+not be.
+Over ten layers the difference is $`r sci(relu$ratio, 1)`$ against
+$`r sci(sig$ratio, 1)`$: `r english_count(floor(log10(relu$ratio / sig$ratio)))` orders of magnitude, from one change to one
+function.
+
+:::

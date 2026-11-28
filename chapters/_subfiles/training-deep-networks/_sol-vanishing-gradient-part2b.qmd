@@ -1,0 +1,8 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-vanishing-gradient-part2b}
+
+From the maximum in @sol-vanishing-gradient-part2, each activation factor therefore multiplies the size of $\vbackerr$ by at
+most $1/4$, and by less than that whenever any unit is away from the middle
+of its range.
+
+:::

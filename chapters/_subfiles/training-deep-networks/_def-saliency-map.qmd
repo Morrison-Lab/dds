@@ -1,0 +1,12 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#def-saliency-map}
+
+#### Saliency map
+
+For an image classifier, a **saliency map** is the gradient of the
+predicted class's score with respect to each pixel of one input image,
+displayed as a picture.
+A large magnitude at a pixel means a small change to that pixel would move
+the prediction noticeably.
+
+:::

@@ -1,0 +1,22 @@
+::: {#sol-choose-nonlinearity}
+
+Differentiating $\tanh(a) = 2\sigmoid(2a) - 1$ gives
+
+$$
+\begin{aligned}
+\tanh'(a) &= 2 \cdot 2\sigmoid'(2a) \\
+&= 4\sigmoid'(2a).
+\end{aligned}
+$$
+
+Since $\sigmoid' = \sigmoid(1-\sigmoid)$ and $\sigmoid(2a) = (1 + \tanh a)/2$,
+
+$$
+\begin{aligned}
+\tanh'(a)
+&= 4 \cdot \frac{1 + \tanh a}{2} \cdot \frac{1 - \tanh a}{2} \\
+&= 1 - \tanh(a)^2.
+\end{aligned}
+$$
+
+:::

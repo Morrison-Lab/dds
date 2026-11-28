@@ -1,0 +1,9 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-residual-connection-part1b}
+
+Compared with @sol-residual-connection, without the [residual connection](#def-residual-connection) the second equation loses its first term:
+$\vhidgrad^{(k-1)} = W^{(k)}_{1:L,:} \, \vbackerr^{(k)}$.
+The residual connection hands the layer below a copy of the gradient it
+received, and adds the usual matrix-and-$f'$ term on top.
+
+:::

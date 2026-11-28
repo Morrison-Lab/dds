@@ -1,0 +1,7 @@
+::: {#sol-vanishing-gradient-part4}
+
+Large [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
+$W^{(k+1)}$ can multiply $\vbackerr$ up, and with entries large enough it
+can exceed the factor of $1/4$.
+
+:::

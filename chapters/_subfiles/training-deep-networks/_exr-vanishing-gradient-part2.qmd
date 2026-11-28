@@ -1,0 +1,12 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#exr-vanishing-gradient-part2}
+
+#### Find out what the recursion does to the size of a gradient (part 2)
+
+Use the setup of @exr-vanishing-gradient.
+
+For $f = \sigmoid$, [part 6 of the hidden-gradient exercise](https://morrison-lab.github.io/lds/chapters/backpropagation.html#exr-hidden-gradient-part6) of the DATA 571 notes gives
+$\sigmoid'(a) = \hidval(1-\hidval)$.
+Give its maximum over all $a$.
+
+:::

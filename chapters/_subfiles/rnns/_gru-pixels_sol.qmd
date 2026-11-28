@@ -11,7 +11,7 @@ gap_digits = round(abs(gru_acc - lstm_acc) * len(y_test))
 assert min(gru_acc, lstm_acc) > max(pixel_acc, clipped_acc)
 ```
 
-| Layer reading the pixels | [Gradient clipping](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-gradient-clipping) | Test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) |
+| [Layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) reading the pixels | [Gradient clipping](training-deep-networks.qmd#def-gradient-clipping) | [Test](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set) [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) |
 |:--|:--|--:|
 | `nn.RNN` | None | `r sprintf("%.1f%%", 100 * py$pixel_acc)` |
 | `nn.RNN` | To 1 | `r sprintf("%.1f%%", 100 * py$clipped_acc)` |

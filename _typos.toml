@@ -16,3 +16,5 @@ Teh = "Teh"
 Raison = "Raison"
 # Surname of Jimmy Lei Ba, an author cited in references.bib.
 ba = "ba"
+# Surname of Lennox Leary, an author of the shattered-gradients paper cited in references.bib.
+Leary = "Leary"

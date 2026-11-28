@@ -5,10 +5,10 @@
 The [ReLU](feedforward-networks.qmd#def-relu) removes the $\frac{1}{4}$ bound on each layer's slopes.
 Other remedies are
 starting the weights at a scale that keeps the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient)'s size steady from layer to layer,
-such as [He initialization](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-he-initialization) or [Glorot initialization](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-glorot-initialization),
+such as [He initialization](training-deep-networks.qmd#def-he-initialization) or [Glorot initialization](training-deep-networks.qmd#def-glorot-initialization),
 normalizing each layer's values,
-and [residual connections](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-residual-connection),
+and [residual connections](training-deep-networks.qmd#def-residual-connection),
 which give the gradient a path around each layer.
-[lds's experiment on depth](https://morrison-lab.github.io/lds/chapters/backpropagation.html#sec-vanishing-experiment) measures the same effect.
+The [experiment on depth](training-deep-networks.qmd#sec-vanishing-experiment) measures the same effect. <!-- check-term-links: allow: "measures" is the ordinary verb -->
 
 :::

@@ -1,0 +1,9 @@
+::: {#exr-gradient-clipping-part4}
+
+#### Cap the length of a step (part 4)
+
+Use the setup of @exr-gradient-clipping.
+
+What do the three percentages of @exr-gradient-clipping-part2 say about when the rule is the right remedy?
+
+:::

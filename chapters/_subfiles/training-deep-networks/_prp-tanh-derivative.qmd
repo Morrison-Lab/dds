@@ -1,0 +1,12 @@
+::: {#prp-tanh-derivative}
+
+#### The derivative of the hyperbolic tangent is one minus its square
+
+For every [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $a$,
+the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\tanh$ at $a$ is one minus the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $\tanhf{a}$:
+
+$$
+\tanh'(a) = 1 - \tanhf{a}^2.
+$$
+
+:::

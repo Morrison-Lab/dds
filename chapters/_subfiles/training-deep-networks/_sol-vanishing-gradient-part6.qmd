@@ -1,0 +1,18 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-vanishing-gradient-part6}
+
+No, and it fails in both directions at once.
+
+A [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) large enough to move the early layers is
+$10^{`r floor(log10(1 / sig$ratio))`}$ times too
+large for the last layer, which will diverge immediately.
+A learning rate that keeps the last layer stable leaves the early layers
+unchanged.
+There is no single number that serves both.
+Fixing that needs either a per-layer step size --- the direction the
+adaptive optimizers of
+[gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#exr-condition-number) take --- or an
+activation function that does not shrink the gradient at all.
+@exr-relu-fix takes the second route.
+
+:::

@@ -59,6 +59,6 @@ print(make_lm())
 `CharModel` reads a sequence of character indices with an [embedding layer](rnns.qmd#def-embedding) and a [GRU](rnns.qmd#def-gru) layer,
 and maps the [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) at each position to [logits](feedforward-networks.qmd#def-logits) over the next character.
 `train_lm()` runs [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) `r py$lm_lr` on batches of `r py$batch_size` windows of `r py$seq_len` characters,
-with [gradient clipping](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-gradient-clipping) to 1.
+with [gradient clipping](training-deep-networks.qmd#def-gradient-clipping) to 1.
 `lm_log_probs()` returns the log of the probability the network gives each validation character,
 given the validation characters before it.

@@ -1,0 +1,20 @@
+<!-- check-term-links: ignore-file --> <!-- Moved from the lds Backpropagation chapter, where these lines passed; linking their terms is dds#63. -->
+::: {#sol-residual-connection}
+
+Write $W^{(k)}_{1:L,:}$ for $W^{(k)}$ without its bias row, as in
+@sol-vanishing-gradient, and $F^{(k)} = \diag(f'(\va^{(k)}))$.
+The output of the block depends on its input twice: directly, and through
+$\va^{(k)}$.
+So
+
+$$\frac{\partial \vhidval^{(k)}}{\partial \vhidval^{(k-1)}}
+  = I + F^{(k)} \pt{W^{(k)}_{1:L,:}},$$
+
+and the chain rule gives the recursion
+
+$$\vbackerr^{(k)} = f'\paren{\va^{(k)}} \odot \vhidgrad^{(k)},
+  \qquad
+  \vhidgrad^{(k-1)} = \vhidgrad^{(k)}
+    + W^{(k)}_{1:L,:} \, \vbackerr^{(k)}.$$
+
+:::
