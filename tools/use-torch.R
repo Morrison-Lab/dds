@@ -12,5 +12,14 @@ use_torch <- function(
 ) {
   reticulate::py_require(c(packages, "torch"))
   reticulate::py_run_file(patch, local = TRUE)
+  # DIAGNOSTIC (dds#66): print a native traceback if a chunk crashes the process.
+  reticulate::py_run_string(paste(
+    "import faulthandler, sys, torch",
+    "faulthandler.enable(file=sys.__stderr__, all_threads=True)",
+    "print('torch', torch.__version__, torch.get_num_threads(),",
+    "      torch.backends.cpu.get_cpu_capability(), file=sys.__stderr__)",
+    "print(torch.__config__.parallel_info(), file=sys.__stderr__)",
+    sep = "\n"
+  ))
   invisible(NULL)
 }
