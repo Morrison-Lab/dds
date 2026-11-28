@@ -11,10 +11,13 @@ so a plain `import torch` binds torch's calls to OpenBLAS.
 `RTLD_DEEPBIND` makes torch's libraries prefer their own symbols,
 as they do when torch runs in a plain Python process.
 
-MKL and oneDNN pick their code path from the CPU, and the runners have
-AVX2 and AVX-512 CPUs, so the same seed can train to different numbers.
-Capping both at AVX2 keeps a page's numbers the same on either kind.
-Both settings must be in place before torch loads.
+MKL, oneDNN and torch's own ATen kernels each pick their code path from
+the CPU, and the runners have AVX2 and AVX-512 CPUs,
+so the same seed can train to different numbers.
+Capping all three at AVX2 keeps a page's numbers the same on either kind:
+with only MKL and oneDNN capped, two renders of the pixel-by-pixel RNN
+in `rnns.qmd` still trained to different gradient norms (dds#74).
+All three settings must be in place before torch loads.
 
 `tools/use-torch.R` runs this file once per page, before any chunk.
 """
@@ -24,6 +27,7 @@ import sys
 
 os.environ.setdefault("MKL_CBWR", "AVX2")
 os.environ.setdefault("ONEDNN_MAX_CPU_ISA", "AVX2")
+os.environ.setdefault("ATEN_CPU_CAPABILITY", "avx2")
 
 # RTLD_DEEPBIND and sys.getdlopenflags exist only on Linux (glibc).
 # macOS two-level namespaces and Windows per-DLL imports already keep
