@@ -60,9 +60,11 @@ Learned while writing the dl-experiments, applications and ethics chapters.
 - Torch's thread count changes trained numbers, even with the CPU code paths capped at AVX2.
   The pixel RNN's largest gradient norm was 87.4, 69.9 and 120.6 at 1, 2 and 4 threads, and it matched across runs at one count.
   An ATen cap alone did not fix dds#74's failing assert.
-  `tools/import_torch.py` now also calls `torch.set_num_threads(2)`, the count GitHub's runners used (dds#72).
-  To get a page's numbers without R, run its Python chunks in a plain venv with the same caps and thread count:
-  that run matched the runner's 69.9.
+  `tools/import_torch.py` now also calls `torch.set_num_threads(2)` (dds#72).
+  That does not make machines agree: at 2 threads the runner reached 177 (dds#72 at cb20a12) and a cloud container 69.9.
+  A plain venv with the same caps and thread count is useful for testing an assert's logic,
+  but only the PR build tells what the runner trains, so write asserts and alt text that hold on both
+  and read the build log's AssertionError line (about 220 lines from the end) before changing them.
   Before writing an assert from a preview, check that the preview was not frozen from an older render.
 - In a cloud session the job-log download URL (`*.blob.core.windows.net`) is refused by the proxy.
   Read a log with `get_job_logs` and `return_content: true`; `tail_lines: 260` reached a knitr traceback.
