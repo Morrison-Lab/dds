@@ -16,3 +16,5 @@ Teh = "Teh"
 Raison = "Raison"
 # Surname of Jimmy Lei Ba, an author cited in references.bib.
 ba = "ba"
+# Surname of Natasha Jaques, in the citation key jaques2026cse446.
+jaques = "jaques"
