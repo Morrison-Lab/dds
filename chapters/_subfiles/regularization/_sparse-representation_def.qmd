@@ -5,8 +5,8 @@
 A [hidden layer](feedforward-networks.qmd#def-hidden-layer) gives a **sparse representation** of an input $\vx$
 when many of its [units](feedforward-networks.qmd#def-unit) are zero or close to zero at $\vx$
 [@goodfellow2016deep, section 7.10].
-*Deep Learning* contrasts it with a sparse parametrization, <!-- check-term-links: allow -->
+*Deep Learning* contrasts it with a sparse parametrization, <!-- check-term-links: allow: Deep Learning's name for a contrast, defined in the next line, not a term these notes define -->
 such as the [lasso](https://morrison-lab.github.io/lds/chapters/regularization.html#def-lasso) gives,
-in which many of the parameters are zero or close to zero.
+in which many of the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) are zero or close to zero.
 
 :::

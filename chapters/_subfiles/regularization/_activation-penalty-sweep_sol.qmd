@@ -49,7 +49,7 @@ and `r py$sparse_table$never_nonzero[3]` of the 256 are zero on every test image
 with validation loss `r sprintf("%.3f", py$sparse_table$val_loss[3])`.
 At $0.1$ the penalty outweighs the fit:
 `r sprintf("%.2f%%", 100 * py$sparse_table$zero_share[4])` of the values are zero,
-and test accuracy falls to `r sprintf("%.3f", py$sparse_table$test_accuracy[4])`,
+and test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) falls to `r sprintf("%.3f", py$sparse_table$test_accuracy[4])`,
 against `r sprintf("%.3f", py$sparse_table$test_accuracy[1])` without the penalty.
 At $0.001$ no test image has more than `r py$sparse_table$most_nonzero[2]` of the 256 units nonzero,
 against up to `r py$sparse_table$most_nonzero[1]` without the penalty,
