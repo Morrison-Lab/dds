@@ -11,10 +11,23 @@ so a plain `import torch` binds torch's calls to OpenBLAS.
 `RTLD_DEEPBIND` makes torch's libraries prefer their own symbols,
 as they do when torch runs in a plain Python process.
 
-MKL and oneDNN pick their code path from the CPU, and the runners have
-AVX2 and AVX-512 CPUs, so the same seed can train to different numbers.
-Capping both at AVX2 keeps a page's numbers the same on either kind.
-Both settings must be in place before torch loads.
+MKL, oneDNN and torch's own ATen kernels each pick their code path from
+the CPU, and the runners have AVX2 and AVX-512 CPUs,
+so all three are capped at AVX2.
+These settings must be in place before torch loads.
+
+The number of threads changes the trained numbers too,
+because each thread sums its own share of a batch.
+On one CPU, the pixel-by-pixel RNN in `rnns.qmd` reached a largest
+gradient norm of 87.4 with 1 thread, 69.9 with 2 and 120.6 with 4,
+while two runs with the same count matched (dds#74).
+Torch starts as many threads as the machine has cores,
+so this file fixes the count at 2 after the import.
+That removes one cause of change between machines, but not every cause:
+with 2 threads, GitHub's runners reached 177 in dds#72's build,
+where the CPU above reached 69.9.
+So a page should assert only what holds across machines,
+and take every trained number in its prose from inline code.
 
 `tools/use-torch.R` runs this file once per page, before any chunk.
 """
@@ -24,6 +37,7 @@ import sys
 
 os.environ.setdefault("MKL_CBWR", "AVX2")
 os.environ.setdefault("ONEDNN_MAX_CPU_ISA", "AVX2")
+os.environ.setdefault("ATEN_CPU_CAPABILITY", "avx2")
 
 # RTLD_DEEPBIND and sys.getdlopenflags exist only on Linux (glibc).
 # macOS two-level namespaces and Windows per-DLL imports already keep
@@ -33,8 +47,10 @@ if _deepbind and hasattr(sys, "getdlopenflags"):
     _flags = sys.getdlopenflags()
     sys.setdlopenflags(os.RTLD_NOW | os.RTLD_GLOBAL | _deepbind)
     try:
-        import torch  # noqa: F401
+        import torch
     finally:
         sys.setdlopenflags(_flags)
 else:
-    import torch  # noqa: F401
+    import torch
+
+torch.set_num_threads(2)

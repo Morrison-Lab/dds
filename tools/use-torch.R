@@ -6,6 +6,8 @@
 # then imports torch through tools/import_torch.py,
 # without which torch's batched matrix products use R's system BLAS
 # and crash the render (that file says why),
+# and which fixes torch's CPU code paths and thread count
+# so that a page's trained numbers vary less between machines,
 # then applies tools/reticulate_logging_patch.py,
 # without which every Python chunk after `import torch`
 # fails in reticulate's output capture (that file says why).
