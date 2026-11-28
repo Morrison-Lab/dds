@@ -2,13 +2,13 @@
 
 #### DropConnect
 
-**DropConnect** with rate $p \in [0, 1)$ on a layer
-sets each weight and each bias of the layer to 0
+**DropConnect** with [rate](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p \in [0, 1)$ on a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)
+sets each [weight](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-weight) and each [bias](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-affine-offset) of the layer to 0 <!-- check-term-links: allow: the verb, not a mathematical set -->
 independently with probability $p$ at each [training step](pytorch-basics.qmd#def-training-step),
 when it computes the layer's [pre-activations](feedforward-networks.qmd#def-pre-activation)
 [@wan2013regularization, section 2.2; @wan2013regularization, section 3.1].
-With weight matrix $\matr{W}$, bias $\vecf{b}$ and input $\vx$,
-the pre-activations during training are
+With weight [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) $\matr{W}$, bias $\vecf{b}$ and [input](https://morrison-lab.github.io/pds/expectation.html#def-input) $\vx$,
+the pre-activations during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) are
 
 $$
 (\matr{M} \odot \matr{W}) \vx + \vecf{m} \odot \vecf{b},

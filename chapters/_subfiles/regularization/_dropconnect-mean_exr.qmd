@@ -5,14 +5,14 @@
 [Dropout](#def-dropout) zeroes a [unit](feedforward-networks.qmd#def-unit)'s value,
 so it drops every connection out of that unit at once.
 Suppose instead that each connection into a unit is kept or dropped on its own.
-Take unit $k$ of a layer with input $\vx = (x_1, \ldots, x_L)$,
-weights $W_{k1}, \ldots, W_{kL}$ and bias $b_k$,
+Take unit $k$ of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with [input](https://morrison-lab.github.io/pds/expectation.html#def-input) $\vx = (x_1, \ldots, x_L)$,
+[weights](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-weight) $W_{k1}, \ldots, W_{kL}$ and [bias](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-affine-offset) $b_k$,
 so its [pre-activation](feedforward-networks.qmd#def-pre-activation) is $a_k = \sum_{j=1}^{L} W_{kj} x_j + b_k$.
 At each [training step](pytorch-basics.qmd#def-training-step),
-keep each weight and the bias with probability $1 - p$,
+keep each weight and the bias with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - p$,
 [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of one another,
 and zero the rest.
-The keep indicators $m_{k1}, \ldots, m_{kL}$ and $m_{k0}$, each 1 for a kept term and 0 for a dropped one,
+The keep [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) $m_{k1}, \ldots, m_{kL}$ and $m_{k0}$, each 1 for a kept term and 0 for a dropped one,
 then give the pre-activation
 
 $$
