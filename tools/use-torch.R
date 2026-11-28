@@ -12,6 +12,9 @@ use_torch <- function(
 ) {
   reticulate::py_require(c(packages, "torch"))
   reticulate::py_run_file(patch, local = TRUE)
+  # DIAGNOSTIC (dds#66): R's BLAS, then torch loaded with RTLD_DEEPBIND.
+  message("DIAG R BLAS: ", extSoftVersion()[["BLAS"]], " LAPACK: ", La_library())
+  reticulate::py_run_file("../tools/diag_bmm.py", local = TRUE)
   # DIAGNOSTIC (dds#66): print a native traceback if a chunk crashes the process.
   reticulate::py_run_string(paste(
     "import faulthandler, sys, torch",
@@ -21,6 +24,5 @@ use_torch <- function(
     "print(torch.__config__.parallel_info(), file=sys.__stderr__)",
     sep = "\n"
   ))
-  reticulate::py_run_file("../tools/diag_bmm.py", local = TRUE)
   invisible(NULL)
 }
