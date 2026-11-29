@@ -10,11 +10,11 @@ each [map](https://morrison-lab.github.io/mcs/functions.html#def-function) on th
 
 #### Hint
 
-Follow one step of the [recurrent layer's update](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-recurrent-layer) from $\vx_t$ to the prediction,
-and list each map along the way.
+Follow one step of the [recurrent layer's update](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-recurrent-layer) from $\vx_t$ to the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction),
+and list each [map](https://morrison-lab.github.io/mcs/functions.html#def-function) along the way.
 
 :::
 
-Name three maps in one time step of a recurrent neural network, from $\vx_t$ to the prediction, that could each be given [hidden layers](feedforward-networks.qmd#def-hidden-layer).
+Name three [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) in one time step of a [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn), from $\vx_t$ to the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction), that could each be given [hidden layers](feedforward-networks.qmd#def-hidden-layer).
 
 :::

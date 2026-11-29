@@ -1,7 +1,7 @@
 The examples in this section build on the [toy recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes,
 whose code opens the [section on backpropagation through time](#backpropagation-through-time).
-Some of them also use a second recurrent layer,
-which reads the toy layer's [states](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) $\vhidval_t$.
+Some of them also use a second [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer),
+which reads the toy [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [states](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) $\vhidval_t$.
 Its own state $\vhidval_t^{(2)}$ holds two numbers,
 starts from $\vhidval_0^{(2)} = \vzero$,
 and is updated each day by

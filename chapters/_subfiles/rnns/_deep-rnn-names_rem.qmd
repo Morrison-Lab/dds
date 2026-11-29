@@ -2,7 +2,7 @@
 
 #### Names for deep recurrent networks
 
-@pascanu2014construct call the [stacked recurrent network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stacked-rnn) and the [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of @def-deep-transition-rnn and @def-deep-output-rnn deep [RNNs](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn),
+@pascanu2014construct call the [stacked recurrent network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stacked-rnn) and the [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of @def-deep-transition-rnn and @def-deep-output-rnn [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) [RNNs](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn),
 and call one with both a deep transition and a deep output a DOT-RNN
 [@pascanu2014construct, section 3.3].
 They count a [map](https://morrison-lab.github.io/mcs/functions.html#def-function) with a single [hidden layer](feedforward-networks.qmd#def-hidden-layer) as deep,

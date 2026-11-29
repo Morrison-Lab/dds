@@ -31,7 +31,7 @@ print(deep_input_state.round(3), same_as_no_memory)
 
 The [state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) on day $30$ is $(`{r} round(py$deep_input_state[1], 3)`, `{r} round(py$deep_input_state[2], 3)`)$.
 The comparison prints `{r} if (py$same_as_no_memory) "True" else "False"`:
-$\phi$ is the toy layer with no memory,
+$\phi$ is the toy layer with no [memory](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state),
 so this [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) is the two-layer [stacked recurrent network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stacked-rnn) of @eq-toy-second-layer with $\matr{W}_h = \matr{0}$ in its first layer.
 Each day's $\phi\paren{z_t}$ depends on $z_t$ alone,
 and only the second layer carries information from one day to the next.
