@@ -17,6 +17,7 @@ n_steps = len(z_month)
 prev = np.vstack([np.zeros(2), states[:-1]])   # h_{t-1} for each t
 grad_full = bptt_grad(z_month, W_h, w_x)
 
+w_h_norm = np.linalg.norm(W_h, 2)             # the 2-norm of W_h
 k_values = [1, 2, 3, 5, 10, 30]
 max_difference = {}
 for k in k_values:
@@ -27,10 +28,14 @@ for k in k_values:
         grad += np.outer(g, prev[t])
         dl_dh = W_h.T @ g
     max_difference[str(k)] = np.abs(grad - grad_full).max()
-    print(k, f"{max_difference[str(k)]:.1e}")
+    print(k, f"{max_difference[str(k)]:.1e}", f"{w_h_norm ** k:.1e}")
+```
 
-w_h_norm = np.linalg.norm(W_h, 2)
-print(w_h_norm)
+```{python}
+#| code-fold: true
+#| code-summary: "Code: check the comparison the prose makes"
+# The prose below says each difference is below ||W_h||^k; stop the render if not.
+assert all(max_difference[str(k)] < w_h_norm ** k for k in k_values)
 ```
 
 The largest absolute difference in an entry falls from `{r} format(py$max_difference[["1"]], digits = 2)` at $k = 1$
@@ -43,7 +48,7 @@ where here $\norm{\matr{W}_h} = `{r} round(py$w_h_norm, 2)`$.
 Since $\norm{\matr{W}_h} < 1$,
 the dropped terms add up to at most $c\, \norm{\matr{W}_h}^k$ for a number $c$ that does not depend on $k$,
 so the difference goes to $0$ at least geometrically in $k$.
-The printed differences fall faster than that bound, <!-- check-term-links: allow: "bound" is the inequality just stated, not the upper limit of a sum -->
-which holds whatever the [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input).
+That bound holds whatever the [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input). <!-- check-term-links: allow: "bound" is the inequality just stated, not the upper limit of a sum -->
+On these returns, each printed difference is also smaller than $\norm{\matr{W}_h}^k$, which the third column prints.
 
 :::
