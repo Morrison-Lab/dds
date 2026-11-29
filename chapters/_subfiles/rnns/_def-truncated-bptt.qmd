@@ -1,0 +1,15 @@
+::: {#def-truncated-bptt}
+
+#### Truncated backpropagation through time
+
+**Truncated backpropagation through time** (truncated BPTT) with truncation length $k \in \set{1, \dots, T}$ is [BPTT](#def-bptt) whose backward pass stops after $k$ steps <!-- check-term-links: allow: the truncation length is a count of steps, not a vector norm -->
+[@williams1990efficient].
+For a [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss$ that depends on a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) only through the last state $\vhidval_T$,
+it keeps the last $k$ terms of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in @thm-bptt,
+and uses
+
+$$\sum_{t=T-k+1}^{T} \oprod{\vg_t}{\vhidval_{t-1}}$$ {#eq-truncated-bptt}
+
+in place of $\derivf{\loss}{\matr{W}_h}$.
+
+:::

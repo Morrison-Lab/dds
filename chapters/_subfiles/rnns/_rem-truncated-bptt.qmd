@@ -1,0 +1,15 @@
+::: {#rem-truncated-bptt}
+
+#### Truncated BPTT on long sequences
+
+[BPTT](#def-bptt) stores every state of the forward pass,
+so the computer memory it needs grows with the length $T$ of the [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence). <!-- check-term-links: allow: computer memory and the number of steps, not an LSTM memory cell or a vector norm -->
+[Truncated BPTT](#def-truncated-bptt) needs the states of only the last $k$ steps for each [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient),
+so a long sequence can be split into chunks of $k$ steps.
+The forward pass carries the state from one chunk into the next,
+and the backward pass stays inside each chunk
+[@williams1990efficient].
+The price is that a gradient computed this way cannot reach an [input](https://morrison-lab.github.io/pds/expectation.html#def-input) more than $k$ steps before the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function),
+so [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) a [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with it gets no gradient signal from a dependency longer than $k$ steps.
+
+:::

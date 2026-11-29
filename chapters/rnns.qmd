@@ -210,6 +210,18 @@ and that reuse is also what makes the [gradient](https://morrison-lab.github.io/
 
 {{< slidebreak >}}
 
+{{< include _subfiles/rnns/_def-truncated-bptt.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_exm-truncated-bptt.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_rem-truncated-bptt.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/rnns/_rem-exploding-recurrent.qmd >}}
 
 {{< slidebreak >}}
