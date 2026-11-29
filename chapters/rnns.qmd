@@ -214,6 +214,46 @@ and that reuse is also what makes the [gradient](https://morrison-lab.github.io/
 
 {{< slidebreak >}}
 
+# Deep recurrent networks
+
+{{< include _subfiles/rnns/_second-layer_sec.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_where-depth_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_where-depth_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_deep-input_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_deep-input_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_deep-transition-rnn_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_deep-transition-rnn_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_deep-output-rnn_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_deep-output-rnn_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_deep-rnn-names_rem.qmd >}}
+
 # Gated layers
 
 ## An LSTM

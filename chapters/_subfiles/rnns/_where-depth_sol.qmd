@@ -1,0 +1,19 @@
+::: {#sol-where-depth}
+
+One time step passes through three [maps](https://morrison-lab.github.io/mcs/functions.html#def-function),
+and each can be given [hidden layers](feedforward-networks.qmd#def-hidden-layer)
+[@pascanu2014construct, section 3.2].
+
+The first place is before the recurrence.
+A [feedforward network](feedforward-networks.qmd#def-feedforward-network) with hidden layers can turn $\vx_t$ into new [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature)
+before the [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) reads them.
+
+The second place is the update itself.
+The step from $\vhidval_{t-1}$ and $\vx_t$ to $\vhidval_t$ can pass through hidden layers,
+so the [state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) goes through several nonlinear [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) from one time step to the next.
+
+The third place is after the recurrence.
+The [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) can be read from $\vhidval_t$ through hidden layers,
+instead of through the single layer $g(\matr{U}\vhidval_t)$ of the [recurrent layer's definition](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer).
+
+:::

@@ -1,0 +1,14 @@
+::: {#def-deep-transition-rnn}
+
+#### Deep-transition recurrent network (DT-RNN)
+
+A **deep-transition recurrent network** (**DT-RNN**) [@pascanu2014construct, section 3.3.1] updates its [state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) by
+
+$$\vhidval_t = \psi\paren{\begin{bmatrix} \vhidval_{t-1} \\ \vx_t \end{bmatrix}},
+  \qquad \vhidval_0 = \vzero,$$ {#eq-deep-transition-rnn}
+
+where $\psi$ is a [feedforward network](feedforward-networks.qmd#def-feedforward-network) with at least one [hidden layer](feedforward-networks.qmd#def-hidden-layer),
+in place of the single [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) of the [recurrent layer's update](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-recurrent-layer).
+The same $\psi$ is used at every step.
+
+:::

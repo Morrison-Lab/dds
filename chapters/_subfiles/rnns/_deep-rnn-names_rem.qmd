@@ -1,0 +1,16 @@
+::: {#rem-deep-rnn-names}
+
+#### Names for deep recurrent networks
+
+@pascanu2014construct call the [stacked recurrent network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stacked-rnn) and the [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of @def-deep-transition-rnn and @def-deep-output-rnn deep [RNNs](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn),
+and call one with both a deep transition and a deep output a DOT-RNN
+[@pascanu2014construct, section 3.3].
+They count a [map](https://morrison-lab.github.io/mcs/functions.html#def-function) with a single [hidden layer](feedforward-networks.qmd#def-hidden-layer) as deep,
+while the DATA 471 notes' [definition of depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) calls a whole network deep
+only when it has more than one hidden layer.
+@graves2013speech use the name deep RNN for the stacked network alone.
+Stacking and a deep transition combine:
+each [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) of a stacked network can itself have a deep transition
+[@pascanu2014construct, section 3.2.4].
+
+:::
