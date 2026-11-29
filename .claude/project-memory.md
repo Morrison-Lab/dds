@@ -75,3 +75,21 @@ Learned while writing the dl-experiments, applications and ethics chapters.
   so a PR that changes only `tools/`, `CLAUDE.md` and `.claude/` still needs Ezra's merge line or a card tap,
   even though this file's `CLAUDE.md` says tooling merges once clean.
   Report the PR FINAL to the coordinator instead of retrying the merge.
+
+## Merging content PRs on a relayed merge line (2026-11-28, dds#60 and dds#62)
+
+- **Do:** when Ezra's `mwc` line comes in a relay, run `skills/session-lock/scripts/ai-session.sh enable-mwc --id <session>` from inside the dds checkout (a `cd` in the same Bash call),
+  and make the merge call while the session's working directory is that checkout.
+  The merge hook looks for the marker under the current directory's git common dir.
+  **Don't:** run it from `/home/user`, which is not a repository; the script then stops with "not inside a git repository",
+  and a marker written elsewhere is not found.
+- Before the merge, `check-pr-fully-clean.py` (in the plugin's `scripts/`) must exit 0 on the head.
+  A notice annotation such as "SUBMODULES_TOKEN is empty" needs a PR comment starting `Annotation dispositions for head <sha7>:` first,
+  then a rerun with `--annotations-read <check-run id>`.
+- The cross-harness merge gate needs a live probe of every route in the same turn:
+  `command -v` alone for agy, codex, cursor-agent, gemini and opencode,
+  plus curl (not Python's urllib, which Cloudflare refuses with error 1010) to Ollama Cloud and to OpenCode Go and Zen.
+  OpenCode Go needs an `x-opencode-session` header and a model from its `/zen/go/v1/models` list.
+  Post the results on the PR as the waiver note before merging.
+- A merge of `main` into the second of two PRs that edit the same list lines conflicts;
+  keep both items in page order, render the page, and update the PR body in the same turn.
