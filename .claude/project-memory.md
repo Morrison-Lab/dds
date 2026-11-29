@@ -81,7 +81,8 @@ Learned while writing the dl-experiments, applications and ethics chapters.
 - **Do:** when Ezra's `mwc` line comes in a relay, run `skills/session-lock/scripts/ai-session.sh enable-mwc --id <session>` from inside the dds checkout (a `cd` in the same Bash call),
   and make the merge call while the session's working directory is that checkout.
   The merge hook looks for the marker under the current directory's git common dir.
-  **Don't:** run it from `/home/user`, which is not a repository; the script then stops with "not inside a git repository",
+  **Don't:** run it from `/home/user`, which is not a repository.
+  The script then stops with "not inside a git repository",
   and a marker written elsewhere is not found.
 - Before the merge, `check-pr-fully-clean.py` (in the plugin's `scripts/`) must exit 0 on the head.
   A notice annotation such as "SUBMODULES_TOKEN is empty" needs a PR comment starting `Annotation dispositions for head <sha7>:` first,
