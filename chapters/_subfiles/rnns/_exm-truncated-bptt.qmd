@@ -1,0 +1,54 @@
+::: {#exm-truncated-bptt}
+
+#### Truncating BPTT on the stock-market returns
+
+<!-- no-figure: the printed table of differences against the truncation length is the comparison -->
+
+Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $30$ days,
+and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \hidvalof{30,1}$, the first coordinate of the last state.
+Compute @eq-truncated-bptt by [truncated BPTT](#def-truncated-bptt) for several truncation lengths $k$, <!-- check-term-links: allow: the truncation length is a count of steps, not a vector norm -->
+and compare each result with the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) $\derivf{\loss}{\matr{W}_h}$ that [BPTT](#def-bptt) computes, as in @exm-bptt.
+
+```{python}
+#| code-fold: show
+z_month = z_py[:30]
+states = rnn_run(z_month, W_h, w_x)
+n_steps = len(z_month)
+prev = np.vstack([np.zeros(2), states[:-1]])   # h_{t-1} for each t
+grad_full = bptt_grad(z_month, W_h, w_x)
+
+w_h_norm = np.linalg.norm(W_h, 2)             # the 2-norm of W_h
+k_values = [1, 2, 3, 5, 10, 30]
+max_difference = {}
+for k in k_values:
+    dl_dh = np.array([1.0, 0.0])               # L = first coordinate of h_T
+    grad = np.zeros((2, 2))
+    for t in range(n_steps - 1, n_steps - 1 - k, -1):   # the last k steps only
+        g = (1 - states[t] ** 2) * dl_dh
+        grad += np.outer(g, prev[t])
+        dl_dh = W_h.T @ g
+    max_difference[str(k)] = np.abs(grad - grad_full).max()
+    print(k, f"{max_difference[str(k)]:.1e}", f"{w_h_norm ** k:.1e}")
+```
+
+```{python}
+#| code-fold: true
+#| code-summary: "Code: check the comparison the prose makes"
+# The prose below says each difference is below ||W_h||^k; stop the render if not.
+assert all(max_difference[str(k)] < w_h_norm ** k for k in k_values)
+```
+
+The largest absolute difference in an entry falls from `{r} format(py$max_difference[["1"]], digits = 2)` at $k = 1$
+to `{r} format(py$max_difference[["10"]], digits = 2)` at $k = 10$,
+and it is `{r} py$max_difference[["30"]]` at $k = 30$,
+where [truncated BPTT](#def-truncated-bptt) computes the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient).
+The dropped term for step $t \le T - k$ passes the gradient back through $m = T - t \ge k$ steps of the recurrence,
+and by @thm-jacobian-bound the [Jacobian matrix](https://morrison-lab.github.io/mds/vector-calculus-derivative-rules.html#def-jacobian-matrix) of those $m$ steps has [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) at most $\norm{\matr{W}_h}^m$,
+where here $\norm{\matr{W}_h} = `{r} round(py$w_h_norm, 2)`$.
+Since $\norm{\matr{W}_h} < 1$,
+the dropped terms add up to at most $c\, \norm{\matr{W}_h}^k$ for a number $c$ that does not depend on $k$,
+so the difference goes to $0$ at least geometrically in $k$.
+That bound holds whatever the [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input). <!-- check-term-links: allow: "bound" is the inequality just stated, not the upper limit of a sum -->
+On these returns, each printed difference is also smaller than $\norm{\matr{W}_h}^k$, which the third column prints. <!-- check-term-links: allow: a column of the printed table, not a matrix column -->
+
+:::
