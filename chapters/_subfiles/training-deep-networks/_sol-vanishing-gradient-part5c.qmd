@@ -9,7 +9,7 @@ That last matrix is a real [model](https://morrison-lab.github.io/lds/chapters/a
 [affine](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function)) classifier on top of a fixed random map is a method in its own right,
 and one with theory behind it --- Rahimi and Recht's random [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature),
 published in 2007, are the best-known version.
-But it is not the [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) network anyone intended to train,
+But it is not the [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) network anyone intended to [train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training),
  and ten [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) layers are a very expensive way to draw random features.
 
 :::
