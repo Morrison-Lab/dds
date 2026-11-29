@@ -6,7 +6,7 @@
 
 Take $\phi\paren{z_t} = \tanhf{\vw_x z_t}$,
 one [hidden layer](feedforward-networks.qmd#def-hidden-layer) of two [units](feedforward-networks.qmd#def-unit) with the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $\vw_x$ of the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence).
-Feed $\phi\paren{z_1}, \dots, \phi\paren{z_{30}}$ to the second [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) of @eq-toy-second-layer
+Feed $\phi\paren{z_1}, \dots, \phi\paren{z_{30}}$ to the second [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer), @eq-toy-second-layer,
 in place of the toy layer's [states](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state).
 The result is a [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn) with a [deep input](#def-deep-input).
 Run it over the first $30$ days,

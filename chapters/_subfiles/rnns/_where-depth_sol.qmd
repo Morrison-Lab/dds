@@ -5,7 +5,7 @@ and each can be given [hidden layers](feedforward-networks.qmd#def-hidden-layer)
 [@pascanu2014construct, section 3.2].
 
 The first place is before the recurrence.
-A [feedforward network](feedforward-networks.qmd#def-feedforward-network) with hidden layers can turn $\vx_t$ into new [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature)
+A [feedforward network](feedforward-networks.qmd#def-feedforward-network) with hidden layers can turn $\vx_t$ into new [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature)
 before the [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) reads them.
 
 The second place is the update itself.
