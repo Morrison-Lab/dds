@@ -1,0 +1,10 @@
+::: {#exr-activation-penalty-sweep}
+
+#### Penalizing the digits network's hidden units
+
+[Train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) `make_net()` for 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) on the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) of @eq-activation-penalty,
+with the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-cross-entropy-loss) as $\objfnf{\param}$ and [penalty weights](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) $\regpar = 0$, $0.001$, $0.01$ and $0.1$.
+For each one, what share of the [hidden layer](feedforward-networks.qmd#def-hidden-layer)'s values on the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images is exactly zero, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+and what is the final validation loss?
+
+:::

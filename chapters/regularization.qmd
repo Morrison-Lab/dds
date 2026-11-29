@@ -72,6 +72,32 @@ This page's methods follow *Deep Learning*, Chapter 7 [@goodfellow2016deep]. <!-
 
 {{< include _subfiles/regularization/_weight-decay-sweep_sol.qmd >}}
 
+# Penalizing the hidden units
+
+## Pushing hidden values to zero
+
+{{< include _subfiles/regularization/_sparse-representation_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/regularization/_sparse-representation_sol.qmd >}}
+
+## Sparse representations
+
+{{< include _subfiles/regularization/_sparse-representation_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/regularization/_sparse-representation_exm.qmd >}}
+
+## The activation penalty on the digits
+
+{{< include _subfiles/regularization/_activation-penalty-sweep_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/regularization/_activation-penalty-sweep_sol.qmd >}}
+
 # Switching off units at random
 
 ## Not relying on any one unit
