@@ -1,0 +1,35 @@
+::: {#exm-deep-transition-rnn}
+
+#### A deep transition on the stock-market returns
+
+<!-- no-figure: the printed weight count and state are the result -->
+
+Take the [feedforward network](feedforward-networks.qmd#def-feedforward-network)
+
+$$\psi\paren{\begin{bmatrix} \vhidval \\ z \end{bmatrix}} = \tanhf{\matr{V}_x \tanhf{\matr{W}_h \vhidval + \vw_x z}},$$ {#eq-toy-deep-transition}
+
+whose [hidden layer](feedforward-networks.qmd#def-hidden-layer) is the update of the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence),
+and whose [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer) uses $\matr{V}_x$ from @eq-toy-second-layer.
+Run the [deep-transition recurrent network](#def-deep-transition-rnn) of @eq-deep-transition-rnn with this $\psi$ over the first $30$ days,
+and count its [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter).
+
+```{python}
+#| code-fold: show
+h = np.zeros(2)
+for z_t in z_py[:30]:
+    m = np.tanh(W_h @ h + w_x * z_t)   # the hidden layer of psi
+    h = np.tanh(v_x @ m)               # its output layer gives the new state
+dt_state = h
+
+n_dt = W_h.size + w_x.size + v_x.size
+print(n_dt, dt_state.round(3))
+```
+
+The [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) has `{r} py$n_dt` weights,
+and its [state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) on day $30$ is $\vhidval_{30} = (`{r} round(py$dt_state[1], 3)`, `{r} round(py$dt_state[2], 3)`)$.
+It keeps one state,
+and that state passes through two $\tanh$ [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) from one day to the next,
+so the path from $\vhidval_1$ to $\vhidval_{30}$ crosses `{r} 2 * (30 - 1)` $\tanh$ layers instead of the `{r} 30 - 1` of the toy layer.
+A longer path can make long dependencies harder to learn [@pascanu2014construct, section 3.2.3].
+
+:::

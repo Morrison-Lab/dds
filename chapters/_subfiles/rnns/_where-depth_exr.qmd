@@ -1,0 +1,20 @@
+::: {#exr-where-depth}
+
+#### Other places to add depth
+
+A [stacked recurrent network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stacked-rnn) adds [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) by putting whole [recurrent layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) on top of one another.
+Inside one time step, a [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn) with a single recurrent layer is shallow:
+each [map](https://morrison-lab.github.io/mcs/functions.html#def-function) on the way from the [input](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector) $\vx_t$ to the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) is a single [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) of [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter).
+
+::: {.callout-tip}
+
+#### Hint
+
+Follow one step of the [recurrent layer's update](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-recurrent-layer) from $\vx_t$ to the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction),
+and list each [map](https://morrison-lab.github.io/mcs/functions.html#def-function) along the way.
+
+:::
+
+Name three [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) in one time step of a [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn), from $\vx_t$ to the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction), that could each be given [hidden layers](feedforward-networks.qmd#def-hidden-layer).
+
+:::

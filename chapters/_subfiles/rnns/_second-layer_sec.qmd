@@ -1,0 +1,21 @@
+The examples in this section build on the [toy recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes,
+whose code opens the [section on backpropagation through time](#backpropagation-through-time).
+Some of them also use a second [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer),
+which reads the toy [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [states](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) $\vhidval_t$.
+Its own state $\vhidval_t^{(2)}$ holds two numbers,
+starts from $\vhidval_0^{(2)} = \vzero$,
+and is updated each day by
+
+$$\vhidval_t^{(2)} = \tanhf{\matr{V}_h \vhidval_{t-1}^{(2)} + \matr{V}_x \vhidval_t}, \qquad \matr{V}_h = \begin{bmatrix} 0.4 & 0.2 \\ -0.3 & 0.5 \end{bmatrix}, \quad \matr{V}_x = \begin{bmatrix} 0.8 & -0.6 \\ 0.5 & 0.7 \end{bmatrix}.$$ {#eq-toy-second-layer}
+
+The two layers together form a [stacked recurrent network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stacked-rnn).
+These [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) are chosen for illustration;
+none has been [fitted](https://morrison-lab.github.io/lds/chapters/first-model.html#def-fitted-model).
+
+```{python}
+#| code-fold: true
+#| code-summary: "Code: the second layer's weights"
+v_h = np.array([[0.4, 0.2], [-0.3, 0.5]])
+v_x = np.array([[0.8, -0.6], [0.5, 0.7]])
+print(v_h, v_x, sep="\n")
+```

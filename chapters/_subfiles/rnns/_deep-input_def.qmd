@@ -1,0 +1,18 @@
+::: {#def-deep-input}
+
+#### Deep input-to-hidden function (deep input)
+
+A [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn) has a **deep input-to-hidden function**, or a **deep input**,
+when it passes each [input](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector) $\vx_t$ through one or more [hidden layers](feedforward-networks.qmd#def-hidden-layer),
+which together form a [map](https://morrison-lab.github.io/mcs/functions.html#def-function) $\phi$,
+and feeds the [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence)
+
+$$\phi\paren{\vx_1}, \dots, \phi\paren{\vx_T}$$ {#eq-deep-input}
+
+to a [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) in place of $\vx_1, \dots, \vx_T$.
+The recurrent layer reads the output of the last of these hidden layers,
+and the same $\phi$ is used at every step.
+Pascanu et al. describe this deep input-to-hidden function without a formal definition
+[@pascanu2014construct, section 3.2.1].
+
+:::

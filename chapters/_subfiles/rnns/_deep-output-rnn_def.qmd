@@ -1,0 +1,13 @@
+::: {#def-deep-output-rnn}
+
+#### Deep-output recurrent network (DO-RNN)
+
+A **deep-output recurrent network** (**DO-RNN**) reads its [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) at step $t$ from the [state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) $\vhidval_t$ of a [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) as
+
+$$\predval_t = \chi\paren{\vhidval_t},$$ {#eq-deep-output-rnn}
+
+where $\chi$ is a [feedforward network](feedforward-networks.qmd#def-feedforward-network) with at least one [hidden layer](feedforward-networks.qmd#def-hidden-layer),
+in place of the single [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $g(\matr{U}\vhidval_t)$
+[@pascanu2014construct, section 3.3.2].
+
+:::

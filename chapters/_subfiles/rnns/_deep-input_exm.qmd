@@ -1,0 +1,39 @@
+::: {#exm-deep-input}
+
+#### A deep input on the stock-market returns
+
+<!-- no-figure: the printed state and the comparison are the result -->
+
+Take $\phi\paren{z_t} = \tanhf{\vw_x z_t}$,
+one [hidden layer](feedforward-networks.qmd#def-hidden-layer) of two [units](feedforward-networks.qmd#def-unit) with the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $\vw_x$ of the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence).
+Feed $\phi\paren{z_1}, \dots, \phi\paren{z_{30}}$ to the second [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer), @eq-toy-second-layer,
+in place of the toy layer's [states](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state).
+The result is a [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn) with a [deep input](#def-deep-input).
+Run it over the first $30$ days,
+and compare $\phi\paren{z_t}$ with the toy layer run with $\matr{W}_h = \matr{0}$.
+
+```{python}
+#| code-fold: show
+# phi(z_t) for each of the 30 days, one row per day
+phi = np.tanh(np.outer(z_py[:30], w_x))
+
+# the second layer reads phi(z_t) in place of the toy layer's states
+s = np.zeros(2)
+for u_t in phi:
+    s = np.tanh(v_h @ s + v_x @ u_t)
+deep_input_state = s
+
+# phi is the toy layer with its recurrent weights set to zero
+no_memory = rnn_run(z_py[:30], np.zeros((2, 2)), w_x)
+same_as_no_memory = bool(np.allclose(phi, no_memory))
+print(deep_input_state.round(3), same_as_no_memory)
+```
+
+The [state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) on day $30$ is $(`{r} round(py$deep_input_state[1], 3)`, `{r} round(py$deep_input_state[2], 3)`)$.
+The comparison prints `{r} if (py$same_as_no_memory) "True" else "False"`:
+$\phi$ is the toy layer with no [memory](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state),
+so this [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) is the two-layer [stacked recurrent network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stacked-rnn) of @eq-toy-second-layer with $\matr{W}_h = \matr{0}$ in its first layer.
+Each day's $\phi\paren{z_t}$ depends on $z_t$ alone,
+and only the second layer carries information from one day to the next.
+
+:::
