@@ -18,3 +18,5 @@ Raison = "Raison"
 ba = "ba"
 # Surname of Lennox Leary, an author of the shattered-gradients paper cited in references.bib.
 Leary = "Leary"
+# Surname of Natasha Jaques, in the citation key jaques2026cse446.
+jaques = "jaques"

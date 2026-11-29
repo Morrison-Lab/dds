@@ -43,6 +43,7 @@ project:
     - chapters/cnns.qmd
     - chapters/rnns.qmd
     - chapters/language-models.qmd
+    - chapters/attention-overview.qmd
     - chapters/attention-transformers.qmd
     - chapters/generative-models.qmd
     - chapters/dl-experiments.qmd
@@ -98,6 +99,7 @@ website:
           - chapters/cnns.qmd
           - chapters/rnns.qmd
           - chapters/language-models.qmd
+          - chapters/attention-overview.qmd
           - chapters/attention-transformers.qmd
           - chapters/generative-models.qmd
           - chapters/dl-experiments.qmd
@@ -130,6 +132,7 @@ website:
           - chapters/cnns.qmd
           - chapters/rnns.qmd
           - chapters/language-models.qmd
+          - chapters/attention-overview.qmd
           - chapters/attention-transformers.qmd
           - chapters/generative-models.qmd
           - chapters/dl-experiments.qmd
