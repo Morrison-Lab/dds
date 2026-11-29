@@ -18,6 +18,6 @@ with no squashing activation between one step and the next.
 So a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can pass back along the cell state through many steps
 when the [forget gate](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) stays near 1 [@goodfellow2016deep, section 10.10.1].
 The LSTM's largest gradient [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) during training was `r sprintf("%.1f", max(unlist(py$lstm_norms)))`,
-against `r sprintf("%.0f", py$max_norm_seen)` for the pixel reader of @sol-pixels.
+`r if (max(unlist(py$lstm_norms)) > py$max_norm_seen) "larger" else "smaller"` than the largest norm of the pixel reader of @sol-pixels, `r sprintf("%.0f", py$max_norm_seen)`.
 
 :::
