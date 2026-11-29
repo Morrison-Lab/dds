@@ -52,3 +52,26 @@ Learned while writing the dl-experiments, applications and ethics chapters.
   Diff the rendered text of every torch page against the published site after any change to the torch environment.
 - Do not replace `builtins.print` in a page to copy output to the job log:
   reticulate's output capture then fails with `'NotImplementedError' object has no attribute 'write'`.
+- A local render first needs `git submodule update --init latex-macros`;
+  without it, the pre-render step stops before any page runs.
+  A cloud container may also lack R's `rmarkdown`, and then the PR preview is the render check.
+- The push hook runs `check-term-links`, which reads "percentage points" and "row reader" as defined terms.
+  Mark such a line with `<!-- check-term-links: allow: <reason> -->`, as dds#74 does in `_grad-norms_sol.qmd`.
+- Torch's thread count changes trained numbers, even with the CPU code paths capped at AVX2.
+  The pixel RNN's largest gradient norm was 87.4, 69.9 and 120.6 at 1, 2 and 4 threads, and it matched across runs at one count.
+  An ATen cap alone did not fix dds#74's failing assert.
+  `tools/import_torch.py` now also calls `torch.set_num_threads(2)` (dds#72).
+  That does not make machines agree: at 2 threads the runner reached 177 (dds#72 at cb20a12) and a cloud container 69.9.
+  A plain venv with the same caps and thread count is useful for testing an assert's logic,
+  but only the PR build tells what the runner trains, so write asserts and alt text that hold on both
+  and read the build log's AssertionError line (about 220 lines from the end) before changing them.
+  Before writing an assert from a preview, check that the preview was not frozen from an older render.
+- In a cloud session the job-log download URL (`*.blob.core.windows.net`) is refused by the proxy.
+  Read a log with `get_job_logs` and `return_content: true`; `tail_lines: 260` reached a knitr traceback.
+
+## Merging tooling PRs (2026-11-28, dds#72)
+
+- The ai-config merge hook does not count `tools/` as an infra path,
+  so a PR that changes only `tools/`, `CLAUDE.md` and `.claude/` still needs Ezra's merge line or a card tap,
+  even though this file's `CLAUDE.md` says tooling merges once clean.
+  Report the PR FINAL to the coordinator instead of retrying the merge.
