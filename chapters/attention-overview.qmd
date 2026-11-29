@@ -16,6 +16,15 @@ library(reticulate)
 py_require("numpy")
 ```
 
+::: notes
+This page is a reading overview of the [Attention and Transformers](attention-transformers.qmd) lecture, not a lecture of its own.
+That lecture defines [scaled dot-product attention](attention-transformers.qmd#def-attention),
+[multi-head attention](attention-transformers.qmd#def-multi-head-attention)
+and [positional encoding](attention-transformers.qmd#def-positional-encoding),
+and holds an exercise and its solution for each step,
+so this page links to them rather than repeating them.
+:::
+
 ::: {.callout-note appearance='simple' collapse=true}
 # Source
 
@@ -38,9 +47,29 @@ the building block of modern [language models](language-models.qmd#def-language-
 
     -   "Mary had a little \_\_\_\_" $\rightarrow$ `lamb`
 
--   A *token* is the [unit](feedforward-networks.qmd#def-unit) the [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) actually [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction).
-    It is usually a subword fragment rather than a whole word,
-    so that a fixed vocabulary can spell any [input](https://morrison-lab.github.io/pds/expectation.html#def-input)
+{{< slidebreak >}}
+
+::: {#def-token}
+
+#### Token
+
+A **token** is one symbol of the vocabulary that a [language model](language-models.qmd#def-language-model) reads and [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction).
+A token is usually a word or a fragment of a word,
+so that a fixed vocabulary can spell any [input](https://morrison-lab.github.io/pds/expectation.html#def-input).
+
+:::
+
+{{< slidebreak >}}
+
+::: {#exm-token}
+
+#### Characters as tokens
+
+The [language model](language-models.qmd#def-language-model) of the [Attention and Transformers](attention-transformers.qmd) lecture reads Shakespeare's text one character at a time.
+Its [tokens](#def-token) are the distinct characters of that text,
+so it reads the word `lamb` as four tokens.
+
+:::
 
 ::: {.videos}
 Sanderson explains how a [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) the next word, [from the start](https://www.youtube.com/watch?v=wjZofJX0v4M) [@sanderson2017nn, chapter 5].
@@ -50,7 +79,7 @@ Sanderson explains how a [model](https://morrison-lab.github.io/lds/chapters/ana
 
 -   The earliest [language models](language-models.qmd#def-language-model) estimate next-token [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from counts <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
--   An $n$-gram [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) conditions on the previous $n-1$ tokens only:
+-   An $n$-gram [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) conditions on the previous $n-1$ [token](#def-token)s only:
 
 $$P(w_t \mid w_1, \dots, w_{t-1}) \approx P(w_t \mid w_{t-n+1}, \dots, w_{t-1})$$
 
@@ -76,7 +105,7 @@ GeeksforGeeks explains [$n$-gram language models](https://www.geeksforgeeks.org/
 
 ## A token as a vector
 
--   Rather than treating a token as an index into a table, represent it as a vector in $\reals^d$:
+-   Rather than treating a [token](#def-token) as an index into a table, represent it as a vector in $\reals^d$:
 
 $$\text{"lamp"} \;\longmapsto\; \begin{bmatrix} 0.6 & 0.1 & 0.8 & 0.3 & 0.5 \end{bmatrix}^\top$$
 
@@ -97,7 +126,7 @@ $$\text{"lamp"} \;\longmapsto\; \begin{bmatrix} 0.6 & 0.1 & 0.8 & 0.3 & 0.5 \end
     In "she is a real **shark**", the word names an animal but describes a person, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
     and the animal's vector says nothing about that
 
--   So we want a *contextualized* [embedding](rnns.qmd#def-embedding): a vector for this token *in this sentence*.
+-   So we want a *contextualized* [embedding](rnns.qmd#def-embedding): a vector for this [token](#def-token) *in this sentence*.
     We build it by moving the static embedding towards the other tokens present
 
 ::: {.videos}
@@ -116,7 +145,7 @@ GeeksforGeeks explains [word embeddings](https://www.geeksforgeeks.org/nlp/word-
 
 # Contextualizing by proximity
 
--   The simplest way to build such a vector is to [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) each token's [embedding](rnns.qmd#def-embedding) with its neighbors in a fixed window:
+-   The simplest way to build such a vector is to [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) each [token](#def-token)'s [embedding](rnns.qmd#def-embedding) with its neighbors in a fixed window:
 
 $$\vecf{c}_t = \frac{1}{2k+1}\sum_{j=t-k}^{t+k} \vx_j$$
 
@@ -135,12 +164,12 @@ $$\vecf{c}_t = \frac{1}{2k+1}\sum_{j=t-k}^{t+k} \vx_j$$
 This section and the next two summarize the [Attention and Transformers](attention-transformers.qmd) lecture,
 which defines each term below and works through each step as an exercise.
 
-Take a sentence of $T$ tokens with [embeddings](rnns.qmd#def-embedding) $\vx_1, \dots, \vx_T$, each in $\reals^d$,
+Take a sentence of $T$ [token](#def-token)s with [embeddings](rnns.qmd#def-embedding) $\vx_1, \dots, \vx_T$, each in $\reals^d$,
 and build the contextualized embedding for position $i$.
 
 ## Step 1: score every pair
 
--   We need a number saying how relevant token $j$ is to token $i$.
+-   We need a number saying how relevant [token](#def-token) $j$ is to token $i$.
     The [inner product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-inner-product) gives this number:
 
 $$s_{ij} = \dprod{\vx_i}{\vx_j}$$ {#eq-attention-score}
@@ -171,7 +200,7 @@ Starmer explains [cosine similarity](https://www.youtube.com/watch?v=e9U0QAFbfLI
 
 $$\attnweight_{ij} = \frac{\expf{s_{ij}}}{\sumto{k}{T} \expf{s_{ik}}}$$
 
--   The [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $\attnweight_{i\cdot}$ holds the weights of [scaled dot-product attention](attention-transformers.qmd#def-attention) for token $i$:
+-   The [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $\attnweight_{i\cdot}$ holds the weights of [scaled dot-product attention](attention-transformers.qmd#def-attention) for [token](#def-token) $i$:
     how much of each other token it reads
 
 ::: {.reading}
@@ -182,12 +211,12 @@ GeeksforGeeks explains [the softmax function](https://www.geeksforgeeks.org/deep
 
 $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
--   Attention pulls each token towards the tokens it scored highly against, and away from the ones it did not.
+-   Attention pulls each [token](#def-token) towards the tokens it scored highly against, and away from the ones it did not.
     `crane` moves towards `lake`
 
 ## Queries, keys and values
 
--   [Scaled dot-product attention](attention-transformers.qmd#def-attention) names the three roles a token plays in those steps:
+-   [Scaled dot-product attention](attention-transformers.qmd#def-attention) names the three roles a [token](#def-token) plays in those steps:
 
     -   The token doing the asking supplies the query.
 
@@ -258,7 +287,7 @@ $$\operatorname{MultiHead}\paren{\mX} = \begin{bmatrix} \operatorname{head}_1 & 
 -   Each head of [multi-head attention](attention-transformers.qmd#def-multi-head-attention) learns a different kind of relationship.
     In a trained [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) the heads are interpretable often enough to be worth looking at:
     some track syntactic dependencies, some track coreference,
-    and some attend almost entirely to the previous token
+    and some attend almost entirely to the previous [token](#def-token)
 
 -   In practice we give each head $d/h$ [dimensions](https://morrison-lab.github.io/mds/linear-algebra-bases.html#def-dimension) rather than $d$.
     Then [multi-head attention](attention-transformers.qmd#def-multi-head-attention) costs about the same as single-head attention on the full [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width)
@@ -305,7 +334,7 @@ $$\vy = \operatorname{LayerNorm}\paren{\vz + \operatorname{FFN}\paren{\vz}}$$
     The mechanism has no notion of order
 
 -   Ignoring order is a serious problem for language, where "the owl saw the cat" and "the cat saw the owl" use the
-    same tokens.
+    same [token](#def-token)s.
     The standard fix adds a *[positional encoding](attention-transformers.qmd#def-positional-encoding)* to each
     [embedding](rnns.qmd#def-embedding) before the first block. <!-- check-term-links: allow: a building block or a transformer block, linked where the page defines it -->
     Then a token's vector carries where it
@@ -346,7 +375,7 @@ $$\mX \;\rightarrow\; \text{block} \;\rightarrow\; \text{block} \;\rightarrow\; 
 
 -   A stack of them is the main body of a [large language model](applications.qmd#def-large-language-model).
     To [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) the
-    next token, we take the final-layer vector at the last position and pass it
+    next [token](#def-token), we take the final-layer vector at the last position and pass it
     through one more linear [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with a [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax), producing a distribution over <!-- check-term-links: allow: a probability distribution in the ordinary sense, which pds defines only through its CDF -->
     the whole vocabulary
 
@@ -391,7 +420,7 @@ GeeksforGeeks explains [the vision transformer](https://www.geeksforgeeks.org/de
 
 The code in this section computes [scaled dot-product attention](attention-transformers.qmd#def-attention) for a four-token sentence
 with a three-dimensional [embedding](rnns.qmd#def-embedding), and prints the attention distribution for <!-- check-term-links: allow: a probability distribution in the ordinary sense, which pds defines only through its CDF -->
-the first token.
+the first [token](#def-token).
 We chose the embeddings so that the first and last tokens
 point in a similar [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction) (the `crane`/`lake` case). <!-- check-term-links: allow: a verb here -->
 The [weight](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-weight) the first token puts on the last should then be the largest of its weights on the other three tokens.
