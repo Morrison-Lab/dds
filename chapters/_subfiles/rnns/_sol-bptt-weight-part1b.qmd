@@ -1,0 +1,7 @@
+::: {#sol-bptt-weight-part1b}
+
+Since $\va_t$ depends on $\vhidval_{t-1}$ through $\matr{W}_h \vhidval_{t-1}$, the chain rule gives $\derivf{\loss}{\vhidval_{t-1}} = \tp{\matr{W}_h}\, \vg_t$.
+Starting from $\derivf{\loss}{\vhidval_T}$, which the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) supplies,
+this rule and the rule of @sol-bptt-weight produce $\vg_T, \vg_{T-1}, \dots, \vg_1$ in turn.
+
+:::

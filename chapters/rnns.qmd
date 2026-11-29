@@ -8,6 +8,7 @@ format:
     output-file: rnns-handout.pdf
 resources:
   - data/optdigits-test.csv
+  - data/smarket.csv
 ---
 
 ```{r}
@@ -24,7 +25,8 @@ which follow it with his permission;
 this page covers the part of his module on recurrent networks
 that deals with training them,
 and with turning symbols into vectors.
-The exercises are new.
+The section on [backpropagation through time](#def-bptt) moved here from the DATA 471 notes;
+the other exercises are new.
 :::
 
 # Welcome
@@ -90,6 +92,127 @@ The exercises are new.
 {{< slidebreak >}}
 
 {{< include _subfiles/rnns/_clipped_sol.qmd >}}
+
+# Backpropagation through time
+
+A [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) reuses its [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) at every step,
+and that reuse is also what makes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) hard.
+
+{{< include _subfiles/rnns/_toy-layer_sec.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_exr-state-jacobian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_sol-state-jacobian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_exr-state-jacobian-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_sol-state-jacobian-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_thm-state-jacobian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_exr-jacobian-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_sol-jacobian-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_exr-jacobian-bound-part1b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_sol-jacobian-bound-part1b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_exr-jacobian-bound-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_sol-jacobian-bound-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_exr-jacobian-bound-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_sol-jacobian-bound-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_exr-jacobian-bound-part4.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_sol-jacobian-bound-part4.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_thm-jacobian-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_exm-jacobian-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_exr-bptt-weight.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_sol-bptt-weight.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_exr-bptt-weight-part1b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_sol-bptt-weight-part1b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_exr-bptt-weight-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_sol-bptt-weight-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_thm-bptt.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_exm-bptt-gradient-check.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_def-bptt.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_exm-bptt.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/rnns/_rem-exploding-recurrent.qmd >}}
+
+{{< slidebreak >}}
 
 # Gated layers
 

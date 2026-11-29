@@ -1,0 +1,10 @@
+::: {#sol-state-jacobian}
+
+The derivative of $\tanh$ is $1 - \tanh^2$, so $\vhidval_t = \tanh(\va_t)$ has the [diagonal](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) Jacobian $\derivf{\vhidval_t}{\va_t} = \matr{D}_t$, <!-- check-term-links: allow: derivative and Jacobian, linked in the exercise -->
+where $\matr{D}_t = \diagf{1 - \hidvalof{t,1}^2, \dots, 1 - \hidvalof{t,H}^2}$.
+Also $\derivf{\va_t}{\vhidval_{t-1}} = \matr{W}_h$.
+The chain rule multiplies the two:
+
+$$\derivf{\vhidval_t}{\vhidval_{t-1}} = \derivf{\vhidval_t}{\va_t}\,\derivf{\va_t}{\vhidval_{t-1}} = \matr{D}_t \matr{W}_h.$$
+
+:::

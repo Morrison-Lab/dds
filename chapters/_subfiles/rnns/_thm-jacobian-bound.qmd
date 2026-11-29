@@ -1,0 +1,16 @@
+::: {#thm-jacobian-bound}
+
+#### The Jacobian of a tanh recurrent layer across $T - k$ steps has norm at most $\norm{\matr{W}_h}^{T-k}$
+
+For a [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $f = \tanh$ and $k < T$,
+
+$$\norm{\derivf{\vhidval_T}{\vhidval_k}} \le \norm{\matr{W}_h}^{T-k},$$
+
+whatever the [input](https://morrison-lab.github.io/pds/expectation.html#def-input)s [@bengio1994difficult; @pascanu2013difficulty].
+If $\norm{\matr{W}_h} < 1$, the gradient of a loss at step $T$ with respect to earlier states vanishes exponentially in $T - k$. <!-- check-term-links: allow: gradient and loss, linked in the definition of backpropagation through time -->
+
+:::
+
+::: proof
+By @sol-jacobian-bound, @sol-jacobian-bound-part1b and @sol-jacobian-bound-part2. <!-- check-solution-citations: allow -->
+:::

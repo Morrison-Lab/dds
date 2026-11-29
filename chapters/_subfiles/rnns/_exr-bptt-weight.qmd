@@ -1,0 +1,10 @@
+::: {#exr-bptt-weight}
+
+#### The gradient for the shared weights
+
+Suppose the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss$ depends on the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) only through the last state $\vhidval_T$.
+Let $\vg_t = \derivf{\loss}{\va_t}$, with $\va_t$ as in @exr-state-jacobian.
+
+Express $\vg_t$ in terms of $\derivf{\loss}{\vhidval_t}$.
+
+:::

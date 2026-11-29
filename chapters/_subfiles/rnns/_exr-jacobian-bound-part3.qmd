@@ -1,0 +1,9 @@
+::: {#exr-jacobian-bound-part3}
+
+#### Why the gradient vanishes or explodes (part 3)
+
+Use the setup of @exr-jacobian-bound.
+
+If the activation were the identity, so that every $\matr{D}_t$ were the identity matrix, what would $\derivf{\vhidval_T}{\vhidval_k}$ be? <!-- check-term-links: allow: the identity function and identity matrix, linked in earlier parts -->
+
+:::

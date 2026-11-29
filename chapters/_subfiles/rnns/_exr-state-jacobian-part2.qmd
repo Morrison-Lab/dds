@@ -1,0 +1,9 @@
+::: {#exr-state-jacobian-part2}
+
+#### How the state depends on an earlier state (part 2)
+
+Use the setup of @exr-state-jacobian.
+
+Find $\derivf{\vhidval_T}{\vhidval_k}$ for $k < T$.
+
+:::

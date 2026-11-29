@@ -1,0 +1,10 @@
+::: {#exr-jacobian-bound}
+
+#### Why the gradient vanishes or explodes
+
+Let $\norm{\cdot}$ denote the spectral [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of a [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix), its largest [singular value](https://morrison-lab.github.io/mds/linear-algebra-decompositions.html#def-singular-values).
+Use @thm-state-jacobian.
+
+Bound $\norm{\matr{D}_t}$. <!-- check-term-links: allow: bound used as a verb, in its ordinary sense -->
+
+:::

@@ -1,0 +1,5 @@
+::: {#sol-jacobian-bound}
+
+$\matr{D}_t$ is [diagonal](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) with entries $1 - \hidvalof{t,i}^2 \in (0, 1]$, so $\norm{\matr{D}_t} \le 1$.
+
+:::

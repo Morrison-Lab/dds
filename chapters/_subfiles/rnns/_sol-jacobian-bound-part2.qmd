@@ -1,0 +1,8 @@
+::: {#sol-jacobian-bound-part2}
+
+When $\norm{\matr{W}_h} < 1$, the bound $\norm{\matr{W}_h}^{T-k}$ shrinks geometrically in $T - k$. <!-- check-term-links: allow: the bound of the exercise, an upper limit in its ordinary sense -->
+A change in $\vhidval_k$ then has an exponentially small effect on $\vhidval_T$,
+and so a [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) that depends on $\vhidval_T$ sends exponentially small [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) to the early steps.
+The [gradient vanishes](backpropagation.qmd#def-vanishing-gradient).
+
+:::

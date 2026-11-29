@@ -1,0 +1,46 @@
+::: {#exm-jacobian-bound}
+
+#### Gradient norms over thirty trading days
+
+<!-- no-figure: the printed norms next to the bound rho^m are the result -->
+
+Take four hidden units, with $\matr{W}_h = \rho \matr{Q}$ for a rotation matrix $\matr{Q}$, so that $\norm{\matr{W}_h} = \rho$ exactly. <!-- check-term-links: allow: a rotation matrix is linked through its norm in the exercise this example works -->
+Drive the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with the $30$ [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) returns, with [input](https://morrison-lab.github.io/pds/expectation.html#def-input) [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $(0.5, -0.3, 0.4, 0.2)$ chosen for illustration.
+Compute $\norm{\derivf{\vhidval_m}{\vhidval_0}}$ for $m = 1, 5, 10, 20, 30$ and $\rho = 0.5, 0.9, 1, 1.5$, and compare it with the bound $\rho^m$. <!-- check-term-links: allow: a bound in its ordinary sense, an upper limit -->
+
+```{python}
+#| code-fold: false
+def rot(a):
+    return np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+
+Q4 = np.block([[rot(0.7), np.zeros((2, 2))], [np.zeros((2, 2)), rot(1.9)]])
+w_x4 = np.array([0.5, -0.3, 0.4, 0.2])
+lags = [1, 5, 10, 20, 30]
+rhos = [0.5, 0.9, 1.0, 1.5]
+
+def jacobian_norms(rho, z):
+    W, h, J, norms = rho * Q4, np.zeros(4), np.eye(4), []
+    for z_t in z:
+        h = np.tanh(W @ h + w_x4 * z_t)
+        J = np.diag(1 - h ** 2) @ W @ J      # d h_m / d h_0, one factor per step
+        norms.append(np.linalg.norm(J, 2))
+    return np.array(norms)
+
+norms_py = np.array([jacobian_norms(rho, z_py[:30])[[m - 1 for m in lags]] for rho in rhos])
+bound_py = np.array([[rho ** m for m in lags] for rho in rhos])
+fmt = {"float_kind": lambda v: f"{v:.1e}"}
+print(np.array2string(norms_py, formatter=fmt))
+print(np.array2string(bound_py, formatter=fmt))
+all_below = bool((norms_py <= bound_py).all())
+at30 = {str(rho): norms_py[i, -1] for i, rho in enumerate(rhos)}
+bound30 = bound_py[-1, -1]
+```
+
+In each table, the rows are $\rho$ and the columns are the lags. <!-- check-term-links: allow: rows and columns of a printed table, not of a matrix -->
+Every [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) is below its bound: `{r} py$all_below`. <!-- check-term-links: allow: a bound in its ordinary sense, an upper limit -->
+For $\rho = 0.5$ the norm falls to `{r} format(py$at30[["0.5"]], digits = 2, scientific = TRUE)` by lag $30$.
+Even for $\rho = 1$ it falls, to `{r} format(py$at30[["1.0"]], digits = 2, scientific = TRUE)`, because the factors $\matr{D}_t$ shrink the product. <!-- check-term-links: allow: the product of the Jacobian factors, linked in the theorem -->
+For $\rho = 1.5$ the norm is `{r} format(py$at30[["1.5"]], digits = 2)` at lag $30$, above $1$ but
+far below the bound `{r} format(py$bound30, digits = 2, scientific = TRUE)` that the identity [activation](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation) attains. <!-- check-term-links: allow: the identity function, which has no definition div -->
+
+:::

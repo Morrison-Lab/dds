@@ -1,0 +1,11 @@
+::: {#sol-state-jacobian-part2}
+
+Because $\vhidval_T$ depends on $\vhidval_k$ through $\vhidval_{T-1}, \dots, \vhidval_{k+1}$, the chain rule multiplies one factor for each step:
+
+$$\derivf{\vhidval_T}{\vhidval_k}
+  = \derivf{\vhidval_T}{\vhidval_{T-1}}\, \derivf{\vhidval_{T-1}}{\vhidval_{T-2}} \cdots \derivf{\vhidval_{k+1}}{\vhidval_k}
+  = \matr{D}_T \matr{W}_h\, \matr{D}_{T-1} \matr{W}_h \cdots \matr{D}_{k+1} \matr{W}_h.$$
+
+It is a product of $T - k$ matrices, all built from the one matrix $\matr{W}_h$. <!-- check-term-links: allow: a product of matrices, linked in the first part -->
+
+:::

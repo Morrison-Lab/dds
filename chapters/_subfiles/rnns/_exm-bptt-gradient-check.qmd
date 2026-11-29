@@ -1,0 +1,43 @@
+::: {#exm-bptt-gradient-check}
+
+#### Checking the backward recursion on a small layer
+
+<!-- no-figure: the printed gradient next to its finite differences is the check -->
+
+Take a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $H = 2$ [unit](feedforward-networks.qmd#def-unit)s and $T = 3$ steps, [scalar](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-scalar) [input](https://morrison-lab.github.io/pds/expectation.html#def-input)s, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \sum_i \hidvalof{T,i}$.
+Compute $\derivf{\loss}{\matr{W}_h}$ by the recursion of @thm-bptt, and compare it with a finite difference of the loss: <!-- check-term-links: allow: finite difference names a method, not a finite measure -->
+
+```{python}
+#| code-fold: false
+import numpy as np
+
+rng_g = np.random.default_rng(571)
+Wh_g, Wx_g = rng_g.normal(size=(2, 2)) * 0.8, rng_g.normal(size=2)
+x_g = rng_g.normal(size=3)
+
+def forward_g(Wh):
+    h = [np.zeros(2)]
+    for x in x_g:
+        h.append(np.tanh(Wx_g * x + Wh @ h[-1]))
+    return h
+
+h_g = forward_g(Wh_g)
+dL_dh = np.ones(2)                      # dL/dh_T for L = sum(h_T)
+grad_g = np.zeros((2, 2))
+for t in range(3, 0, -1):
+    g = (1 - h_g[t] ** 2) * dL_dh      # g_t = D_t dL/dh_t
+    grad_g += np.outer(g, h_g[t - 1])
+    dL_dh = Wh_g.T @ g                 # dL/dh_{t-1}
+
+eps = 1e-6
+num_g = np.zeros((2, 2))
+for i in range(2):
+    for j in range(2):
+        d = np.zeros((2, 2)); d[i, j] = eps
+        num_g[i, j] = (forward_g(Wh_g + d)[-1].sum() - forward_g(Wh_g - d)[-1].sum()) / (2 * eps)
+print(np.max(np.abs(grad_g - num_g)))
+```
+
+The two [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) agree to the accuracy of the finite difference. <!-- check-term-links: allow: accuracy here is numerical precision, and finite difference names a method -->
+
+:::

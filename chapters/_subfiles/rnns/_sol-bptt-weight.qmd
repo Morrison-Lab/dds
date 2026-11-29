@@ -1,0 +1,5 @@
+::: {#sol-bptt-weight}
+
+Since $\vhidval_t = \tanh(\va_t)$, the chain rule gives $\vg_t = \matr{D}_t\, \derivf{\loss}{\vhidval_t}$.
+
+:::

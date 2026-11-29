@@ -1,0 +1,5 @@
+::: {#sol-jacobian-bound-part3}
+
+With the identity activation, $\derivf{\vhidval_T}{\vhidval_k} = \matr{W}_h^{T-k}$. <!-- check-term-links: allow: the identity function, which has no definition div -->
+
+:::

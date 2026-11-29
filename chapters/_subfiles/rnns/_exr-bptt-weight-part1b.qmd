@@ -1,0 +1,9 @@
+::: {#exr-bptt-weight-part1b}
+
+#### The gradient for the shared weights (part 1b)
+
+Use the setup of @exr-bptt-weight.
+
+Express $\derivf{\loss}{\vhidval_{t-1}}$ in terms of $\vg_t$.
+
+:::
