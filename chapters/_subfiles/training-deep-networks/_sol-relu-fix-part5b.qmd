@@ -1,0 +1,23 @@
+::: {#sol-relu-fix-part5b}
+
+Following the explanation of @sol-relu-fix-part5, XOR in two [units](feedforward-networks.qmd#def-unit), on binary [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input):
+
+$$\hidvalof{1} = \max(x_1 + x_2,\; 0), \qquad
+  \hidvalof{2} = \max(x_1 + x_2 - 1,\; 0), \qquad
+  y = \hidvalof{1} - 2\hidvalof{2}.$$
+
+| $x_1$ | $x_2$ | $\hidvalof{1}$ | $\hidvalof{2}$ | $y$ | XOR |
+| --- | --- | --- | --- | --- | --- |
+| $0$ | $0$ | $0$ | $0$ | $0$ | $0$ |
+| $0$ | $1$ | $1$ | $0$ | $1$ | $1$ |
+| $1$ | $0$ | $1$ | $0$ | $1$ | $1$ |
+| $1$ | $1$ | $2$ | $1$ | $0$ | $0$ |
+
+: The four corners of XOR, with the two hidden units and the output. {#tbl-relu-xor-corners}
+
+Both hidden units see the same quantity $x_1 + x_2$ and differ only in their
+[bias](https://morrison-lab.github.io/sds/estimation.html#def-bias); the second one switches on
+only when both inputs are, and subtracting twice it turns the ramp back
+down.
+
+:::

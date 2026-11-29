@@ -1,0 +1,8 @@
+::: {#sol-gradient-clipping-part5}
+
+The rule only ever shrinks a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient),
+and it multiplies every [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s part of $\vg$ by the same factor.
+A [vanishing gradient](backpropagation.qmd#def-vanishing-gradient) is too small, and its trouble is the ratio between layer $1$ and the output, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+which the rule leaves exactly as it was.
+
+:::

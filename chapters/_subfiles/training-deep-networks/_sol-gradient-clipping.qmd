@@ -1,0 +1,9 @@
+::: {#sol-gradient-clipping}
+
+$$\vg \leftarrow \minf{1, \frac{\clipthresh}{\norm{\vg}}} \vg.$$
+
+The multiplier is positive, so the [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction) does not change.
+It is $1$ when $\norm{\vg} \le \clipthresh$,
+and otherwise it is $\clipthresh /\norm{\vg}$, which makes the length exactly $\clipthresh$. <!-- check-term-links: allow: the Euclidean length, linked as a norm in this section -->
+
+:::

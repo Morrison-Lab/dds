@@ -1,0 +1,10 @@
+::: {#exr-vanishing-gradient-part5b}
+
+#### Find out what the recursion does to the size of a gradient (part 5b)
+
+Use the setup of @exr-vanishing-gradient.
+
+Given @sol-vanishing-gradient-part5,
+say which [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) move when [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) such a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network).
+
+:::

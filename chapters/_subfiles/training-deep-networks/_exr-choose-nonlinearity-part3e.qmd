@@ -1,0 +1,9 @@
+::: {#exr-choose-nonlinearity-part3e}
+
+#### Compare four non-linearities (part 3e)
+
+Use the setup of @exr-choose-nonlinearity.
+
+Say when you would expect the [leaky ReLU](#def-leaky-relu)'s figures in @exr-choose-nonlinearity-part3 to differ from [ReLU](feedforward-networks.qmd#def-relu)'s.
+
+:::

@@ -1,0 +1,8 @@
+::: {#sol-relu-fix-part2b}
+
+From the factors of @sol-relu-fix-part2, the product of $K$ factors is therefore $1$ along any path whose [units](feedforward-networks.qmd#def-unit) are all active, rather than $4^{-K}$. <!-- check-term-links: allow: a product of numbers, in the ordinary sense -->
+There is no shrinkage bound to replace it, <!-- check-term-links: allow: a bound in its ordinary sense, an upper limit -->
+because there is no shrinkage:
+the [activation function](feedforward-networks.qmd#def-activation-function) selects which paths carry [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) and does not attenuate the gradient on the paths it selects.
+
+:::

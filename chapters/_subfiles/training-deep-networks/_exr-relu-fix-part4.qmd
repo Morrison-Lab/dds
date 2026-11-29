@@ -1,0 +1,11 @@
+::: {#exr-relu-fix-part4}
+
+#### Change the activation function and see what moves (part 4)
+
+Use the setup of @exr-relu-fix.
+
+The fix has a cost.
+Consider a [unit](feedforward-networks.qmd#def-unit) whose [pre-activation](feedforward-networks.qmd#def-pre-activation) is negative for **every** [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) example.
+What is its [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient)?
+
+:::

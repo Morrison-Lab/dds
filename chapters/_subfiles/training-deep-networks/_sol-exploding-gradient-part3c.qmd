@@ -1,0 +1,14 @@
+::: {#sol-exploding-gradient-part3c}
+
+In the [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of @sol-exploding-gradient-part3, the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $k$ is
+$\derivf{\loss}{\matr{W}^{(k)}} = [1;\, \vhidval^{(k-1)}]
+\pt{\vbackerr^{(k)}}$.
+Going forward, $\vhidval$ gains a factor of $g = s/\sqrt 2$ per layer (@sol-exploding-gradient-part1c);
+going backward, $\vbackerr$ gains the same $g$ per layer (@sol-exploding-gradient-part1d).
+So $\vhidval^{(k-1)}$ carries $g^{k-1}$ and $\vbackerr^{(k)}$ carries $g^{K+1-k}$,
+and their product carries $g^K$ at every layer. <!-- check-term-links: allow: a product of numbers, in the ordinary sense -->
+So the $s = 2$ gradient is $`r sig3(scaled$two$norms[1])`$ at layer $1$ and $`r sig3(scaled$two$norms[n_hidden + 1])`$ at the output: the growth is the same everywhere, and large.
+At $s = 1$ the [bias](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) stops $\vhidval$ from shrinking but nothing stops $\vbackerr$,
+so the gradient there still falls towards layer $1$.
+
+:::

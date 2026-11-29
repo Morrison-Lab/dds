@@ -1,0 +1,13 @@
+::: {#sol-gradient-clipping-part4}
+
+At $s = 1$ the rule never acts,
+and at $s = 2$ it acts on most [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network).
+At $s = \sqrt 2$ it acts on $`r pct_clipped(scaled$root2$total)`$%,
+which says $\clipthresh = `r tau_example`$ is low for those networks.
+We choose $\clipthresh$ from the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) that a healthy [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) actually produces,
+for example their [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) over many updates [@pascanu2013difficulty, section 3.2].
+The rule is a guard against the occasional spike.
+A network that needs it on most steps is badly scaled,
+and the remedy is to fix the scale, starting with @def-he-initialization.
+
+:::

@@ -1,0 +1,10 @@
+::: {#exr-exploding-gradient-part1c}
+
+#### Turn the weights up (part 1c)
+
+Use the setup of @exr-exploding-gradient.
+
+From @sol-exploding-gradient-part1b, deduce that,
+when the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) is as wide as its [input](https://morrison-lab.github.io/pds/expectation.html#def-input), it multiplies the typical size of $\vhidval$ by about $s / \sqrt 2$.
+
+:::

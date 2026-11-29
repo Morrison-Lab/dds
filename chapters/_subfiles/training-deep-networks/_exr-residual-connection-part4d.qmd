@@ -1,0 +1,9 @@
+::: {#exr-residual-connection-part4d}
+
+#### Give the gradient a path around the chain (part 4d)
+
+Use the setup of @exr-residual-connection.
+
+Say what a transformer [pairs](https://morrison-lab.github.io/mcs/sets.html#def-ordered-pair) with each [residual connection](#def-residual-connection) to stop the rise at the [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer) in @exr-residual-connection-part4.
+
+:::

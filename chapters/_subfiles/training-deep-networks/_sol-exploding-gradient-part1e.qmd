@@ -1,0 +1,7 @@
+::: {#sol-exploding-gradient-part1e}
+
+The factor $s/\sqrt 2$ of @sol-exploding-gradient-part1c becomes $1$ when $s = \sqrt 2$:
+[weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $2/n$,
+in the setting of @sol-exploding-gradient.
+
+:::

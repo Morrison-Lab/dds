@@ -1,0 +1,13 @@
+::: {#def-glorot-initialization}
+
+#### Glorot initialization
+
+**Glorot initialization** takes the scale of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [random](https://morrison-lab.github.io/pds/notation.html#def-random) [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) from the layer's [shape](pytorch-basics.qmd#def-shape) rather than from experiment [@glorot2010understanding].
+For a layer with $n_{\text{in}}$ [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input) and $n_{\text{out}}$ outputs, draw each weight with [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) zero and
+
+$$\Var{w} = \frac{2}{n_{\text{in}} + n_{\text{out}}},$$
+
+which is a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of $\sqrt{2/(n_{\text{in}} + n_{\text{out}})}$ for a [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) draw,
+or bounds $\pm\sqrt{6/(n_{\text{in}} + n_{\text{out}})}$ for the uniform draw the original paper states. <!-- check-term-links: allow: bounds used in the ordinary sense -->
+
+:::

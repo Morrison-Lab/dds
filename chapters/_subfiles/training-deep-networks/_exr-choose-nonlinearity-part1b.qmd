@@ -1,0 +1,9 @@
+::: {#exr-choose-nonlinearity-part1b}
+
+#### Compare four non-linearities (part 1b)
+
+Use the setup of @exr-choose-nonlinearity.
+
+Give the largest value $\tanh'$ takes.
+
+:::

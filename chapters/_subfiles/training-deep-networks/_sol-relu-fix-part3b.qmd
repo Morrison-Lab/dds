@@ -1,0 +1,10 @@
+::: {#sol-relu-fix-part3b}
+
+Compared with the number singled out in @sol-relu-fix-part3, the remaining decay is a different phenomenon.
+It comes from the [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [matrices](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) and from the [units](feedforward-networks.qmd#def-unit) that happen to be inactive on a given [input](https://morrison-lab.github.io/pds/expectation.html#def-input),
+not from an upper limit on $f'$ --- so it depends on the initialization scale and can be tuned, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+where the [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function)'s $1/4$ could not be.
+Over ten [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) the difference is $`r sci(relu$ratio, 1)`$ against $`r sci(sig$ratio, 1)`$:
+`r english_count(floor(log10(relu$ratio / sig$ratio)))` orders of magnitude, from one change to one function.
+
+:::

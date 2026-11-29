@@ -1,0 +1,7 @@
+::: {#sol-relu-fix-part4b}
+
+Since the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) feeding the [unit](feedforward-networks.qmd#def-unit) do not move (@sol-relu-fix-part4),
+the [pre-activation](feedforward-networks.qmd#def-pre-activation) is negative for every example at the next step too,
+and at every step after that, so the [gradient vanishes](backpropagation.qmd#def-vanishing-gradient) again each time.
+
+:::

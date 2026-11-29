@@ -1,0 +1,10 @@
+::: {#exr-residual-connection-part3}
+
+#### Give the gradient a path around the chain (part 3)
+
+Use the setup of @exr-residual-connection.
+
+With $f = \mathrm{ReLU}$, set every [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) in $W^{(2)}, \ldots, W^{(K)}$ to zero. <!-- check-term-links: allow: a verb here -->
+What does the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) compute?
+
+:::

@@ -1,0 +1,29 @@
+::: {#exm-leaky-relu}
+
+#### A unit that would be dead on the cars with above-average horsepower
+
+Let one hidden [unit](feedforward-networks.qmd#def-unit) read [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) `horsepower` in the `Auto` data [@james2021islr], with [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $w = -1$ and [bias](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $0$,
+so its [pre-activation](feedforward-networks.qmd#def-pre-activation) is $a = -z$.
+Count the cars that give the unit a zero [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) under [ReLU](feedforward-networks.qmd#def-relu),
+and the gradient each car passes under a [leaky ReLU](#def-leaky-relu) with $\leak = 0.01$:
+
+```{python}
+#| code-fold: false
+import numpy as np
+import pandas as pd
+
+hp_lr = pd.read_csv("data/auto.csv")["horsepower"].dropna()
+a_lr = -((hp_lr - hp_lr.mean()) / hp_lr.std()).to_numpy()   # pre-activation: weight -1, bias 0
+
+leak_lr = 0.01
+d_relu_lr = (a_lr > 0).astype(float)
+d_leaky_lr = np.where(a_lr > 0, 1.0, leak_lr)
+print(len(a_lr), (d_relu_lr == 0).sum(), np.unique(d_leaky_lr))
+```
+
+For `r length(py$a_lr)` cars, `r sum(py$d_relu_lr == 0)` have $a \le 0$.
+Under ReLU the unit passes no gradient for any of them, so [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) on those cars cannot move its weight.
+Under the leaky ReLU each of them still passes a gradient of `r py$leak_lr`, which is small but not zero,
+so the weight can recover.
+
+:::

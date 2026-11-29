@@ -1,0 +1,9 @@
+::: {#exr-choose-nonlinearity-part3b}
+
+#### Compare four non-linearities (part 3b)
+
+Use the setup of @exr-choose-nonlinearity.
+
+Using the table of @exr-choose-nonlinearity-part3, explain [ReLU](feedforward-networks.qmd#def-relu)'s RMS [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), given that about half its [units](feedforward-networks.qmd#def-unit) pass nothing.
+
+:::

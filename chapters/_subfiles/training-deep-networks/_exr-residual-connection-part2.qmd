@@ -1,0 +1,9 @@
+::: {#exr-residual-connection-part2}
+
+#### Give the gradient a path around the chain (part 2)
+
+Use the setup of @exr-residual-connection.
+
+Unroll your recursion from $\vhidgrad^{(K)}$ down to $\vhidgrad^{(1)}$ as a product of $K - 1$ [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) factors. <!-- check-term-links: allow: a product of numbers, in the ordinary sense -->
+
+:::

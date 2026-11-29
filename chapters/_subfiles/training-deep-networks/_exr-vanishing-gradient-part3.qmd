@@ -1,0 +1,10 @@
+::: {#exr-vanishing-gradient-part3}
+
+#### Find out what the recursion does to the size of a gradient (part 3)
+
+Use the setup of @exr-vanishing-gradient.
+
+Ignoring the [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [matrices](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) for a moment, evaluate the bound of @sol-vanishing-gradient-part2b, <!-- check-term-links: allow: a bound in its ordinary sense, an upper limit -->
+with the $K$ factors of $f'$ of @sol-vanishing-gradient-part1b, for $K = 2, 5, 10$ and $20$ [hidden layers](feedforward-networks.qmd#def-hidden-layer).
+
+:::

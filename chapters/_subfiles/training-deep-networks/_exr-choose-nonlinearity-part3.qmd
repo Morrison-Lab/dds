@@ -1,0 +1,21 @@
+::: {#exr-choose-nonlinearity-part3}
+
+#### Compare four non-linearities (part 3)
+
+Use the setup of @exr-choose-nonlinearity.
+
+Repeating @sec-vanishing-experiment with each function in turn gives the ratio of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $1$ to the gradient at the output, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+the root [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) square (RMS) of the hidden [units](feedforward-networks.qmd#def-unit)' [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and the share of hidden units whose derivative is below $`r flat_cut`$:
+
+| | $\sigmoid$ | $\tanh$ | [ReLU](feedforward-networks.qmd#def-relu) | [leaky ReLU](#def-leaky-relu) |
+| --- | --- | --- | --- | --- |
+| layer $1$ / output | $`r sci(acts$sigmoid$ratio, 1)`$ | $`r sig3(acts$tanh$ratio)`$ | $`r sig3(acts$relu$ratio)`$ | $`r sig3(acts$leaky$ratio)`$ |
+| RMS derivative | $`r sig3(acts$sigmoid$rms)`$ | $`r sig3(acts$tanh$rms)`$ | $`r sig3(acts$relu$rms)`$ | $`r sig3(acts$leaky$rms)`$ |
+| below $`r flat_cut`$ | $`r pct(acts$sigmoid$flat)`$% | $`r pct(acts$tanh$flat)`$% | $`r pct(acts$relu$flat)`$% | $`r pct(acts$leaky$flat)`$% |
+
+: Layer 1 against the output, the RMS derivative and the share of units below the cutoff, for each of the four curves. {#tbl-nonlinearity-vanishing}
+
+Explain why $\tanh$ keeps far more of the gradient than $\sigmoid$, although both can [saturate](#def-saturation).
+
+:::

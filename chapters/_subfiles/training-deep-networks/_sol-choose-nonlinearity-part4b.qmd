@@ -1,0 +1,6 @@
+::: {#sol-choose-nonlinearity-part4b}
+
+For the choice of @sol-choose-nonlinearity-part4, [ReLU](feedforward-networks.qmd#def-relu) takes [He initialization](#def-he-initialization) [@he2015delving, section 2.2],
+and $\tanh$ takes Glorot and Bengio's initialization [@glorot2010understanding, section 4.2].
+
+:::

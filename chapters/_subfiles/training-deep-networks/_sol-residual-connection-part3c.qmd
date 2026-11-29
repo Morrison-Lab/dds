@@ -1,0 +1,6 @@
+::: {#sol-residual-connection-part3c}
+
+With $f = \sigmoid$ the zero [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) of @sol-residual-connection-part3 give $\sigmoid(0) = 1/2$,
+ so each block adds $1/2$ to every [unit](feedforward-networks.qmd#def-unit). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

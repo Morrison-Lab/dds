@@ -1,0 +1,9 @@
+::: {#exr-vanishing-gradient-part2b}
+
+#### Find out what the recursion does to the size of a gradient (part 2b)
+
+Use the setup of @exr-vanishing-gradient.
+
+Deduce from your answer to @exr-vanishing-gradient-part2 a bound on how much each [activation](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation) factor can multiply the size of $\vbackerr$ by. <!-- check-term-links: allow: a bound in its ordinary sense, an upper limit -->
+
+:::

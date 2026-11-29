@@ -1,0 +1,254 @@
+<!--
+Outtake: the R and Julia tabs of the pages moved here from the lds
+Backpropagation chapter (dds#59). dds gives code in Python only (AUTHORING.md),
+so these were kept for reuse rather than deleted.
+-->
+
+<!-- From backpropagation.qmd, R tab -->
+
+```{r}
+#| code-fold: false
+# nolint start: object_name_linter. K, L, D, C, N and W match the prose.
+K <- 10
+L <- 20
+D <- 20
+C <- 3
+N <- 200
+widths <- c(D, rep(L, K), C)
+set.seed(0)
+norms <- numeric(K + 1)
+
+for (n in seq_len(N)) {
+  W <- lapply(seq_len(K + 1), function(k) {
+    matrix(rnorm((widths[k] + 1) * widths[k + 1], 0, 1 / sqrt(widths[k] + 1)),
+           widths[k] + 1, widths[k + 1])
+  })
+  post <- list(c(1, rnorm(D)))
+  pre <- list()
+  for (k in seq_len(K + 1)) {
+    a <- as.vector(t(W[[k]]) %*% post[[k]])
+    pre[[k]] <- a
+    if (k <= K) post[[k + 1]] <- c(1, 1 / (1 + exp(-a)))
+  }
+
+  e <- exp(pre[[K + 1]] - max(pre[[K + 1]]))
+  t_vec <- numeric(C)
+  t_vec[sample.int(C, 1)] <- 1
+  d <- e / sum(e) - t_vec
+
+  for (k in seq(K + 1, 1)) {
+    norms[k] <- norms[k] + sqrt(sum(outer(post[[k]], d)^2))
+    if (k > 1) {
+      h <- post[[k]][-1]
+      d <- as.vector(W[[k]][-1, , drop = FALSE] %*% d) * h * (1 - h)
+    }
+  }
+}
+
+norms <- norms / N
+r <- norms[-1] / head(norms, -1)
+cat(sprintf("layer 1 %.2e\n", norms[1]))
+cat(sprintf("output  %.2f\n", norms[K + 1]))
+cat(sprintf("ratio   %.1e\n", norms[1] / norms[K + 1]))
+cat(sprintf("geomean %.2f\n", exp(mean(log(r)))))
+# nolint end
+```
+
+<!-- From backpropagation.qmd, Julia tab -->
+
+```{julia}
+#| code-fold: false
+using Random, LinearAlgebra, Statistics, Printf
+
+K, L, D, C, N = 10, 20, 20, 3, 200;
+widths = [D; fill(L, K); C];
+rng = MersenneTwister(0);
+norms = zeros(K + 1);
+
+for _ in 1:N
+    W = [randn(rng, widths[k] + 1, widths[k+1]) / sqrt(widths[k] + 1) for k in 1:K+1]
+    post = [[1.0; randn(rng, D)]]
+    pre = Vector{Vector{Float64}}()
+    for k in 1:K+1
+        a = W[k]' * post[k]
+        push!(pre, a)
+        k <= K && push!(post, [1.0; 1 ./ (1 .+ exp.(-a))])
+    end
+
+    e = exp.(pre[K+1] .- maximum(pre[K+1]))
+    t = zeros(C)
+    t[rand(rng, 1:C)] = 1.0
+    d = e ./ sum(e) .- t
+
+    for k in K+1:-1:1
+        norms[k] += norm(post[k] * d')
+        if k > 1
+            h = post[k][2:end]
+            d = (W[k][2:end, :] * d) .* h .* (1 .- h)
+        end
+    end
+end
+
+norms ./= N;
+r = norms[2:end] ./ norms[1:end-1];
+@printf("layer 1 %.2e\n", norms[1])
+@printf("output  %.2f\n", norms[K+1])
+@printf("ratio   %.1e\n", norms[1] / norms[K+1])
+@printf("geomean %.2f\n", exp(mean(log.(r))))
+```
+
+<!-- From _subfiles/backpropagation/_exm-gradient-clipping.qmd, R tab -->
+
+```{r}
+#| code-fold: false
+auto_gc <- na.omit(read.csv("data/auto.csv")[, c("mpg", "horsepower")])
+y_gc <- auto_gc$mpg
+X_gc <- cbind(1, as.vector(scale(auto_gc$horsepower)))
+
+# Gradient of the mean squared error at beta = 0.
+g_gc <- as.vector(2 * t(X_gc) %*% (X_gc %*% c(0, 0) - y_gc) / length(y_gc))
+
+# Clip by norm: shrink the gradient to length clip_gc if it is longer, keep its direction.
+clip_gc <- 5
+g_clipped_gc <- min(1, clip_gc / sqrt(sum(g_gc^2))) * g_gc
+rbind(gradient = g_gc, clipped = g_clipped_gc)
+c(norm = sqrt(sum(g_gc^2)), clipped_norm = sqrt(sum(g_clipped_gc^2)))
+```
+
+<!-- From _subfiles/backpropagation/_exm-saturation.qmd, R tab -->
+
+```{r}
+#| code-fold: false
+a_sat <- c(-10, -5, -2, 0, 2, 5, 10)
+sigmoid_sat <- 1 / (1 + exp(-a_sat))
+
+# Closed forms: sigmoid' = s(1 - s), tanh' = 1 - tanh^2, ReLU' = 1 for a > 0 and 0 otherwise.
+round(cbind(a = a_sat,
+            sigmoid = sigmoid_sat * (1 - sigmoid_sat),
+            tanh = 1 - tanh(a_sat)^2,
+            relu = as.numeric(a_sat > 0)), 5)
+```
+
+<!-- From _subfiles/backpropagation/_exm-leaky-relu.qmd, R tab -->
+
+```{r}
+#| code-fold: false
+hp_lr <- na.omit(read.csv("data/auto.csv")$horsepower)
+a_lr <- -as.vector(scale(hp_lr))   # pre-activation: weight -1, bias 0
+
+leak_lr <- 0.01
+d_relu_lr <- as.numeric(a_lr > 0)
+d_leaky_lr <- ifelse(a_lr > 0, 1, leak_lr)
+c(cars = length(a_lr), relu_zero = sum(d_relu_lr == 0), leaky_values = length(unique(d_leaky_lr)))
+```
+
+<!-- From _subfiles/backpropagation/_exm-residual-connection.qmd, R tab -->
+
+```{r}
+#| code-fold: false
+set.seed(3)
+width_rc <- 4
+# Small weights (sd 0.2), so each layer's change to its input is small.
+Ws_rc <- lapply(1:20, function(k) matrix(rnorm(width_rc^2, sd = 0.2), width_rc, width_rc))
+x_rc <- c(1, -0.5, 0.25, 2)
+
+h_plain_rc <- h_resid_rc <- x_rc
+for (W in Ws_rc) {
+  h_plain_rc <- tanh(W %*% h_plain_rc)                # replaces the input
+  h_resid_rc <- h_resid_rc + tanh(W %*% h_resid_rc)   # adds a change to the input
+}
+# Hand the weights and the input to the Python chunk below, which reads them as ordinary variables.
+py$Ws_from_r_rc <- Ws_rc
+py$x_from_r_rc <- x_rc
+c(input = sqrt(sum(x_rc^2)), plain = sqrt(sum(h_plain_rc^2)), residual = sqrt(sum(h_resid_rc^2)))
+```
+
+<!-- From _subfiles/backpropagation/_fig-gradient-norms.qmd: the R figure (plotly on the web, ggplot2 elsewhere), which dds draws with matplotlib -->
+
+::: {#fig-gradient-norms fig-alt="Line plot of average gradient norm
+against layer number on a logarithmic vertical axis.
+The norm rises steadily from the layer nearest the input to the output layer,
+so on the log axis the points form a nearly straight line rising to the right,
+spanning many orders of magnitude."}
+
+```{r}
+#| label: gradient-norms-plot
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-width: 7
+#| fig-height: 4
+# HTML formats get an interactive plotly figure;
+# the handout and other formats get the same line drawn with ggplot2.
+# The norms are the Python measurement above,
+# so the figure shows the numbers the prose quotes.
+grad_norms <- data.frame(layer = seq_along(py$norms), norm = py$norms)
+
+# Plain-number tick labels on the log axis, not scientific notation.
+tick_values <- 10^seq(
+  floor(log10(min(grad_norms$norm))),
+  ceiling(log10(max(grad_norms$norm)))
+)
+tick_labels <- format(
+  tick_values,
+  scientific = FALSE,
+  trim = TRUE,
+  drop0trailing = TRUE
+)
+
+if (knitr::is_html_output()) {
+  library(plotly)
+
+  widget <- plot_ly(
+    grad_norms,
+    x = ~layer,
+    y = ~norm,
+    type = "scatter",
+    mode = "lines+markers",
+    line = list(color = "#1f77b4"),
+    marker = list(color = "#1f77b4"),
+    hovertemplate = "layer %{x}<br>norm %{y:.3g}<extra></extra>"
+  ) |>
+    layout(
+      xaxis = list(title = "layer (1 = nearest the input)", dtick = 1),
+      yaxis = list(
+        title = "average gradient norm (log scale)",
+        type = "log",
+        tickvals = tick_values,
+        ticktext = tick_labels
+      ),
+      margin = list(t = 10)
+    ) |>
+    config(displaylogo = FALSE, responsive = TRUE)
+
+  # The alt text: a plotly widget has none of its own.
+  htmltools::div(
+    role = "img",
+    `aria-label` = paste(
+      "Interactive plot of average gradient norm against layer number",
+      "on a logarithmic axis.",
+      "The norm rises from the layer nearest the input to the output layer,",
+      "by several orders of magnitude."
+    ),
+    widget
+  )
+} else {
+  library(ggplot2)
+
+  ggplot(grad_norms, aes(x = layer, y = norm)) +
+    geom_line(colour = "#1f77b4") +
+    geom_point(colour = "#1f77b4") +
+    scale_x_continuous(breaks = grad_norms$layer) +
+    scale_y_log10(breaks = tick_values, labels = tick_labels) +
+    labs(
+      x = "layer (1 = nearest the input)",
+      y = "average gradient norm (log scale)"
+    )
+}
+```
+
+Frobenius norm of the gradient of the loss with respect to each layer's weights,
+averaged over the 200 sigmoid networks of the measurement,
+from the layer nearest the input to the output layer.
+The vertical axis is logarithmic.
+:::

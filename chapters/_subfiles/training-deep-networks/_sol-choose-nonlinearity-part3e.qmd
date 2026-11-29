@@ -1,0 +1,8 @@
+::: {#sol-choose-nonlinearity-part3e}
+
+Unlike at initialization (@sol-choose-nonlinearity-part3d),
+the two differ during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training),
+when a [unit](feedforward-networks.qmd#def-unit) can end up negative on every example: the [ReLU unit](feedforward-networks.qmd#def-relu) stops [learning](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training),
+and the leaky one does not.
+
+:::

@@ -1,0 +1,9 @@
+::: {#exr-choose-nonlinearity-part3c}
+
+#### Compare four non-linearities (part 3c)
+
+Use the setup of @exr-choose-nonlinearity.
+
+Say whether the comparison in @exr-choose-nonlinearity-part3 is fair to [ReLU](feedforward-networks.qmd#def-relu).
+
+:::

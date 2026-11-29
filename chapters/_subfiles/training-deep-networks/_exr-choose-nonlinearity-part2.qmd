@@ -1,0 +1,20 @@
+::: {#exr-choose-nonlinearity-part2}
+
+#### Compare four non-linearities (part 2)
+
+Use the setup of @exr-choose-nonlinearity.
+
+A [unit](feedforward-networks.qmd#def-unit) is [saturated](#def-saturation) when its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is close to $0$,
+so that almost no [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) passes through it.
+The derivatives at $a = `r slope_points[1]`$, $`r slope_points[2]`$ and $`r slope_points[3]`$ are:
+
+| | $a = `r slope_points[1]`$ | $a = `r slope_points[2]`$ | $a = `r slope_points[3]`$ |
+| --- | --- | --- | --- |
+| $\sigmoid'(a)$ | $`r sig3(slope_table$sigmoid[1])`$ | $`r sig3(slope_table$sigmoid[2])`$ | $`r sig3(slope_table$sigmoid[3])`$ |
+| $\tanh'(a)$ | $`r sig3(slope_table$tanh[1])`$ | $`r sig3(slope_table$tanh[2])`$ | $`r sig3(slope_table$tanh[3])`$ |
+
+: How steep $\sigmoid$ and $\tanh$ are at three points. {#tbl-nonlinearity-slopes} <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+For each of the four [functions](https://morrison-lab.github.io/mcs/functions.html#def-function), say for which $a$ a unit is saturated.
+
+:::

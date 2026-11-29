@@ -10,7 +10,7 @@ print(clipped_acc)
 assert clipped_acc < row_acc
 ```
 
-With [gradient clipping](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-gradient-clipping),
+With [gradient clipping](training-deep-networks.qmd#def-gradient-clipping),
 the pixel reader classifies `r sprintf("%.1f%%", 100 * py$clipped_acc)` of the test digits correctly,
 against `r sprintf("%.1f%%", 100 * py$pixel_acc)` without it.
 `r if (py$clipped_acc > py$pixel_acc) "So clipping helps" else "So clipping does not help"`.

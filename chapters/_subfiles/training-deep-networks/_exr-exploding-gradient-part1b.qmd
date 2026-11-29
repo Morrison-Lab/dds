@@ -1,0 +1,9 @@
+::: {#exr-exploding-gradient-part1b}
+
+#### Turn the weights up (part 1b)
+
+Use the setup of @exr-exploding-gradient.
+
+Say what [ReLU](feedforward-networks.qmd#def-relu) does to the [pre-activation](feedforward-networks.qmd#def-pre-activation) $a_j$ of @exr-exploding-gradient.
+
+:::

@@ -1,0 +1,28 @@
+::: {#exm-saturation}
+
+#### How much gradient passes through a unit
+
+A non-linearity's [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is the factor that multiplies the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) on its way back through the [unit](feedforward-networks.qmd#def-unit).
+Compute it for the [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function), $\tanh$ and [ReLU](feedforward-networks.qmd#def-relu) at several [pre-activations](feedforward-networks.qmd#def-pre-activation) $a$:
+
+```{python}
+#| code-fold: false
+import numpy as np
+
+a_sat = np.array([-10.0, -5.0, -2.0, 0.0, 2.0, 5.0, 10.0])
+sigmoid_sat = 1 / (1 + np.exp(-a_sat))
+
+# Closed forms: sigmoid' = s(1 - s), tanh' = 1 - tanh^2, ReLU' = 1 for a > 0 and 0 otherwise.
+d_sigmoid_sat = sigmoid_sat * (1 - sigmoid_sat)
+d_tanh_sat = 1 - np.tanh(a_sat) ** 2
+d_relu_sat = (a_sat > 0).astype(float)
+print(np.column_stack([a_sat, d_sigmoid_sat, d_tanh_sat, d_relu_sat]).round(5))
+```
+
+At $a = 0$ the sigmoid passes a quarter of the gradient and $\tanh$ passes all of it.
+By $|a| = 5$ the sigmoid passes `r sprintf("%.4f", (1 / (1 + exp(-5))) * (1 - 1 / (1 + exp(-5))))` and $\tanh$ passes `r sprintf("%.5f", 1 - tanh(5)^2)`,
+so a unit whose pre-activation sits there is [saturated](#def-saturation): almost nothing flows back,
+and the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) feeding it barely learn.
+ReLU never shrinks the gradient for $a > 0$, but for every $a < 0$ the factor is exactly $0$.
+
+:::

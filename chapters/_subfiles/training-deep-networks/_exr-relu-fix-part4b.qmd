@@ -1,0 +1,9 @@
+::: {#exr-relu-fix-part4b}
+
+#### Change the activation function and see what moves (part 4b)
+
+Use the setup of @exr-relu-fix.
+
+What will the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the [unit](feedforward-networks.qmd#def-unit) in @exr-relu-fix-part4 be at the next step?
+
+:::

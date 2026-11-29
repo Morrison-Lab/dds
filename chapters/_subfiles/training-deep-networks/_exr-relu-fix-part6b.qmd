@@ -1,0 +1,9 @@
+::: {#exr-relu-fix-part6b}
+
+#### Change the activation function and see what moves (part 6b)
+
+Use the setup of @exr-relu-fix.
+
+Say what [ReLU](feedforward-networks.qmd#def-relu) gives up in exchange for the property of @exr-relu-fix-part6.
+
+:::

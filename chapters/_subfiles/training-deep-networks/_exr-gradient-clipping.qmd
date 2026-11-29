@@ -1,0 +1,14 @@
+::: {#exr-gradient-clipping}
+
+#### Cap the length of a step
+
+He initialization (@def-he-initialization) chooses a good starting point, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+but [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) moves the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) away from it, and a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can still grow too large later on.
+A safeguard should touch only the steps that would do damage.
+
+Stack the gradient of every [parameter](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) into one vector $\vg$, and pick a threshold $\clipthresh > 0$. <!-- check-term-links: allow: the clipping threshold, not a classification threshold -->
+
+Write a rule that returns a vector pointing the same way as $\vg$, returns $\vg$ itself when $\norm{\vg} \le \clipthresh$,
+and otherwise returns a vector of length $\clipthresh$. <!-- check-term-links: allow: the Euclidean length, linked as a norm in this section -->
+
+:::

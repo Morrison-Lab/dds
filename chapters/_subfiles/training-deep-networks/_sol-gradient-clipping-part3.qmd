@@ -1,0 +1,6 @@
+::: {#sol-gradient-clipping-part3}
+
+That compares with the $`r sig3(eta_example * scaled$two$norms[1])`$ of @sol-exploding-gradient-part4 of @exr-exploding-gradient-part4,
+which was about the size of $W^{(1)}$ itself.
+
+:::

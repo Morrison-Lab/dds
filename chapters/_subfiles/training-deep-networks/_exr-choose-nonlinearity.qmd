@@ -1,0 +1,22 @@
+::: {#exr-choose-nonlinearity}
+
+#### Compare four non-linearities
+
+So far we have used $\sigmoid$ and [ReLU](feedforward-networks.qmd#def-relu) as the non-linearity $f$, also called the [activation function](feedforward-networks.qmd#def-activation-function).
+Two more are common in [hidden layers](feedforward-networks.qmd#def-hidden-layer): $\tanh$,
+which part 5 of [Establishing properties of the logistic function](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#exr-sigmoid-properties) showed is $\tanh(a) = 2\sigmoid(2a) - 1$, and
+
+$$f(a) = \max(a, \leak a) \quad\text{for a small } \leak > 0,$$
+
+called the [leaky ReLU](#def-leaky-relu); take $\leak = `r leak_alpha`$.
+
+Use $\tanh(a) = 2\sigmoid(2a) - 1$ to show that
+
+$$
+\begin{aligned}
+\tanh'(a) &= 4\sigmoid'(2a) \\
+&= 1 - \tanh(a)^2.
+\end{aligned}
+$$
+
+:::

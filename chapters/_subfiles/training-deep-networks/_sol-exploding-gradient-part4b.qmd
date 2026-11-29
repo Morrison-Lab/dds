@@ -1,0 +1,10 @@
+::: {#sol-exploding-gradient-part4b}
+
+Given the step of @sol-exploding-gradient-part4,
+the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) describes the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) only near the current [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter),
+as the [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope) of its linear (strictly,
+[affine](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function)) approximation there.
+A step that size lands where the approximation no longer holds: [units](feedforward-networks.qmd#def-unit) switch on and off, the loss can rise instead of fall,
+and a few such steps in a [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) can overflow to `Inf` and then `NaN`.
+
+:::

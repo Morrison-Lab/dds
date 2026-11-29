@@ -1,0 +1,7 @@
+::: {#sol-choose-nonlinearity-part1c}
+
+The largest value of @sol-choose-nonlinearity-part1b is four times $\sigmoid$'s.
+A factor of the chain in @exr-vanishing-gradient can now be as large as $1$,
+so the bound no longer forces the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) to shrink. <!-- check-term-links: allow: a bound in its ordinary sense, an upper limit -->
+
+:::

@@ -1,0 +1,10 @@
+::: {#rem-cliff-clipping}
+
+#### Clipping and cliffs
+
+At a [cliff](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-cliff) the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is so large that one step of ordinary [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) can leave the low region,
+as in the [cliff-step exercise](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#exr-cliff-step) of the DATA 571 notes.
+[Gradient clipping](#def-gradient-clipping) shortens that step and keeps its [direction](https://morrison-lab.github.io/mds/vector-calculus.html#def-direction),
+so the step stays near the cliff [@pascanu2013difficulty, section 3.2].
+
+:::

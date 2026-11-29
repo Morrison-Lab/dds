@@ -36,6 +36,7 @@ project:
     - chapters/pytorch-basics.qmd
     - chapters/feedforward-networks.qmd
     - chapters/backpropagation.qmd
+    - chapters/training-deep-networks.qmd
     - chapters/optimization.qmd
     - chapters/regularization.qmd
     - chapters/normalization.qmd
@@ -91,6 +92,7 @@ website:
           - chapters/pytorch-basics.qmd
           - chapters/feedforward-networks.qmd
           - chapters/backpropagation.qmd
+          - chapters/training-deep-networks.qmd
           - chapters/optimization.qmd
           - chapters/regularization.qmd
           - chapters/normalization.qmd
@@ -123,6 +125,7 @@ website:
           - chapters/pytorch-basics.qmd
           - chapters/feedforward-networks.qmd
           - chapters/backpropagation.qmd
+          - chapters/training-deep-networks.qmd
           - chapters/optimization.qmd
           - chapters/regularization.qmd
           - chapters/normalization.qmd

@@ -1,0 +1,1097 @@
+---
+title: "Training Deep Networks"
+format:
+  html: default
+  revealjs:
+    output-file: training-deep-networks-slides.html
+    shift-heading-level-by: 1
+  pdf:
+    output-file: training-deep-networks-handout.pdf
+engine: knitr
+resources:
+  - data/auto.csv
+---
+
+
+```{r}
+# The Python chunks on this page import numpy, pandas, matplotlib and scikit-learn; reticulate provisions them.
+library(reticulate)
+py_require(c("numpy", "pandas", "matplotlib", "scikit-learn"))
+```
+
+::: {.callout-note appearance='simple' collapse=true}
+# Source
+
+Converted from the "Training deep networks" part of Brian Hutchinson's Fall 2025 lecture notes for DATA 471/571: <!-- check-term-links: allow: the title of a lecture, not a use of its terms -->
+the sections on [exploding gradients](#def-exploding-gradient), choosing the hidden non-linearity and [residual connections](#def-residual-connection),
+and the remark on shattered [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient), with measurements and [He initialization](#def-he-initialization) added.
+The section on gradients with respect to the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) comes from Logan Sizemore's Spring 2025 lecture on [backpropagation](backpropagation.qmd#def-backpropagation).
+
+We computed every number in the solutions rather than quoting it. <!-- check-term-links: allow: exercise solutions -->
+:::
+
+[Backpropagation](https://morrison-lab.github.io/lds/chapters/backpropagation.html) in the DATA 571 notes computes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)'s [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) one [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) at a time,
+from the output down.
+This chapter asks what that recursion does to the gradient in a [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) network,
+and works through the fixes.
+
+# What depth costs {#sec-depth-cost}
+
+The arithmetic stays linear in the [parameter](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) count however [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) is,
+which makes [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) look free.
+It is not.
+
+The recursion multiplies $\vbackerr$ by a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [activation function](feedforward-networks.qmd#def-activation-function) at every [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) it passes,
+and the logistic [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function)'s derivative is never larger than $1/4$.
+Over ten layers that is a factor of $10^{-6}$.
+This shrinkage is a large part of why networks deeper than two or three layers resisted [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) from the 1980s until the late 2000s,
+when better initialization, [unsupervised](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-unsupervised) pre-training and then the [rectified linear unit](feedforward-networks.qmd#def-relu) ([ReLU](feedforward-networks.qmd#def-relu)) each addressed one part of it.
+
+{{< slidebreak >}}
+
+# Measuring it {#sec-vanishing-experiment}
+
+The bound of @sec-depth-cost is for the worst case. <!-- check-term-links: allow: a bound in its ordinary sense, an upper limit -->
+Whether it matters in practice is a question about real initialized [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network), <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so we measure it on $200$ [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) networks with $10$ [hidden layers](feedforward-networks.qmd#def-hidden-layer) of $20$ [units](feedforward-networks.qmd#def-unit), $20$ [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input) and $3$ [classes](https://morrison-lab.github.io/sds/classification.html#def-class), <!-- check-term-links: allow: a verb here -->
+each [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) drawn from $\ndist{0, 1/(\text{fan-in} + 1)}$,
+each fed one standard [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) input against one uniformly chosen one-hot [target](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable) under [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) and [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+We report the [Frobenius norm](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-frobenius-norm) of $\derivf{\loss}{W^{(k)}}$, averaged over the $200$ networks,
+together with the geometric [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of the ratios between consecutive [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+Replacing the sigmoid with $\max(a, 0)$ gives the [ReLU](feedforward-networks.qmd#def-relu) figures of @exr-relu-fix.
+
+```{python}
+#| code-fold: false
+import numpy as np
+
+K, L, D, C, N = 10, 20, 20, 3, 200
+rng = np.random.default_rng(0)
+widths = [D] + [L] * K + [C]
+norms = np.zeros(K + 1)
+
+for _ in range(N):
+    W = [rng.normal(0, 1 / np.sqrt(widths[k] + 1), (widths[k] + 1, widths[k + 1]))
+         for k in range(K + 1)]
+    post = [np.concatenate(([1.0], rng.normal(0, 1, D)))]
+    pre = []
+    for k in range(K + 1):
+        a = W[k].T @ post[k]
+        pre.append(a)
+        if k < K:
+            post.append(np.concatenate(([1.0], 1 / (1 + np.exp(-a)))))
+
+    e = np.exp(pre[K] - pre[K].max())
+    t = np.zeros(C)
+    t[rng.integers(C)] = 1.0
+    d = e / e.sum() - t
+
+    for k in range(K, -1, -1):
+        norms[k] += np.linalg.norm(np.outer(post[k], d))
+        if k > 0:
+            h = post[k][1:]
+            d = (W[k][1:, :] @ d) * h * (1 - h)
+
+norms /= N
+r = norms[1:] / norms[:-1]
+print(f"layer 1 {norms[0]:.2e}")
+print(f"output  {norms[K]:.2f}")
+print(f"ratio   {norms[0] / norms[K]:.1e}")
+print(f"geomean {np.exp(np.mean(np.log(r))):.2f}")
+```
+
+```{python}
+# The Python measurement above as a function of the activation and its
+# derivative, so the exercises below can rerun it with another activation.
+# Run with the sigmoid it reproduces the norms above (checked below).
+def measure(act, dact, K=10, L=20, D=20, C=3, N=200, seed=0):
+    rng = np.random.default_rng(seed)
+    widths = [D] + [L] * K + [C]
+    norms = np.zeros(K + 1)
+    for _ in range(N):
+        W = [rng.normal(0, 1 / np.sqrt(widths[k] + 1),
+                        (widths[k] + 1, widths[k + 1]))
+             for k in range(K + 1)]
+        post = [np.concatenate(([1.0], rng.normal(0, 1, D)))]
+        pre = []
+        for k in range(K + 1):
+            a = W[k].T @ post[k]
+            pre.append(a)
+            if k < K:
+                post.append(np.concatenate(([1.0], act(a))))
+        e = np.exp(pre[K] - pre[K].max())
+        t = np.zeros(C)
+        t[rng.integers(C)] = 1.0
+        d = e / e.sum() - t
+        for k in range(K, -1, -1):
+            norms[k] += np.linalg.norm(np.outer(post[k], d))
+            if k > 0:
+                h = post[k][1:]
+                d = (W[k][1:, :] @ d) * dact(h)
+    return norms / N
+
+sigmoid_norms = measure(lambda a: 1 / (1 + np.exp(-a)), lambda h: h * (1 - h))
+```
+
+```{python}
+#| label: relu-measure
+#| include: false
+# ReLU in place of the sigmoid: max(a, 0), with derivative [h > 0].
+# Where it runs, before "Change the activation function and see what moves",
+# this line is hidden, because it gives away part 1 of that exercise, and the
+# exercise quotes its result, so it cannot run later. Its solution shows it.
+relu_norms = measure(lambda a: np.maximum(a, 0), lambda h: (h > 0) * 1.0)
+```
+
+```{r}
+# Figures quoted by the two exercises below and their solutions,
+# from the Python measurements.
+stopifnot(isTRUE(all.equal(py$sigmoid_norms, py$norms)))
+sci <- function(v, digits) {
+  parts <- strsplit(formatC(v, format = "e", digits = digits), "e")[[1]]
+  sprintf("%s \\times 10^{%d}", parts[1], as.integer(parts[2]))
+}
+summarize_norms <- function(norms) {
+  k <- length(norms)
+  list(
+    first = norms[1],
+    last = norms[k],
+    ratio = norms[1] / norms[k],
+    geomean = exp(mean(log(norms[-1] / norms[-k])))
+  )
+}
+english_count <- function(n) {
+  c("one", "two", "three", "four", "five", "six", "seven", "eight", "nine")[n]
+}
+sig <- summarize_norms(py$norms)
+relu <- summarize_norms(py$relu_norms)
+```
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_fig-gradient-norms.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-vanishing-gradient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-vanishing-gradient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-vanishing-gradient-part1b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-vanishing-gradient-part1b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-vanishing-gradient-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-vanishing-gradient-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-vanishing-gradient-part2b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-vanishing-gradient-part2b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-vanishing-gradient-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-vanishing-gradient-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-vanishing-gradient-part3b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-vanishing-gradient-part3b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-vanishing-gradient-part4.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-vanishing-gradient-part4.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-vanishing-gradient-part4b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-vanishing-gradient-part4b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-vanishing-gradient-part4c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-vanishing-gradient-part4c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-vanishing-gradient-part5.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-vanishing-gradient-part5.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-vanishing-gradient-part5b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-vanishing-gradient-part5b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-vanishing-gradient-part5c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-vanishing-gradient-part5c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-vanishing-gradient-part6.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-vanishing-gradient-part6.qmd >}}
+
+{{< slidebreak >}}
+
+The diagnosis names the cause precisely enough to suggest a remedy: if $\max_a f'(a)$ is small, use a function whose [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is not.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-relu-fix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-relu-fix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-relu-fix-part1b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-relu-fix-part1b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-relu-fix-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-relu-fix-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-relu-fix-part2b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-relu-fix-part2b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-relu-fix-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-relu-fix-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-relu-fix-part3b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-relu-fix-part3b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-relu-fix-part4.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-relu-fix-part4.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-relu-fix-part4b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-relu-fix-part4b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-relu-fix-part4c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-relu-fix-part4c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-relu-fix-part5.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-relu-fix-part5.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-relu-fix-part5b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-relu-fix-part5b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-relu-fix-part6.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-relu-fix-part6.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-relu-fix-part6b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-relu-fix-part6b.qmd >}}
+
+::: {.reading}
+GeeksforGeeks explains:
+
+- [vanishing and exploding gradients](https://www.geeksforgeeks.org/deep-learning/vanishing-and-exploding-gradients-problems-in-deep-learning/) [@gfg2026vanishing]
+- [the ReLU activation function](https://www.geeksforgeeks.org/deep-learning/relu-activation-function-in-deep-learning/) [@gfg2026relu]
+:::
+
+{{< slidebreak >}}
+
+# Exploding gradients {#sec-exploding-gradients}
+
+[ReLU](feedforward-networks.qmd#def-relu) took away the $1/4$ cap on each factor of $f'$.
+The [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) now decide each factor's size.
+
+```{python}
+#| label: exploding-measure
+#| include: false
+# The measurement with ReLU units, with every weight's standard
+# deviation multiplied by `scale`. Besides the per-layer gradient norms it
+# returns the average norm and mean square of each layer's output, the norm
+# of each network's whole gradient, and the norm of each network's W^(1).
+def measure_scaled(scale, K=10, L=20, D=20, C=3, N=200, seed=0):
+    rng = np.random.default_rng(seed)
+    widths = [D] + [L] * K + [C]
+    norms = np.zeros(K + 1)
+    forward = np.zeros(K + 1)
+    forward_sq = np.zeros(K + 1)
+    total = np.zeros(N)
+    first_weights = np.zeros(N)
+    for i in range(N):
+        W = [rng.normal(0, scale / np.sqrt(widths[k] + 1),
+                        (widths[k] + 1, widths[k + 1]))
+             for k in range(K + 1)]
+        post = [np.concatenate(([1.0], rng.normal(0, 1, D)))]
+        pre = []
+        for k in range(K + 1):
+            a = W[k].T @ post[k]
+            pre.append(a)
+            if k < K:
+                post.append(np.concatenate(([1.0], np.maximum(a, 0))))
+        sizes = np.array([np.linalg.norm(p[1:]) for p in post])
+        forward += sizes
+        forward_sq += sizes ** 2
+        e = np.exp(pre[K] - pre[K].max())
+        t = np.zeros(C)
+        t[rng.integers(C)] = 1.0
+        d = e / e.sum() - t
+        sq = 0.0
+        for k in range(K, -1, -1):
+            g = np.linalg.norm(np.outer(post[k], d))
+            norms[k] += g
+            sq += g ** 2
+            if k > 0:
+                h = post[k][1:]
+                d = (W[k][1:, :] @ d) * (h > 0)
+        total[i] = np.sqrt(sq)
+        first_weights[i] = np.linalg.norm(W[0])
+    return {"norms": norms / N, "forward": forward / N,
+            "forward_sq": forward_sq / N, "total": total,
+            "first_weights": first_weights}
+
+
+scaled = {name: measure_scaled(scale) for name, scale in
+          [("one", 1.0), ("root2", np.sqrt(2)), ("two", 2.0)]}
+```
+
+```{r}
+#| include: false
+# Figures quoted by the exploding-gradient and clipping exercises.
+# At scale 1 the new function must reproduce the ReLU measurement exactly.
+scaled <- py$scaled
+stopifnot(isTRUE(all.equal(scaled$one$norms, py$relu_norms)))
+n_hidden <- 10
+width <- 20
+eta_example <- 0.1
+tau_example <- 10
+sig3 <- function(v) {
+  formatC(signif(v, 3), digits = 3, format = "fg", flag = "#", big.mark = ",")
+}
+frac_str <- function(num, den) {
+  gcd <- function(a, b) if (b == 0) a else gcd(b, a %% b)
+  g <- gcd(num, den)
+  sprintf("\\tfrac{%d}{%d}", num / g, den / g)
+}
+pct_clipped <- function(total) round(100 * mean(total > tau_example))
+# Mean-square recursion m_k = r (m_{k-1} + 1), r = L s^2 / (2 (L + 1)),
+# run from the measured mean square of x for K hidden layers.
+predict_rms <- function(s, m0) {
+  r <- width * s^2 / (2 * (width + 1))
+  m <- m0
+  for (k in seq_len(n_hidden)) m <- r * (m + 1)
+  sqrt(m)
+}
+predicted_rms <- mapply(
+  predict_rms, c(1, sqrt(2), 2),
+  c(scaled$one$forward_sq[1], scaled$root2$forward_sq[1],
+    scaled$two$forward_sq[1])
+)
+measured_rms <- sqrt(c(
+  scaled$one$forward_sq[n_hidden + 1],
+  scaled$root2$forward_sq[n_hidden + 1],
+  scaled$two$forward_sq[n_hidden + 1]
+))
+```
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-exploding-gradient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-exploding-gradient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-exploding-gradient-part1f.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-exploding-gradient-part1f.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-exploding-gradient-part1b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-exploding-gradient-part1b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-exploding-gradient-part1c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-exploding-gradient-part1c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-exploding-gradient-part1d.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-exploding-gradient-part1d.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-exploding-gradient-part1e.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-exploding-gradient-part1e.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-exploding-gradient-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-exploding-gradient-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-exploding-gradient-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-exploding-gradient-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-exploding-gradient-part3b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-exploding-gradient-part3b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-exploding-gradient-part3c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-exploding-gradient-part3c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-exploding-gradient-part3d.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-exploding-gradient-part3d.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-exploding-gradient-part4.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-exploding-gradient-part4.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-exploding-gradient-part4b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-exploding-gradient-part4b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_def-exploding-gradient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_def-he-initialization.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_def-glorot-initialization.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exm-glorot-layer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sec-glorot-reading.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-gradient-clipping.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-gradient-clipping.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-gradient-clipping-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-gradient-clipping-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-gradient-clipping-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-gradient-clipping-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-gradient-clipping-part4.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-gradient-clipping-part4.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-gradient-clipping-part5.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-gradient-clipping-part5.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_def-gradient-clipping.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exm-gradient-clipping.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_cliff-clipping_rem.qmd >}}
+
+{{< slidebreak >}}
+
+# Choosing the hidden non-linearity {#sec-choosing-nonlinearity}
+
+$\sigmoid$ and [ReLU](feedforward-networks.qmd#def-relu) are two of several [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) in use for hidden [units](feedforward-networks.qmd#def-unit).
+The measurement can compare them too.
+
+```{python}
+#| label: activation-measure
+#| include: false
+# The forward pass of the measurement above, on the same draws, recording
+# every hidden unit's derivative. It returns their root mean square and the
+# fraction of them below flat_cut; measure() supplies the gradient norms.
+flat_cut = 0.1
+
+
+def hidden_slopes(act, dact, K=10, L=20, D=20, C=3, N=200, seed=0):
+    rng = np.random.default_rng(seed)
+    widths = [D] + [L] * K + [C]
+    slopes = []
+    for _ in range(N):
+        W = [rng.normal(0, 1 / np.sqrt(widths[k] + 1),
+                        (widths[k] + 1, widths[k + 1]))
+             for k in range(K + 1)]
+        post = [np.concatenate(([1.0], rng.normal(0, 1, D)))]
+        for k in range(K):
+            h = act(W[k].T @ post[k])
+            slopes.append(dact(h))
+            post.append(np.concatenate(([1.0], h)))
+        rng.integers(C)
+    slopes = np.concatenate(slopes)
+    return np.sqrt(np.mean(slopes ** 2)), np.mean(slopes < flat_cut)
+
+
+leak = 0.01
+nonlinearities = {
+    "sigmoid": (lambda a: 1 / (1 + np.exp(-a)), lambda h: h * (1 - h)),
+    "tanh": (np.tanh, lambda h: 1 - h ** 2),
+    "relu": (lambda a: np.maximum(a, 0), lambda h: (h > 0) * 1.0),
+    "leaky": (lambda a: np.maximum(a, leak * a),
+              lambda h: np.where(h > 0, 1.0, leak)),
+}
+activation_results = {}
+for name, (act, dact) in nonlinearities.items():
+    rms, flat = hidden_slopes(act, dact)
+    activation_results[name] = {"norms": measure(act, dact),
+                                "rms": rms, "flat": flat}
+```
+
+```{r}
+#| include: false
+# Figures quoted by the non-linearity exercise. The sigmoid and ReLU runs
+# must reproduce the measurements quoted earlier on the page exactly.
+results <- py$activation_results
+stopifnot(
+  isTRUE(all.equal(results$sigmoid$norms, py$norms)),
+  isTRUE(all.equal(results$relu$norms, py$relu_norms))
+)
+acts <- lapply(results, function(x) {
+  list(
+    ratio = x$norms[1] / x$norms[length(x$norms)],
+    rms = x$rms,
+    flat = x$flat
+  )
+})
+leak_alpha <- py$leak
+flat_cut <- py$flat_cut
+pct <- function(v) sprintf("%.1f", 100 * v)
+slope_points <- c(0, 2, 5)
+slope_table <- list(
+  sigmoid = plogis(slope_points) * (1 - plogis(slope_points)),
+  tanh = 1 - tanh(slope_points)^2
+)
+```
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-choose-nonlinearity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-choose-nonlinearity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_prp-tanh-derivative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exm-tanh-derivative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-choose-nonlinearity-part1b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-choose-nonlinearity-part1b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-choose-nonlinearity-part1c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-choose-nonlinearity-part1c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-choose-nonlinearity-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-choose-nonlinearity-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-choose-nonlinearity-part2b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-choose-nonlinearity-part2b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-choose-nonlinearity-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-choose-nonlinearity-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-choose-nonlinearity-part3b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-choose-nonlinearity-part3b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-choose-nonlinearity-part3c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-choose-nonlinearity-part3c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-choose-nonlinearity-part3d.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-choose-nonlinearity-part3d.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-choose-nonlinearity-part3e.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-choose-nonlinearity-part3e.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-choose-nonlinearity-part4.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-choose-nonlinearity-part4.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-choose-nonlinearity-part4b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-choose-nonlinearity-part4b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_def-saturation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exm-saturation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_def-leaky-relu.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exm-leaky-relu.qmd >}}
+
+{{< slidebreak >}}
+
+# Residual connections {#sec-residual-connections}
+
+[ReLU](feedforward-networks.qmd#def-relu) and [He initialization](#def-he-initialization) keep each factor of the chain near one.
+The other way out is to give the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) a route that avoids the chain.
+
+```{python}
+#| label: residual-measure
+#| include: false
+# The measurement of the vanishing-gradient experiment, on the same draws, with an
+# optional residual connection around hidden layers 2 to K. Besides the
+# per-layer gradient norms it returns the average norm of [1; h^(K)], the
+# input to the output layer.
+def measure_residual(act, dact, residual, K=10, L=20, D=20, C=3, N=200,
+                     seed=0):
+    rng = np.random.default_rng(seed)
+    widths = [D] + [L] * K + [C]
+    norms = np.zeros(K + 1)
+    stream = 0.0
+    for _ in range(N):
+        W = [rng.normal(0, 1 / np.sqrt(widths[k] + 1),
+                        (widths[k] + 1, widths[k + 1]))
+             for k in range(K + 1)]
+        post = [np.concatenate(([1.0], rng.normal(0, 1, D)))]
+        pre, outs = [], []
+        for k in range(K + 1):
+            a = W[k].T @ post[k]
+            pre.append(a)
+            if k < K:
+                out = act(a)
+                outs.append(out)
+                h = out + post[k][1:] if residual and k >= 1 else out
+                post.append(np.concatenate(([1.0], h)))
+        stream += np.linalg.norm(post[K])
+        e = np.exp(pre[K] - pre[K].max())
+        t = np.zeros(C)
+        t[rng.integers(C)] = 1.0
+        d = e / e.sum() - t
+        norms[K] += np.linalg.norm(np.outer(post[K], d))
+        eps = W[K][1:, :] @ d
+        for k in range(K - 1, -1, -1):
+            d = eps * dact(outs[k])
+            norms[k] += np.linalg.norm(np.outer(post[k], d))
+            if k > 0:
+                eps = (eps if residual else 0) + W[k][1:, :] @ d
+    return norms / N, stream / N
+
+
+sigmoid = lambda a: 1 / (1 + np.exp(-a))
+dsigmoid = lambda h: h * (1 - h)
+plain_norms, plain_stream = measure_residual(sigmoid, dsigmoid, False)
+res_norms, res_stream = measure_residual(sigmoid, dsigmoid, True)
+```
+
+```{r}
+#| include: false
+# Figures quoted by the residual-connection exercise and its solution.
+# Without residual connections the new function must reproduce the
+# measurement of @sec-vanishing-experiment exactly.
+stopifnot(isTRUE(all.equal(py$plain_norms, py$norms)))
+hidden_geomean <- function(norms) {
+  h <- norms[-length(norms)]
+  exp(mean(log(h[-1] / h[-length(h)])))
+}
+res <- summarize_norms(py$res_norms)
+sig_hidden_geomean <- hidden_geomean(py$norms)
+res_hidden_geomean <- hidden_geomean(py$res_norms)
+sig_stream <- py$plain_stream
+res_stream <- py$res_stream
+```
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_def-residual-connection.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exm-residual-connection.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-residual-connection.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-residual-connection.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-residual-connection-part1b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-residual-connection-part1b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-residual-connection-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-residual-connection-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-residual-connection-part2b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-residual-connection-part2b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-residual-connection-part2c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-residual-connection-part2c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-residual-connection-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-residual-connection-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-residual-connection-part3b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-residual-connection-part3b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-residual-connection-part3c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-residual-connection-part3c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-residual-connection-part4.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-residual-connection-part4.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-residual-connection-part4b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-residual-connection-part4b.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-residual-connection-part4c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-residual-connection-part4c.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-residual-connection-part4d.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-residual-connection-part4d.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exr-residual-connection-part5.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_sol-residual-connection-part5.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_rem-shattered-gradients.qmd >}}
+
+{{< slidebreak >}}
+
+
+# Gradients with respect to the input
+
+Back-propagation differentiates the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) with respect to the *[weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter)*,
+but the chain rule works for any variable it is applied to.
+Run the same backward sweep one step further, across $W$,
+and it returns the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) with respect to the **[input](https://morrison-lab.github.io/pds/expectation.html#def-input)**:
+
+$$\derivf{\loss}{\vx_{1:\ninputvars}}
+  = W_{1:\ninputvars,\,:}\;\vbackerr^{\,a}.$$
+
+That crossing is the one the
+[hidden-gradient exercise](https://morrison-lab.github.io/lds/chapters/backpropagation.html#exr-hidden-gradient)
+of the DATA 571 notes made across $\matr{U}$,
+with the [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) for the constant dropped for the same reason: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+the constant is not an input anyone can change. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+That [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) answers a different question ---
+not "how should the [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) change?"
+but "which parts of *this input* is the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) sensitive to?"
+Starting the sweep from the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of one [class](https://morrison-lab.github.io/sds/classification.html#def-class) in place of
+$\vy - \vt$ gives the gradient of that class's score instead of the
+loss's.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_def-saliency-map.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/training-deep-networks/_exm-saliency-map.qmd >}}
+
+::: {.reading}
+GeeksforGeeks explains [saliency maps](https://www.geeksforgeeks.org/machine-learning/what-is-saliency-map/) [@gfg2021saliency].
+:::
+
+{{< slidebreak >}}
+
+A [saliency map](#def-saliency-map) costs one backward sweep and one extra [matrix-vector product](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matvec-mult),
+because the computation already exists for [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+# References
+
+::: {#refs}
+:::
+

@@ -1,0 +1,10 @@
+::: {#exr-choose-nonlinearity-part4}
+
+#### Compare four non-linearities (part 4)
+
+Use the setup of @exr-choose-nonlinearity.
+
+Which would you use in the [hidden layers](feedforward-networks.qmd#def-hidden-layer) of a [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)?
+
+
+:::

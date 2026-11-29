@@ -1,0 +1,14 @@
+::: {#exr-relu-fix}
+
+#### Change the activation function and see what moves
+
+@exr-vanishing-gradient traced the problem to a single number: the largest value $\sigmoid'$ can take.
+That number suggests a simple fix --- use an [activation function](feedforward-networks.qmd#def-activation-function) whose [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is not small.
+
+The [rectified linear unit (ReLU)](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu) activation function is
+
+$$f(a) = \max(a, 0).$$
+
+Give $f'(a)$.
+
+:::

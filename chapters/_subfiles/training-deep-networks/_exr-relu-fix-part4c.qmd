@@ -1,0 +1,9 @@
+::: {#exr-relu-fix-part4c}
+
+#### Change the activation function and see what moves (part 4c)
+
+Use the setup of @exr-relu-fix.
+
+What have you lost with the [unit](feedforward-networks.qmd#def-unit) of @exr-relu-fix-part4?
+
+:::

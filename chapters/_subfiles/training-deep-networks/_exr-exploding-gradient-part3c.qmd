@@ -1,0 +1,11 @@
+::: {#exr-exploding-gradient-part3c}
+
+#### Turn the weights up (part 3c)
+
+Use the setup of @exr-exploding-gradient.
+
+Using the table of @exr-exploding-gradient-part3 and the factors of @sol-exploding-gradient-part1c and @sol-exploding-gradient-part1d, explain why, at $s = 2$,
+the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is about the same size at [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $1$ as at the output,
+although everything in the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) is growing.
+
+:::

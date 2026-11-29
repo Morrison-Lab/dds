@@ -9,6 +9,6 @@ because [backpropagation](#def-backpropagation) multiplies it by a factor smalle
 The early layers then learn far more slowly than the later ones,
 or not at all.
 
-The opposite, a gradient that grows layer by layer, is an [exploding gradient](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-exploding-gradient).
+The opposite, a gradient that grows layer by layer, is an [exploding gradient](training-deep-networks.qmd#def-exploding-gradient).
 
 :::

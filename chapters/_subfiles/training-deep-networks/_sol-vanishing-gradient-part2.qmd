@@ -1,0 +1,13 @@
+::: {#sol-vanishing-gradient-part2}
+
+$\sigmoid'(a) = \hidval(1-\hidval)$ with $\hidval \in (0,1)$, maximized at $\hidval = 1/2$:
+
+$$
+\begin{aligned}
+\max_a \sigmoid'(a)
+&= \tfrac12 \times \tfrac12 \\
+&= \tfrac14.
+\end{aligned}
+$$
+
+:::

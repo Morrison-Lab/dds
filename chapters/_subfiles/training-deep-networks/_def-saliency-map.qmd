@@ -1,0 +1,9 @@
+::: {#def-saliency-map}
+
+#### Saliency map
+
+For an image [classifier](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification), <!-- check-term-links: allow: a picture, not the image of a function -->
+a **saliency map** is the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the [predicted](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) [class](https://morrison-lab.github.io/sds/classification.html#def-class)'s score with respect to each pixel of one [input](https://morrison-lab.github.io/pds/expectation.html#def-input) image, displayed as a picture. <!-- check-term-links: allow: a picture, not the image of a function -->
+A large magnitude at a pixel means a small change to that pixel would move the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) noticeably. <!-- check-term-links: allow: a verb here -->
+
+:::

@@ -1,0 +1,11 @@
+::: {#exr-vanishing-gradient-part4c}
+
+#### Find out what the recursion does to the size of a gradient (part 4c)
+
+Use the setup of @exr-vanishing-gradient.
+
+When the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) are small,
+follow a signal forward through the chain rather than a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) backward,
+and say what reaches the output.
+
+:::

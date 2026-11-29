@@ -1,0 +1,9 @@
+::: {#exr-exploding-gradient-part1f}
+
+#### Turn the weights up (part 1f)
+
+Use the setup of @exr-exploding-gradient.
+
+Give the [variance of](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) the [pre-activation](feedforward-networks.qmd#def-pre-activation) $a_j$ of @exr-exploding-gradient.
+
+:::

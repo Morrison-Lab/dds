@@ -1,0 +1,9 @@
+::: {#def-gradient-clipping}
+
+#### Gradient clipping
+
+**Gradient clipping** by [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) replaces the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) $\vg$ with $\minf{1, \clipthresh /\norm{\vg}} \vg$ before each update,
+for a chosen threshold $\clipthresh$ <!-- check-term-links: allow: the clipping threshold, not a classification threshold -->
+[@pascanu2013difficulty, section 3.2; @wikipedia_vanishing_gradient_problem].
+
+:::

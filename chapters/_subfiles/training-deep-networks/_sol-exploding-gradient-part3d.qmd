@@ -1,0 +1,15 @@
+::: {#sol-exploding-gradient-part3d}
+
+The recursion of @sol-exploding-gradient-part3b, like @sol-exploding-gradient-part1c,
+[predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) mean squares, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+ where the table [averages](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm).
+ Run from the measured [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) square of $\vx$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+the recursion predicts root-mean-square norms for $\vhidval^{(K)}$ of $`r sig3(predicted_rms[1])`$,
+$`r sig3(predicted_rms[2])`$ and $`r sig3(predicted_rms[3])`$;
+the [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) give $`r sig3(measured_rms[1])`$,
+$`r sig3(measured_rms[2])`$ and $`r sig3(measured_rms[3])`$.
+The average norm at $s = 2$, $`r sig3(scaled$two$forward[n_hidden + 1])`$,
+is smaller than its root mean square because the growth varies from network to network, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and the networks that grow fastest raise a mean square more than a mean. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

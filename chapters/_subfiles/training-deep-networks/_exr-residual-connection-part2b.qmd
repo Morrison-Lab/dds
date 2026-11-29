@@ -1,0 +1,9 @@
+::: {#exr-residual-connection-part2b}
+
+#### Give the gradient a path around the chain (part 2b)
+
+Use the setup of @exr-residual-connection.
+
+In the expansion of the product of @exr-residual-connection-part2, find the term that carries no factor of $f'$ at all. <!-- check-term-links: allow: ordinary words here, a term of a sum and a product of numbers -->
+
+:::

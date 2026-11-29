@@ -1,0 +1,14 @@
+::: {#sol-vanishing-gradient-part3}
+
+At best, the product shrinks by $4^{-K}$: <!-- check-term-links: allow: a product of numbers, in the ordinary sense -->
+
+| $K$ | $4^{-K}$ |
+| --- | --- |
+| $2$ | $6.25 \times 10^{-2}$ |
+| $5$ | $9.8 \times 10^{-4}$ |
+| $10$ | $9.5 \times 10^{-7}$ |
+| $20$ | $9.1 \times 10^{-13}$ |
+
+: The best-case factor for four numbers of [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $K$. {#tbl-best-case-factor}
+
+:::

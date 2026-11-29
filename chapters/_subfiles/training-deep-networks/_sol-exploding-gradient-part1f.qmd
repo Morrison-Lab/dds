@@ -1,0 +1,15 @@
+::: {#sol-exploding-gradient-part1f}
+
+In @sol-exploding-gradient,
+the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $0$.
+Taking the weight [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) as $s^2/n$ (the $+1$ added to the fan-in is for the [bias](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), set aside here), <!-- check-term-links: allow: a verb here -->
+
+$$
+\begin{aligned}
+\Var{a_j}
+&= \frac{s^2}{n} \sumin \hidvalof{i}^2 \\
+&= \frac{s^2\norm{\vhidval}^2}{n}.
+\end{aligned}
+$$
+
+:::

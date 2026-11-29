@@ -1,0 +1,13 @@
+::: {#sol-relu-fix-part3}
+
+The [ReLU](feedforward-networks.qmd#def-relu) measurement is the Python one with the [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function)'s two [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) swapped for ReLU's:
+
+```{python}
+#| ref.label: relu-measure
+#| eval: false
+```
+
+The fix was aimed at the **per-layer ratio**: $`r round(sig$geomean, 2)`$ was the $1/4$ of $\sigmoid'$ made visible, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and $`r round(relu$geomean, 2)`$ is the ratio once that factor is gone. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

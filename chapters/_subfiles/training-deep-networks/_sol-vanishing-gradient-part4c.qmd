@@ -1,0 +1,17 @@
+::: {#sol-vanishing-gradient-part4c}
+
+Small [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter),
+the other extreme from @sol-vanishing-gradient-part4, fail the other way,
+and the failure is on the forward pass rather than the backward one.
+A [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) with small entries shrinks $\va^{(k)}$ towards $0$,
+where $\sigmoid$ is close to [affine](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function) and every [unit](feedforward-networks.qmd#def-unit) reports very nearly $1/2$ whatever its [input](https://morrison-lab.github.io/pds/expectation.html#def-input) was.
+After ten such [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) has compressed the [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input) into a small neighborhood of one point, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so the output carries almost no information about $\vx$ --- and there is nothing useful for the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) to be large *about*.
+The signal shrinks to nothing going forward,
+where large weights (@sol-vanishing-gradient-part4b) shrink the gradient to nothing coming back.
+
+The two failure modes are the same phenomenon seen from each end, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+which is why no choice of scale for a [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) network escapes it --- there is a best [range of](https://morrison-lab.github.io/mcs/functions.html#def-range) scales, it is narrow,
+and [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) narrows it.
+
+:::

@@ -1,0 +1,15 @@
+::: {#exr-residual-connection}
+
+#### Give the gradient a path around the chain
+
+@exr-vanishing-gradient found that $\vbackerr^{(1)}$ carries one factor of $f'$ for every [hidden layer](feedforward-networks.qmd#def-hidden-layer),
+and @exr-relu-fix made each factor larger.
+A [residual connection](#def-residual-connection) attacks the count instead.
+
+Put a residual connection around every hidden layer from $k = 2$ to $K$, with all hidden [widths](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) equal to $L$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and write $\vhidgrad^{(k)} = \derivf{\loss}{\vhidval^{(k)}}$ for the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) with respect to a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s output.
+
+Differentiate $\vhidval^{(k)} = \vhidval^{(k-1)} + f(\va^{(k)})$ to get the recursion that takes $\vhidgrad^{(k)}$ to $\vhidgrad^{(k-1)}$,
+by way of $\vbackerr^{(k)} = \derivf{\loss}{\va^{(k)}}$.
+
+:::

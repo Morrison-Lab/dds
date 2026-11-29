@@ -1,0 +1,11 @@
+::: {#exr-relu-fix-part5}
+
+#### Change the activation function and see what moves (part 5)
+
+Use the setup of @exr-relu-fix.
+
+[ReLU](feedforward-networks.qmd#def-relu) is linear on each side of the origin,
+and [the neural networks chapter](https://morrison-lab.github.io/lds/chapters/neural-nets.html#exr-why-nonlinear) showed that a linear $f$ collapses the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) to a single [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix).
+Explain why this argument does not apply. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

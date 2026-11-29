@@ -1,0 +1,9 @@
+::: {#exr-exploding-gradient-part1d}
+
+#### Turn the weights up (part 1d)
+
+Use the setup of @exr-exploding-gradient.
+
+Argue that the backward pass multiplies $\vbackerr$ by the same factor as in @sol-exploding-gradient-part1c.
+
+:::

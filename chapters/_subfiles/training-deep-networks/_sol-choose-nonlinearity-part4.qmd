@@ -1,0 +1,10 @@
+::: {#sol-choose-nonlinearity-part4}
+
+[ReLU](feedforward-networks.qmd#def-relu) is the usual default for the [hidden layers](feedforward-networks.qmd#def-hidden-layer) of a [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) [@goodfellow2016deep, section 6.3]:
+its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is exactly $1$ wherever a [unit](feedforward-networks.qmd#def-unit) is on, it is never [saturated](#def-saturation) on that side,
+and it takes one comparison to compute.
+The [leaky ReLU](#def-leaky-relu) is the fix when too many units die.
+Of the two [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) that [saturate](#def-saturation) on both sides, $\tanh$ is the better hidden unit [@goodfellow2016deep, section 6.3.2].
+$\sigmoid$ is now rarely used in hidden layers, and belongs at the output of a binary [classifier](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification).
+
+:::

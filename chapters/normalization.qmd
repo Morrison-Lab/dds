@@ -22,7 +22,7 @@ use_torch(c("numpy", "pandas", "matplotlib"))
 Brian Hutchinson's CSCI 481/581 sets the order of topics in these notes,
 which follow it with his permission;
 this page covers the part of his module on optimization and [regularization](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-regularization)
-that deals with normalization and [residual connections](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-residual-connection).
+that deals with normalization and [residual connections](training-deep-networks.qmd#def-residual-connection).
 The exercises are new.
 :::
 

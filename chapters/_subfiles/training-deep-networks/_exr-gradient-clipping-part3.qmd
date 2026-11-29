@@ -1,0 +1,9 @@
+::: {#exr-gradient-clipping-part3}
+
+#### Cap the length of a step (part 3)
+
+Use the setup of @exr-gradient-clipping.
+
+How does that length compare with the [step length](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) of @exr-exploding-gradient-part4? <!-- check-term-links: allow: the Euclidean length, linked as a norm in this section -->
+
+:::

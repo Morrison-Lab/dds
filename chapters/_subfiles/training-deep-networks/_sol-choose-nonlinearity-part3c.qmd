@@ -1,0 +1,12 @@
+::: {#sol-choose-nonlinearity-part3c}
+
+The comparison in @sol-choose-nonlinearity-part3b is not fair to [ReLU](feedforward-networks.qmd#def-relu).
+The experiment draws [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1/(L+1) = 1/`r width + 1`$,
+close to Glorot and Bengio's $2/(L_{k-1} + L_k) = 1/`r width`$ for these equal [widths](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width), <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+which is the scale recommended for $\tanh$ [@glorot2010understanding, section 4.2].
+For ReLU it is half of [He initialization](#def-he-initialization)'s variance (@def-he-initialization).
+At He's scale, $s = \sqrt 2$,
+the ReLU [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of @exr-exploding-gradient keep $`r sig3(scaled$root2$norms[1] / scaled$root2$norms[n_hidden + 1])`$ of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) between the output and [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $1$,
+ against $\tanh$'s $`r sig3(acts$tanh$ratio)`$ here.
+
+:::

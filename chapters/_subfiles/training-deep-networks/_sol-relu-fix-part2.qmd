@@ -1,0 +1,5 @@
+::: {#sol-relu-fix-part2}
+
+Each factor is now $1$ or $0$: the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) either passes through unchanged or is switched off entirely.
+
+:::

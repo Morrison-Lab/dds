@@ -1,0 +1,10 @@
+::: {#exr-vanishing-gradient-part4}
+
+#### Find out what the recursion does to the size of a gradient (part 4)
+
+Use the setup of @exr-vanishing-gradient.
+
+The bound is worst-case only if the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) do nothing. <!-- check-term-links: allow: a bound in its ordinary sense, an upper limit -->
+Say what a weight [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) could do to push in the opposite [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction).
+
+:::

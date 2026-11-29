@@ -1,0 +1,29 @@
+::: {#exm-glorot-layer}
+
+#### A layer from 784 inputs to 256 units
+
+Take a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with $n_{\text{in}} = 784$ [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input), the pixels of a $28 \times 28$ image, <!-- check-term-links: allow: a picture, not the image of a function -->
+and $n_{\text{out}} = 256$ [units](feedforward-networks.qmd#def-unit).
+
+```{r}
+# The Glorot variance, the standard deviation of the normal version,
+# and the half-width of the uniform version, which has the same variance.
+n_in <- 784
+n_out <- 256
+glorot_var <- 2 / (n_in + n_out)
+glorot_sd <- sqrt(glorot_var)
+glorot_bound <- sqrt(6 / (n_in + n_out))
+# The variance He initialization would use, which counts only the inputs.
+he_var <- 2 / n_in
+# A uniform distribution on (-a, a) has variance a^2 / 3,
+# so this equals glorot_var; it confirms the two versions match.
+stopifnot(isTRUE(all.equal(glorot_bound^2 / 3, glorot_var)))
+```
+
+[Glorot initialization](#def-glorot-initialization) draws each of the $784 \times 256$ [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $2/(784 + 256) =$ `{r} signif(glorot_var, 3)`,
+so a [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) draw has [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) `{r} signif(glorot_sd, 3)`,
+and a uniform draw is on $(-a, a)$ with $a =$ `{r} signif(glorot_bound, 3)`.
+[He initialization](#def-he-initialization), which counts only the inputs, would use variance $2/784 =$ `{r} signif(he_var, 3)`.
+Glorot's is smaller, because its denominator counts the $256$ outputs as well as the inputs. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

@@ -1,0 +1,15 @@
+::: {#sol-vanishing-gradient-part5c}
+
+Since only the last [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) or two move (@sol-vanishing-gradient-part5b),
+the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) is in effect **a [random](https://morrison-lab.github.io/pds/notation.html#def-random) [feature map](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-feature-expansion) with a trained [classifier](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) on top**:
+whatever the early layers compute, they compute it by accident,
+and the only thing being [fitted](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-fitted-model) is the last [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix).
+That last matrix is a real [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+[Fitting](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) a linear (strictly,
+[affine](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function)) classifier on top of a fixed random map is a method in its own right,
+and one with theory behind it --- Rahimi and Recht's random [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature),
+published in 2007, are the best-known version.
+But it is not the [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) network anyone intended to [train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training),
+ and ten [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) layers are a very expensive way to draw random features.
+
+:::

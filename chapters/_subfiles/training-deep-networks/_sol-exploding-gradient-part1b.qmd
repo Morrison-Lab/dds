@@ -1,0 +1,8 @@
+::: {#sol-exploding-gradient-part1b}
+
+[ReLU](feedforward-networks.qmd#def-relu) keeps the $a_j$ of @sol-exploding-gradient when it is positive and replaces it with $0$ otherwise.
+Since $a_j$ is symmetric about $0$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+ that keeps half the [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) square $s^2\norm{\vhidval}^2 / n$ of @sol-exploding-gradient-part1f: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+ $\Ep\sb{\max(a_j, 0)^2} = s^2\norm{\vhidval}^2 / (2n)$.
+
+:::

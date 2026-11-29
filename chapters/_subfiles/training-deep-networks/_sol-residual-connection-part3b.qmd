@@ -1,0 +1,7 @@
+::: {#sol-residual-connection-part3b}
+
+With the zero [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) of @sol-residual-connection-part3,
+the recursion of @sol-residual-connection gives $\vhidgrad^{(k-1)} = \vhidgrad^{(k)}$ at every block, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so $\vhidgrad^{(1)} = \vhidgrad^{(K)}$.
+
+:::

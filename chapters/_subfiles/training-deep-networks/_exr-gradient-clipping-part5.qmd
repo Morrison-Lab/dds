@@ -1,0 +1,9 @@
+::: {#exr-gradient-clipping-part5}
+
+#### Cap the length of a step (part 5)
+
+Use the setup of @exr-gradient-clipping.
+
+Explain why the rule cannot help with the [vanishing gradients](backpropagation.qmd#def-vanishing-gradient) of @exr-vanishing-gradient.
+
+:::

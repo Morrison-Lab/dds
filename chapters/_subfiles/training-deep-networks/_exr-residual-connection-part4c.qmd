@@ -1,0 +1,9 @@
+::: {#exr-residual-connection-part4c}
+
+#### Give the gradient a path around the chain (part 4c)
+
+Use the setup of @exr-residual-connection.
+
+Use @exr-residual-connection-part3c to explain the rise at the [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer) in @exr-residual-connection-part4.
+
+:::

@@ -1,0 +1,17 @@
+::: {#exr-exploding-gradient}
+
+#### Turn the weights up
+
+@exr-relu-fix replaced a factor of $f'$ that was at most $1/4$ with one that is $0$ or $1$.
+That leaves the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) alone to set how much each [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) of the chain in the [vanishing-gradient](backpropagation.qmd#def-vanishing-gradient) exercise (@exr-vanishing-gradient) multiplies a vector by, <!-- check-term-links: allow: a verb here -->
+and nothing stops that from being more than one.
+
+Draw every weight of layer $k$ from $\ndist{0, s^2 / (L_{k-1} + 1)}$, with [ReLU units](feedforward-networks.qmd#def-relu) throughout.
+The measurement of @sec-vanishing-experiment used $s = 1$.
+
+Take a layer with [input](https://morrison-lab.github.io/mcs/functions.html#def-argument) $\vhidval$,
+ignore its [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias),
+and let $n$ denote its fan-in.
+Give the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of one [pre-activation](feedforward-networks.qmd#def-pre-activation) $a_j$.
+
+:::

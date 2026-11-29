@@ -1,0 +1,11 @@
+::: {#sol-choose-nonlinearity-part2b}
+
+A [unit](feedforward-networks.qmd#def-unit) of $\sigmoid$ or $\tanh$ whose [pre-activation](feedforward-networks.qmd#def-pre-activation) is negative on every example still has a nonzero [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) there,
+so it keeps [learning](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training),
+slowly if it sits far out in the tail (@sol-choose-nonlinearity-part2).
+
+That difference between [saturated](#def-saturation) and nearly saturated matters for a unit negative on every example.
+The [ReLU unit](feedforward-networks.qmd#def-relu) is dead, with a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of $0$ that stays $0$ (@sol-relu-fix-part4b);
+the leaky one still receives $\leak$ of the gradient and can recover.
+
+:::
