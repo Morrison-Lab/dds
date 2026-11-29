@@ -58,6 +58,8 @@ so never link the videos or name the login here.
   `build_math_macros.py` turns the shared math macros into header files,
   and `provision-python.R` has reticulate fetch Python before any page loads.
   `use-torch.R` is sourced by each page that uses PyTorch, from its setup chunk,
+  imports torch through `import_torch.py`,
+  which keeps R's system BLAS from replacing torch's own (dds#66),
   and applies `reticulate_logging_patch.py`.
 - `filters/` --- Lua filters:
   `unlink-pages.lua` (PDF only) turns links to other pages into text, since each handout is shared on its own;
