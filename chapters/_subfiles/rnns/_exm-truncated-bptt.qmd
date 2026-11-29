@@ -49,6 +49,6 @@ Since $\norm{\matr{W}_h} < 1$,
 the dropped terms add up to at most $c\, \norm{\matr{W}_h}^k$ for a number $c$ that does not depend on $k$,
 so the difference goes to $0$ at least geometrically in $k$.
 That bound holds whatever the [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input). <!-- check-term-links: allow: "bound" is the inequality just stated, not the upper limit of a sum -->
-On these returns, each printed difference is also smaller than $\norm{\matr{W}_h}^k$, which the third column prints.
+On these returns, each printed difference is also smaller than $\norm{\matr{W}_h}^k$, which the third column prints. <!-- check-term-links: allow: a column of the printed table, not a matrix column -->
 
 :::
