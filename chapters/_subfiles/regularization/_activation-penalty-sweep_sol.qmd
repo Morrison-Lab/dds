@@ -1,0 +1,89 @@
+::: {#sol-activation-penalty-sweep}
+
+```{python}
+#| code-fold: show
+def fit_sparse(net, penalty, n_epochs=300):
+    # fit() with the activation penalty of eq-activation-penalty added to the loss.
+    optimizer = torch.optim.AdamW(net.parameters(), lr=0.01, weight_decay=0.0)
+    for epoch in range(n_epochs):
+        net.train()
+        optimizer.zero_grad()
+        hidden = net[:2](x_train)
+        loss = loss_fn(net[2](hidden), y_train)
+        penalty_term = penalty * hidden.abs().sum(dim=1).mean()
+        (loss + penalty_term).backward()
+        optimizer.step()
+    return net
+
+
+sparse_rows, sparse_hidden = [], {}
+for penalty in [0, 0.001, 0.01, 0.1]:
+    sparse_net = fit_sparse(make_net(), penalty)
+    _ = sparse_net.eval()
+    with torch.no_grad():
+        hidden = sparse_net[:2](x_test)
+        val_loss = loss_fn(sparse_net(x_val), y_val).item()
+    sparse_hidden[penalty] = hidden
+    sparse_rows.append({
+        "penalty": penalty,
+        "zero_share": (hidden == 0).float().mean().item(),
+        "median_nonzero": (hidden > 0).sum(dim=1).median().item(),
+        "most_nonzero": (hidden > 0).sum(dim=1).max().item(),
+        "never_nonzero": int(((hidden > 0).sum(dim=0) == 0).sum()),
+        "val_loss": val_loss,
+        "test_accuracy": accuracy(sparse_net, x_test, y_test),
+    })
+sparse_table = pd.DataFrame(sparse_rows)
+print(sparse_table.round(4).to_string())
+```
+
+The fits at the four [penalty weights](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) compare as follows.
+
+- **No [penalty](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization):**
+  `r sprintf("%.0f%%", 100 * py$sparse_table$zero_share[1])` of the hidden values are zero.
+  The [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) image leaves `r py$sparse_table$median_nonzero[1]` of the 256 [units](feedforward-networks.qmd#def-unit) nonzero. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+  Some test image leaves `r py$sparse_table$most_nonzero[1]` of them nonzero. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+- **Penalty weight $0.001$:**
+  `r sprintf("%.0f%%", 100 * py$sparse_table$zero_share[2])` of the hidden values are zero.
+  The median image leaves `r py$sparse_table$median_nonzero[2]` units nonzero. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+  No test image leaves more than `r py$sparse_table$most_nonzero[2]` nonzero. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+  The final validation [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) is `r sprintf("%.3f", py$sparse_table$val_loss[2])`,
+  against `r sprintf("%.3f", py$sparse_table$val_loss[1])` without the penalty.
+  Test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) is `r sprintf("%.3f", py$sparse_table$test_accuracy[2])`,
+  against `r sprintf("%.3f", py$sparse_table$test_accuracy[1])` without the penalty.
+- **Penalty weight $0.01$:**
+  The median image uses `r py$sparse_table$median_nonzero[3]` units. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+  Of the 256 units, `r py$sparse_table$never_nonzero[3]` are zero on every test image. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+  The validation loss is `r sprintf("%.3f", py$sparse_table$val_loss[3])`.
+- **Penalty weight $0.1$:**
+  `r sprintf("%.2f%%", 100 * py$sparse_table$zero_share[4])` of the hidden values are zero.
+  Test accuracy falls to `r sprintf("%.3f", py$sparse_table$test_accuracy[4])`.
+  At this [weight](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) the penalty outweighs the fit.
+
+So the penalty weight $0.001$ gives a [sparse representation](#def-sparse-representation) of every test image. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+@fig-activation-penalty shows the number of nonzero units per test image for the fits without the penalty and at $0.001$. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+
+```{python}
+#| label: fig-activation-penalty
+#| fig-cap: >-
+#|   Number of nonzero hidden units, out of 256, at each test image,
+#|   for the digits network trained without and with a penalty weight of
+#|   0.001 on its hidden values.
+#| fig-alt: >-
+#|   Two histograms of the number of nonzero hidden units per test image.
+#|   Without the penalty, every image has most of its 256 units nonzero, in a
+#|   narrow peak toward the right of the axis. With the penalty weight 0.001,
+#|   every image has only a small share of its units nonzero, in a narrow peak
+#|   near the left, well apart from the first histogram.
+#| code-fold: true
+fig, axes = plt.subplots(1, 2, figsize=(6, 2.8), sharey=True, layout="constrained")
+for ax, penalty in zip(axes, [0, 0.001]):
+    counts = (sparse_hidden[penalty] > 0).sum(dim=1).numpy()
+    ax.hist(counts, bins=range(0, 257, 8));
+    ax.set_title(f"penalty weight {penalty}");
+    ax.set_xlabel("nonzero units");
+axes[0].set_ylabel("test images");
+plt.show()
+```
+
+:::
