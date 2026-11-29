@@ -1,0 +1,31 @@
+<!-- Julia tab of the "Attention in code" tabset, moved from lds chapters/attention.qmd (2026-11-27, dds#59). dds renders no Julia (preview.yml sets setup-julia: false), so it is kept here. -->
+
+## Julia
+
+```{julia}
+#| code-fold: show
+function softmax_rows(scores)
+    shifted = scores .- maximum(scores, dims = 2)
+    weights = exp.(shifted)
+    weights ./ sum(weights, dims = 2)
+end;
+
+function attention(queries, keys, values)
+    scores = queries * keys' / sqrt(size(keys, 2))
+    weights = softmax_rows(scores)
+    (context = weights * values, weights = weights)
+end;
+
+# "the crane by the lake": token 1 and token 4 point the same way.
+# Hand-picked 3-dimensional embeddings keep the arithmetic checkable by eye;
+# a trained model learns embeddings with hundreds of dimensions.
+x = [0.8 0.1 0.4;     # crane
+     0.0 1.0 0.1;     # by
+     0.1 0.9 0.0;     # the
+     0.7 0.2 0.5      # lake
+    ];
+
+result = attention(x, x, x);
+println(round.(result.weights[1, :], digits = 3))
+println(round.(result.context[1, :], digits = 3))
+```
