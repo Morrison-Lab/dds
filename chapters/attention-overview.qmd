@@ -118,7 +118,7 @@ GeeksforGeeks explains [word embeddings](https://www.geeksforgeeks.org/nlp/word-
 
 -   The simplest way to build such a vector is to [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) each token's [embedding](rnns.qmd#def-embedding) with its neighbors in a fixed window:
 
-$$c_t = \frac{1}{2k+1}\sum_{j=t-k}^{t+k} x_j$$
+$$\vecf{c}_t = \frac{1}{2k+1}\sum_{j=t-k}^{t+k} \vx_j$$
 
 -   Neighbors often carry the needed information.
     In "the pitcher threw a fastball", the word immediately after `pitcher` tells us it is a person rather than a jug
@@ -132,7 +132,10 @@ $$c_t = \frac{1}{2k+1}\sum_{j=t-k}^{t+k} x_j$$
 
 # Attention {#sec-attention}
 
-Take a sentence of $T$ tokens with [embeddings](rnns.qmd#def-embedding) $x_1, \dots, x_T$, each in $\reals^d$,
+This section and the next two summarize the [Attention and Transformers](attention-transformers.qmd) lecture,
+which defines each term below and works through each step as an exercise.
+
+Take a sentence of $T$ tokens with [embeddings](rnns.qmd#def-embedding) $\vx_1, \dots, \vx_T$, each in $\reals^d$,
 and build the contextualized embedding for position $i$.
 
 ## Step 1: score every pair
@@ -140,12 +143,18 @@ and build the contextualized embedding for position $i$.
 -   We need a number saying how relevant token $j$ is to token $i$.
     The [inner product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-inner-product) gives this number:
 
-$$s_{ij} = \dprod{x_i}{x_j}$$ {#eq-attention-score}
+$$s_{ij} = \dprod{\vx_i}{\vx_j}$$ {#eq-attention-score}
 
--   The inner product is positive when $x_j$ has a positive [projection](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#def-projection) onto
-    $x_i$, zero when the two are [orthogonal](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-orthogonal-vectors), and negative when the projection is
-    negative --- so a large $s_{ij}$ means the two tokens point the same way in <!-- check-term-links: allow: a verb here -->
-    [embedding](rnns.qmd#def-embedding) space <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+-   The sign of the inner product depends on the [projection](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#def-projection) of $\vx_j$ onto $\vx_i$:
+
+    -   **Positive projection:** $s_{ij} > 0$.
+
+    -   **[Orthogonal vectors](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-orthogonal-vectors):** $s_{ij} = 0$.
+
+    -   **Negative projection:** $s_{ij} < 0$.
+
+-   So a large $s_{ij}$ means that the two tokens point the same way <!-- check-term-links: allow: a verb here -->
+    in [embedding](rnns.qmd#def-embedding) space. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 -   In "the crane by the lake", $s_{\texttt{crane},\texttt{lake}}$ should come out largest
     of the scores of `crane` against the other tokens
@@ -162,8 +171,8 @@ Starmer explains [cosine similarity](https://www.youtube.com/watch?v=e9U0QAFbfLI
 
 $$\attnweight_{ij} = \frac{\expf{s_{ij}}}{\sumto{k}{T} \expf{s_{ik}}}$$
 
--   The [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $\attnweight_{i\cdot}$ is the *attention distribution* for token $i$: how <!-- check-term-links: allow: a probability distribution in the ordinary sense, which pds defines only through its CDF -->
-    much of each other token it reads
+-   The [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $\attnweight_{i\cdot}$ holds the weights of [scaled dot-product attention](attention-transformers.qmd#def-attention) for token $i$:
+    how much of each other token it reads
 
 ::: {.reading}
 GeeksforGeeks explains [the softmax function](https://www.geeksforgeeks.org/deep-learning/the-role-of-softmax-in-neural-networks-detailed-explanation-and-applications/) [@gfg2025softmax].
@@ -171,29 +180,29 @@ GeeksforGeeks explains [the softmax function](https://www.geeksforgeeks.org/deep
 
 ## Step 3: take the weighted sum
 
-$$c_i = \sumto{j}{T} \attnweight_{ij}\, x_j$$
+$$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
 -   Attention pulls each token towards the tokens it scored highly against, and away from the ones it did not.
     `crane` moves towards `lake`
 
 ## Queries, keys and values
 
--   The three roles a token plays in those steps have names:
+-   [Scaled dot-product attention](attention-transformers.qmd#def-attention) names the three roles a token plays in those steps:
 
-    -   The token doing the asking is the **query** <!-- check-term-links: allow: defined in prose here, with a div to come in dds#69 -->
+    -   The token doing the asking supplies the query.
 
-    -   The tokens being compared against are the **keys** <!-- check-term-links: allow: defined in prose here, with a div to come in dds#69 -->
+    -   The tokens being compared against supply the keys.
 
-    -   The vectors that get averaged are the **values**
+    -   The vectors that get averaged are the values.
 
--   Written with all $T$ tokens stacked into the [rows of](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $Q$, $K$ and $V$, the
-    whole computation is one expression: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+-   Written with all $T$ tokens stacked into the [rows of](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $\matr{Q}$, $\matr{K}$ and $\matr{V}$,
+    the whole computation is one expression: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
-$$\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\paren{\frac{Q\tp{K}}{\sqrt{d_k}}} V$$
+$$\operatorname{Attention}\paren{\matr{Q}, \matr{K}, \matr{V}} = \operatorname{softmax}\paren{\frac{\matr{Q}\tp{\matr{K}}}{\sqrt{d_k}}} \matr{V}$$
 
 -   The $\sqrt{d_k}$ in the denominator does not appear in the score of <!-- check-term-links: allow: an ordinary word here, not the defined term -->
     @eq-attention-score, and it matters.
-    With $d_k$ large, the entries of $Q\tp{K}$ have [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd)
+    With $d_k$ large, the entries of $\matr{Q}\tp{\matr{K}}$ have [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd)
     growing like $\sqrt{d_k}$.
     The [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of a vector with a few very large
     entries is nearly one-hot, and its [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is then nearly zero.
@@ -207,9 +216,9 @@ $$\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\paren{\frac{Q\tp{K}
 
 -   We fix the missing [parameters](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) by giving the query, key and value roles their own linear [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer):
 
-$$Q = X W^Q, \qquad K = X W^K, \qquad V = X W^V$$
+$$\matr{Q} = \mX \matr{W}^Q, \qquad \matr{K} = \mX \matr{W}^K, \qquad \matr{V} = \mX \matr{W}^V$$
 
--   Now $W^Q, W^K, W^V$ are the [parameters](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter).
+-   Now $\matr{W}^Q, \matr{W}^K, \matr{W}^V$ are the [parameters](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter).
     The [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) learns *what to compare*
     (the query and key [projections](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#def-projection)) separately from *what to pass along* (the value projection).
     That separation is why we use three [matrices](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) rather than one
@@ -241,12 +250,12 @@ GeeksforGeeks explains [self-attention](https://www.geeksforgeeks.org/nlp/self-a
     But `crane` relates to `lake` for a different reason than a verb relates to its subject, and a single attention distribution has to [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) those notions together <!-- check-term-links: allow: a probability distribution in the ordinary sense, which pds defines only through its CDF -->
 
 -   So we run $h$ blocks in parallel, <!-- check-term-links: allow: attention blocks, not block matrices -->
-    each with its own $W^Q_m, W^K_m, W^V_m$, and
-    concatenate their outputs:
+    each with its own $\matr{W}^Q_m, \matr{W}^K_m, \matr{W}^V_m$,
+    and concatenate their outputs:
 
-$$\operatorname{MultiHead}(X) = \begin{bmatrix} \operatorname{head}_1 & \cdots & \operatorname{head}_h \end{bmatrix} W^O$$
+$$\operatorname{MultiHead}\paren{\mX} = \begin{bmatrix} \operatorname{head}_1 & \cdots & \operatorname{head}_h \end{bmatrix} \matr{W}^O$$
 
--   Each *head* learns a different kind of relationship.
+-   Each head of [multi-head attention](attention-transformers.qmd#def-multi-head-attention) learns a different kind of relationship.
     In a trained [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) the heads are interpretable often enough to be worth looking at:
     some track syntactic dependencies, some track coreference,
     and some attend almost entirely to the previous token
@@ -273,14 +282,14 @@ GeeksforGeeks explains [multi-head attention](https://www.geeksforgeeks.org/nlp/
     It does no per-position processing at all, so we pair it with a [feedforward network](feedforward-networks.qmd#def-feedforward-network) (FFN)
     that processes each position separately:
 
-$$\operatorname{FFN}(z) = \max(0,\, z W_1 + b_1) W_2 + b_2$$
+$$\operatorname{FFN}\paren{\vz} = \max\paren{0,\, \vz \matr{W}_1 + \vecf{b}_1} \matr{W}_2 + \vecf{b}_2$$
 
 -   We wrap both sublayers in a
     [residual connection](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-residual-connection) and a
     [layer normalization](normalization.qmd#def-layer-norm) --- the "Add & Norm" of the original diagram: <!-- check-term-links: allow: a label in a diagram, short for layer normalization -->
 
-$$z = \operatorname{LayerNorm}(x + \operatorname{MultiHead}(x))$$
-$$y = \operatorname{LayerNorm}(z + \operatorname{FFN}(z))$$
+$$\vz = \operatorname{LayerNorm}\paren{\vx + \operatorname{MultiHead}\paren{\vx}}$$
+$$\vy = \operatorname{LayerNorm}\paren{\vz + \operatorname{FFN}\paren{\vz}}$$
 
 -   The residual connections make [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) trainable, for the same reason
     as in [Backpropagation](https://morrison-lab.github.io/lds/chapters/backpropagation.html#sec-residual-connections):
@@ -291,8 +300,8 @@ $$y = \operatorname{LayerNorm}(z + \operatorname{FFN}(z))$$
 
 ## Position
 
--   Attention is [permutation-equivariant](attention-transformers.qmd#def-permutation-equivariance): permute the [rows of](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $X$ and every
-    $c_i$ is permuted with them, unchanged.
+-   Attention is [permutation-equivariant](attention-transformers.qmd#def-permutation-equivariance): permute the [rows of](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $\mX$ and every
+    $\vecf{c}_i$ is permuted with them, unchanged.
     The mechanism has no notion of order
 
 -   Ignoring order is a serious problem for language, where "the owl saw the cat" and "the cat saw the owl" use the
@@ -333,7 +342,7 @@ and [transformers](https://courses.cs.washington.edu/courses/cse446/26sp/schedul
 -   [Transformer blocks](attention-transformers.qmd#def-transformer-block) take a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of vectors and return a sequence of
     vectors of the same [shape](pytorch-basics.qmd#def-shape), so they stack:
 
-$$X \;\rightarrow\; \text{block} \;\rightarrow\; \text{block} \;\rightarrow\; \cdots \;\rightarrow\; \text{block} \;\rightarrow\; H$$
+$$\mX \;\rightarrow\; \text{block} \;\rightarrow\; \text{block} \;\rightarrow\; \cdots \;\rightarrow\; \text{block} \;\rightarrow\; \matr{H}$$
 
 -   A stack of them is the main body of a [large language model](applications.qmd#def-large-language-model).
     To [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) the
