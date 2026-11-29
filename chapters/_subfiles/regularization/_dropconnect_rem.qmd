@@ -1,0 +1,31 @@
+::: {#rem-dropconnect}
+
+#### DropConnect at prediction time, and its tie to dropout
+
+- At [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) time, @wan2013regularization draw no masks.
+  To stand in for the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) over the keep masks,
+  they treat each [pre-activation](feedforward-networks.qmd#def-pre-activation) as a [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) variable
+  with the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that @sol-dropconnect-mean finds
+  and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) that @sol-dropconnect-variance finds,
+  draw $1000$ values from it,
+  put each through the [activation function](feedforward-networks.qmd#def-activation-function),
+  and pass on the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of the results
+  [@wan2013regularization, section 3.2; @wan2013regularization, section 6].
+  They put the draws through the activation function before [averaging](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) because,
+  as @exm-dropconnect shows,
+  putting the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) pre-activation through it gives a different value.
+- Sources write the [rate](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) two ways.
+  These notes give the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p$ that a connection is dropped,
+  as for [dropout](#def-dropout).
+  @wan2013regularization let $p$ denote the probability that it is kept.
+- The [ReLU](feedforward-networks.qmd#def-relu) sends $0$ to $0$,
+  so zeroing a [unit](feedforward-networks.qmd#def-unit)'s value gives the same value as zeroing every [weight](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-weight) and the [bias](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-affine-offset) into that unit.
+  So, apart from the rescaling by $1 / (1 - p)$ in @def-dropout,
+  dropout on a [hidden layer](feedforward-networks.qmd#def-hidden-layer)'s values [trains](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) the same way as [DropConnect](#def-dropconnect) with the keep [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of each unit tied together.
+  The two still differ at prediction time.
+  @wan2013regularization [section 2.2] call DropConnect a generalization of dropout. <!-- check-term-links: allow: ordinary sense, a broader method, not generalization to new data -->
+  @goodfellow2016deep [section 7.12] list it among the methods that dropout inspired,
+  and frame it the other way round:
+  as dropout in which each weight, multiplied by the hidden value it carries, counts as a unit that can be dropped.
+
+:::

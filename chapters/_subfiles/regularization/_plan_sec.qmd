@@ -9,4 +9,5 @@ It covers
 2.  weight decay in PyTorch's optimizers;
 3.  a [penalty](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization) that pushes the [hidden units](feedforward-networks.qmd#def-unit) to zero;
 4.  randomly switching off [units](feedforward-networks.qmd#def-unit) during training;
-5.  training on transformed copies of the training images.
+5.  randomly dropping single connections during training;
+6.  training on transformed copies of the training images.

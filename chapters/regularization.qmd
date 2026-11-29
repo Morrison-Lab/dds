@@ -148,6 +148,36 @@ This page's methods follow *Deep Learning*, Chapter 7 [@goodfellow2016deep]. <!-
 
 {{< include _subfiles/regularization/_dropout-final_sol.qmd >}}
 
+# Dropping connections at random
+
+## Dropping single connections
+
+{{< include _subfiles/regularization/_dropconnect-mean_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/regularization/_dropconnect-mean_sol.qmd >}}
+
+## How much a dropped-connection pre-activation varies
+
+{{< include _subfiles/regularization/_dropconnect-variance_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/regularization/_dropconnect-variance_sol.qmd >}}
+
+## DropConnect
+
+{{< include _subfiles/regularization/_dropconnect_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/regularization/_dropconnect_exm.qmd >}}
+
+## DropConnect at prediction time
+
+{{< include _subfiles/regularization/_dropconnect_rem.qmd >}}
+
 # Transformed training images
 
 ## More training images for free

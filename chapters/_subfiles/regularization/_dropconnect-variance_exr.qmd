@@ -1,0 +1,18 @@
+::: {#exr-dropconnect-variance}
+
+#### Find how much a dropped-connection pre-activation varies
+
+For the [unit](feedforward-networks.qmd#def-unit) of @exr-dropconnect-mean,
+whose [pre-activation](feedforward-networks.qmd#def-pre-activation) during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) is $u_k$ of @eq-dropconnect-unit,
+treat the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) as fixed again.
+Find how much $u_k$ spreads around its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation): its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
+
+::: {.callout-tip}
+
+#### Hint
+
+Use the [variance of a sum of independent variables](https://morrison-lab.github.io/pds/variance-covariance.html#cor-var-sum-indpt).
+
+:::
+
+:::

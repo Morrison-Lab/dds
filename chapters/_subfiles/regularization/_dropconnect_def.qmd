@@ -1,0 +1,24 @@
+::: {#def-dropconnect}
+
+#### DropConnect
+
+**DropConnect** with [rate](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p \in [0, 1)$ on a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)
+sets each [weight](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-weight) and each [bias](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-affine-offset) of the layer to 0 <!-- check-term-links: allow: the verb, not a mathematical set -->
+independently with probability $p$ at each [training step](pytorch-basics.qmd#def-training-step),
+when it computes the layer's [pre-activations](feedforward-networks.qmd#def-pre-activation)
+[@wan2013regularization, section 2.2; @wan2013regularization, section 3.1].
+With weight [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) $\matr{W}$, bias $\vecf{b}$ and [input](https://morrison-lab.github.io/pds/expectation.html#def-input) $\vx$,
+the pre-activations during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) are
+
+$$
+(\matr{M} \odot \matr{W}) \vx + \vecf{m} \odot \vecf{b},
+$$ {#eq-dropconnect}
+
+where every entry of the keep masks $\matr{M}$ and $\vecf{m}$ is drawn from $\dBernf{1 - p}$,
+afresh at each step,
+and $\odot$ multiplies entry by entry.
+@wan2013regularization draw a new mask for each training example,
+and let $p$ denote the probability of keeping a connection rather than dropping it.
+PyTorch has no DropConnect layer.
+
+:::
