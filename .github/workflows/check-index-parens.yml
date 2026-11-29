@@ -1,0 +1,34 @@
+# Thin caller of Morrison-Lab/gha's reusable index-in-parentheses check.
+#
+# It flags an observation index written in parentheses in math, such as
+# `y_{(i)}`, `\hat{y}(i)` or `\modmemf{i}`, on lines a PR adds, and
+# suggests a plain subscript, `y_i`; parentheses hold a function's input.
+# It is diff-scoped, so it never reflags older text. Blocking.
+# Mark a deliberate use, such as an order statistic, with
+# `<!-- check-index-parens: allow: <reason> -->`.
+#
+# Why it exists: Ezra, 2026-11-29, "why don't we write y_i and yhat_i
+# instead of y(i) etc", then "make sure we can't make that mistake again?".
+# The check came in Morrison-Lab/gha#2225; the rule is in psw's
+# delimiters-and-scripts page. A manual run scans the whole tree.
+
+name: Check observation indices written in parentheses
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-index-parens.yml@v3
+    with:
+      # Vendored and submodule files are not ours to edit.
+      paths-ignore: '_extensions/**,latex-macros/**'
+      # A manual run has no PR to diff against; make it report the whole tree.
+      whole-tree: ${{ github.event_name == 'workflow_dispatch' }}
