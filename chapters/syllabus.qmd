@@ -370,7 +370,8 @@ and on the web at [Disability Resources](http://www.wwu.edu/disability/).
 For support with executive function skills,
 any WWU student can use [Brain Studio](https://chss.wwu.edu/slhs/brain-studio),
 a free service of the Department of Speech, Language, and Hearing Sciences.
-It requires no diagnosis or documentation, and it offers:
+It requires no diagnosis or documentation,
+and it offers:
 
 - weekly small groups;
 - short one-on-one drop-in sessions with a peer leader;
