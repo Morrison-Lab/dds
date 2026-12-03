@@ -4,7 +4,7 @@ Spring 2027
 
 Published
 
-Last modified: 2026-10-23
+Last modified: 2026-12-03
 
 > **NOTE:**
 >
@@ -222,6 +222,14 @@ I am committed to maintaining an inclusive, supportive, and professional environ
 ## Disabilities
 
 Reasonable accommodation for persons with documented disabilities should be established within the first week of class and arranged through Disability Resources for Students: telephone 360-650-3083; email <drs@wwu.edu>; and on the web at [Disability Resources](http://www.wwu.edu/disability/).
+
+## Student Services
+
+For support with executive function skills, any WWU student can use [Brain Studio](https://chss.wwu.edu/slhs/brain-studio), a free service of the Department of Speech, Language, and Hearing Sciences. It requires no diagnosis or documentation, and it offers:
+
+- weekly small groups;
+- short one-on-one drop-in sessions with a peer leader;
+- a monthly peer group.
 
 ## Other Policies
 
