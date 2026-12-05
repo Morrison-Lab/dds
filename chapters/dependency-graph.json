@@ -938,6 +938,16 @@
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative"
   },
   {
+   "id": "mds/calculus-derivatives#thm-chain-rule",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "thm-chain-rule",
+   "kind": "thm",
+   "title": "chain rule",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule"
+  },
+  {
    "id": "mds/linear-algebra-inner-products#def-norm",
    "site": "mds",
    "page": "linear-algebra-inner-products",
@@ -1210,6 +1220,10 @@
   [
    "dds/backpropagation#def-backpropagation",
    "dds/pytorch-basics#def-automatic-differentiation"
+  ],
+  [
+   "dds/backpropagation#def-backpropagation",
+   "mds/calculus-derivatives#thm-chain-rule"
   ],
   [
    "dds/backpropagation#def-vanishing-gradient",
