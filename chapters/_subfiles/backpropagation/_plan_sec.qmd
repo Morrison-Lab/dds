@@ -2,7 +2,7 @@
 This lecture opens it up for the [MLP](feedforward-networks.qmd#def-feedforward-network) on the digits:
 
 1.  how PyTorch records the operations that compute a loss;
-2.  how the chain rule, applied to those operations from the loss back to the input,
+2.  how the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule), applied to those operations from the loss back to the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input),
     gives the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) with respect to every [parameter](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) at once,
     and how to compute it by hand and match PyTorch;
 3.  why that costs only a few times as much as computing the loss once;
