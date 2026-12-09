@@ -99,3 +99,14 @@ jobs:
       # ship as SVG, and Quarto shells out to rsvg-convert to turn them back
       # into PDF for the handout render.
       apt-packages: librsvg2-bin
+
+      # Known-benign render warnings, one Python regular expression per line.
+      # Quarto counts a page's `{ojs}` blocks in the page's own source, so a
+      # page whose OJS block sits in an included subfile (course-overview.qmd
+      # includes `_cutoff-widget_fig.qmd`) warns that the counts differ. The
+      # warning affects only the line numbers in OJS error messages, and the
+      # one-unit-per-subfile rule in AUTHORING.md keeps the block in its
+      # subfile. Before dds#83, previews rendered only changed pages, so this
+      # warning appeared only in the publish build, which does not fail on it.
+      allow-render-warnings: |
+        OJS block count mismatch\. Line number reporting is likely to be wrong
