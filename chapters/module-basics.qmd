@@ -9,7 +9,7 @@ format:
 ---
 
 Module 1 starts the notes
-and reviews the mathematics and [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) they build on.
+and reviews the mathematics and [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) the notes build on.
 In *Deep Learning* [@goodfellow2016deep], <!-- check-term-links: allow: the book's title, not the term -->
 it follows the book's introduction and Part I,
 "Applied Math and Machine Learning Basics".

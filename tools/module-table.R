@@ -36,10 +36,9 @@ module_table <- function(module, map_file = "_modules.yml") {
   chapter_items <- vapply(
     mod$chapters,
     function(ch) {
-      sprintf(
-        "- Chapter %s, [%s](%s)",
-        ch, map$chapters[[ch]]$title, map$chapters[[ch]]$url
-      )
+      info <- map$chapters[[ch]]
+      if (is.null(info)) stop("no chapter ", ch, " in ", map_file)
+      sprintf("- Chapter %s, [%s](%s)", ch, info$title, info$url)
     },
     character(1)
   )
