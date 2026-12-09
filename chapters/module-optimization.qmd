@@ -10,8 +10,8 @@ format:
 
 Module 3 covers [training deep networks](training-deep-networks.qmd) faster
 and making them generalize better.
-In *Deep Learning* [@goodfellow2016deep], <!-- check-term-links: allow: the book's title, not the term -->
-it follows Chapters 7 and 8 of the book's Part II.
+Module 3 follows Chapters 7 and 8 of *Deep Learning* [@goodfellow2016deep], <!-- check-term-links: allow: the book's title, not the term -->
+in the book's Part II.
 The notes take optimization first,
 because the [regularization](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization) lecture builds on it,
 so the module's first two pages take the book's Chapters 7 and 8 in the opposite order.

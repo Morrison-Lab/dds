@@ -10,8 +10,8 @@ format:
 
 Module 6 covers [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)
 that generate new [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
-In *Deep Learning* [@goodfellow2016deep], <!-- check-term-links: allow: the book's title, not the term -->
-it follows Chapters 14 and 20 of the book's Part III,
+Module 6 follows Chapters 14 and 20 of *Deep Learning* [@goodfellow2016deep], <!-- check-term-links: allow: the book's title, not the term -->
+in the book's Part III,
 "Deep Learning Research". <!-- check-term-links: allow: the title of a part of the book -->
 
 {{< slidebreak >}}
