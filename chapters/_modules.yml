@@ -41,9 +41,13 @@ chapters:
 # each module page. Most come from the 2017 San Francisco Deep Learning Book
 # Club organized by Alena Kruchkova (https://www.youtube.com/@AlenaKruchkova);
 # the rest are recordings that the book's lecture page
-# (https://www.deeplearningbook.org/lecture_slides.html) links.
+# (https://www.deeplearningbook.org/lecture_slides.html) links,
+# lectures from Sargur Srihari's University at Buffalo course
+# (https://cedar.buffalo.edu/~srihari/CSE676/, which follows the book),
+# and one chapter-by-chapter series by Sardor Abdirayimov.
 # Each video's title and channel were checked against YouTube's oEmbed data on
-# 2026-12-08; the presenter comes from the video's title or the book's lecture
+# 2026-12-08 (Chapters 1 to 11) and 2026-12-09 (Chapters 5, 7, 12, 14 and 20);
+# the presenter comes from the video's title, channel or the book's lecture
 # page. `presenter` and `note` are optional.
 # A chapter with no entry has no recording checked yet.
 # Every module page also links `video_playlist`, which has talks on more chapters.
@@ -59,8 +63,12 @@ videos:
     - {presenter: "Gavin Crooks", source: "Deep Learning Book Club", url: "https://www.youtube.com/watch?v=mJ5PSaHeA0k"}
   "4":
     - {presenter: "Yaroslav Bulatov", source: "Deep Learning Book Club", url: "https://www.youtube.com/watch?v=YHB2reIlNsI"}
+  "5":
+    - {presenter: "Sardor Abdirayimov", source: "On Deep Learning by Ian Goodfellow et al: Chapter-by-Chapter playlist", url: "https://www.youtube.com/watch?v=8hoqvyb3M2s", note: "covers the learning algorithms in Chapter 5"}
   "6":
     - {presenter: "Ian Goodfellow", source: "Google reading group organized by Chintan Kaur", url: "https://www.youtube.com/watch?v=FW4vJfr7qmc"}
+  "7":
+    - {presenter: "Sargur Srihari", source: "University at Buffalo course CSE 676", url: "https://youtu.be/J0RopuRtVkQ", note: "covers Sections 7.1 to 7.4"}
   "8":
     - {presenter: "Ian Goodfellow", source: "reading group organized by Taro-Shigenori Chiba", url: "https://www.youtube.com/watch?v=Xogn6veSyxA", note: "covers the end of the chapter, then Chapter 9"}
   "9":
@@ -69,6 +77,14 @@ videos:
     - {presenter: "Ian Goodfellow", source: "Deep Learning Book Club", url: "https://www.youtube.com/watch?v=ZVN14xYm7JA"}
   "11":
     - {source: "reading group organized by Taro-Shigenori Chiba", url: "https://www.youtube.com/watch?v=ccyClyHAIdI"}
+  "12":
+    - {presenter: "Sargur Srihari", source: "University at Buffalo course CSE 676", url: "https://youtu.be/uaLFSRUKMNs", note: "natural language processing overview, Sections 12.4.1 and 12.4.2"}
+    - {presenter: "Sargur Srihari", source: "University at Buffalo course CSE 676", url: "https://youtu.be/O3HgwPlrC9s", note: "neural machine translation, attention and transformers, Sections 12.4.5 to 12.4.7"}
+  "14":
+    - {presenter: "Sargur Srihari", source: "University at Buffalo course CSE 676", url: "https://youtu.be/6wUBgLupUkQ", note: "covers Section 14.1"}
+  "20":
+    - {presenter: "Vincent Marron", source: "Deep Learning Book Club", url: "https://www.youtube.com/watch?v=mjs_8mksYTc"}
+    - {presenter: "Sargur Srihari", source: "University at Buffalo course CSE 676", url: "https://youtu.be/Hlnlpb71TqM", note: "overview and Boltzmann machines"}
 
 # Section titles, from the book's table of contents
 # (https://www.deeplearningbook.org/contents/TOC.html) and chapter pages.
