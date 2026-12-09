@@ -1,0 +1,33 @@
+# Deep Learning
+
+> Lecture materials for CSCI 481: Deep Learning
+
+## Pages
+
+- [Generative Models](https://morrison-lab.github.io/dds/chapters/generative-models.llms.md)
+- [Ethics of Deep Learning](https://morrison-lab.github.io/dds/chapters/ethics.llms.md)
+- [Attention and Transformers](https://morrison-lab.github.io/dds/chapters/attention-transformers.llms.md)
+- [Running Deep Learning Experiments](https://morrison-lab.github.io/dds/chapters/dl-experiments.llms.md)
+- [Language models](https://morrison-lab.github.io/dds/chapters/language-models.llms.md)
+- [Convolutional networks](https://morrison-lab.github.io/dds/chapters/cnns.llms.md)
+- [Normalization and residual connections](https://morrison-lab.github.io/dds/chapters/normalization.llms.md)
+- [Optimization](https://morrison-lab.github.io/dds/chapters/optimization.llms.md)
+- [Training Deep Networks](https://morrison-lab.github.io/dds/chapters/training-deep-networks.llms.md)
+- [Feedforward Networks](https://morrison-lab.github.io/dds/chapters/feedforward-networks.llms.md)
+- [Tensors, Automatic Differentiation and Training](https://morrison-lab.github.io/dds/chapters/pytorch-basics.llms.md)
+- [Course Overview: What Is Deep Learning?](https://morrison-lab.github.io/dds/chapters/course-overview.llms.md)
+- [WWU CSCI 481 (Deep Learning) Syllabus](https://morrison-lab.github.io/dds/chapters/syllabus.llms.md)
+- [Deep Learning](https://morrison-lab.github.io/dds/chapters/index.llms.md)
+- [Calendar](https://morrison-lab.github.io/dds/chapters/calendar.llms.md)
+- [Module 1: Introduction and Machine Learning Basics](https://morrison-lab.github.io/dds/chapters/module-basics.llms.md)
+- [Machine Learning Review](https://morrison-lab.github.io/dds/chapters/ml-review.llms.md)
+- [Module 2: Deep Feedforward Networks](https://morrison-lab.github.io/dds/chapters/module-feedforward.llms.md)
+- [Backpropagation](https://morrison-lab.github.io/dds/chapters/backpropagation.llms.md)
+- [Module 3: Optimization and Regularization](https://morrison-lab.github.io/dds/chapters/module-optimization.llms.md)
+- [Regularization](https://morrison-lab.github.io/dds/chapters/regularization.llms.md)
+- [Module 4: Convolutional and Recurrent Networks](https://morrison-lab.github.io/dds/chapters/module-cnns-rnns.llms.md)
+- [Recurrent networks](https://morrison-lab.github.io/dds/chapters/rnns.llms.md)
+- [Module 5: Practical Methodology and Applications](https://morrison-lab.github.io/dds/chapters/module-practice.llms.md)
+- [Attention and Transformers: Overview](https://morrison-lab.github.io/dds/chapters/attention-overview.llms.md)
+- [Applications and Current Topics](https://morrison-lab.github.io/dds/chapters/applications.llms.md)
+- [Module 6: Deep Generative Models](https://morrison-lab.github.io/dds/chapters/module-generative.llms.md)
