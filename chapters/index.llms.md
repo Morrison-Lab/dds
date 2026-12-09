@@ -4,7 +4,7 @@ CSCI 481
 
 Published
 
-Last modified: 2026-10-22
+Last modified: 2026-12-09
 
 # Preface
 
@@ -15,6 +15,8 @@ The course follows the module sequence of [Brian Hutchinson](https://cs.wwu.edu/
 CSCI 481 builds on DATA 371/471, Machine Learning. Where these notes use an idea that course covers, such as generalization, gradient descent, or logistic regression, they link to its definition in [*Machine Learning for Data Science* (lds)](https://morrison-lab.github.io/lds/) rather than defining it again.
 
 The [Calendar](../chapters/calendar.llms.md) lists the topics week by week, and the [Syllabus](../chapters/syllabus.llms.md) gives the course’s policies. The main reference text is *Deep Learning* [\[1\]](#ref-goodfellow2016deep), which can be read at no cost on [the book’s webpage](https://www.deeplearningbook.org/).
+
+The notes are grouped into modules that follow the book’s chapters, starting with [Module 1](../chapters/module-basics.llms.md). Each module’s overview page lists its lectures and the book section each lecture section covers.
 
 ## References
 
