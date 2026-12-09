@@ -61,6 +61,8 @@ so never link the videos or name the login here.
   imports torch through `import_torch.py`,
   which keeps R's system BLAS from replacing torch's own (dds#66),
   and applies `reticulate_logging_patch.py`.
+  `module-table.R`, with `page-headings.R` and `pandoc-auto-id.R`,
+  builds each module overview page's tables from `chapters/_modules.yml`.
 - `filters/` --- Lua filters:
   `unlink-pages.lua` (PDF only) turns links to other pages into text, since each handout is shared on its own;
   `rule-table-rows.lua` (PDF only) rules the rows of a `.ruled-rows` table;
@@ -115,7 +117,11 @@ CI is not the test.
 - `{{< slidebreak >}}` rather than `---`.
 - Every page names a distinct `output-file` per format,
   and a deck's ends in `-slides.html`.
-- A new page goes in the `render:` list, the navbar and the sidebar of `_quarto-website.yml`.
+- A new page goes in the `render:` list, the navbar and the sidebar of `_quarto-website.yml`,
+  and in its module in `chapters/_modules.yml`, mapped to the sections of *Deep Learning* it covers.
+  Modules follow the book's chapters; each has an overview page, `chapters/module-<key>.qmd`,
+  whose tables `tools/module-table.R` builds from that file.
+  A renamed or added level-1 heading on a lecture page needs the same update, or the module page's render fails.
 
 `tools/check_site.py` enforces the output-file, deck-naming and render-list rules on a full render.
 

@@ -1,0 +1,35 @@
+---
+title: "Module 4: Convolutional and Recurrent Networks"
+format:
+  html: default
+  revealjs:
+    output-file: module-cnns-rnns-slides.html
+  pdf:
+    output-file: module-cnns-rnns-handout.pdf
+---
+
+Module 4 covers [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) built for grids,
+such as images, <!-- check-term-links: allow: pictures, not the image of a function -->
+and for [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence), such as text.
+In *Deep Learning* [@goodfellow2016deep], <!-- check-term-links: allow: the book's title, not the term -->
+it follows Chapters 9 and 10 of the book's Part II,
+with the [language models](language-models.qmd#def-language-model) of its Section 12.4.
+
+{{< slidebreak >}}
+
+```{r}
+#| echo: false
+#| output: asis
+# Builds the tables of this overview from _modules.yml.
+# The code is hidden because it is site navigation, not lecture content;
+# tools/module-table.R documents it.
+source("../tools/pandoc-auto-id.R")
+source("../tools/page-headings.R")
+source("../tools/module-table.R")
+module_table("cnns-rnns")
+```
+
+# References {#references .unnumbered}
+
+::: {#refs}
+:::

@@ -42,6 +42,13 @@ and the [Syllabus](syllabus.qmd) gives the course's policies.
 The main reference text is *Deep Learning* [@goodfellow2016deep],
 which can be read at no cost on [the book's webpage](https://www.deeplearningbook.org/).
 
+{{< slidebreak >}}
+
+The notes are grouped into modules that follow the book's chapters,
+starting with [Module 1](module-basics.qmd).
+Each module's overview page lists its lectures
+and the book section each lecture section covers.
+
 ## References {.unnumbered}
 
 ::: {#refs}

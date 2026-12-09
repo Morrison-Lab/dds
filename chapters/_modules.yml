@@ -1,0 +1,209 @@
+# Which section of *Deep Learning* (Goodfellow, Bengio and Courville, 2016)
+# each lecture section covers, for the module overview pages
+# (chapters/module-*.qmd), which render it with tools/module-table.R.
+#
+# Each module lists its lecture pages in reading order.
+# Under each page, `sections` maps the title of every level-1 heading on that
+# page to the book sections it covers; an empty list means the book does not
+# cover the topic. module_table() stops the render when a mapped heading is
+# missing from the page, or a heading is not mapped, so this file cannot
+# drift from the pages silently. Headings named in `skip` are not lecture
+# sections and need no mapping.
+#
+# The navbar and sidebar in _quarto-website.yml list the same modules and
+# pages in the same order; update both when a page moves.
+
+skip:
+  - Welcome
+  - Source
+  - Further reading
+  - References
+
+# The book's free online edition, one web page per chapter.
+# Titles and URLs checked against https://www.deeplearningbook.org/ on 2026-12-08.
+chapters:
+  "1": {title: "Introduction", url: "https://www.deeplearningbook.org/contents/intro.html"}
+  "2": {title: "Linear Algebra", url: "https://www.deeplearningbook.org/contents/linear_algebra.html"}
+  "4": {title: "Numerical Computation", url: "https://www.deeplearningbook.org/contents/numerical.html"}
+  "5": {title: "Machine Learning Basics", url: "https://www.deeplearningbook.org/contents/ml.html"}
+  "6": {title: "Deep Feedforward Networks", url: "https://www.deeplearningbook.org/contents/mlp.html"}
+  "7": {title: "Regularization for Deep Learning", url: "https://www.deeplearningbook.org/contents/regularization.html"}
+  "8": {title: "Optimization for Training Deep Models", url: "https://www.deeplearningbook.org/contents/optimization.html"}
+  "9": {title: "Convolutional Networks", url: "https://www.deeplearningbook.org/contents/convnets.html"}
+  "10": {title: "Sequence Modeling: Recurrent and Recursive Nets", url: "https://www.deeplearningbook.org/contents/rnn.html"}
+  "11": {title: "Practical Methodology", url: "https://www.deeplearningbook.org/contents/guidelines.html"}
+  "12": {title: "Applications", url: "https://www.deeplearningbook.org/contents/applications.html"}
+  "14": {title: "Autoencoders", url: "https://www.deeplearningbook.org/contents/autoencoders.html"}
+  "15": {title: "Representation Learning", url: "https://www.deeplearningbook.org/contents/representation.html"}
+  "20": {title: "Deep Generative Models", url: "https://www.deeplearningbook.org/contents/generative_models.html"}
+
+# Section titles, from the book's table of contents
+# (https://www.deeplearningbook.org/contents/TOC.html) and chapter pages.
+sections:
+  "1.1": "Who Should Read This Book?"
+  "1.2": "Historical Trends in Deep Learning"
+  "2.1": "Scalars, Vectors, Matrices and Tensors"
+  "4.3": "Gradient-Based Optimization"
+  "5.1": "Learning Algorithms"
+  "5.2": "Capacity, Overfitting and Underfitting"
+  "5.3": "Hyperparameters and Validation Sets"
+  "5.10": "Building a Machine Learning Algorithm"
+  "6.1": "Example: Learning XOR"
+  "6.2": "Gradient-Based Learning"
+  "6.3": "Hidden Units"
+  "6.4": "Architecture Design"
+  "6.5": "Back-Propagation and Other Differentiation Algorithms"
+  "7.1": "Parameter Norm Penalties"
+  "7.4": "Dataset Augmentation"
+  "7.8": "Early Stopping"
+  "7.10": "Sparse Representations"
+  "7.12": "Dropout"
+  "8.1": "How Learning Differs from Pure Optimization"
+  "8.2": "Challenges in Neural Network Optimization"
+  "8.3": "Basic Algorithms"
+  "8.4": "Parameter Initialization Strategies"
+  "8.5": "Algorithms with Adaptive Learning Rates"
+  "8.7": "Optimization Strategies and Meta-Algorithms"
+  "9.1": "The Convolution Operation"
+  "9.2": "Motivation"
+  "9.5": "Variants of the Basic Convolution Function"
+  "9.11": "Convolutional Networks and the History of Deep Learning"
+  "10.2": "Recurrent Neural Networks"
+  "10.5": "Deep Recurrent Networks"
+  "10.7": "The Challenge of Long-Term Dependencies"
+  "10.10": "The Long Short-Term Memory and Other Gated RNNs"
+  "10.11": "Optimization for Long-Term Dependencies"
+  "11.4": "Selecting Hyperparameters"
+  "12.1": "Large-Scale Deep Learning"
+  "12.2": "Computer Vision"
+  "12.3": "Speech Recognition"
+  "12.4": "Natural Language Processing"
+  "12.4.1": "n-grams"
+  "12.4.2": "Neural Language Models"
+  "12.4.5.1": "Using an Attention Mechanism and Aligning Pieces of Data"
+  "14.1": "Undercomplete Autoencoders"
+  "15.2": "Transfer Learning and Domain Adaptation"
+  "20.9": "Back-Propagation through Random Operations"
+  "20.10": "Directed Generative Nets"
+
+modules:
+  basics:
+    chapters: ["1", "2", "4", "5"]
+    pages:
+      course-overview:
+        "Features by hand": ["1"]
+        "Learning the features": ["1"]
+        "A short history": ["1.2"]
+        "The road ahead": ["1.1"]
+      ml-review:
+        "The parts of a learning problem": ["5.1"]
+        "Losses to train on": ["8.1"]
+        "Judging a model": ["5.2", "5.3"]
+        "What carries over": ["5.10"]
+      pytorch-basics:
+        "Tensors": ["2.1"]
+        "Automatic differentiation": ["6.5"]
+        "Training a model": ["4.3"]
+  feedforward:
+    chapters: ["6"]
+    pages:
+      feedforward-networks:
+        "Layers": ["6.1", "6.3"]
+        "Output units and losses": ["6.2"]
+        "Representational power": ["6.4"]
+      backpropagation:
+        "Recording a computation": ["6.5"]
+        "The backward pass": ["6.5"]
+        "Cost": ["6.5"]
+        "Gradients in deep networks": ["8.2"]
+      training-deep-networks:
+        "What depth costs": ["8.2"]
+        "Measuring it": ["8.2"]
+        "Exploding gradients": ["8.2"]
+        "Choosing the hidden non-linearity": ["6.3"]
+        "Residual connections": ["6.4"]
+        "Gradients with respect to the input": ["6.5"]
+  optimization:
+    chapters: ["7", "8"]
+    pages:
+      optimization:
+        "Minibatches": ["8.1", "8.3"]
+        "Momentum and Adam": ["8.3", "8.5"]
+        "Changing the learning rate": ["8.3"]
+        "Starting weights": ["8.4"]
+      regularization:
+        "Stopping early": ["7.8"]
+        "Weight decay": ["7.1"]
+        "Penalizing the hidden units": ["7.10"]
+        "Switching off units at random": ["7.12"]
+        "Dropping connections at random": ["7.12"]
+        "Transformed training images": ["7.4"]
+      normalization:
+        "A deep network": ["8.2"]
+        "Batch normalization": ["8.7"]
+        "Layer normalization": []
+        "Residual connections": ["6.4"]
+  cnns-rnns:
+    chapters: ["9", "10"]
+    pages:
+      cnns:
+        "Convolutional layers in PyTorch": ["9.1", "9.5"]
+        "What one output can see": ["9.2"]
+        "Shifted digits": ["9.2"]
+        "Architectures": ["9.11"]
+        "Starting from another task": ["15.2"]
+      rnns:
+        "Recurrent layers in PyTorch": ["10.2"]
+        "Large gradients": ["10.7", "10.11"]
+        "Backpropagation through time": ["10.2"]
+        "Deep recurrent networks": ["10.5"]
+        "Gated layers": ["10.10"]
+        "Symbols as vectors": ["12.4.2"]
+      language-models:
+        "Counting": ["12.4.1"]
+        "Scoring a language model": ["12.4"]
+        "A recurrent language model": ["10.2", "12.4.2"]
+        "Generating text": ["10.2"]
+  practice:
+    chapters: ["11", "12"]
+    pages:
+      dl-experiments:
+        "Settings and seeds": ["11.4"]
+        "Comparing settings fairly": ["5.3", "11.4"]
+        "Laying out a sweep": ["11.4"]
+        "How long to train": ["7.8", "11.4"]
+        "Running it again": []
+      attention-overview:
+        "Language models": ["12.4.1"]
+        "Word embeddings": ["12.4.2"]
+        "Contextualizing by proximity": []
+        "Attention": ["12.4.5.1"]
+        "Multi-head attention": []
+        "The transformer block": []
+        "From blocks to large language models": []
+        "Transformers beyond language": []
+        "Attention in code": ["12.4.5.1"]
+      attention-transformers:
+        "Weighted averages": ["12.4.5.1"]
+        "Within one sequence": []
+        "Stacking": []
+        "A Transformer language model": []
+        "Targets from text": []
+      applications:
+        "Large language models": ["12.1", "12.4"]
+        "Adapting a large model": ["15.2"]
+        "Speech": ["12.3"]
+        "Vision": ["12.2"]
+      ethics:
+        "Who the errors fall on": []
+        "What a network remembers": []
+        "What training costs": []
+        "Documenting a model": []
+  generative:
+    chapters: ["14", "20"]
+    pages:
+      generative-models:
+        "Autoencoders": ["14.1"]
+        "Drawing new codes": ["20.9", "20.10"]
+        "Two networks against each other": ["20.10"]
+        "Adding and removing noise": []

@@ -1,0 +1,34 @@
+---
+title: "Module 6: Deep Generative Models"
+format:
+  html: default
+  revealjs:
+    output-file: module-generative-slides.html
+  pdf:
+    output-file: module-generative-handout.pdf
+---
+
+Module 6 covers [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)
+that generate new [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+In *Deep Learning* [@goodfellow2016deep], <!-- check-term-links: allow: the book's title, not the term -->
+it follows Chapters 14 and 20 of the book's Part III,
+"Deep Learning Research". <!-- check-term-links: allow: the title of a part of the book -->
+
+{{< slidebreak >}}
+
+```{r}
+#| echo: false
+#| output: asis
+# Builds the tables of this overview from _modules.yml.
+# The code is hidden because it is site navigation, not lecture content;
+# tools/module-table.R documents it.
+source("../tools/pandoc-auto-id.R")
+source("../tools/page-headings.R")
+source("../tools/module-table.R")
+module_table("generative")
+```
+
+# References {#references .unnumbered}
+
+::: {#refs}
+:::

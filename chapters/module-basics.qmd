@@ -1,0 +1,34 @@
+---
+title: "Module 1: Introduction and Machine Learning Basics"
+format:
+  html: default
+  revealjs:
+    output-file: module-basics-slides.html
+  pdf:
+    output-file: module-basics-handout.pdf
+---
+
+Module 1 starts the notes
+and reviews the mathematics and [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) the notes build on.
+In *Deep Learning* [@goodfellow2016deep], <!-- check-term-links: allow: the book's title, not the term -->
+it follows the book's introduction and Part I,
+"Applied Math and Machine Learning Basics".
+
+{{< slidebreak >}}
+
+```{r}
+#| echo: false
+#| output: asis
+# Builds the tables of this overview from _modules.yml.
+# The code is hidden because it is site navigation, not lecture content;
+# tools/module-table.R documents it.
+source("../tools/pandoc-auto-id.R")
+source("../tools/page-headings.R")
+source("../tools/module-table.R")
+module_table("basics")
+```
+
+# References {#references .unnumbered}
+
+::: {#refs}
+:::
