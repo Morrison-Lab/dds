@@ -314,3 +314,15 @@ pre.sourceCode:not(.number-lines) > code > span::before {
 :is(h1, h2, h3, h4, h5, h6, div, section, figure, table, span)[id] {
   scroll-margin-top: 30vh;
 }
+
+/* Keep a long navbar dropdown, such as Notes, inside the window: cap it at the
+   height below the fixed navbar (60px) and let it scroll, so the last entries
+   stay reachable. Same rule as lds (lds#3404). Only where the navbar is
+   expanded (Quarto collapses it below lg); the collapsed menu scrolls with the
+   page. */
+@media (min-width: 992px) {
+  .navbar .dropdown-menu {
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+  }
+}
