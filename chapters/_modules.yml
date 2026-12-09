@@ -102,7 +102,7 @@ modules:
         "What carries over": ["5.10"]
       pytorch-basics:
         "Tensors": ["2.1"]
-        "Automatic differentiation": ["4.3", "6.5"]
+        "Automatic differentiation": ["6.5"]
         "Training a model": ["4.3"]
   feedforward:
     chapters: ["6"]
@@ -121,7 +121,7 @@ modules:
         "Measuring it": ["8.2"]
         "Exploding gradients": ["8.2"]
         "Choosing the hidden non-linearity": ["6.3"]
-        "Residual connections": []
+        "Residual connections": ["6.4"]
         "Gradients with respect to the input": ["6.5"]
   optimization:
     chapters: ["7", "8"]
@@ -142,7 +142,7 @@ modules:
         "A deep network": ["8.2"]
         "Batch normalization": ["8.7"]
         "Layer normalization": []
-        "Residual connections": []
+        "Residual connections": ["6.4"]
   cnns-rnns:
     chapters: ["9", "10"]
     pages:

@@ -44,7 +44,9 @@ module_table <- function(module, map_file = "_modules.yml") {
     character(1)
   )
   out <- c(
-    "The book's chapters for this module:",
+    "The book's main chapters for this module",
+    "(the tables also link sections of other chapters",
+    "where a lecture section draws on them):",
     "",
     chapter_items,
     ""

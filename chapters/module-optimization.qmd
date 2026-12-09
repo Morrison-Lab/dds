@@ -8,11 +8,13 @@ format:
     output-file: module-optimization-handout.pdf
 ---
 
-This module covers training deep networks faster
+This module covers [training deep networks](training-deep-networks.qmd) faster
 and making them generalize better.
-In *Deep Learning* [@goodfellow2016deep], it follows Chapters 7 and 8 of the book's Part II.
-The notes take optimization first, as the lectures do,
-so the pages run in the opposite order to the book's chapters.
+In *Deep Learning* [@goodfellow2016deep], <!-- check-term-links: allow: the book's title, not the term -->
+it follows Chapters 7 and 8 of the book's Part II.
+The notes take optimization first,
+because the [regularization](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization) lecture builds on it,
+so the module's first two pages take the book's Chapters 7 and 8 in the opposite order.
 
 {{< slidebreak >}}
 
