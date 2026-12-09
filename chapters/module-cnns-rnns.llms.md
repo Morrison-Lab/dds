@@ -4,12 +4,21 @@ Published
 
 Last modified: 2026-12-09
 
-Module 4 covers [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) built for grids, such as images, and for [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence), such as text. In *Deep Learning* [\[1\]](#ref-goodfellow2016deep), it follows Chapters 9 and 10 of the book’s Part II, with the [language models](../chapters/language-models.llms.md#def-language-model) of its Section 12.4.
+Module 4 covers [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) built for grids, such as images, and for [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence), such as text. Module 4 follows Chapters 9 and 10 of *Deep Learning* [\[1\]](#ref-goodfellow2016deep), in the book’s Part II, and the [language models](../chapters/language-models.llms.md#def-language-model) of the book’s Section 12.4.
 
 The book’s main chapters for this module (the tables also link sections of other chapters where a lecture section draws on them):
 
 - Chapter 9, [Convolutional Networks](https://www.deeplearningbook.org/contents/convnets.html)
 - Chapter 10, [Sequence Modeling: Recurrent and Recursive Nets](https://www.deeplearningbook.org/contents/rnn.html)
+
+> **NOTE:**
+>
+> Recorded talks that walk through these chapters:
+>
+> - Chapter 9: [talk by Ian Goodfellow](https://www.youtube.com/watch?v=Xogn6veSyxA), reading group organized by Taro-Shigenori Chiba; starts with the end of Chapter 8
+> - Chapter 10: [talk by Ian Goodfellow](https://www.youtube.com/watch?v=ZVN14xYm7JA), Deep Learning Book Club
+>
+> More talks on the book are in the [Deep Learning Book Companion Videos](https://www.youtube.com/playlist?list=PLsXu9MHQGs8df5A4PzQGw-kfviylC-R9b) playlist of [Alena Kruchkova’s Deep Learning Book Club](https://www.youtube.com/@AlenaKruchkova/playlists) on YouTube.
 
 # 1 Convolutional networks
 

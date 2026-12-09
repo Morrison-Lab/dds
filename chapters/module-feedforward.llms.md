@@ -4,11 +4,19 @@ Published
 
 Last modified: 2026-12-09
 
-Module 2 builds [feedforward networks](../chapters/feedforward-networks.llms.md#def-feedforward-network) and the back-propagation [algorithm](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-algorithm) that [trains](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) them. In *Deep Learning* [\[1\]](#ref-goodfellow2016deep), it follows Chapter 6, which opens the book’s Part II, “Modern Practical Deep Networks”.
+Module 2 builds [feedforward networks](../chapters/feedforward-networks.llms.md#def-feedforward-network) and the back-propagation [algorithm](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-algorithm) that [trains](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) them. Module 2 follows Chapter 6 of *Deep Learning* [\[1\]](#ref-goodfellow2016deep), the first chapter of the book’s Part II, “Modern Practical Deep Networks”.
 
 The book’s main chapters for this module (the tables also link sections of other chapters where a lecture section draws on them):
 
 - Chapter 6, [Deep Feedforward Networks](https://www.deeplearningbook.org/contents/mlp.html)
+
+> **NOTE:**
+>
+> Recorded talks that walk through these chapters:
+>
+> - Chapter 6: [talk by Ian Goodfellow](https://www.youtube.com/watch?v=FW4vJfr7qmc), Google reading group organized by Chintan Kaur
+>
+> More talks on the book are in the [Deep Learning Book Companion Videos](https://www.youtube.com/playlist?list=PLsXu9MHQGs8df5A4PzQGw-kfviylC-R9b) playlist of [Alena Kruchkova’s Deep Learning Book Club](https://www.youtube.com/@AlenaKruchkova/playlists) on YouTube.
 
 # 1 Feedforward Networks
 

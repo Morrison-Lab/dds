@@ -4,12 +4,20 @@ Published
 
 Last modified: 2026-12-09
 
-Module 5 covers running experiments, attention and Transformers, and the applications of [deep learning](../chapters/course-overview.llms.md#def-deep-learning) and their ethics. In *Deep Learning* [\[1\]](#ref-goodfellow2016deep), it follows Chapters 11 and 12, which close the book’s Part II. Transformers, [large language models](../chapters/applications.llms.md#def-large-language-model) and the ethics of deep learning came after the book or fall outside it, so their sections are marked “Not in the book”.
+Module 5 covers running experiments, attention and Transformers, and the applications of [deep learning](../chapters/course-overview.llms.md#def-deep-learning) and their ethics. Module 5 follows Chapters 11 and 12 of *Deep Learning* [\[1\]](#ref-goodfellow2016deep), the last two chapters of the book’s Part II. Transformers, [large language models](../chapters/applications.llms.md#def-large-language-model) and the ethics of deep learning came after the book or fall outside it, so their sections are marked “Not in the book”.
 
 The book’s main chapters for this module (the tables also link sections of other chapters where a lecture section draws on them):
 
 - Chapter 11, [Practical Methodology](https://www.deeplearningbook.org/contents/guidelines.html)
 - Chapter 12, [Applications](https://www.deeplearningbook.org/contents/applications.html)
+
+> **NOTE:**
+>
+> Recorded talks that walk through these chapters:
+>
+> - Chapter 11: [talk](https://www.youtube.com/watch?v=ccyClyHAIdI), reading group organized by Taro-Shigenori Chiba
+>
+> More talks on the book are in the [Deep Learning Book Companion Videos](https://www.youtube.com/playlist?list=PLsXu9MHQGs8df5A4PzQGw-kfviylC-R9b) playlist of [Alena Kruchkova’s Deep Learning Book Club](https://www.youtube.com/@AlenaKruchkova/playlists) on YouTube.
 
 # 1 Running Deep Learning Experiments
 

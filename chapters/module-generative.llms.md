@@ -4,12 +4,16 @@ Published
 
 Last modified: 2026-12-09
 
-Module 6 covers [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) that generate new [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). In *Deep Learning* [\[1\]](#ref-goodfellow2016deep), it follows Chapters 14 and 20 of the book’s Part III, “Deep Learning Research”.
+Module 6 covers [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) that generate new [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Module 6 follows Chapters 14 and 20 of *Deep Learning* [\[1\]](#ref-goodfellow2016deep), in the book’s Part III, “Deep Learning Research”.
 
 The book’s main chapters for this module (the tables also link sections of other chapters where a lecture section draws on them):
 
 - Chapter 14, [Autoencoders](https://www.deeplearningbook.org/contents/autoencoders.html)
 - Chapter 20, [Deep Generative Models](https://www.deeplearningbook.org/contents/generative_models.html)
+
+> **NOTE:**
+>
+> More talks on the book are in the [Deep Learning Book Companion Videos](https://www.youtube.com/playlist?list=PLsXu9MHQGs8df5A4PzQGw-kfviylC-R9b) playlist of [Alena Kruchkova’s Deep Learning Book Club](https://www.youtube.com/@AlenaKruchkova/playlists) on YouTube.
 
 # 1 Generative Models
 

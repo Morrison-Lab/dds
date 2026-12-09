@@ -4,7 +4,7 @@ Published
 
 Last modified: 2026-12-09
 
-Module 1 starts the notes and reviews the mathematics and [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) the notes build on. In *Deep Learning* [\[1\]](#ref-goodfellow2016deep), it follows the book’s introduction and Part I, “Applied Math and Machine Learning Basics”.
+Module 1 starts the notes and reviews the mathematics and [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) the notes build on. Module 1 follows the introduction and Part I, “Applied Math and Machine Learning Basics”, of *Deep Learning* [\[1\]](#ref-goodfellow2016deep).
 
 The book’s main chapters for this module (the tables also link sections of other chapters where a lecture section draws on them):
 
@@ -12,6 +12,16 @@ The book’s main chapters for this module (the tables also link sections of oth
 - Chapter 2, [Linear Algebra](https://www.deeplearningbook.org/contents/linear_algebra.html)
 - Chapter 4, [Numerical Computation](https://www.deeplearningbook.org/contents/numerical.html)
 - Chapter 5, [Machine Learning Basics](https://www.deeplearningbook.org/contents/ml.html)
+
+> **NOTE:**
+>
+> Recorded talks that walk through these chapters:
+>
+> - Chapter 1: [talk by Ian Goodfellow](https://www.youtube.com/watch?v=vi7lACKOUao), Deep Learning Book Club
+> - Chapter 2: [talk by Gavin Crooks](https://www.youtube.com/watch?v=mJ5PSaHeA0k), Deep Learning Book Club
+> - Chapter 4: [talk by Yaroslav Bulatov](https://www.youtube.com/watch?v=YHB2reIlNsI), Deep Learning Book Club
+>
+> More talks on the book are in the [Deep Learning Book Companion Videos](https://www.youtube.com/playlist?list=PLsXu9MHQGs8df5A4PzQGw-kfviylC-R9b) playlist of [Alena Kruchkova’s Deep Learning Book Club](https://www.youtube.com/@AlenaKruchkova/playlists) on YouTube.
 
 # 1 Course Overview: What Is Deep Learning?
 

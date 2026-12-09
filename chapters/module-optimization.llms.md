@@ -4,12 +4,20 @@ Published
 
 Last modified: 2026-12-09
 
-Module 3 covers [training deep networks](../chapters/training-deep-networks.llms.md) faster and making them generalize better. In *Deep Learning* [\[1\]](#ref-goodfellow2016deep), it follows Chapters 7 and 8 of the book’s Part II. The notes take optimization first, because the [regularization](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization) lecture builds on it, so the module’s first two pages take the book’s Chapters 7 and 8 in the opposite order.
+Module 3 covers [training deep networks](../chapters/training-deep-networks.llms.md) faster and making them generalize better. Module 3 follows Chapters 7 and 8 of *Deep Learning* [\[1\]](#ref-goodfellow2016deep), in the book’s Part II. The notes take optimization first, because the [regularization](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization) lecture builds on it, so the module’s first two pages take the book’s Chapters 7 and 8 in the opposite order.
 
 The book’s main chapters for this module (the tables also link sections of other chapters where a lecture section draws on them):
 
 - Chapter 7, [Regularization for Deep Learning](https://www.deeplearningbook.org/contents/regularization.html)
 - Chapter 8, [Optimization for Training Deep Models](https://www.deeplearningbook.org/contents/optimization.html)
+
+> **NOTE:**
+>
+> Recorded talks that walk through these chapters:
+>
+> - Chapter 8: [talk by Ian Goodfellow](https://www.youtube.com/watch?v=Xogn6veSyxA), reading group organized by Taro-Shigenori Chiba; covers the end of the chapter, then Chapter 9
+>
+> More talks on the book are in the [Deep Learning Book Companion Videos](https://www.youtube.com/playlist?list=PLsXu9MHQGs8df5A4PzQGw-kfviylC-R9b) playlist of [Alena Kruchkova’s Deep Learning Book Club](https://www.youtube.com/@AlenaKruchkova/playlists) on YouTube.
 
 # 1 Optimization
 
