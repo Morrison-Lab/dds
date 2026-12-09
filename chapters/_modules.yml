@@ -37,6 +37,39 @@ chapters:
   "15": {title: "Representation Learning", url: "https://www.deeplearningbook.org/contents/representation.html"}
   "20": {title: "Deep Generative Models", url: "https://www.deeplearningbook.org/contents/generative_models.html"}
 
+# Recorded talks that walk through a whole chapter, listed under the chapter on
+# each module page. Most come from the 2017 San Francisco Deep Learning Book
+# Club organized by Alena Kruchkova (https://www.youtube.com/@AlenaKruchkova);
+# the rest are recordings that the book's lecture page
+# (https://www.deeplearningbook.org/lecture_slides.html) links.
+# Each video's title and channel were checked against YouTube's oEmbed data on
+# 2026-12-08; the presenter comes from the video's title or the book's lecture
+# page. `presenter` and `note` are optional.
+# A chapter with no entry has no recording checked yet.
+# Every module page also links `video_playlist`, which has talks on more chapters.
+video_playlist:
+  title: "Deep Learning Book Companion Videos"
+  url: "https://www.youtube.com/playlist?list=PLsXu9MHQGs8df5A4PzQGw-kfviylC-R9b"
+  channel: "Alena Kruchkova's Deep Learning Book Club"
+  channel_url: "https://www.youtube.com/@AlenaKruchkova/playlists"
+videos:
+  "1":
+    - {presenter: "Ian Goodfellow", source: "Deep Learning Book Club", url: "https://www.youtube.com/watch?v=vi7lACKOUao"}
+  "2":
+    - {presenter: "Gavin Crooks", source: "Deep Learning Book Club", url: "https://www.youtube.com/watch?v=mJ5PSaHeA0k"}
+  "4":
+    - {presenter: "Yaroslav Bulatov", source: "Deep Learning Book Club", url: "https://www.youtube.com/watch?v=YHB2reIlNsI"}
+  "6":
+    - {presenter: "Ian Goodfellow", source: "Google reading group organized by Chintan Kaur", url: "https://www.youtube.com/watch?v=FW4vJfr7qmc"}
+  "8":
+    - {presenter: "Ian Goodfellow", source: "reading group organized by Taro-Shigenori Chiba", url: "https://www.youtube.com/watch?v=Xogn6veSyxA", note: "covers the end of the chapter, then Chapter 9"}
+  "9":
+    - {presenter: "Ian Goodfellow", source: "reading group organized by Taro-Shigenori Chiba", url: "https://www.youtube.com/watch?v=Xogn6veSyxA", note: "starts with the end of Chapter 8"}
+  "10":
+    - {presenter: "Ian Goodfellow", source: "Deep Learning Book Club", url: "https://www.youtube.com/watch?v=ZVN14xYm7JA"}
+  "11":
+    - {source: "reading group organized by Taro-Shigenori Chiba", url: "https://www.youtube.com/watch?v=ccyClyHAIdI"}
+
 # Section titles, from the book's table of contents
 # (https://www.deeplearningbook.org/contents/TOC.html) and chapter pages.
 sections:

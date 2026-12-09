@@ -1,5 +1,6 @@
 #' Write a module overview page's body: the book chapters the module follows,
-#' with links to the book's free online edition,
+#' with links to the book's free online edition
+#' and to recorded talks on each chapter (`videos:` in `_modules.yml`),
 #' then one section per lecture page, with a table mapping each of the page's
 #' level-1 sections to the sections of *Deep Learning*
 #' (Goodfellow, Bengio and Courville, 2016) that it covers.
@@ -33,6 +34,16 @@ module_table <- function(module, map_file = "_modules.yml") {
     sprintf("[%s %s](%s)", key, title, ch$url)
   }
 
+  # One list item per recorded talk on a chapter.
+  video_item <- function(v, ch) {
+    if (is.null(v$url) || is.null(v$source)) {
+      stop("each video in ", map_file, " needs a url and a source")
+    }
+    by <- if (is.null(v$presenter)) "" else paste(" by", v$presenter)
+    note <- if (is.null(v$note)) "" else paste0("; ", v$note)
+    sprintf("- Chapter %s: [talk%s](%s), %s%s", ch, by, v$url, v$source, note)
+  }
+
   chapter_items <- vapply(
     mod$chapters,
     function(ch) {
@@ -42,12 +53,27 @@ module_table <- function(module, map_file = "_modules.yml") {
     },
     character(1)
   )
+  video_items <- unlist(lapply(
+    mod$chapters,
+    function(ch) vapply(map$videos[[ch]], video_item, character(1), ch = ch)
+  ))
+  pl <- map$video_playlist
   out <- c(
     "The book's main chapters for this module",
     "(the tables also link sections of other chapters",
     "where a lecture section draws on them):",
     "",
     chapter_items,
+    "",
+    sprintf("::: {.videos #watch-module-%s}", module),
+    if (length(video_items)) {
+      c("Recorded talks that walk through these chapters:", "", video_items, "")
+    },
+    sprintf(
+      "More talks on the book are in the [%s](%s) playlist of [%s](%s) on YouTube.",
+      pl$title, pl$url, pl$channel, pl$channel_url
+    ),
+    ":::",
     ""
   )
 
