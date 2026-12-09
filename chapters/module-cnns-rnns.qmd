@@ -11,9 +11,9 @@ format:
 Module 4 covers [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) built for grids,
 such as images, <!-- check-term-links: allow: pictures, not the image of a function -->
 and for [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence), such as text.
-In *Deep Learning* [@goodfellow2016deep], <!-- check-term-links: allow: the book's title, not the term -->
-it follows Chapters 9 and 10 of the book's Part II,
-with the [language models](language-models.qmd#def-language-model) of its Section 12.4.
+Module 4 follows Chapters 9 and 10 of *Deep Learning* [@goodfellow2016deep], <!-- check-term-links: allow: the book's title, not the term -->
+in the book's Part II,
+and the [language models](language-models.qmd#def-language-model) of the book's Section 12.4.
 
 {{< slidebreak >}}
 

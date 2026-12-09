@@ -11,8 +11,8 @@ format:
 Module 5 covers running experiments,
 attention and Transformers,
 and the applications of [deep learning](course-overview.qmd#def-deep-learning) and their ethics.
-In *Deep Learning* [@goodfellow2016deep],
-it follows Chapters 11 and 12, which close the book's Part II.
+Module 5 follows Chapters 11 and 12 of *Deep Learning* [@goodfellow2016deep],
+the last two chapters of the book's Part II.
 Transformers, [large language models](applications.qmd#def-large-language-model)
 and the ethics of deep learning
 came after the book or fall outside it,
