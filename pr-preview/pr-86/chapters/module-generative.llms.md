@@ -1,0 +1,31 @@
+# Module 6: Deep Generative Models
+
+Published
+
+Last modified: 2026-12-09
+
+Module 6 covers [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) that generate new [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). In *Deep Learning* [\[1\]](#ref-goodfellow2016deep), it follows Chapters 14 and 20 of the book’s Part III, “Deep Learning Research”.
+
+The book’s main chapters for this module (the tables also link sections of other chapters where a lecture section draws on them):
+
+- Chapter 14, [Autoencoders](https://www.deeplearningbook.org/contents/autoencoders.html)
+- Chapter 20, [Deep Generative Models](https://www.deeplearningbook.org/contents/generative_models.html)
+
+# 1 Generative Models
+
+Lecture page: [Generative Models](../chapters/generative-models.llms.md)
+
+| Lecture section | Book section |
+|:---|:---|
+| [Autoencoders](../chapters/generative-models.llms.md#autoencoders) | [14.1 Undercomplete Autoencoders](https://www.deeplearningbook.org/contents/autoencoders.html) |
+| [Drawing new codes](../chapters/generative-models.llms.md#drawing-new-codes) | [20.9 Back-Propagation through Random Operations](https://www.deeplearningbook.org/contents/generative_models.html); [20.10 Directed Generative Nets](https://www.deeplearningbook.org/contents/generative_models.html) |
+| [Two networks against each other](../chapters/generative-models.llms.md#two-networks-against-each-other) | [20.10 Directed Generative Nets](https://www.deeplearningbook.org/contents/generative_models.html) |
+| [Adding and removing noise](../chapters/generative-models.llms.md#adding-and-removing-noise) | Not in the book |
+
+# References
+
+\[1\]
+
+I. Goodfellow, Y. Bengio, and A. Courville, *Deep learning*. MIT Press, 2016. Available: <https://www.deeplearningbook.org/>
+
+Back to top
