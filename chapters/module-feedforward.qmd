@@ -8,7 +8,7 @@ format:
     output-file: module-feedforward-handout.pdf
 ---
 
-This module builds [feedforward networks](feedforward-networks.qmd#def-feedforward-network)
+Module 2 builds [feedforward networks](feedforward-networks.qmd#def-feedforward-network)
 and the back-propagation [algorithm](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-algorithm)
 that [trains](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) them.
 In *Deep Learning* [@goodfellow2016deep], <!-- check-term-links: allow: the book's title, not the term -->

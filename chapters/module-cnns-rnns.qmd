@@ -8,7 +8,7 @@ format:
     output-file: module-cnns-rnns-handout.pdf
 ---
 
-This module covers [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) built for grids,
+Module 4 covers [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) built for grids,
 such as images, <!-- check-term-links: allow: pictures, not the image of a function -->
 and for [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence), such as text.
 In *Deep Learning* [@goodfellow2016deep], <!-- check-term-links: allow: the book's title, not the term -->

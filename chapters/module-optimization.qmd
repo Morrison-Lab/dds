@@ -8,7 +8,7 @@ format:
     output-file: module-optimization-handout.pdf
 ---
 
-This module covers [training deep networks](training-deep-networks.qmd) faster
+Module 3 covers [training deep networks](training-deep-networks.qmd) faster
 and making them generalize better.
 In *Deep Learning* [@goodfellow2016deep], <!-- check-term-links: allow: the book's title, not the term -->
 it follows Chapters 7 and 8 of the book's Part II.

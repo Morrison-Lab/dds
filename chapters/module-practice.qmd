@@ -8,7 +8,7 @@ format:
     output-file: module-practice-handout.pdf
 ---
 
-This module covers running experiments,
+Module 5 covers running experiments,
 attention and Transformers,
 and the applications of [deep learning](course-overview.qmd#def-deep-learning) and their ethics.
 In *Deep Learning* [@goodfellow2016deep],
