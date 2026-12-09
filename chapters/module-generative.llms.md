@@ -13,6 +13,12 @@ The book’s main chapters for this module (the tables also link sections of oth
 
 > **NOTE:**
 >
+> Recorded talks that walk through these chapters:
+>
+> - Chapter 14: [talk by Sargur Srihari](https://youtu.be/6wUBgLupUkQ), University at Buffalo course CSE 676; covers Section 14.1
+> - Chapter 20: [talk by Vincent Marron](https://www.youtube.com/watch?v=mjs_8mksYTc), Deep Learning Book Club
+> - Chapter 20: [talk by Sargur Srihari](https://youtu.be/Hlnlpb71TqM), University at Buffalo course CSE 676; overview and Boltzmann machines
+>
 > More talks on the book are in the [Deep Learning Book Companion Videos](https://www.youtube.com/playlist?list=PLsXu9MHQGs8df5A4PzQGw-kfviylC-R9b) playlist of [Alena Kruchkova’s Deep Learning Book Club](https://www.youtube.com/@AlenaKruchkova/playlists) on YouTube.
 
 # 1 Generative Models

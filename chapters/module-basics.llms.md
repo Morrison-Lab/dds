@@ -20,6 +20,7 @@ The book’s main chapters for this module (the tables also link sections of oth
 > - Chapter 1: [talk by Ian Goodfellow](https://www.youtube.com/watch?v=vi7lACKOUao), Deep Learning Book Club
 > - Chapter 2: [talk by Gavin Crooks](https://www.youtube.com/watch?v=mJ5PSaHeA0k), Deep Learning Book Club
 > - Chapter 4: [talk by Yaroslav Bulatov](https://www.youtube.com/watch?v=YHB2reIlNsI), Deep Learning Book Club
+> - Chapter 5: [talk by Sardor Abdirayimov](https://www.youtube.com/watch?v=8hoqvyb3M2s), On Deep Learning by Ian Goodfellow et al: Chapter-by-Chapter playlist; covers the learning algorithms in Chapter 5
 >
 > More talks on the book are in the [Deep Learning Book Companion Videos](https://www.youtube.com/playlist?list=PLsXu9MHQGs8df5A4PzQGw-kfviylC-R9b) playlist of [Alena Kruchkova’s Deep Learning Book Club](https://www.youtube.com/@AlenaKruchkova/playlists) on YouTube.
 

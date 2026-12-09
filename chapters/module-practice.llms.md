@@ -16,6 +16,8 @@ The book’s main chapters for this module (the tables also link sections of oth
 > Recorded talks that walk through these chapters:
 >
 > - Chapter 11: [talk](https://www.youtube.com/watch?v=ccyClyHAIdI), reading group organized by Taro-Shigenori Chiba
+> - Chapter 12: [talk by Sargur Srihari](https://youtu.be/uaLFSRUKMNs), University at Buffalo course CSE 676; natural language processing overview, Sections 12.4.1 and 12.4.2
+> - Chapter 12: [talk by Sargur Srihari](https://youtu.be/O3HgwPlrC9s), University at Buffalo course CSE 676; neural machine translation, attention and transformers, Sections 12.4.5 to 12.4.7
 >
 > More talks on the book are in the [Deep Learning Book Companion Videos](https://www.youtube.com/playlist?list=PLsXu9MHQGs8df5A4PzQGw-kfviylC-R9b) playlist of [Alena Kruchkova’s Deep Learning Book Club](https://www.youtube.com/@AlenaKruchkova/playlists) on YouTube.
 

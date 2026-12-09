@@ -15,6 +15,7 @@ The book’s main chapters for this module (the tables also link sections of oth
 >
 > Recorded talks that walk through these chapters:
 >
+> - Chapter 7: [talk by Sargur Srihari](https://youtu.be/J0RopuRtVkQ), University at Buffalo course CSE 676; covers Sections 7.1 to 7.4
 > - Chapter 8: [talk by Ian Goodfellow](https://www.youtube.com/watch?v=Xogn6veSyxA), reading group organized by Taro-Shigenori Chiba; covers the end of the chapter, then Chapter 9
 >
 > More talks on the book are in the [Deep Learning Book Companion Videos](https://www.youtube.com/playlist?list=PLsXu9MHQGs8df5A4PzQGw-kfviylC-R9b) playlist of [Alena Kruchkova’s Deep Learning Book Club](https://www.youtube.com/@AlenaKruchkova/playlists) on YouTube.
