@@ -1,0 +1,33 @@
+---
+title: "Module 4: Convolutional and Recurrent Networks"
+format:
+  html: default
+  revealjs:
+    output-file: module-cnns-rnns-slides.html
+  pdf:
+    output-file: module-cnns-rnns-handout.pdf
+---
+
+This module covers networks built for grids, such as images,
+and for sequences, such as text.
+In *Deep Learning* [@goodfellow2016deep], it follows Chapters 9 and 10 of the book's Part II,
+with the language models of its Section 12.4.
+
+{{< slidebreak >}}
+
+```{r}
+#| echo: false
+#| output: asis
+# Builds the tables of this overview from _modules.yml.
+# The code is hidden because it is site navigation, not lecture content;
+# tools/module-table.R documents it.
+source("../tools/pandoc-auto-id.R")
+source("../tools/page-headings.R")
+source("../tools/module-table.R")
+module_table("cnns-rnns")
+```
+
+# References {#references .unnumbered}
+
+::: {#refs}
+:::

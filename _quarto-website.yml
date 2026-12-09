@@ -31,24 +31,30 @@ project:
     - chapters/index.qmd
     - chapters/calendar.qmd
     - chapters/syllabus.qmd
+    - chapters/module-basics.qmd
     - chapters/course-overview.qmd
     - chapters/ml-review.qmd
     - chapters/pytorch-basics.qmd
+    - chapters/module-feedforward.qmd
     - chapters/feedforward-networks.qmd
     - chapters/backpropagation.qmd
     - chapters/training-deep-networks.qmd
+    - chapters/module-optimization.qmd
     - chapters/optimization.qmd
     - chapters/regularization.qmd
     - chapters/normalization.qmd
+    - chapters/module-cnns-rnns.qmd
     - chapters/cnns.qmd
     - chapters/rnns.qmd
     - chapters/language-models.qmd
+    - chapters/module-practice.qmd
+    - chapters/dl-experiments.qmd
     - chapters/attention-overview.qmd
     - chapters/attention-transformers.qmd
-    - chapters/generative-models.qmd
-    - chapters/dl-experiments.qmd
     - chapters/applications.qmd
     - chapters/ethics.qmd
+    - chapters/module-generative.qmd
+    - chapters/generative-models.qmd
     # The `latex-macros` git submodule provides macro definitions for include/
     # shortcode use, not standalone site pages.
     - "!latex-macros/"
@@ -76,7 +82,10 @@ website:
     right:
       - text: "Built on Brian Hutchinson's CSCI 481/581 course"
   # The notes chapters go in the "Notes" dropdown, in reading order, beside the
-  # flat course pages.
+  # flat course pages. They are grouped into modules that follow the chapters
+  # of *Deep Learning* (Goodfellow, Bengio and Courville): each module's
+  # overview page comes first, and a rule separates the modules.
+  # chapters/_modules.yml lists the same modules and pages in the same order.
   navbar:
     left:
       - text: "Home"
@@ -87,28 +96,41 @@ website:
         href: chapters/syllabus.qmd
       - text: "Notes"
         menu:
+          - chapters/module-basics.qmd
           - chapters/course-overview.qmd
           - chapters/ml-review.qmd
           - chapters/pytorch-basics.qmd
+          - text: "---"
+          - chapters/module-feedforward.qmd
           - chapters/feedforward-networks.qmd
           - chapters/backpropagation.qmd
           - chapters/training-deep-networks.qmd
+          - text: "---"
+          - chapters/module-optimization.qmd
           - chapters/optimization.qmd
           - chapters/regularization.qmd
           - chapters/normalization.qmd
+          - text: "---"
+          - chapters/module-cnns-rnns.qmd
           - chapters/cnns.qmd
           - chapters/rnns.qmd
           - chapters/language-models.qmd
+          - text: "---"
+          - chapters/module-practice.qmd
+          - chapters/dl-experiments.qmd
           - chapters/attention-overview.qmd
           - chapters/attention-transformers.qmd
-          - chapters/generative-models.qmd
-          - chapters/dl-experiments.qmd
           - chapters/applications.qmd
           - chapters/ethics.qmd
+          - text: "---"
+          - chapters/module-generative.qmd
+          - chapters/generative-models.qmd
 
   # The docked sidebar lists every page in the navbar's order, and that order
   # sets the previous/next links at the foot of each page. Add each new page
-  # to the navbar and here, in the same position.
+  # to the navbar and here, in the same position, and to its module in
+  # chapters/_modules.yml. Each module is a section whose title links to the
+  # module's overview page.
   # https://quarto.org/docs/websites/website-navigation.html#page-navigation
   sidebar:
     style: docked
@@ -120,24 +142,42 @@ website:
       - chapters/syllabus.qmd
       - section: "Notes"
         contents:
-          - chapters/course-overview.qmd
-          - chapters/ml-review.qmd
-          - chapters/pytorch-basics.qmd
-          - chapters/feedforward-networks.qmd
-          - chapters/backpropagation.qmd
-          - chapters/training-deep-networks.qmd
-          - chapters/optimization.qmd
-          - chapters/regularization.qmd
-          - chapters/normalization.qmd
-          - chapters/cnns.qmd
-          - chapters/rnns.qmd
-          - chapters/language-models.qmd
-          - chapters/attention-overview.qmd
-          - chapters/attention-transformers.qmd
-          - chapters/generative-models.qmd
-          - chapters/dl-experiments.qmd
-          - chapters/applications.qmd
-          - chapters/ethics.qmd
+          - section: "Module 1: Introduction and Machine Learning Basics"
+            href: chapters/module-basics.qmd
+            contents:
+              - chapters/course-overview.qmd
+              - chapters/ml-review.qmd
+              - chapters/pytorch-basics.qmd
+          - section: "Module 2: Deep Feedforward Networks"
+            href: chapters/module-feedforward.qmd
+            contents:
+              - chapters/feedforward-networks.qmd
+              - chapters/backpropagation.qmd
+              - chapters/training-deep-networks.qmd
+          - section: "Module 3: Optimization and Regularization"
+            href: chapters/module-optimization.qmd
+            contents:
+              - chapters/optimization.qmd
+              - chapters/regularization.qmd
+              - chapters/normalization.qmd
+          - section: "Module 4: Convolutional and Recurrent Networks"
+            href: chapters/module-cnns-rnns.qmd
+            contents:
+              - chapters/cnns.qmd
+              - chapters/rnns.qmd
+              - chapters/language-models.qmd
+          - section: "Module 5: Practical Methodology and Applications"
+            href: chapters/module-practice.qmd
+            contents:
+              - chapters/dl-experiments.qmd
+              - chapters/attention-overview.qmd
+              - chapters/attention-transformers.qmd
+              - chapters/applications.qmd
+              - chapters/ethics.qmd
+          - section: "Module 6: Deep Generative Models"
+            href: chapters/module-generative.qmd
+            contents:
+              - chapters/generative-models.qmd
 
 # Top level rather than under format.html, so every format (the web page,
 # the slide deck and the PDF handout) shows the date.

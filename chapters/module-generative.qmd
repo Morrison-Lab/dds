@@ -1,0 +1,32 @@
+---
+title: "Module 6: Deep Generative Models"
+format:
+  html: default
+  revealjs:
+    output-file: module-generative-slides.html
+  pdf:
+    output-file: module-generative-handout.pdf
+---
+
+This module covers networks that generate new data.
+In *Deep Learning* [@goodfellow2016deep], it follows Chapters 14 and 20 of the book's Part III,
+"Deep Learning Research".
+
+{{< slidebreak >}}
+
+```{r}
+#| echo: false
+#| output: asis
+# Builds the tables of this overview from _modules.yml.
+# The code is hidden because it is site navigation, not lecture content;
+# tools/module-table.R documents it.
+source("../tools/pandoc-auto-id.R")
+source("../tools/page-headings.R")
+source("../tools/module-table.R")
+module_table("generative")
+```
+
+# References {#references .unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,32 @@
+---
+title: "Module 2: Deep Feedforward Networks"
+format:
+  html: default
+  revealjs:
+    output-file: module-feedforward-slides.html
+  pdf:
+    output-file: module-feedforward-handout.pdf
+---
+
+This module builds feedforward networks and the back-propagation algorithm that trains them.
+In *Deep Learning* [@goodfellow2016deep], it follows Chapter 6, which opens the book's Part II,
+"Modern Practical Deep Networks".
+
+{{< slidebreak >}}
+
+```{r}
+#| echo: false
+#| output: asis
+# Builds the tables of this overview from _modules.yml.
+# The code is hidden because it is site navigation, not lecture content;
+# tools/module-table.R documents it.
+source("../tools/pandoc-auto-id.R")
+source("../tools/page-headings.R")
+source("../tools/module-table.R")
+module_table("feedforward")
+```
+
+# References {#references .unnumbered}
+
+::: {#refs}
+:::

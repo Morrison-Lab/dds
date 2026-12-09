@@ -1,0 +1,34 @@
+---
+title: "Module 3: Optimization and Regularization"
+format:
+  html: default
+  revealjs:
+    output-file: module-optimization-slides.html
+  pdf:
+    output-file: module-optimization-handout.pdf
+---
+
+This module covers training deep networks faster
+and making them generalize better.
+In *Deep Learning* [@goodfellow2016deep], it follows Chapters 7 and 8 of the book's Part II.
+The notes take optimization first, as the lectures do,
+so the pages run in the opposite order to the book's chapters.
+
+{{< slidebreak >}}
+
+```{r}
+#| echo: false
+#| output: asis
+# Builds the tables of this overview from _modules.yml.
+# The code is hidden because it is site navigation, not lecture content;
+# tools/module-table.R documents it.
+source("../tools/pandoc-auto-id.R")
+source("../tools/page-headings.R")
+source("../tools/module-table.R")
+module_table("optimization")
+```
+
+# References {#references .unnumbered}
+
+::: {#refs}
+:::
