@@ -4,7 +4,7 @@ Spring 2027
 
 Published
 
-Last modified: 2026-11-04
+Last modified: 2026-12-16
 
 The topics and dates of future lectures may change.
 
