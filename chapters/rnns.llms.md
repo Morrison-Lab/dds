@@ -457,9 +457,11 @@ print(z_py[:3].round(3))
 > all_below = bool((norms_py <= bound_py).all())
 > at30 = {str(rho): norms_py[i, -1] for i, rho in enumerate(rhos)}
 > bound30 = bound_py[-1, -1]
+> falls_at_one = bool(at30["1.0"] < 1)
+> between = bool(1 < at30["1.5"] < bound30)
 > ```
 >
-> In each table, the rows are $\rho$ and the columns are the lags. Every [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) is below its bound: TRUE. For $\rho = 0.5$ the norm falls to 1.1e-10 by lag $30$. Even for $\rho = 1$ it falls, to 1.2e-02, because the factors $\matr{D}_t$ shrink the product. For $\rho = 1.5$ the norm is 11 at lag $30$, above $1$ but far below the bound 1.9e+05 that the identity [activation](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation) attains.
+> In each table, the rows are $\rho$ and the columns are the lags. Every [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) is below its bound: TRUE. For $\rho = 0.5$ the norm falls to 1.1e-10 by lag $30$. Even for $\rho = 1$ it falls, to 1.2e-02, because the factors $\matr{D}_t$ shrink the product. For $\rho = 1.5$ the norm is 11 at lag $30$, above $1$ but below the bound 1.9e+05 that the identity [activation](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation) attains.
 
 > **NOTE:**
 >
@@ -551,7 +553,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Definition 1 (Backpropagation through time)** **Backpropagation through time** (BPTT) is [backpropagation](../chapters/backpropagation.llms.md#def-backpropagation) on the [unrolled](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-unrolling) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) [\[7\]](#ref-wikipedia_backpropagation_through_time). It runs the forward pass over all $T$ steps, storing the states, then passes $\derivf{\loss}{\vhidval_t}$ backwards from $t = T$ to $t = 1$ by the rules of [Theorem 3](#thm-bptt), and adds each step’s contribution to the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the shared [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter). The cost grows linearly in $T$ in both time and memory. When the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) also depends on the states at earlier steps, the direct term $\derivf{\loss_t}{\vhidval_t}$ is added to $\derivf{\loss}{\vhidval_t}$ at each step.
+> **Definition 1 (Backpropagation through time)** **Backpropagation through time** (BPTT) is [backpropagation](../chapters/backpropagation.llms.md#def-backpropagation) on the [unrolled](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-unrolling) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) [\[7\]](#ref-wikipedia_backpropagation_through_time). It runs the forward pass over all $T$ steps, storing the states, then passes $\derivf{\loss}{\vhidval_t}$ backwards from $t = T$ to $t = 1$ by the rules of [Theorem 3](#thm-bptt), and adds each step’s contribution to the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the shared [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter). The cost grows linearly in $T$ in both time and memory. As an extension beyond [Theorem 3](#thm-bptt), which assumes the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) depends only on the last state, a loss that also depends on the states at earlier steps adds the direct term $\derivf{\loss_t}{\vhidval_t}$ to $\derivf{\loss}{\vhidval_t}$ at each step.
 
 > **NOTE:**
 >
