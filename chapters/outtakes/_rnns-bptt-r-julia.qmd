@@ -4,7 +4,7 @@ cnn-rnn chapter (dds#59). dds gives code in Python only (AUTHORING.md),
 so these were kept for reuse rather than deleted.
 -->
 
-<!-- From _subfiles/cnn-rnn/_exm-jacobian-bound.qmd, R tab -->
+<!-- From _subfiles/rnns/_exm-jacobian-bound.qmd, R tab -->
 
 ```{r}
 #| code-fold: false
@@ -34,7 +34,7 @@ noquote(format(norms_r, digits = 2, scientific = TRUE))
 noquote(format(bound_r, digits = 2, scientific = TRUE))
 ```
 
-<!-- From _subfiles/cnn-rnn/_exm-bptt-gradient-check.qmd, R tab -->
+<!-- From _subfiles/rnns/_exm-bptt-gradient-check.qmd, R tab -->
 
 ```{r}
 #| label: exm-bptt-gradient-check-r
@@ -68,7 +68,7 @@ for (i in 1:2) for (j in 1:2) {
 max(abs(grad_g - num_g))
 ```
 
-<!-- From _subfiles/cnn-rnn/_exm-bptt.qmd, R tab -->
+<!-- From _subfiles/rnns/_exm-bptt.qmd, R tab -->
 
 ```{r}
 #| code-fold: false
