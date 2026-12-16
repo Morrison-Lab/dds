@@ -57,7 +57,7 @@ The final's review session will be held during finals week, at a time TBD.
 +--------------------------+------------------------------+------------------------------+------------------------------+------------------------------+
 | **Week 4**               | [Regularization][reg]:       | [Regularization][reg]:       | [Normalization][norm]: batch | **Midterm 1 review**         |
 |                          | weight decay, early stopping | dropout, data augmentation   | and layer normalization;     |                              |
-| Apr 18 -- Apr 24         |                              |                              | residual connections         | **Homework 1 self-grade      |
+| Apr 18 -- Apr 24         |                              |                              | [residual connections][tdn]  | **Homework 1 self-grade      |
 |                          |                              |                              |                              | due**                        |
 +--------------------------+------------------------------+------------------------------+------------------------------+------------------------------+
 | **Week 5**               | **Midterm 1**                | [Convolutional networks][c]: | [Convolutional networks][c]: | Lab session: Homework 2      |
@@ -120,6 +120,7 @@ The final's review session will be held during finals week, at a time TBD.
 [ao]: attention-overview.qmd
 [at]: attention-transformers.qmd
 [gm]: generative-models.qmd
+[tdn]: training-deep-networks.qmd
 [exp]: dl-experiments.qmd
 [app]: applications.qmd
 [eth]: ethics.qmd
