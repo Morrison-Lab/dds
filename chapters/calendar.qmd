@@ -68,18 +68,18 @@ The final's review session will be held during finals week, at a time TBD.
 |                          | transfer learning            | embeddings, recurrent        | and GRUs                     |                              |
 | May 2 -- May 8           |                              | networks                     |                              | **Homework 2 due**           |
 +--------------------------+------------------------------+------------------------------+------------------------------+------------------------------+
-| **Week 7**               | [Language models][lm]:       | Attention: encoder-decoder   | Transformers:                | **Midterm 2 review**         |
-|                          | counting, recurrent          | attention                    | self-attention, positional   |                              |
+| **Week 7**               | [Language models][lm]:       | [Attention][ao]:             | [Transformers][at]:          | **Midterm 2 review**         |
+|                          | counting, recurrent          | encoder-decoder attention    | self-attention, positional   |                              |
 | May 9 -- May 15          | models, sampling             |                              | encoding                     | **Homework 2 self-grade      |
 |                          |                              |                              |                              | due**                        |
 +--------------------------+------------------------------+------------------------------+------------------------------+------------------------------+
-| **Week 8**               | **Midterm 2**                | Transformers: pretraining    | Generative models:           | Lab session: Homework 3 and  |
-|                          |                              |                              | autoencoders and variational | Homework 4                   |
+| **Week 8**               | **Midterm 2**                | [Transformers][at]:          | [Generative models][gm]:     | Lab session: Homework 3 and  |
+|                          |                              | pretraining                  | autoencoders and variational | Homework 4                   |
 | May 16 -- May 22         |                              |                              | autoencoders                 |                              |
 |                          |                              |                              |                              | **Homework 3 due**           |
 +--------------------------+------------------------------+------------------------------+------------------------------+------------------------------+
-| **Week 9**               | Generative models:           | Generative models: diffusion | [Running deep learning][exp] | **Midterm 3 review**         |
-|                          | generative adversarial       |                              | experiments: hyperparameter  |                              |
+| **Week 9**               | [Generative models][gm]:     | [Generative models][gm]:     | [Running deep learning][exp] | **Midterm 3 review**         |
+|                          | generative adversarial       | diffusion                    | experiments: hyperparameter  |                              |
 | May 23 -- May 29         | networks                     |                              | types, sweeps, compute       | **Homework 4 due**           |
 |                          |                              |                              | budgets, reproducibility     |                              |
 |                          |                              |                              |                              | **Homework 3 self-grade      |
@@ -117,6 +117,9 @@ The final's review session will be held during finals week, at a time TBD.
 [c]: cnns.qmd
 [r]: rnns.qmd
 [lm]: language-models.qmd
+[ao]: attention-overview.qmd
+[at]: attention-transformers.qmd
+[gm]: generative-models.qmd
 [exp]: dl-experiments.qmd
 [app]: applications.qmd
 [eth]: ethics.qmd
