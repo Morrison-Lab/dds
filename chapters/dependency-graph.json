@@ -750,6 +750,15 @@
    "external": false
   },
   {
+   "id": "dds/rnns#lem-state-jacobian",
+   "site": "dds",
+   "page": "rnns",
+   "div": "lem-state-jacobian",
+   "kind": "lem",
+   "title": "The Jacobian of a tanh recurrent layer's state is a product of one factor $\\matr{D}_t \\matr{W}_h$ per step",
+   "external": false
+  },
+  {
    "id": "dds/rnns#thm-bptt",
    "site": "dds",
    "page": "rnns",
@@ -765,15 +774,6 @@
    "div": "thm-jacobian-bound",
    "kind": "thm",
    "title": "The Jacobian of a tanh recurrent layer across $T - k$ steps has norm at most $\\norm{\\matr{W}_h}^{T-k}$",
-   "external": false
-  },
-  {
-   "id": "dds/rnns#thm-state-jacobian",
-   "site": "dds",
-   "page": "rnns",
-   "div": "thm-state-jacobian",
-   "kind": "thm",
-   "title": "The Jacobian of a tanh recurrent layer's state is a product of one factor $\\matr{D}_t \\matr{W}_h$ per step",
    "external": false
   },
   {
@@ -1482,16 +1482,16 @@
    "mds/algebra-sums#def-summation"
   ],
   [
+   "dds/rnns#lem-state-jacobian",
+   "mds/linear-algebra-matrices#def-matrix-mult"
+  ],
+  [
    "dds/rnns#thm-bptt",
    "mds/linear-algebra-matrices#def-matrix"
   ],
   [
    "dds/rnns#thm-jacobian-bound",
    "pds/expectation#def-input"
-  ],
-  [
-   "dds/rnns#thm-state-jacobian",
-   "mds/linear-algebra-matrices#def-matrix-mult"
   ],
   [
    "dds/training-deep-networks#def-glorot-initialization",

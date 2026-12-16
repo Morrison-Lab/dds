@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29
+Last modified: 2026-12-16
 
 Show code
 
@@ -194,7 +194,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 > assert pixel_acc < row_acc
 > ```
 >
-> It classifies only 45.4% of the test digits correctly, against 94.3% for the row reader of [Solution 2](#sol-rows). Both see every pixel, and the pixel reader trains for twice as many [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch). What differs is the length of each sequence: 64 steps rather than 8. [Theorem 2](#thm-jacobian-bound) bounds how fast a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can shrink or grow over that many steps.
+> It classifies only 45.4% of the test digits correctly, against 94.3% for the row reader of [Solution 2](#sol-rows). Both see every pixel, and the pixel reader trains for twice as many [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch). What differs is the length of each sequence: 64 steps rather than 8. [Theorem 1](#thm-jacobian-bound) bounds how fast a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can shrink or grow over that many steps.
 
 # 3 Large gradients
 
@@ -336,7 +336,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Theorem 1 (The Jacobian of a tanh recurrent layer’s state is a product of one factor** $\matr{D}_t \matr{W}_h$ per step) For a [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $f = \tanh$ and $\va_t = \matr{W}_x \vx_t + \matr{W}_h \vhidval_{t-1} + \vecf{b}$, let $\matr{D}_t = \diagf{1 - \hidvalof{t,1}^2, \dots, 1 - \hidvalof{t,H}^2}$. Then the Jacobian of the state $\vhidval_t$ with respect to the previous state $\vhidval_{t-1}$ is $\matr{D}_t \matr{W}_h$:
+> **Lemma 1 (The Jacobian of a tanh recurrent layer’s state is a product of one factor** $\matr{D}_t \matr{W}_h$ per step) For a [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $f = \tanh$ and $\va_t = \matr{W}_x \vx_t + \matr{W}_h \vhidval_{t-1} + \vecf{b}$, let $\matr{D}_t = \diagf{1 - \hidvalof{t,1}^2, \dots, 1 - \hidvalof{t,H}^2}$. Then the Jacobian of the state $\vhidval_t$ with respect to the previous state $\vhidval_{t-1}$ is $\matr{D}_t \matr{W}_h$:
 >
 > $$\derivf{\vhidval_t}{\vhidval_{t-1}} = \matr{D}_t \matr{W}_h,$$
 >
@@ -350,7 +350,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Exercise 8 (Why the gradient vanishes or explodes)** Let $\norm{\cdot}$ denote the spectral [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of a [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix), its largest [singular value](https://morrison-lab.github.io/mds/linear-algebra-decompositions.html#def-singular-values). Use [Theorem 1](#thm-state-jacobian).
+> **Exercise 8 (Why the gradient vanishes or explodes)** Let $\norm{\cdot}$ denote the spectral [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of a [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix), its largest [singular value](https://morrison-lab.github.io/mds/linear-algebra-decompositions.html#def-singular-values). Use [Lemma 1](#lem-state-jacobian).
 >
 > Bound $\norm{\matr{D}_t}$.
 
@@ -366,7 +366,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> *Solution 9*. By [Theorem 1](#thm-state-jacobian), $\derivf{\vhidval_T}{\vhidval_k}$ is a [product](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matrix-mult) of the factors $\matr{D}_t \matr{W}_h$. The spectral [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of a product is at most the product of the [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm), and $\norm{\matr{D}_t} \le 1$ by [Solution 8](#sol-jacobian-bound), so
+> *Solution 9*. By [Lemma 1](#lem-state-jacobian), $\derivf{\vhidval_T}{\vhidval_k}$ is a [product](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matrix-mult) of the factors $\matr{D}_t \matr{W}_h$. The spectral [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of a product is at most the product of the [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm), and $\norm{\matr{D}_t} \le 1$ by [Solution 8](#sol-jacobian-bound), so
 >
 > $$\norm{\derivf{\vhidval_T}{\vhidval_k}} \le \prod_{t=k+1}^{T} \norm{\matr{D}_t}\,\norm{\matr{W}_h} \le \norm{\matr{W}_h}^{T-k}.$$
 
@@ -402,7 +402,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Theorem 2 (The Jacobian of a tanh recurrent layer across** $T - k$ steps has norm at most $\norm{\matr{W}_h}^{T-k}$) For a [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $f = \tanh$ and $k < T$,
+> **Theorem 1 (The Jacobian of a tanh recurrent layer across** $T - k$ steps has norm at most $\norm{\matr{W}_h}^{T-k}$) For a [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $f = \tanh$ and $k < T$,
 >
 > $$\norm{\derivf{\vhidval_T}{\vhidval_k}} \le \norm{\matr{W}_h}^{T-k},$$
 >
@@ -501,7 +501,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Theorem 3 (Backpropagation through time: the gradient for the shared weight matrix is a sum of one outer product per step)** Suppose the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss$ depends on a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) only through the last state $\vhidval_T$, and let $\vg_t = \derivf{\loss}{\va_t}$. Then
+> **Theorem 2 (Backpropagation through time: the gradient for the shared weight matrix is a sum of one outer product per step)** Suppose the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss$ depends on a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) only through the last state $\vhidval_T$, and let $\vg_t = \derivf{\loss}{\va_t}$. Then
 >
 > $$\vg_t = \matr{D}_t\, \derivf{\loss}{\vhidval_t}, \qquad \derivf{\loss}{\vhidval_{t-1}} = \tp{\matr{W}_h}\, \vg_t,$$
 >
@@ -515,7 +515,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Example 2 (Checking the backward recursion on a small layer)** Take a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $H = 2$ [unit](../chapters/feedforward-networks.llms.md#def-unit)s and $T = 3$ steps, [scalar](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-scalar) [input](https://morrison-lab.github.io/pds/expectation.html#def-input)s, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \sum_i \hidvalof{T,i}$. Compute $\derivf{\loss}{\matr{W}_h}$ by the recursion of [Theorem 3](#thm-bptt), and compare it with a finite difference of the loss:
+> **Example 2 (Checking the backward recursion on a small layer)** Take a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $H = 2$ [unit](../chapters/feedforward-networks.llms.md#def-unit)s and $T = 3$ steps, [scalar](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-scalar) [input](https://morrison-lab.github.io/pds/expectation.html#def-input)s, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \sum_i \hidvalof{T,i}$. Compute $\derivf{\loss}{\matr{W}_h}$ by the recursion of [Theorem 2](#thm-bptt), and compare it with a finite difference of the loss:
 >
 > ``` python
 > import numpy as np
@@ -553,11 +553,11 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Definition 1 (Backpropagation through time)** **Backpropagation through time** (BPTT) is [backpropagation](../chapters/backpropagation.llms.md#def-backpropagation) on the [unrolled](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-unrolling) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) [\[7\]](#ref-wikipedia_backpropagation_through_time). It runs the forward pass over all $T$ steps, storing the states, then passes $\derivf{\loss}{\vhidval_t}$ backwards from $t = T$ to $t = 1$ by the rules of [Theorem 3](#thm-bptt), and adds each step’s contribution to the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the shared [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter). The cost grows linearly in $T$ in both time and memory. As an extension beyond [Theorem 3](#thm-bptt), which assumes the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) depends only on the last state, a loss that also depends on the states at earlier steps adds the direct term $\derivf{\loss_t}{\vhidval_t}$ to $\derivf{\loss}{\vhidval_t}$ at each step.
+> **Definition 1 (Backpropagation through time)** **Backpropagation through time** (BPTT) is [backpropagation](../chapters/backpropagation.llms.md#def-backpropagation) on the [unrolled](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-unrolling) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) [\[7\]](#ref-wikipedia_backpropagation_through_time). It runs the forward pass over all $T$ steps, storing the states, then passes $\derivf{\loss}{\vhidval_t}$ backwards from $t = T$ to $t = 1$ by the rules of [Theorem 2](#thm-bptt), and adds each step’s contribution to the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the shared [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter). The cost grows linearly in $T$ in both time and memory. As an extension beyond [Theorem 2](#thm-bptt), which assumes the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) depends only on the last state, a loss that also depends on the states at earlier steps adds the direct term $\derivf{\loss_t}{\vhidval_t}$ to $\derivf{\loss}{\vhidval_t}$ at each step.
 
 > **NOTE:**
 >
-> **Example 3 (Checking BPTT against finite differences)** Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $10$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \hidvalof{10,1}$, the first coordinate of the last state. [Example 2](#exm-bptt-gradient-check) checked the recursion of [Theorem 3](#thm-bptt) on a random layer with three steps. This example runs the whole [algorithm](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-algorithm) of [Definition 1](#def-bptt) on real returns, over ten steps. Compute $\derivf{\loss}{\matr{W}_h}$ by BPTT, and compare it with a central finite difference in each of the four entries of $\matr{W}_h$.
+> **Example 3 (Checking BPTT against finite differences)** Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $10$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \hidvalof{10,1}$, the first coordinate of the last state. [Example 2](#exm-bptt-gradient-check) checked the recursion of [Theorem 2](#thm-bptt) on a random layer with three steps. This example runs the whole [algorithm](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-algorithm) of [Definition 1](#def-bptt) on real returns, over ten steps. Compute $\derivf{\loss}{\matr{W}_h}$ by BPTT, and compare it with a central finite difference in each of the four entries of $\matr{W}_h$.
 >
 > ``` python
 > def last_state(z, W_h, w_x):
@@ -599,7 +599,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Definition 2 (Truncated backpropagation through time)** **Truncated backpropagation through time** (truncated BPTT) with truncation length $k \in \set{1, \dots, T}$ is [BPTT](#def-bptt) whose backward pass stops after $k$ steps [\[8\]](#ref-williams1990efficient). For a [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss$ that depends on a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) only through the last state $\vhidval_T$, it keeps the last $k$ terms of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in [Theorem 3](#thm-bptt), and uses
+> **Definition 2 (Truncated backpropagation through time)** **Truncated backpropagation through time** (truncated BPTT) with truncation length $k \in \set{1, \dots, T}$ is [BPTT](#def-bptt) whose backward pass stops after $k$ steps [\[8\]](#ref-williams1990efficient). For a [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss$ that depends on a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) only through the last state $\vhidval_T$, it keeps the last $k$ terms of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in [Theorem 2](#thm-bptt), and uses
 >
 > $$\sum_{t=T-k+1}^{T} \oprod{\vg_t}{\vhidval_{t-1}} \tag{1}$$
 >
@@ -646,7 +646,7 @@ print(z_py[:3].round(3))
 > assert all(max_difference[str(k)] < w_h_norm ** k for k in k_values)
 > ```
 >
-> The largest absolute difference in an entry falls from 0.099 at $k = 1$ to 6.4e-05 at $k = 10$, and it is 0 at $k = 30$, where [truncated BPTT](#def-truncated-bptt) computes the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient). The dropped term for step $t \le T - k$ passes the gradient back through $m = T - t \ge k$ steps of the recurrence, and by [Theorem 2](#thm-jacobian-bound) the [Jacobian matrix](https://morrison-lab.github.io/mds/vector-calculus-derivative-rules.html#def-jacobian-matrix) of those $m$ steps has [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) at most $\norm{\matr{W}_h}^m$, where here $\norm{\matr{W}_h} = 0.72$. Since $\norm{\matr{W}_h} < 1$, the dropped terms add up to at most $c\, \norm{\matr{W}_h}^k$ for a number $c$ that does not depend on $k$, so the difference goes to $0$ at least geometrically in $k$. That bound holds whatever the [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input). On these returns, each printed difference is also smaller than $\norm{\matr{W}_h}^k$, which the third column prints.
+> The largest absolute difference in an entry falls from 0.099 at $k = 1$ to 6.4e-05 at $k = 10$, and it is 0 at $k = 30$, where [truncated BPTT](#def-truncated-bptt) computes the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient). The dropped term for step $t \le T - k$ passes the gradient back through $m = T - t \ge k$ steps of the recurrence, and by [Theorem 1](#thm-jacobian-bound) the [Jacobian matrix](https://morrison-lab.github.io/mds/vector-calculus-derivative-rules.html#def-jacobian-matrix) of those $m$ steps has [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) at most $\norm{\matr{W}_h}^m$, where here $\norm{\matr{W}_h} = 0.72$. Since $\norm{\matr{W}_h} < 1$, the dropped terms add up to at most $c\, \norm{\matr{W}_h}^k$ for a number $c$ that does not depend on $k$, so the difference goes to $0$ at least geometrically in $k$. That bound holds whatever the [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input). On these returns, each printed difference is also smaller than $\norm{\matr{W}_h}^k$, which the third column prints.
 
 > **NOTE:**
 >
