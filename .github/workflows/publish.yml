@@ -70,6 +70,12 @@ jobs:
         any::xml2
         any::tinytex
         any::tibble
+      # Known-benign render warnings, as in preview.yml, which says why.
+      # The publish build renders every page, so the OJS warning from
+      # `course-overview.qmd` reaches it, and annotation-gate fails main on it
+      # (dds#92).
+      allow-render-warnings: |
+        OJS block count mismatch\. Line number reporting is likely to be wrong
       setup-julia: false
       tinytex: true
       # The TikZ diagrams ship as SVG; Quarto shells out to rsvg-convert to
