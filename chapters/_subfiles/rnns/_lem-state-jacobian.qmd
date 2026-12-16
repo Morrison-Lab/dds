@@ -1,4 +1,4 @@
-::: {#thm-state-jacobian}
+::: {#lem-state-jacobian}
 
 #### The Jacobian of a tanh recurrent layer's state is a product of one factor $\matr{D}_t \matr{W}_h$ per step
 

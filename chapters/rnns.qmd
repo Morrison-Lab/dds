@@ -118,7 +118,7 @@ and that reuse is also what makes the [gradient](https://morrison-lab.github.io/
 
 {{< slidebreak >}}
 
-{{< include _subfiles/rnns/_thm-state-jacobian.qmd >}}
+{{< include _subfiles/rnns/_lem-state-jacobian.qmd >}}
 
 {{< slidebreak >}}
 
