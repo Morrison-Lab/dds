@@ -2,7 +2,9 @@
 
 #### Hidden layer
 
-A **hidden layer** of a network is a vector that the network computes from its input
+<!-- local-definition-ok: dds defines a hidden layer as any vector a network computes between its input and its output, after Goodfellow et al.; lds defines it as the activations of units that read the same input vector -->
+
+A **[hidden layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-hidden-layer)** of a network is a vector that the network computes from its input
 on the way to its output,
 and that is neither the input nor the output [@goodfellow2016deep, Ch. 6].
 
