@@ -255,7 +255,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Definition 4 (Perplexity)** The **perplexity** of a [language model](#def-language-model) on a sequence $x_1, \dots, x_n$ is
+> **Definition 4 (Perplexity)** The **[perplexity](https://morrison-lab.github.io/itds/entropy.html#def-perplexity)** of a [language model](#def-language-model) on a sequence $x_1, \dots, x_n$ is
 >
 > $$\expf{-\avgtof{t}{n}{\logf{\condPr{X_t = x_t}{x_1, \dots, x_{t-1}}}}},$$
 >
@@ -431,7 +431,7 @@ print(make_lm())
 > print(logits.shape, y.shape, window_loss)
 > ```
 >
->     torch.Size([1, 64, 61]) torch.Size([1, 64]) 1.252802848815918
+>     torch.Size([1, 64, 61]) torch.Size([1, 64]) 1.2528027296066284
 >
 > `train_lm()` uses [teacher forcing](#def-teacher-forcing). For one window of 64 characters, the network returns 64 rows of 61 [logits](../chapters/feedforward-networks.llms.md#def-logits), one row per position, and the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-cross-entropy-loss) compares each row with the true next character. For the first window of the text, the trained network’s average loss is 1.25.
 

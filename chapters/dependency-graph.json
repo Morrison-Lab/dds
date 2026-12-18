@@ -858,6 +858,26 @@
    "external": false
   },
   {
+   "id": "itds/entropy#def-perplexity",
+   "site": "itds",
+   "page": "entropy",
+   "div": "def-perplexity",
+   "kind": "def",
+   "title": "perplexity",
+   "external": true,
+   "url": "https://morrison-lab.github.io/itds/entropy.html#def-perplexity"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-tensor",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-tensor",
+   "kind": "def",
+   "title": "tensor",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-tensor"
+  },
+  {
    "id": "mcs/functions#def-function",
    "site": "mcs",
    "page": "functions",
@@ -1338,6 +1358,10 @@
    "dds/language-models#def-language-model"
   ],
   [
+   "dds/language-models#def-perplexity",
+   "itds/entropy#def-perplexity"
+  ],
+  [
    "dds/language-models#def-teacher-forcing",
    "dds/language-models#def-language-model"
   ],
@@ -1380,6 +1404,10 @@
   [
    "dds/pytorch-basics#def-tensor",
    "dds/course-overview#def-deep-learning"
+  ],
+  [
+   "dds/pytorch-basics#def-tensor",
+   "lads/linear-algebra-matrices#def-tensor"
   ],
   [
    "dds/pytorch-basics#def-training-step",

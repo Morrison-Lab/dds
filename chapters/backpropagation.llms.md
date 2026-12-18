@@ -330,7 +330,7 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> **Definition 2 (Backpropagation (backprop))** **Backpropagation**, or **backprop**, computes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of a scalar, such as a loss, with respect to every node of a [computational graph](#def-computational-graph): it visits the nodes in the reverse of the order the forward computation made them, and at each node applies the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule), combining the gradient with respect to the node’s output with the derivative of the node’s own operation [\[1, Sec. 6.5\]](#ref-goodfellow2016deep), [\[3\]](#ref-rumelhart1986learning).
+> **Definition 2 (Backpropagation (backprop))** **[Backpropagation](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-backpropagation)**, or **backprop**, computes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of a scalar, such as a loss, with respect to every node of a [computational graph](#def-computational-graph): it visits the nodes in the reverse of the order the forward computation made them, and at each node applies the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule), combining the gradient with respect to the node’s output with the derivative of the node’s own operation [\[1, Sec. 6.5\]](#ref-goodfellow2016deep), [\[3\]](#ref-rumelhart1986learning).
 >
 > Backpropagation is reverse-mode [automatic differentiation](../chapters/pytorch-basics.llms.md#def-automatic-differentiation) applied to a network’s loss, and PyTorch’s `.backward()` runs it. Some sources use “backpropagation” for the whole training algorithm, including the [parameter](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) update; these notes use it only for computing the gradient.
 
@@ -377,9 +377,9 @@ The exercises use the same digits, split and network as the [feedforward network
 > print(backprop_seconds, difference_seconds, fd_gap)
 > ```
 >
->     0.0005940853000026891 0.042613243999994666 0.0004717642441391945
+>     0.000574213449999661 0.04524623499997915 0.00042344233952462673
 >
-> One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took 0.59 milliseconds, for every parameter of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network). Finite differences for only the 320 entries of $\matr{W}_2$ took 43 milliseconds, 72 times as long, and agree with backpropagation only to within 0.00047, since a finite difference is an approximation. Timings vary from run to run; the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
+> One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took 0.57 milliseconds, for every parameter of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network). Finite differences for only the 320 entries of $\matr{W}_2$ took 45 milliseconds, 79 times as long, and agree with backpropagation only to within 0.00042, since a finite difference is an approximation. Timings vary from run to run; the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
 
 > **NOTE:**
 >
@@ -434,7 +434,7 @@ The exercises use the same digits, split and network as the [feedforward network
 > print(shrink)
 > ```
 >
->     {'logistic': 129510916.71239574, 'ReLU': 251.30355057301384}
+>     {'logistic': 129510932.37337485, 'ReLU': 251.3035354483035}
 >
 > The size of a matrix here is the square root of the sum of its squared entries. In both networks the weight [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is largest at the last layer. With the [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function), the weight gradient shrinks at every layer going back, and the last layer’s weight gradient is about $10^{8}$ times the first layer’s. With the [ReLU](../chapters/feedforward-networks.llms.md#def-relu), the weight gradient shrinks over the last few layers and then levels off, and the last layer’s is 251 times the first layer’s. A [training step](../chapters/pytorch-basics.llms.md#def-training-step) with one [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) would move the logistic network’s first layers almost not at all.
 

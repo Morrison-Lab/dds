@@ -347,7 +347,7 @@ zerosOnes = digitRows
 
 > **NOTE:**
 >
-> **Definition 3 (Deep learning)** **Deep learning** is [representation learning](#def-representation-learning) with models that compose many layers of learned [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature), each layer computed from the one before it [\[2, Ch. 1\]](#ref-goodfellow2016deep).
+> **Definition 3 (Deep learning)** **[Deep learning](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-deep-learning)** is [representation learning](#def-representation-learning) with models that compose many layers of learned [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature), each layer computed from the one before it [\[2, Ch. 1\]](#ref-goodfellow2016deep).
 
 > **NOTE:**
 >
