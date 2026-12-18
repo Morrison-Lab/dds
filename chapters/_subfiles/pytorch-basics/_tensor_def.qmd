@@ -2,7 +2,9 @@
 
 #### Tensor
 
-A **tensor** is an array of numbers arranged on a regular grid with any number of dimensions [@goodfellow2016deep, section 2.1].
+<!-- local-definition-ok: dds counts a zero-dimensional array as a tensor and compares the PyTorch, NumPy and mathematical uses of the word; lads defines a tensor of order at least 1 -->
+
+A **[tensor](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-tensor)** is an array of numbers arranged on a regular grid with any number of dimensions [@goodfellow2016deep, section 2.1].
 Every entry is picked out by one index per dimension.
 
 A tensor with no dimensions is a scalar,

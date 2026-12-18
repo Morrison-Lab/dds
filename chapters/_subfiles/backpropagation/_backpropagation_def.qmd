@@ -2,7 +2,9 @@
 
 #### Backpropagation (backprop)
 
-**Backpropagation**, or **backprop**,
+<!-- local-definition-ok: dds defines backpropagation on any computational graph, as reverse-mode automatic differentiation; lds derives it layer by layer for a feedforward network -->
+
+**[Backpropagation](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-backpropagation)**, or **backprop**,
 computes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of a scalar,
 such as a loss,
 with respect to every node of a [computational graph](#def-computational-graph):
