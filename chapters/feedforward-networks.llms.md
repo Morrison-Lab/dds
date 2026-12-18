@@ -126,15 +126,15 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(gap_linear, gap_logistic, mean_abs_pre)
 > ```
 >
->     2.9802322387695312e-08 0.0003224611282348633 0.2633136212825775
+>     5.960464477539063e-08 0.0003224015235900879 0.2633136212825775
 >
-> No. Take the first two test images, which show the digits 2 and 8. For them, the stack with nothing between its layers maps their midpoint to the midpoint of their outputs, to within 3e-08, a rounding error. With $\sigmoid$ between the layers it misses by up to 0.00032, far more than a rounding error, so it is not an [affine function](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function). Even so, $\sigmoid$ bends the untrained stack only a little. The untrained first layer’s numbers for these two images have a mean absolute value of 0.26, and near 0, $\sigmoid$ is close to its tangent line, $\frac{1}{2} + \frac{z}{4}$. Training can move the numbers to where $\sigmoid$ bends.
+> No. Take the first two test images, which show the digits 2 and 8. For them, the stack with nothing between its layers maps their midpoint to the midpoint of their outputs, to within 6e-08, a rounding error. With $\sigmoid$ between the layers it misses by up to 0.00032, far more than a rounding error, so it is not an [affine function](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function). Even so, $\sigmoid$ bends the untrained stack only a little. The untrained first layer’s numbers for these two images have a mean absolute value of 0.26, and near 0, $\sigmoid$ is close to its tangent line, $\frac{1}{2} + \frac{z}{4}$. Training can move the numbers to where $\sigmoid$ bends.
 >
 > The [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) bends each of the 32 numbers, so each of the 10 outputs is an affine function of 32 bent [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature), not of the pixels. Training moves $\matr{W}_1$ and $\vecf{b}_1$ as well as $\matr{W}_2$ and $\vecf{b}_2$, so it chooses those features.
 
 > **NOTE:**
 >
-> **Definition 1 (Hidden layer)** A **hidden layer** of a network is a vector that the network computes from its input on the way to its output, and that is neither the input nor the output [\[1, Ch. 6\]](#ref-goodfellow2016deep).
+> **Definition 1 (Hidden layer)** A **[hidden layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-hidden-layer)** of a network is a vector that the network computes from its input on the way to its output, and that is neither the input nor the output [\[1, Ch. 6\]](#ref-goodfellow2016deep).
 >
 > The [training data](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training-data) give an input and a target output for each example, but no target for a hidden layer: training chooses the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) that compute it. These notes write a hidden layer as $\vhidval$.
 
@@ -165,7 +165,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Definition 2 (Unit (neuron))** A **unit**, or **neuron**, is one entry of a [hidden layer](#def-hidden-layer) [\[1, Ch. 6\]](#ref-goodfellow2016deep). The number of units in a hidden layer is its [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width).
+> **Definition 2 (Unit (neuron))** A **[unit](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-unit)**, or **neuron**, is one entry of a [hidden layer](#def-hidden-layer) [\[1, Ch. 6\]](#ref-goodfellow2016deep). The number of units in a hidden layer is its [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width).
 
 > **NOTE:**
 >
@@ -173,7 +173,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Definition 3 (Activation function (nonlinearity))** An **activation function**, or **nonlinearity**, is a fixed function $g: \reals \to \reals$, not an [affine function](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function), that a network applies to each entry of an affine function of the layer before, so that a [hidden layer](#def-hidden-layer) is
+> **Definition 3 (Activation function (nonlinearity))** An **[activation function](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation-function)**, or **nonlinearity**, is a fixed function $g: \reals \to \reals$, not an [affine function](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function), that a network applies to each entry of an affine function of the layer before, so that a [hidden layer](#def-hidden-layer) is
 >
 > $$\vhidval = g\paren{\matr{W} \vx + \vecf{b}},$$
 >
@@ -204,7 +204,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Definition 4 (Pre-activation)** The **pre-activation** of a [hidden layer](#def-hidden-layer) $\vhidval = g\paren{\matr{W} \vx + \vecf{b}}$ is the vector $\matr{W} \vx + \vecf{b}$ that goes into its [activation function](#def-activation-function) $g$.
+> **Definition 4 (Pre-activation)** The **[pre-activation](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-pre-activation)** of a [hidden layer](#def-hidden-layer) $\vhidval = g\paren{\matr{W} \vx + \vecf{b}}$ is the vector $\matr{W} \vx + \vecf{b}$ that goes into its [activation function](#def-activation-function) $g$.
 
 > **NOTE:**
 >
@@ -248,7 +248,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Definition 5 (Rectified linear unit (ReLU))** The **rectified linear unit**, or **ReLU**, is the [activation function](#def-activation-function)
+> **Definition 5 (Rectified linear unit (ReLU))** The **[rectified linear unit](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu)**, or **ReLU**, is the [activation function](#def-activation-function)
 >
 > $$\operatorname{ReLU}(z) = \maxf{0, z}$$
 >
@@ -454,7 +454,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(start_loss, np.log(10))
 > ```
 >
->     2.3070170879364014 2.302585092994046
+>     2.307016611099243 2.302585092994046
 >
 > `nn.functional.cross_entropy` takes the [logits](#def-logits) and the true digits, and returns the mean loss over the [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set), 2.307, close to $\log 10 \approx 2.303$. A training run whose first loss is far from $\log C$, for $C$ classes, is worth checking for a bug before it runs further.
 
@@ -546,7 +546,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(lse, largest_logit, largest_logit + np.log(10))
 > ```
 >
->     2.360166072845459 0.4042101502418518 2.7067952432358977
+>     2.360166072845459 0.4042102098464966 2.7067953028405425
 >
 > For the first test image’s [logits](#def-logits), $\operatorname{LSE}$ is 2.360, between the largest [logit](#def-logits), 0.404, and that logit plus $\log 10$.
 
@@ -635,7 +635,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(shifted_lse, torch.logsumexp(z, dim=0).item())
 > ```
 >
->     404.21014404296875 404.21014404296875
+>     404.210205078125 404.210205078125
 >
 > Show code
 >
@@ -643,8 +643,8 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(torch.log_softmax(z, dim=0))
 > ```
 >
->     tensor([-403.7620, -428.0196, -292.4266, -324.3521,    0.0000, -364.2654,
->             -537.2988, -308.9669, -359.2179, -561.8227])
+>     tensor([-403.7620, -428.0197, -292.4267, -324.3522,    0.0000, -364.2654,
+>             -537.2988, -308.9669, -359.2179, -561.8228])
 >
 > For the [logits](#def-logits) times 1,000 of [Solution 7](#sol-naive-softmax), shifting by their largest entry gives $\operatorname{LSE} = 404.2$, the same value `torch.logsumexp` returns, and `torch.log_softmax` gives finite log probabilities where the formula gave `nan`.
 
@@ -727,7 +727,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(loss.item(), test_accuracy)
 > ```
 >
->     0.044963538646698 0.9698492288589478
+>     0.044963546097278595 0.9698492288589478
 >
 > The trained network classifies 97.0% of the 597 test images correctly, against 10% for guessing. The loop is the [training step](../chapters/pytorch-basics.llms.md#def-training-step) of the PyTorch chapter, and the predicted digit is the one with the largest [logit](#def-logits), which is also the one with the largest softmax probability.
 
@@ -860,7 +860,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(auto_mse)
 > ```
 >
->     {1: 19.619924545288086, 3: 18.540285110473633, 20: 18.385217666625977}
+>     {1: 19.619924545288086, 3: 18.540285110473633, 20: 18.385215759277344}
 >
 > The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto) hold 392 cars from the UCI Auto MPG dataset [\[8\]](#ref-quinlan1993auto), from a local copy, [`data/auto.csv`](data/auto.csv), of the version in lds. Each network fits miles per gallon on horsepower, rescaled to mean 0 and standard deviation 1, by 3,000 steps of [gradient descent](https://morrison-lab.github.io/mds/optimization.html#def-gradient-descent) on the mean squared error. With 1 [unit](#def-unit) the fit can bend only once, and its training mean squared error is 19.6. With 3 [unit](#def-unit)s it is 18.5, and with 20 it is 18.4. So the error falls as the network gets wider. [Theorem 3](#thm-universal-approximation) says that a wide enough network can follow any continuous curve; it does not say that following the [training data](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training-data) more closely predicts new cars better.
 
