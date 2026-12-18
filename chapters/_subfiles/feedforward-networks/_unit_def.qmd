@@ -2,7 +2,9 @@
 
 #### Unit (neuron)
 
-A **unit**, or **neuron**, is one entry of a [hidden layer](#def-hidden-layer) [@goodfellow2016deep, Ch. 6].
+<!-- local-definition-ok: dds defines a unit as one entry of a hidden layer; lds defines it as the function of the input that one neuron computes, with its own weight vector and threshold -->
+
+A **[unit](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-unit)**, or **neuron**, is one entry of a [hidden layer](#def-hidden-layer) [@goodfellow2016deep, Ch. 6].
 The number of units in a hidden layer is its [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width).
 
 :::

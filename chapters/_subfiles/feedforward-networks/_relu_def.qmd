@@ -2,7 +2,9 @@
 
 #### Rectified linear unit (ReLU)
 
-The **rectified linear unit**, or **ReLU**, is the [activation function](#def-activation-function)
+<!-- local-definition-ok: dds adds PyTorch's names for ReLU and the positive-part notation; the function is the same as lds's -->
+
+The **[rectified linear unit](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu)**, or **ReLU**, is the [activation function](#def-activation-function)
 
 $$
 \operatorname{ReLU}(z) = \maxf{0, z}
