@@ -2,7 +2,9 @@
 
 #### Perplexity
 
-The **perplexity** of a [language model](#def-language-model) on a sequence $x_1, \dots, x_n$ is
+<!-- local-definition-ok: dds defines the perplexity of a language model on a sequence, per symbol; itds defines the perplexity of a discrete random variable as the exponential of its entropy -->
+
+The **[perplexity](https://morrison-lab.github.io/itds/entropy.html#def-perplexity)** of a [language model](#def-language-model) on a sequence $x_1, \dots, x_n$ is
 
 $$
 \expf{-\avgtof{t}{n}{\logf{\condPr{X_t = x_t}{x_1, \dots, x_{t-1}}}}},
