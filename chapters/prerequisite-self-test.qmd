@@ -23,8 +23,8 @@ py_require("numpy")
 This self-test checks the background that the course assumes from its first week:
 the [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning), and the math and programming behind it,
 from DATA 371 or DATA 471 for CSCI 481, <!-- check-term-links: allow: DATA is a course code -->
-and from DATA 571 for CSCI 581, <!-- check-term-links: allow: DATA is a course code -->
-the prerequisites the WWU catalog lists for
+and from DATA 571 for CSCI 581. <!-- check-term-links: allow: DATA is a course code -->
+The WWU catalog lists these courses as the prerequisites for
 [CSCI 481](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202720&subj_code_in=CSCI&crse_numb_in=481)
 and [CSCI 581](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202720&subj_code_in=CSCI&crse_numb_in=581).
 It is not graded,
