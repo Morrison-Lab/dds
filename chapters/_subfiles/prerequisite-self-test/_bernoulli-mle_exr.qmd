@@ -2,7 +2,7 @@
 
 #### A maximum likelihood estimate
 
-Find the value of $p$ that maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) $p^2 (1 - p)$ of @exr-prereq-likelihood,
+Find the value of $p$ that maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) $\Likf{p} = p^2 (1 - p)$ of @exr-prereq-likelihood,
 for $0 < p < 1$.
 
 :::

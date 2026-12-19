@@ -5,7 +5,7 @@ By the chain rule,
 
 $$
 \begin{aligned}
-\frac{d}{dz} \frac{1}{1 + \e{-z}}
+\dif{}{z} \frac{1}{1 + \e{-z}}
 &= \frac{\e{-z}}{\paren{1 + \e{-z}}^2} \\
 &= \frac{1}{1 + \e{-z}} \cdot \frac{\e{-z}}{1 + \e{-z}} \\
 &= \sigmoidf{z} \paren{1 - \sigmoidf{z}}.

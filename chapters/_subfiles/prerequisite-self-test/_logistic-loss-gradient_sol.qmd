@@ -1,12 +1,12 @@
 ::: {#sol-prereq-logistic-loss-gradient}
 
-Write $s$ for $\sigmoidf{z}$.
+[Denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\sigmoidf{z}$ by $s$.
 By @exr-prereq-sigmoid-slope, its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $s (1 - s)$,
 so by the chain rule,
 
 $$
 \begin{aligned}
-L'(z)
+\dif{\lossf{z}}{z}
 &= -\outvar \frac{s (1 - s)}{s} + (1 - \outvar) \frac{s (1 - s)}{1 - s} \\
 &= -\outvar (1 - s) + (1 - \outvar) s \\
 &= s - \outvar.

@@ -1,9 +1,10 @@
 ::: {#sol-prereq-likelihood}
 
-Heads, heads, tails has [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) $p^2 (1 - p)$.
-The flips are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the three [outcomes](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-outcome) is the product of their probabilities: <!-- check-term-links: allow: product here is arithmetic, not an interaction term -->
+Heads, heads, tails has [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) $\Likf{p} = p^2 (1 - p)$.
+The flips are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+so the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the three [outcomes](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-outcome) is the product of their probabilities: <!-- check-term-links: allow: product here is arithmetic, not an interaction term -->
 $p \cdot p \cdot (1 - p)$.
-Its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), is $2 \ln p + \lnf{1 - p}$.
+Its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), is $\llikf{p} = 2 \lnf{p} + \lnf{1 - p}$.
 
 To review, read [fitting the model by maximum likelihood](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#fitting-the-model-by-maximum-likelihood) in lds.
 
