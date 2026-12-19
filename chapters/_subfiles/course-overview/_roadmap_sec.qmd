@@ -1,5 +1,5 @@
 These notes cover these topics, in this order;
-the [calendar](calendar.qmd) says when each is taught.
+the [calendar](https://morrison-lab.github.io/csci481/chapters/calendar.html) says when each is taught.
 
 - Tensors and automatic differentiation in PyTorch
 - Feedforward networks, and backpropagation

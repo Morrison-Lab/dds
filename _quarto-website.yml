@@ -29,8 +29,6 @@ project:
     - preview-no-pdf.*
   render:
     - chapters/index.qmd
-    - chapters/calendar.qmd
-    - chapters/syllabus.qmd
     - chapters/module-basics.qmd
     - chapters/course-overview.qmd
     - chapters/ml-review.qmd
@@ -90,10 +88,6 @@ website:
     left:
       - text: "Home"
         href: chapters/index.qmd
-      - text: "Calendar"
-        href: chapters/calendar.qmd
-      - text: "Syllabus"
-        href: chapters/syllabus.qmd
       - text: "Notes"
         menu:
           - chapters/module-basics.qmd
@@ -125,6 +119,10 @@ website:
           - text: "---"
           - chapters/module-generative.qmd
           - chapters/generative-models.qmd
+      # The syllabus and calendar live on the course logistics site
+      # (Morrison-Lab/csci481, dds#100).
+      - text: "Course Logistics"
+        href: https://morrison-lab.github.io/csci481/
 
   # The docked sidebar lists every page in the navbar's order, and that order
   # sets the previous/next links at the foot of each page. Add each new page
@@ -138,8 +136,6 @@ website:
     contents:
       - text: "Home"
         href: chapters/index.qmd
-      - chapters/calendar.qmd
-      - chapters/syllabus.qmd
       - section: "Notes"
         contents:
           - section: "Module 1: Introduction and Machine Learning Basics"

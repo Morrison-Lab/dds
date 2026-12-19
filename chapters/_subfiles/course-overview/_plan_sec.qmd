@@ -1,4 +1,4 @@
-The [syllabus](syllabus.qmd) covers how the course runs.
+The [syllabus](https://morrison-lab.github.io/csci481/chapters/syllabus.html) covers how the course runs.
 This lecture is about what the course is for:
 
 1.  why hand-designed [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) run out,
