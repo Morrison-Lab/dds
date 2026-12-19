@@ -1,0 +1,11 @@
+::: {#exr-prereq-bayes-rule}
+
+#### Bayes' rule
+
+In a collection of email, <!-- check-term-links: allow: collection means a set of messages, not the set-theory term --> 20% of the messages are spam.
+The word "prize" appears in 50% of the spam messages
+and in 10% of the other messages.
+A message contains "prize".
+What is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that it is spam?
+
+:::

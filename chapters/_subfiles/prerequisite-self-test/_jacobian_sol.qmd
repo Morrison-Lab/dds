@@ -1,0 +1,26 @@
+::: {#sol-prereq-jacobian}
+
+At $(1, 2)$, the [Jacobian matrix](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-jacobian-matrix) of $\vecf{f}$ is
+
+$$
+\sbmat{2 & 1 \\ 1 & 4}.
+$$ {#eq-prereq-jacobian-value}
+
+[Row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $i$ of the Jacobian holds the [partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) of output $i$, <!-- check-term-links: allow: row is linked to the matrix-row definition, but the checker reads "row i of" as a separate term -->
+and [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $j$ the [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $j$:
+
+$$
+\sbmat{
+\derivf{f_1}{x_1} & \derivf{f_1}{x_2} \\
+\derivf{f_2}{x_1} & \derivf{f_2}{x_2}
+}
+= \sbmat{x_2 & x_1 \\ 1 & 2 x_2}.
+$$ {#eq-prereq-jacobian-general}
+
+[Backpropagation](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-backpropagation) multiplies Jacobians like this one, [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) by layer.
+Some sources write the [transpose](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-transpose) of this [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) and call it the Jacobian;
+these notes use the layout above, with one row per output. <!-- check-term-links: allow: row is linked earlier in this solution -->
+
+To review, read [deriving the gradient](https://morrison-lab.github.io/lds/chapters/backpropagation.html#deriving-the-gradient) in lds.
+
+:::

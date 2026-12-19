@@ -1,0 +1,8 @@
+::: {#exr-prereq-dot-product}
+
+#### A dot product
+
+Let $\vecf{u} = (3, 4)$ and $\vecf{v} = (1, -2)$.
+Find the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) $\tp{\vecf{u}} \vecf{v}$.
+
+:::

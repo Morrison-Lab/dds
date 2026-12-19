@@ -1,0 +1,21 @@
+::: {#sol-prereq-broadcasting}
+
+`c` has shape `(2, 3)`. <!-- check-term-links: allow: shape is the NumPy array attribute -->
+NumPy broadcasts the column `a`, of shape `(2, 1)`, across the three [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column), <!-- check-term-links: allow: the first column and shape name the NumPy array a, not matrix terms -->
+and the row `b`, of shape `(3,)`, down the two [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), <!-- check-term-links: allow: the first row and shape name the NumPy array b, not matrix terms -->
+so entry `[i, j]` of `c` is `a[i, 0] + b[j]`:
+
+```{python}
+import numpy as np
+a = np.array([[1], [2]])
+b = np.array([10, 20, 30])
+c = a + b
+print(c.shape)
+print(c)
+```
+
+Count the exercise as correct only if both the shape and the entries are right. <!-- check-term-links: allow: shape is the NumPy array attribute -->
+
+To review, read [matrices, broadcasting, and summaries](https://morrison-lab.github.io/lds/chapters/programming-primer.html#matrices-broadcasting-and-summaries) in lds.
+
+:::
