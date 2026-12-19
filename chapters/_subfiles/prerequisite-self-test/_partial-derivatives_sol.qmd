@@ -1,0 +1,17 @@
+::: {#sol-prereq-partial-derivatives}
+
+$\gradf{f}(1, 2) = (4, 4)$.
+The [partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) are
+
+$$
+\derivf{f}{x} = 2 x y
+\quad \text{and} \quad
+\derivf{f}{y} = x^2 + 3,
+$$ {#eq-prereq-partial-derivatives}
+
+which at $(1, 2)$ are $2 \cdot 1 \cdot 2 = 4$ and $1 + 3 = 4$.
+The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) stacks the partial derivatives into a vector. <!-- check-term-links: allow: no notes site publishes a definition of vector -->
+
+To review, read [derivatives and gradients](https://morrison-lab.github.io/lds/chapters/math-prereqs.html#sec-gradients) in lds.
+
+:::

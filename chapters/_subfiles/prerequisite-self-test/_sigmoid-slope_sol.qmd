@@ -1,0 +1,20 @@
+::: {#sol-prereq-sigmoid-slope}
+
+At $z = 0$, the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) has [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $1/4$.
+By the chain rule,
+
+$$
+\begin{aligned}
+\frac{d}{dz} \frac{1}{1 + \e{-z}}
+&= \frac{\e{-z}}{\paren{1 + \e{-z}}^2} \\
+&= \frac{1}{1 + \e{-z}} \cdot \frac{\e{-z}}{1 + \e{-z}} \\
+&= \sigmoidf{z} \paren{1 - \sigmoidf{z}}.
+\end{aligned}
+$$ {#eq-prereq-sigmoid-slope}
+
+Since $\sigmoidf{0} = 1/2$, the derivative is $(1/2)(1/2) = 1/4$.
+Count the exercise as correct for $1/4$ by either route.
+
+To review, read [derivatives and gradients](https://morrison-lab.github.io/lds/chapters/math-prereqs.html#sec-gradients) in lds.
+
+:::

@@ -31,6 +31,7 @@ project:
     - chapters/index.qmd
     - chapters/calendar.qmd
     - chapters/syllabus.qmd
+    - chapters/prerequisite-self-test.qmd
     - chapters/module-basics.qmd
     - chapters/course-overview.qmd
     - chapters/ml-review.qmd
@@ -94,6 +95,8 @@ website:
         href: chapters/calendar.qmd
       - text: "Syllabus"
         href: chapters/syllabus.qmd
+      - text: "Self-Test"
+        href: chapters/prerequisite-self-test.qmd
       - text: "Notes"
         menu:
           - chapters/module-basics.qmd
@@ -140,6 +143,7 @@ website:
         href: chapters/index.qmd
       - chapters/calendar.qmd
       - chapters/syllabus.qmd
+      - chapters/prerequisite-self-test.qmd
       - section: "Notes"
         contents:
           - section: "Module 1: Introduction and Machine Learning Basics"

@@ -1,0 +1,16 @@
+::: {#sol-prereq-bernoulli-moments}
+
+$\E{X} = 0.2$ and $\var{X} = 0.16$.
+The mean is $1 \cdot 0.2 + 0 \cdot 0.8 = 0.2$.
+Since $X^2 = X$, $\E{X^2} = 0.2$, so
+
+$$
+\var{X} = \E{X^2} - \E{X}^2 = 0.2 - 0.04 = 0.16.
+$$ {#eq-prereq-bernoulli-moments}
+
+In general a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) variable with success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p$ has mean $p$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $p (1 - p)$.
+Count the exercise as correct only if both values are right.
+
+To review, read [expectation, variance, and covariance](https://morrison-lab.github.io/lds/chapters/probability.html#sec-expectation-variance) in lds.
+
+:::

@@ -1,0 +1,22 @@
+::: {#sol-prereq-logistic-loss-gradient}
+
+Write $s$ for $\sigmoidf{z}$.
+By @exr-prereq-sigmoid-slope, its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $s (1 - s)$,
+so by the chain rule,
+
+$$
+\begin{aligned}
+L'(z)
+&= -\outvar \frac{s (1 - s)}{s} + (1 - \outvar) \frac{s (1 - s)}{1 - s} \\
+&= -\outvar (1 - s) + (1 - \outvar) s \\
+&= s - \outvar.
+\end{aligned}
+$$ {#eq-prereq-logistic-loss-gradient}
+
+The derivative is the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) minus the [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable),
+so it is small when the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) is close to the label.
+Count the exercise as correct if each step follows from the one before.
+
+To review, read [the gradient](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#the-gradient) of the [logistic regression](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-logistic-regression) [loss](https://morrison-lab.github.io/sds/model-validation.html#def-observation-loss) in lds.
+
+:::

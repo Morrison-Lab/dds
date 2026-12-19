@@ -1,0 +1,12 @@
+::: {#sol-prereq-matrix-vector}
+
+$\matr{A} \vx = (4, -1, 7)$, written as a [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column).
+Entry $i$ of $\matr{A} \vx$ is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $i$ of $\matr{A}$ with $\vx$: <!-- check-term-links: allow: row is linked to the matrix-row definition, but the checker reads "row i of" as a separate term -->
+$1 \cdot 2 + 2 \cdot 1 = 4$,
+$0 \cdot 2 + (-1) \cdot 1 = -1$,
+and $3 \cdot 2 + 1 \cdot 1 = 7$.
+A $3 \times 2$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) times a vector of length 2 gives a vector of length 3. <!-- check-term-links: allow: vector and length mean the entry count, with no published definition of either -->
+
+To review, read [matrices and the matrix product](https://morrison-lab.github.io/lds/chapters/math-prereqs.html#matrices-and-the-matrix-product) in lds.
+
+:::
