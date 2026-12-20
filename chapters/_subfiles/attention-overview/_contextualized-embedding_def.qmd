@@ -2,7 +2,7 @@
 
 #### Contextualized embedding
 
-A **contextualized embedding** of a [token](#def-token) in a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) is a vector for that token that depends on the other tokens of the sequence,
+A **contextualized embedding** of a [token](#def-token) in a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) is a [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) for that token that depends on the other tokens of the sequence,
 not only on the token itself.
 A static word [embedding](rnns.qmd#def-embedding) gives every copy of a word the same vector;
 a contextualized embedding can give each copy its own

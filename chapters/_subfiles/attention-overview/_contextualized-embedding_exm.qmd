@@ -2,11 +2,13 @@
 
 #### A window average of `bat`
 
+<!-- no-figure: the example has no numbers to plot; it compares which tokens two windows average -->
+
 Take the window average of @eq-window-average with $k = 1$.
-In "the bat flew", the vector for `bat` is the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of the [embeddings](rnns.qmd#def-embedding) of `the`, `bat` and `flew`.
-In "the bat was", it is the average of the embeddings of `the`, `bat` and `was`.
+In "the bat flew", the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) for `bat` is the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of the [embeddings](rnns.qmd#def-embedding) of `the`, `bat`, and `flew`.
+In "the bat was", it is the average of the embeddings of `the`, `bat`, and `was`.
 The static embedding of `bat` is the same in both sentences,
-but the two averages differ whenever `flew` and `was` have different embeddings,
+but the two [averages](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) differ whenever `flew` and `was` have different embeddings,
 so the window average is a [contextualized embedding](#def-contextualized-embedding).
 
 :::

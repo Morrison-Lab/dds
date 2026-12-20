@@ -2,10 +2,12 @@
 
 #### Attention head
 
-An **attention head** is [scaled dot-product attention](#def-attention) applied to [queries](#def-query), [keys](#def-key) and [values](#def-value)
-that its own three matrices $\matr{W}_Q$, $\matr{W}_K$ and $\matr{W}_V$ compute from the input,
+An **attention head** is [scaled dot-product attention](#def-attention) applied to [queries](#def-query), [keys](#def-key), and [values](#def-value)
+that its own three [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{W}_Q$, $\matr{W}_K$, and $\matr{W}_V$ compute from the input,
 each matrix of size $d \times d_h$,
-where $d$ is the width of the input and $d_h$ is the width of the head
+where $d$ is the [dimension](https://morrison-lab.github.io/mds/linear-algebra-bases.html#def-dimension) of each input vector,
+the [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) of the input,
+and $d_h$ is the dimension of each query, key, and value of the head, the width of the head
 [@vaswani2017attention, section 3.2.2].
 
 :::
