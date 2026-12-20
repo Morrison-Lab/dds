@@ -114,11 +114,11 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 1 (Query)** In an attention step, a **query** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\vq$ that a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) is computed for. Each item the query can read is scored by a [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with $\vq$, and the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of those scores gives the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) of the average [\[2, Sec. 3.2\]](#ref-vaswani2017attention).
+> **Definition 1 (Query)** In an attention step, a **query** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\attnquery$ that a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) is computed for. Each item the query can read is scored by a [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with $\attnquery$, and the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of those scores gives the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) of the average [\[2, Sec. 3.2\]](#ref-vaswani2017attention).
 
 > **NOTE:**
 >
-> **Example 1 (The query of a weighted average)** In [Exercise 1](#exr-weights) the [query](#def-query) is $\vq = (1, 0)$. It scores each item by how far the item points along the first axis, and [Figure 1](#fig-query-scores) shows the three scores: 2, 0, and 1.
+> **Example 1 (The query of a weighted average)** In [Exercise 1](#exr-weights) the [query](#def-query) is $\attnquery = (1, 0)$. It scores each item by how far the item points along the first axis, and [Figure 1](#fig-query-scores) shows the three scores: 2, 0, and 1.
 >
 > > **NOTE:**
 > >
@@ -143,7 +143,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 2 (Key)** In an attention step, a **key** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\vecf{k}$ of an item that is compared with a [query](#def-query): the item’s score is the [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) $\dprod{\vq}{\vecf{k}}$ [\[2, Sec. 3.2\]](#ref-vaswani2017attention).
+> **Definition 2 (Key)** In an attention step, a **key** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\attnkey$ of an item that is compared with a [query](#def-query): the item’s score is the [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) $\dprod{\attnquery}{\attnkey}$ [\[2, Sec. 3.2\]](#ref-vaswani2017attention).
 
 > **NOTE:**
 >
@@ -174,7 +174,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 3 (Value)** In an attention step, a **value** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\vv$ of an item that goes into the [query](#def-query)’s [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average), with the weight that the score of the item’s [key](#def-key) earns [\[2, Sec. 3.2\]](#ref-vaswani2017attention). An item’s key decides how much it is read, and its value decides what is read.
+> **Definition 3 (Value)** In an attention step, a **value** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\attnvalue$ of an item that goes into the [query](#def-query)’s [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average), with the weight that the score of the item’s [key](#def-key) earns [\[2, Sec. 3.2\]](#ref-vaswani2017attention). An item’s key decides how much it is read, and its value decides what is read.
 
 > **NOTE:**
 >
@@ -408,9 +408,9 @@ The exercises use the text of the [language models chapter](../chapters/language
 > print(reverse_gap)
 > ```
 >
->     5.960464477539063e-08
+>     1.1920928955078125e-07
 >
-> The outputs come out in reverse order and are otherwise unchanged: the largest difference between the new outputs and the old ones reversed is 6e-08, a rounding error. Each character’s output is a weighted average whose weights depend on the vectors and not on where they sit, so [self-attention](#def-self-attention) on its own cannot tell `"First Citizen"` from `"nezitiC tsriF"`.
+> The outputs come out in reverse order and are otherwise unchanged: the largest difference between the new outputs and the old ones reversed is 1e-07, a rounding error. Each character’s output is a weighted average whose weights depend on the vectors and not on where they sit, so [self-attention](#def-self-attention) on its own cannot tell `"First Citizen"` from `"nezitiC tsriF"`.
 
 > **NOTE:**
 >
@@ -432,9 +432,9 @@ The exercises use the text of the [language models chapter](../chapters/language
 > print(gru_gap)
 > ```
 >
->     0.5011376738548279
+>     0.5011376142501831
 >
-> A [GRU](../chapters/rnns.llms.md#def-gru) layer given the same 13 vectors forwards and backwards does not just reverse its outputs: the largest difference between the two is 0.50, against 6e-08 for [self-attention](#def-self-attention) in [Solution 5](#sol-reverse). Each [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) depends on the vectors before it, so the GRU is not [permutation equivariant](#def-permutation-equivariance).
+> A [GRU](../chapters/rnns.llms.md#def-gru) layer given the same 13 vectors forwards and backwards does not just reverse its outputs: the largest difference between the two is 0.50, against 1e-07 for [self-attention](#def-self-attention) in [Solution 5](#sol-reverse). Each [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) depends on the vectors before it, so the GRU is not [permutation equivariant](#def-permutation-equivariance).
 
 ## 3.3 Positions
 
@@ -469,9 +469,9 @@ The exercises use the text of the [language models chapter](../chapters/language
 > print(pos_gap)
 > ```
 >
->     0.8557268381118774
+>     0.8557267785072327
 >
-> With a learnable (here untrained) [positional encoding](#def-positional-encoding) added to each character’s vector, the outputs for the reversed line are no longer the old outputs reversed: the largest difference is 0.86, against 6e-08 without it.
+> With a learnable (here untrained) [positional encoding](#def-positional-encoding) added to each character’s vector, the outputs for the reversed line are no longer the old outputs reversed: the largest difference is 0.86, against 1e-07 without it.
 
 ## 3.4 Not looking ahead
 
@@ -746,7 +746,7 @@ print(n_params(transformer), n_params(gru_lm))
 > print(transformer_ppl, gru_ppl)
 > ```
 >
->     5.103005322814633 5.42139819197611
+>     5.078182333358948 5.448328173785684
 >
 > Show code
 >
@@ -755,7 +755,7 @@ print(n_params(transformer), n_params(gru_lm))
 > assert transformer_ppl < gru_ppl
 > ```
 >
-> The Transformer. Its validation [perplexity](../chapters/language-models.llms.md#def-perplexity) is 5.10, against 5.42 for the [GRU](../chapters/rnns.llms.md#def-gru), after the same number of steps on the same windows. The Transformer also has about 1.7 times as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), so this comparison does not separate the architecture from the size.
+> The Transformer. Its validation [perplexity](../chapters/language-models.llms.md#def-perplexity) is 5.08, against 5.45 for the [GRU](../chapters/rnns.llms.md#def-gru), after the same number of steps on the same windows. The Transformer also has about 1.7 times as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), so this comparison does not separate the architecture from the size.
 
 ## 5.3 Inside the first block
 
@@ -788,7 +788,7 @@ print(n_params(transformer), n_params(gru_lm))
 > print(previous_share)
 > ```
 >
->     [0.1746167093515396, 0.028563043102622032, 0.9625473022460938, 0.9875016212463379]
+>     [0.16548001766204834, 0.03492312133312225, 0.9533673524856567, 0.9868413209915161]
 >
 > Show code
 >
@@ -817,7 +817,7 @@ print(n_params(transformer), n_params(gru_lm))
 > >
 > > Figure 4: The weights of the four heads of the first block over the first 32 validation characters. Row $i$ shows the weights that the query at character $i$ puts on each character $j$.
 >
-> Every map is 0 above the diagonal, from the [causal mask](#def-causal-mask). The heads differ. The average weight that each query puts on the character just before it is 0.17, 0.03, 0.96, 0.99 for heads 1 to 4. Of the four heads, 2 put more than 0.9 of their weight there, so those heads pass each position information about the character before it. No one taught the network to do that; training on the next character found it.
+> Every map is 0 above the diagonal, from the [causal mask](#def-causal-mask). The heads differ. The average weight that each query puts on the character just before it is 0.17, 0.03, 0.95, 0.99 for heads 1 to 4. Of the four heads, 2 put more than 0.9 of their weight there, so those heads pass each position information about the character before it. No one taught the network to do that; training on the next character found it.
 
 # 6 Targets from text
 
