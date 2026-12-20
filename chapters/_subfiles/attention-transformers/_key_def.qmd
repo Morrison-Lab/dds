@@ -2,8 +2,8 @@
 
 #### Key
 
-In an attention step, a **key** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\vecf{k}$ of an item that is compared with a [query](#def-query):
-the item's score is the [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) $\dprod{\vq}{\vecf{k}}$
+In an attention step, a **key** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\attnkey$ of an item that is compared with a [query](#def-query):
+the item's score is the [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) $\dprod{\attnquery}{\attnkey}$
 [@vaswani2017attention, section 3.2].
 
 :::

@@ -2,7 +2,7 @@
 
 #### The query of a weighted average
 
-In @exr-weights the [query](#def-query) is $\vq = (1, 0)$.
+In @exr-weights the [query](#def-query) is $\attnquery = (1, 0)$.
 It scores each item by how far the item points along the first axis, <!-- check-term-links: allow: a verb here -->
 and @fig-query-scores shows the three scores:
 `r sprintf("%.0f", py$score_list[[1]])`,
