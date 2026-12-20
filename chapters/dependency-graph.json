@@ -84,6 +84,15 @@
    "external": false
   },
   {
+   "id": "dds/attention-transformers#def-key",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-key",
+   "kind": "def",
+   "title": "Key",
+   "external": false
+  },
+  {
    "id": "dds/attention-transformers#def-multi-head-attention",
    "site": "dds",
    "page": "attention-transformers",
@@ -120,6 +129,15 @@
    "external": false
   },
   {
+   "id": "dds/attention-transformers#def-query",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-query",
+   "kind": "def",
+   "title": "Query",
+   "external": false
+  },
+  {
    "id": "dds/attention-transformers#def-self-attention",
    "site": "dds",
    "page": "attention-transformers",
@@ -135,6 +153,15 @@
    "div": "def-transformer-block",
    "kind": "def",
    "title": "Transformer block",
+   "external": false
+  },
+  {
+   "id": "dds/attention-transformers#def-value",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-value",
+   "kind": "def",
+   "title": "Value",
    "external": false
   },
   {
@@ -878,6 +905,26 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-tensor"
   },
   {
+   "id": "lads/linear-algebra-vectors#def-weight",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-weight",
+   "kind": "def",
+   "title": "weight",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-weighted-average",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-weighted-average",
+   "kind": "def",
+   "title": "weighted average",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average"
+  },
+  {
    "id": "mcs/functions#def-function",
    "site": "mcs",
    "page": "functions",
@@ -1038,6 +1085,16 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean"
   },
   {
+   "id": "mds/linear-algebra-vectors#def-vector",
+   "site": "mds",
+   "page": "linear-algebra-vectors",
+   "div": "def-vector",
+   "kind": "def",
+   "title": "vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector"
+  },
+  {
    "id": "mds/linear-algebra-vectors#def-weight",
    "site": "mds",
    "page": "linear-algebra-vectors",
@@ -1165,6 +1222,18 @@
   ],
   [
    "dds/attention-transformers#def-attention",
+   "dds/attention-transformers#def-key"
+  ],
+  [
+   "dds/attention-transformers#def-attention",
+   "dds/attention-transformers#def-query"
+  ],
+  [
+   "dds/attention-transformers#def-attention",
+   "dds/attention-transformers#def-value"
+  ],
+  [
+   "dds/attention-transformers#def-attention",
    "mds/linear-algebra-vectors#def-dot-product"
   ],
   [
@@ -1174,6 +1243,18 @@
   [
    "dds/attention-transformers#def-cross-attention",
    "dds/attention-transformers#def-attention"
+  ],
+  [
+   "dds/attention-transformers#def-key",
+   "dds/attention-transformers#def-query"
+  ],
+  [
+   "dds/attention-transformers#def-key",
+   "mds/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "dds/attention-transformers#def-key",
+   "mds/linear-algebra-vectors#def-vector"
   ],
   [
    "dds/attention-transformers#def-multi-head-attention",
@@ -1200,6 +1281,22 @@
    "dds/cnns#def-fine-tuning"
   ],
   [
+   "dds/attention-transformers#def-query",
+   "lads/linear-algebra-vectors#def-weight"
+  ],
+  [
+   "dds/attention-transformers#def-query",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "dds/attention-transformers#def-query",
+   "mds/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "dds/attention-transformers#def-query",
+   "mds/linear-algebra-vectors#def-vector"
+  ],
+  [
    "dds/attention-transformers#def-self-attention",
    "dds/attention-transformers#def-attention"
   ],
@@ -1222,6 +1319,22 @@
   [
    "dds/attention-transformers#def-transformer-block",
    "dds/training-deep-networks#def-residual-connection"
+  ],
+  [
+   "dds/attention-transformers#def-value",
+   "dds/attention-transformers#def-key"
+  ],
+  [
+   "dds/attention-transformers#def-value",
+   "dds/attention-transformers#def-query"
+  ],
+  [
+   "dds/attention-transformers#def-value",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "dds/attention-transformers#def-value",
+   "mds/linear-algebra-vectors#def-vector"
   ],
   [
    "dds/backpropagation#def-backpropagation",

@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-10-31
+Last modified: 2026-12-20
 
 Show code
 
@@ -104,6 +104,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 > weights = torch.softmax(scores, dim=0)
 > average = weights @ values
 > weight_list = weights.tolist()
+> score_list = scores.tolist()
 > print(scores, weights, average)
 > ```
 >
@@ -113,7 +114,94 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 1 (Scaled dot-product attention)** **Scaled dot-product attention** takes $m$ queries, the rows of an $m \times d_k$ matrix $\matr{Q}$, and $n$ keys and $n$ values, the rows of an $n \times d_k$ matrix $\matr{K}$ and an $n \times d_v$ matrix $\matr{V}$. It returns the $m \times d_v$ matrix
+> **Definition 1 (Query)** In an attention step, a **query** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\attnquery$ that a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) is computed for. Each item the query can read is scored by a [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with $\attnquery$, and the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of those scores gives the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) of the average [\[2, Sec. 3.2\]](#ref-vaswani2017attention).
+
+> **NOTE:**
+>
+> **Example 1 (The query of a weighted average)** In [Exercise 1](#exr-weights) the [query](#def-query) is $\attnquery = (1, 0)$. It scores each item by how far the item points along the first axis, and [Figure 1](#fig-query-scores) shows the three scores: 2, 0, and 1.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > fig, ax = plt.subplots(figsize=(3.4, 3.4))
+> > ax.annotate("", xy=(1, 0), xytext=(0, 0), arrowprops=dict(arrowstyle="->", color="black", lw=2))
+> > ax.text(0.5, -0.25, "query", ha="center")
+> > for key, score in zip(keys.tolist(), score_list):
+> >     ax.annotate("", xy=key, xytext=(0, 0), arrowprops=dict(arrowstyle="->", color="tab:blue"))
+> >     ax.text(key[0] + 0.08, key[1] + 0.08, f"score {score:.0f}", color="tab:blue")
+> > ax.set_xlim(-0.3, 3.3);
+> > ax.set_ylim(-0.4, 2.5);
+> > ax.set_aspect("equal");
+> > plt.show()
+> > ```
+> >
+> > [![Arrows from the origin: the query (1, 0) in black, and the three items (2, 0), (0, 2) and (1, 1) in blue, each labeled with its score against the query, 2, 0 and 1.](attention-transformers_files/figure-html/unnamed-chunk-4-1.png)](attention-transformers_files/figure-html/unnamed-chunk-4-1.png "Figure 1: The query (1, 0) and the three items of Exercise 1, each labeled with its score against the query.")
+> >
+> > Figure 1: The [query](#def-query) $(1, 0)$ and the three items of [Exercise 1](#exr-weights), each labeled with its score against the query.
+
+> **NOTE:**
+>
+> **Definition 2 (Key)** In an attention step, a **key** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\attnkey$ of an item that is compared with a [query](#def-query): the item’s score is the [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) $\dprod{\attnquery}{\attnkey}$ [\[2, Sec. 3.2\]](#ref-vaswani2017attention).
+
+> **NOTE:**
+>
+> **Example 2 (Keys that agree and disagree with the query)** In [Exercise 1](#exr-weights) the [key](#def-key) $(2, 0)$ points the same way as the [query](#def-query) $(1, 0)$ and scores 2. The key $(0, 2)$ is at [right angles](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) to it and scores 0. [Figure 2](#fig-key-angles) shows each key’s [projection](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#def-projection) onto the query’s direction, which is the key’s score divided by the query’s [length](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-norm), 1.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > fig, ax = plt.subplots(figsize=(3.4, 3.4))
+> > for key in keys.tolist():
+> >     ax.annotate("", xy=key, xytext=(0, 0), arrowprops=dict(arrowstyle="->", color="tab:blue"))
+> >     ax.plot([key[0], key[0]], [key[1], 0], "--", color="gray", lw=1)
+> >     ax.text(key[0] + 0.08, key[1] + 0.08, f"key {tuple(int(v) for v in key)}", color="tab:blue")
+> > ax.annotate("", xy=(1, 0), xytext=(0, 0), arrowprops=dict(arrowstyle="->", color="black", lw=2))
+> > ax.text(0.5, -0.25, "query", ha="center")
+> > ax.plot([0.12, 0.12, 0], [0, 0.12, 0.12], color="black", lw=1)
+> > ax.set_xlim(-0.3, 3.3);
+> > ax.set_ylim(-0.4, 2.5);
+> > ax.set_aspect("equal");
+> > plt.show()
+> > ```
+> >
+> > [![The query (1, 0) along the horizontal axis, with the key (2, 0) lying on top of it and the key (0, 2) pointing straight up, marked with a right-angle square at the origin. A dashed line drops from the key (1, 1) to the point (1, 0) on the query's line.](attention-transformers_files/figure-html/unnamed-chunk-5-3.png)](attention-transformers_files/figure-html/unnamed-chunk-5-3.png "Figure 2: The keys of Exercise 1, with dashed line segments dropping each one onto the query’s direction. The key (0, 2) makes a right angle with the query, so its projection, and its score, is 0.")
+> >
+> > Figure 2: The [keys](#def-key) of [Exercise 1](#exr-weights), with dashed [line segments](https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment) dropping each one onto the [query](#def-query)’s direction. The key $(0, 2)$ makes a [right angle](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) with the query, so its [projection](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#def-projection), and its score, is 0.
+
+> **NOTE:**
+>
+> **Definition 3 (Value)** In an attention step, a **value** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\attnvalue$ of an item that goes into the [query](#def-query)’s [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average), with the weight that the score of the item’s [key](#def-key) earns [\[2, Sec. 3.2\]](#ref-vaswani2017attention). An item’s key decides how much it is read, and its value decides what is read.
+
+> **NOTE:**
+>
+> **Example 3 (Values weighted by their keys’ scores)** In [Exercise 1](#exr-weights) the [values](#def-value) are [vectors](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) with one entry each: 10, 20, and 30. The value 10 belongs to the highest-scoring [key](#def-key), so it gets the largest weight, 0.665, and the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) is 15.79, as [Figure 3](#fig-value-weights) shows. Changing the values to other numbers would change the average but not the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > fig, ax = plt.subplots(figsize=(4, 2.8))
+> > ax.bar(values.tolist(), weight_list, width=4, color="tab:blue")
+> > ax.axvline(average.item(), color="black", ls="--")
+> > ax.text(average.item() + 0.5, max(weight_list) * 0.9, "weighted average")
+> > ax.set_xlabel("value");
+> > ax.set_ylabel("weight");
+> > fig.tight_layout();
+> > plt.show()
+> > ```
+> >
+> > [![Bar chart of the weight each of the values 10, 20 and 30 gets: the bar for 10 is tallest, the bar for 20 shortest. A dashed vertical line marks the weighted average, between 10 and 20.](attention-transformers_files/figure-html/unnamed-chunk-6-5.png)](attention-transformers_files/figure-html/unnamed-chunk-6-5.png "Figure 3: The weight each value of Exercise 1 gets, and the weighted average they give.")
+> >
+> > Figure 3: The weight each value of [Exercise 1](#exr-weights) gets, and the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) they give.
+
+> **NOTE:**
+>
+> **Definition 4 (Scaled dot-product attention)** **Scaled dot-product attention** takes $m$ [queries](#def-query), the rows of an $m \times d_k$ matrix $\matr{Q}$, and $n$ [keys](#def-key) and $n$ [values](#def-value), the rows of an $n \times d_k$ matrix $\matr{K}$ and an $n \times d_v$ matrix $\matr{V}$. It returns the $m \times d_v$ matrix
 >
 > $$\operatorname{Attention}\paren{\matr{Q}, \matr{K}, \matr{V}}
 > \eqdef
@@ -123,7 +211,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Example 1 (Attention in PyTorch)**  
+> **Example 4 (Attention in PyTorch)**  
 >
 > Show code
 >
@@ -217,11 +305,11 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 2 (Cross-attention (encoder-decoder attention))** **Cross-attention** is [scaled dot-product attention](#def-attention) whose queries are computed from one sequence, and whose keys and values are computed from another. Vaswani et al. [\[2, Sec. 3.2.3\]](#ref-vaswani2017attention) call it **encoder-decoder attention**, since its queries come from the network that writes the output and its keys and values from the network that read the input.
+> **Definition 5 (Cross-attention (encoder-decoder attention))** **Cross-attention** is [scaled dot-product attention](#def-attention) whose queries are computed from one sequence, and whose keys and values are computed from another. Vaswani et al. [\[2, Sec. 3.2.3\]](#ref-vaswani2017attention) call it **encoder-decoder attention**, since its queries come from the network that writes the output and its keys and values from the network that read the input.
 
 > **NOTE:**
 >
-> **Example 2 (Three queries and five keys)**  
+> **Example 5 (Three queries and five keys)**  
 >
 > Show code
 >
@@ -260,7 +348,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 3 (Self-attention)** **Self-attention** is [scaled dot-product attention](#def-attention) whose queries, keys and values all come from the same sequence. For a sequence of $n$ vectors in $\reals^d$, the rows of an $n \times d$ matrix $\matr{X}$, it computes
+> **Definition 6 (Self-attention)** **Self-attention** is [scaled dot-product attention](#def-attention) whose queries, keys and values all come from the same sequence. For a sequence of $n$ vectors in $\reals^d$, the rows of an $n \times d$ matrix $\matr{X}$, it computes
 >
 > $$\matr{Q} = \matr{X} \matr{W}_Q,
 > \qquad
@@ -272,7 +360,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Example 3 (Self-attention over “First Citizen”)**  
+> **Example 6 (Self-attention over “First Citizen”)**  
 >
 > Show code
 >
@@ -304,7 +392,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Exercise 5 (Reading backwards)** Feed the 13 characters of [Example 3](#exm-self-attention) to the same [self-attention](#def-self-attention) layer in reverse order. How do its outputs change?
+> **Exercise 5 (Reading backwards)** Feed the 13 characters of [Example 6](#exm-self-attention) to the same [self-attention](#def-self-attention) layer in reverse order. How do its outputs change?
 
 > **NOTE:**
 >
@@ -326,11 +414,11 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 4 (Permutation equivariance)** A function $f$ from sequences of vectors to sequences of vectors of the same length is **permutation equivariant** when reordering its input reorders its output the same way: $f(\pi(\matr{X})) = \pi(f(\matr{X}))$ for every sequence $\matr{X}$ and every reordering $\pi$ of its positions [\[6, Sec. 2\]](#ref-zaheer2017deep). [Self-attention](#def-self-attention) is permutation equivariant, as [Solution 5](#sol-reverse) found for one reordering.
+> **Definition 7 (Permutation equivariance)** A function $f$ from sequences of vectors to sequences of vectors of the same length is **permutation equivariant** when reordering its input reorders its output the same way: $f(\pi(\matr{X})) = \pi(f(\matr{X}))$ for every sequence $\matr{X}$ and every reordering $\pi$ of its positions [\[6, Sec. 2\]](#ref-zaheer2017deep). [Self-attention](#def-self-attention) is permutation equivariant, as [Solution 5](#sol-reverse) found for one reordering.
 
 > **NOTE:**
 >
-> **Example 4 (A GRU is not permutation equivariant)**  
+> **Example 7 (A GRU is not permutation equivariant)**  
 >
 > Show code
 >
@@ -352,7 +440,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Exercise 6 (Telling positions apart)** How could we change the input vectors of [Example 3](#exm-self-attention) so that the same character at two different positions gets two different vectors?
+> **Exercise 6 (Telling positions apart)** How could we change the input vectors of [Example 6](#exm-self-attention) so that the same character at two different positions gets two different vectors?
 
 > **NOTE:**
 >
@@ -360,11 +448,11 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 5 (Positional encoding)** A **positional encoding** is a vector $\vp_t \in \reals^d$ added to the [embedding](../chapters/rnns.llms.md#def-embedding) of the symbol at position $t$, before the first [self-attention](#def-self-attention) layer. Vaswani et al. [\[2, Sec. 3.5\]](#ref-vaswani2017attention) fix $\vp_t$ as sines and cosines of $t$ at different frequencies; Radford et al. [\[7, Sec. 4.1\]](#ref-radford2018improving) learn $\vp_t$ instead, as row $t$ of a second embedding matrix. These notes learn them.
+> **Definition 8 (Positional encoding)** A **positional encoding** is a vector $\vp_t \in \reals^d$ added to the [embedding](../chapters/rnns.llms.md#def-embedding) of the symbol at position $t$, before the first [self-attention](#def-self-attention) layer. Vaswani et al. [\[2, Sec. 3.5\]](#ref-vaswani2017attention) fix $\vp_t$ as sines and cosines of $t$ at different frequencies; Radford et al. [\[7, Sec. 4.1\]](#ref-radford2018improving) learn $\vp_t$ instead, as row $t$ of a second embedding matrix. These notes learn them.
 
 > **NOTE:**
 >
-> **Example 5 (Order matters once positions are added)**  
+> **Example 8 (Order matters once positions are added)**  
 >
 > Show code
 >
@@ -397,11 +485,11 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 6 (Causal mask)** A **causal mask** sets the score of key $j$ for query $i$ to $-\infty$ whenever $j > i$, before the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) in [self-attention](#def-self-attention). The softmax then gives those keys weight 0, so each position attends only to itself and the positions before it [\[2, Sec. 3.2.3\]](#ref-vaswani2017attention).
+> **Definition 9 (Causal mask)** A **causal mask** sets the score of key $j$ for query $i$ to $-\infty$ whenever $j > i$, before the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) in [self-attention](#def-self-attention). The softmax then gives those keys weight 0, so each position attends only to itself and the positions before it [\[2, Sec. 3.2.3\]](#ref-vaswani2017attention).
 
 > **NOTE:**
 >
-> **Example 6 (Masked weights for five characters)**  
+> **Example 9 (Masked weights for five characters)**  
 >
 > Show code
 >
@@ -447,11 +535,11 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 7 (Multi-head attention)** **Multi-head attention** with $h$ heads runs $h$ copies of [scaled dot-product attention](#def-attention) side by side, head $i$ with its own matrices $\matr{W}_Q^{(i)}$, $\matr{W}_K^{(i)}$ and $\matr{W}_V^{(i)}$ of size $d \times d / h$. It joins the $h$ outputs, each $n \times d / h$, into one $n \times d$ matrix, and multiplies that by a $d \times d$ matrix $\matr{W}_O$ of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each head can weight the positions in its own way.
+> **Definition 10 (Multi-head attention)** **Multi-head attention** with $h$ heads runs $h$ copies of [scaled dot-product attention](#def-attention) side by side, head $i$ with its own matrices $\matr{W}_Q^{(i)}$, $\matr{W}_K^{(i)}$ and $\matr{W}_V^{(i)}$ of size $d \times d / h$. It joins the $h$ outputs, each $n \times d / h$, into one $n \times d$ matrix, and multiplies that by a $d \times d$ matrix $\matr{W}_O$ of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each head can weight the positions in its own way.
 
 > **NOTE:**
 >
-> **Example 7 (Counting the parameters)**  
+> **Example 10 (Counting the parameters)**  
 >
 > Show code
 >
@@ -493,7 +581,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 >
 >     {'1': 16640, '16': 16640}
 >
-> No. It has 16,640 with 1 head, and 16,640 with 16. The count is the same as with 4 heads in [Example 7](#exm-multi-head-attention), because each of $h$ heads projects to $d / h$ columns, so the projections always have $d$ columns in all.
+> No. It has 16,640 with 1 head, and 16,640 with 16. The count is the same as with 4 heads in [Example 10](#exm-multi-head-attention), because each of $h$ heads projects to $d / h$ columns, so the projections always have $d$ columns in all.
 
 ## 4.2 The block
 
@@ -507,7 +595,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 8 (Transformer block)** A **Transformer block** maps an $n \times d$ matrix $\matr{H}$ to another $n \times d$ matrix in two steps, each wrapped in a [residual connection](../chapters/training-deep-networks.llms.md#def-residual-connection):
+> **Definition 11 (Transformer block)** A **Transformer block** maps an $n \times d$ matrix $\matr{H}$ to another $n \times d$ matrix in two steps, each wrapped in a [residual connection](../chapters/training-deep-networks.llms.md#def-residual-connection):
 >
 > $$\begin{aligned}
 > \matr{H}' &= \matr{H} + \operatorname{MultiHead}\paren{\operatorname{LN}\paren{\matr{H}}}, \\
@@ -518,7 +606,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Example 8 (One block in PyTorch)**  
+> **Example 11 (One block in PyTorch)**  
 >
 > Show code
 >
@@ -725,9 +813,9 @@ print(n_params(transformer), n_params(gru_lm))
 > > plt.show()
 > > ```
 > >
-> > [![Four heat maps, one per attention head, each 32 by 32, with the query position down the side and the key position across. Every map is dark above the diagonal. The heads differ in where along and below the diagonal their weight sits.](attention-transformers_files/figure-html/unnamed-chunk-19-1.png)](attention-transformers_files/figure-html/unnamed-chunk-19-1.png "Figure 1: The weights of the four heads of the first block over the first 32 validation characters. Row i shows the weights that the query at character i puts on each character j.")
+> > [![Four heat maps, one per attention head, each 32 by 32, with the query position down the side and the key position across. Every map is dark above the diagonal. The heads differ in where along and below the diagonal their weight sits.](attention-transformers_files/figure-html/unnamed-chunk-22-7.png)](attention-transformers_files/figure-html/unnamed-chunk-22-7.png "Figure 4: The weights of the four heads of the first block over the first 32 validation characters. Row i shows the weights that the query at character i puts on each character j.")
 > >
-> > Figure 1: The weights of the four heads of the first block over the first 32 validation characters. Row $i$ shows the weights that the query at character $i$ puts on each character $j$.
+> > Figure 4: The weights of the four heads of the first block over the first 32 validation characters. Row $i$ shows the weights that the query at character $i$ puts on each character $j$.
 >
 > Every map is 0 above the diagonal, from the [causal mask](#def-causal-mask). The heads differ. The average weight that each query puts on the character just before it is 0.17, 0.03, 0.95, 0.99 for heads 1 to 4. Of the four heads, 2 put more than 0.9 of their weight there, so those heads pass each position information about the character before it. No one taught the network to do that; training on the next character found it.
 
@@ -745,11 +833,11 @@ print(n_params(transformer), n_params(gru_lm))
 
 > **NOTE:**
 >
-> **Definition 9 (Pretraining)** **Pretraining** trains a network on unlabelled data, using targets that come from the data itself. Radford et al. [\[7, Sec. 3.1\]](#ref-radford2018improving) pretrain a Transformer with a [causal mask](#def-causal-mask) to predict each next token. Devlin et al. [\[10, Sec. 3.1\]](#ref-devlin2019bert) pretrain one without a [causal mask](#def-causal-mask) to predict tokens hidden from its input, choosing 15% of the positions at random. Both then [fine-tune](../chapters/cnns.llms.md#def-fine-tuning) the pretrained network on tasks with labels.
+> **Definition 12 (Pretraining)** **Pretraining** trains a network on unlabelled data, using targets that come from the data itself. Radford et al. [\[7, Sec. 3.1\]](#ref-radford2018improving) pretrain a Transformer with a [causal mask](#def-causal-mask) to predict each next token. Devlin et al. [\[10, Sec. 3.1\]](#ref-devlin2019bert) pretrain one without a [causal mask](#def-causal-mask) to predict tokens hidden from its input, choosing 15% of the positions at random. Both then [fine-tune](../chapters/cnns.llms.md#def-fine-tuning) the pretrained network on tasks with labels.
 
 > **NOTE:**
 >
-> **Example 9 (Hiding characters)**  
+> **Example 12 (Hiding characters)**  
 >
 > Show code
 >
