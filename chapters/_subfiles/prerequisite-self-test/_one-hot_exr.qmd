@@ -1,8 +1,0 @@
-::: {#exr-prereq-one-hot}
-
-#### One-hot encoding
-
-A [classifier](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) sorts images into <!-- check-term-links: allow: images means pictures, not the image of a function --> [three classes](https://morrison-lab.github.io/sds/classification.html#def-class), in the order cat, dog, bird.
-Write the [one-hot encoding](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-one-hot-encoding) of the [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable) "bird".
-
-:::

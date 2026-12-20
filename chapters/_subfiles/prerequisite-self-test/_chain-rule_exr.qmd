@@ -1,8 +1,0 @@
-::: {#exr-prereq-chain-rule}
-
-#### The chain rule
-
-Let $h(x) = \lnf{1 + \e{2 x}}$.
-Find $h'(0)$.
-
-:::

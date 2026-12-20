@@ -1,9 +1,0 @@
-::: {#exr-prereq-gradient-step}
-
-#### One step of gradient descent in two dimensions
-
-Run one step of [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) on $f(\vw) = w_1^2 + 3 w_2^2$,
-starting from $\vw_0 = (1, 1)$ with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) $\learnrate = 0.1$.
-Find $\vw_1$.
-
-:::

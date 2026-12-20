@@ -1,8 +1,0 @@
-::: {#exr-prereq-mean-squared-error}
-
-#### Mean squared error
-
-A [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) $\eoutvar = 2 x + 1$.
-Find its [mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse) on the three examples $(x, \outvar) = (0, 1)$, $(1, 2)$ and $(2, 6)$.
-
-:::

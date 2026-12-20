@@ -1,8 +1,0 @@
-::: {#sol-prereq-norm}
-
-$\norm{\vecf{u}} = \sqrt{3^2 + 4^2} = \sqrt{25} = 5$.
-The [Euclidean norm](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-norm) is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of a vector with itself. <!-- check-term-links: allow: no notes site publishes a definition of vector -->
-
-To review, read [vectors and inner products](https://morrison-lab.github.io/lds/chapters/math-prereqs.html#vectors-and-inner-products) in lds.
-
-:::
