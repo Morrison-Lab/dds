@@ -16,7 +16,6 @@
 - [Feedforward Networks](https://morrison-lab.github.io/dds/chapters/feedforward-networks.llms.md)
 - [Tensors, Automatic Differentiation and Training](https://morrison-lab.github.io/dds/chapters/pytorch-basics.llms.md)
 - [Course Overview: What Is Deep Learning?](https://morrison-lab.github.io/dds/chapters/course-overview.llms.md)
-- [Prerequisite Self-Test](https://morrison-lab.github.io/dds/chapters/prerequisite-self-test.llms.md)
 - [Deep Learning](https://morrison-lab.github.io/dds/chapters/index.llms.md)
 - [Module 1: Introduction and Machine Learning Basics](https://morrison-lab.github.io/dds/chapters/module-basics.llms.md)
 - [Machine Learning Review](https://morrison-lab.github.io/dds/chapters/ml-review.llms.md)
