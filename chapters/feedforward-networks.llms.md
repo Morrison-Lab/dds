@@ -94,9 +94,9 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(weight.shape, bias.shape, stack_gap)
 > ```
 >
->     torch.Size([10, 64]) torch.Size([10]) 1.4901161193847656e-07
+>     torch.Size([10, 64]) torch.Size([10]) 1.341104507446289e-07
 >
-> On the 597 test images, the stack and the single layer agree to within 1.5e-07, a rounding error. `nn.Linear` stores $\matr{W}$ with one row per output, and computes `x @ weight.T + bias` for a [tensor](../chapters/pytorch-basics.llms.md#def-tensor) `x` with one row per image.
+> On the 597 test images, the stack and the single layer agree to within 1.3e-07, a rounding error. `nn.Linear` stores $\matr{W}$ with one row per output, and computes `x @ weight.T + bias` for a [tensor](../chapters/pytorch-basics.llms.md#def-tensor) `x` with one row per image.
 
 ## 2.2 A function between the layers
 
@@ -126,9 +126,9 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(gap_linear, gap_logistic, mean_abs_pre)
 > ```
 >
->     5.960464477539063e-08 0.0003224015235900879 0.2633136212825775
+>     2.9802322387695312e-08 0.0003224611282348633 0.2633136212825775
 >
-> No. Take the first two test images, which show the digits 2 and 8. For them, the stack with nothing between its layers maps their midpoint to the midpoint of their outputs, to within 6e-08, a rounding error. With $\sigmoid$ between the layers it misses by up to 0.00032, far more than a rounding error, so it is not an [affine function](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function). Even so, $\sigmoid$ bends the untrained stack only a little. The untrained first layer’s numbers for these two images have a mean absolute value of 0.26, and near 0, $\sigmoid$ is close to its tangent line, $\frac{1}{2} + \frac{z}{4}$. Training can move the numbers to where $\sigmoid$ bends.
+> No. Take the first two test images, which show the digits 2 and 8. For them, the stack with nothing between its layers maps their midpoint to the midpoint of their outputs, to within 3e-08, a rounding error. With $\sigmoid$ between the layers it misses by up to 0.00032, far more than a rounding error, so it is not an [affine function](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function). Even so, $\sigmoid$ bends the untrained stack only a little. The untrained first layer’s numbers for these two images have a mean absolute value of 0.26, and near 0, $\sigmoid$ is close to its tangent line, $\frac{1}{2} + \frac{z}{4}$. Training can move the numbers to where $\sigmoid$ bends.
 >
 > The [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) bends each of the 32 numbers, so each of the 10 outputs is an affine function of 32 bent [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature), not of the pixels. Training moves $\matr{W}_1$ and $\vecf{b}_1$ as well as $\matr{W}_2$ and $\vecf{b}_2$, so it chooses those features.
 
@@ -250,7 +250,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 > **Definition 5 (Rectified linear unit (ReLU))** The **[rectified linear unit](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu)**, or **ReLU**, is the [activation function](#def-activation-function)
 >
-> $$\operatorname{ReLU}(z) = \maxf{0, z}$$
+> $$\reluf{z} = \maxf{0, z}$$
 >
 > [\[1, Sec. 6.3.1\]](#ref-goodfellow2016deep), [\[3\]](#ref-nair2010rectified). PyTorch provides it as `torch.relu` and as the layer `nn.ReLU()`. In mathematics $\maxf{0, z}$ is also called the positive part of $z$, written $z^+$. *Deep Learning* recommends ReLU as the default activation function for [hidden layers](#def-hidden-layer) [\[1, Sec. 6.1\]](#ref-goodfellow2016deep).
 
@@ -454,7 +454,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(start_loss, np.log(10))
 > ```
 >
->     2.307016611099243 2.302585092994046
+>     2.3070170879364014 2.302585092994046
 >
 > `nn.functional.cross_entropy` takes the [logits](#def-logits) and the true digits, and returns the mean loss over the [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set), 2.307, close to $\log 10 \approx 2.303$. A training run whose first loss is far from $\log C$, for $C$ classes, is worth checking for a bug before it runs further.
 
@@ -510,12 +510,12 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Exercise 8 (The log of a softmax probability)** The [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) loss needs $\log \operatorname{softmax}(\vz)_m$, not the probability itself. Write $\log \operatorname{softmax}(\vz)_m$ without a fraction.
+> **Exercise 8 (The log of a softmax probability)** The [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) needs $\log \softmaxf{\vz}_m$, not the probability itself. Write $\log \softmaxf{\vz}_m$ without a [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction).
 
 > **NOTE:**
 >
 > *Solution 8*. $$\begin{aligned}
-> \log \operatorname{softmax}(\vz)_m
+> \log \softmaxf{\vz}_m
 > &= \log \frac{\e{z_m}}{\sumto{k}{C} \e{z_k}}
 > && \text{(the softmax function)} \\
 > &= \log \e{z_m} - \log \sumto{k}{C} \e{z_k}
@@ -546,7 +546,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(lse, largest_logit, largest_logit + np.log(10))
 > ```
 >
->     2.360166072845459 0.4042102098464966 2.7067953028405425
+>     2.360166072845459 0.4042101502418518 2.7067952432358977
 >
 > For the first test image’s [logits](#def-logits), $\operatorname{LSE}$ is 2.360, between the largest [logit](#def-logits), 0.404, and that logit plus $\log 10$.
 
@@ -554,7 +554,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 > **Theorem 1 (Log softmax)** For $\vz \in \reals^C$ and $m = 1, \dots, C$,
 >
-> $$\log \operatorname{softmax}(\vz)_m = z_m - \operatorname{LSE}(\vz).$$
+> $$\log \softmaxf{\vz}_m = z_m - \operatorname{LSE}(\vz).$$
 
 > **NOTE:**
 >
@@ -635,7 +635,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(shifted_lse, torch.logsumexp(z, dim=0).item())
 > ```
 >
->     404.210205078125 404.210205078125
+>     404.21014404296875 404.21014404296875
 >
 > Show code
 >
@@ -643,8 +643,8 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(torch.log_softmax(z, dim=0))
 > ```
 >
->     tensor([-403.7620, -428.0197, -292.4267, -324.3522,    0.0000, -364.2654,
->             -537.2988, -308.9669, -359.2179, -561.8228])
+>     tensor([-403.7620, -428.0196, -292.4266, -324.3521,    0.0000, -364.2654,
+>             -537.2988, -308.9669, -359.2179, -561.8227])
 >
 > For the [logits](#def-logits) times 1,000 of [Solution 7](#sol-naive-softmax), shifting by their largest entry gives $\operatorname{LSE} = 404.2$, the same value `torch.logsumexp` returns, and `torch.log_softmax` gives finite log probabilities where the formula gave `nan`.
 
@@ -662,7 +662,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 > *Solution 11*. One number $z$, the [logit](#def-logits) of a 1, turned into a probability by the [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function), $\sigmoidf{z}$. That is the [soft 0-or-1 rule](../chapters/pytorch-basics.llms.md#sol-soft-rule-module) of the PyTorch chapter, with $z$ computed by a network instead of from one [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature).
 >
-> Two outputs with softmax would also work, but they carry one number too many: $\operatorname{softmax}(z_1, z_2)_2 = \sigmoidf{z_2 - z_1}$, so only the difference of the two [logits](#def-logits) matters.
+> Two outputs with softmax would also work, but they carry one number too many: $\softmaxf{z_1, z_2}_2 = \sigmoidf{z_2 - z_1}$, so only the difference of the two [logits](#def-logits) matters.
 
 > **NOTE:**
 >
@@ -727,7 +727,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(loss.item(), test_accuracy)
 > ```
 >
->     0.044963546097278595 0.9698492288589478
+>     0.044963538646698 0.9698492288589478
 >
 > The trained network classifies 97.0% of the 597 test images correctly, against 10% for guessing. The loop is the [training step](../chapters/pytorch-basics.llms.md#def-training-step) of the PyTorch chapter, and the predicted digit is the one with the largest [logit](#def-logits), which is also the one with the largest softmax probability.
 
@@ -860,7 +860,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(auto_mse)
 > ```
 >
->     {1: 19.619924545288086, 3: 18.540285110473633, 20: 18.385215759277344}
+>     {1: 19.619924545288086, 3: 18.540298461914062, 20: 18.385215759277344}
 >
 > The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto) hold 392 cars from the UCI Auto MPG dataset [\[8\]](#ref-quinlan1993auto), from a local copy, [`data/auto.csv`](data/auto.csv), of the version in lds. Each network fits miles per gallon on horsepower, rescaled to mean 0 and standard deviation 1, by 3,000 steps of [gradient descent](https://morrison-lab.github.io/mds/optimization.html#def-gradient-descent) on the mean squared error. With 1 [unit](#def-unit) the fit can bend only once, and its training mean squared error is 19.6. With 3 [unit](#def-unit)s it is 18.5, and with 20 it is 18.4. So the error falls as the network gets wider. [Theorem 3](#thm-universal-approximation) says that a wide enough network can follow any continuous curve; it does not say that following the [training data](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training-data) more closely predicts new cars better.
 

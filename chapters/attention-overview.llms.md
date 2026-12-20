@@ -174,7 +174,7 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
 - Written with all $T$ tokens stacked into the [rows of](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $\matr{Q}$, $\matr{K}$ and $\matr{V}$, the whole computation is one expression:
 
-$$\operatorname{Attention}\paren{\matr{Q}, \matr{K}, \matr{V}} = \operatorname{softmax}\paren{\frac{\matr{Q}\tp{\matr{K}}}{\sqrt{d_k}}} \matr{V}$$
+$$\operatorname{Attention}\paren{\matr{Q}, \matr{K}, \matr{V}} = \softmaxf{\frac{\matr{Q}\tp{\matr{K}}}{\sqrt{d_k}}} \matr{V}$$
 
 - The $\sqrt{d_k}$ in the denominator does not appear in the score of [Equation 2](#eq-attention-score), and it matters. When the entries of the queries and keys are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), with mean 0 and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1, each entry of $\matr{Q}\tp{\matr{K}}$ has variance $d_k$ ([Why divide by](../chapters/attention-transformers.llms.md#exr-dot-variance) $\sqrt{d_k}$?), so its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) grows like $\sqrt{d_k}$. The [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of a vector with a few very large entries is nearly one-hot, and its [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is then nearly zero. Dividing by $\sqrt{d_k}$ keeps the scores in a range where the softmax still has a usable gradient
 
@@ -237,7 +237,7 @@ $$\operatorname{MultiHead}\paren{\mX} = \begin{bmatrix} \operatorname{head}_1 & 
 
 - [Multi-head attention](../chapters/attention-transformers.llms.md#def-multi-head-attention) mixes information *across* positions. It does no per-position processing at all, so we pair it with a [feedforward network](../chapters/feedforward-networks.llms.md#def-feedforward-network) (FFN) that processes each position separately:
 
-$$\operatorname{FFN}\paren{\vz} = \max\paren{0,\, \vz \matr{W}_1 + \vecf{b}_1} \matr{W}_2 + \vecf{b}_2$$
+$$\operatorname{FFN}\paren{\vz} = \reluf{\vz \matr{W}_1 + \vecf{b}_1} \matr{W}_2 + \vecf{b}_2$$
 
 - We wrap both sublayers in a [residual connection](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-residual-connection) and a [layer normalization](../chapters/normalization.llms.md#def-layer-norm) — the “Add & Norm” of the original diagram:
 

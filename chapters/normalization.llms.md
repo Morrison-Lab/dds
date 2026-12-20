@@ -260,9 +260,9 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 > print(batch_grad, batch_loss, batch_acc, batch_std)
 > ```
 >
->     20.3425235748291 1.193172812461853 0.7571189403533936 0.6066936254501343
+>     20.3425235748291 1.1181384325027466 0.7386934757232666 0.6066936254501343
 >
-> Yes. With [batch normalization](#def-batch-norm) in every block, the training loss after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) is 1.193. The network classifies 75.7% of the test images correctly. The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at the first layer has size 2.0e+01, against 1.9e-09 without it. Each block rescales its [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation)s to standard deviation 1 before the [ReLU](../chapters/feedforward-networks.llms.md#def-relu), so the values cannot shrink from block to block: the last block’s output has standard deviation 0.607, against 3.5e-02 without batch normalization.
+> Yes. With [batch normalization](#def-batch-norm) in every block, the training loss after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) is 1.118. The network classifies 73.9% of the test images correctly. The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at the first layer has size 2.0e+01, against 1.9e-09 without it. Each block rescales its [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation)s to standard deviation 1 before the [ReLU](../chapters/feedforward-networks.llms.md#def-relu), so the values cannot shrink from block to block: the last block’s output has standard deviation 0.607, against 3.5e-02 without batch normalization.
 
 # 4 Layer normalization
 
@@ -312,9 +312,9 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 > print(layer_grad, layer_loss, layer_acc)
 > ```
 >
->     0.3943977653980255 1.7142252922058105 0.32663315534591675
+>     0.39439770579338074 1.4712132215499878 0.383584588766098
 >
-> Yes. With [layer normalization](#def-layer-norm), the training loss after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) is 1.714, and the test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) is 32.7%, against 1.193 and 75.7% with [batch normalization](#def-batch-norm). The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at the first layer has size 3.9e-01. Here layer normalization learns less than batch normalization in the same 5 epochs. Because layer normalization never uses other examples, it also works for a minibatch of one and for sequences of different lengths [\[4\]](#ref-ba2016layer).
+> Yes. With [layer normalization](#def-layer-norm), the training loss after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) is 1.471, and the test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) is 38.4%, against 1.118 and 73.9% with [batch normalization](#def-batch-norm). The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at the first layer has size 3.9e-01. Here layer normalization learns less than batch normalization in the same 5 epochs. Because layer normalization never uses other examples, it also works for a minibatch of one and for sequences of different lengths [\[4\]](#ref-ba2016layer).
 
 # 5 Residual connections
 
@@ -322,7 +322,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 
 > **NOTE:**
 >
-> *Remark 1* (Residual connections in `Block`). `Block(width, residual=True)` returns $\vhidval + \operatorname{ReLU}\paren{\matr{W} \vhidval + \vecf{b}}$ for its input $\vhidval$, a [residual connection](../chapters/training-deep-networks.llms.md#def-residual-connection) around one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer). This block is simpler than those of He et al. [\[6\]](#ref-he2016resnet), which go around two or three convolutional layers and apply the [ReLU](../chapters/feedforward-networks.llms.md#def-relu) after the sum. The input and output have the same [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width), 64, so the sum is defined.
+> *Remark 1* (Residual connections in `Block`). `Block(width, residual=True)` returns $\vhidval + \reluf{\matr{W} \vhidval + \vecf{b}}$ for its [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vhidval$, a [residual connection](../chapters/training-deep-networks.llms.md#def-residual-connection) around one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer). This block is simpler than those of He et al. [\[6\]](#ref-he2016resnet), which go around two or three convolutional layers and apply the [ReLU](../chapters/feedforward-networks.llms.md#def-relu) after the sum. The input and output have the same [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width), 64, so the sum is defined.
 
 ## 5.2 Gradients with residual connections
 
@@ -343,7 +343,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 >
 >     25.320859909057617 1.927740855833804e-09
 >
-> The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) has size 2.5e+01, against 1.9e-09 without [residual connections](../chapters/training-deep-networks.llms.md#def-residual-connection). A block computes $\vhidval + f(\vhidval)$, with $f(\vhidval) = \operatorname{ReLU}\paren{\matr{W} \vhidval + \vecf{b}}$ from [Remark 1](#rem-residual-block), so its derivative with respect to $\vhidval$ is the identity matrix plus the derivative of $f$. Going back through a block, the gradient keeps a copy of itself through the identity. It keeps that copy however small the derivative of $f$ is. Without the [residual connection](../chapters/training-deep-networks.llms.md#def-residual-connection), the gradient passes only through the derivative of $f$, and shrinks when that derivative is small. Across 20 blocks these derivatives multiply. So when each factor is below 1 in size, the gradient shrinks geometrically.
+> The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) has size 2.5e+01, against 1.9e-09 without [residual connections](../chapters/training-deep-networks.llms.md#def-residual-connection). A block computes $\vhidval + f(\vhidval)$, with $f(\vhidval) = \reluf{\matr{W} \vhidval + \vecf{b}}$ from [Remark 1](#rem-residual-block), so its derivative with respect to $\vhidval$ is the identity matrix plus the derivative of $f$. Going back through a block, the gradient keeps a copy of itself through the identity. It keeps that copy however small the derivative of $f$ is. Without the [residual connection](../chapters/training-deep-networks.llms.md#def-residual-connection), the gradient passes only through the derivative of $f$, and shrinks when that derivative is small. Across 20 blocks these derivatives multiply. So when each factor is below 1 in size, the gradient shrinks geometrically.
 
 ## 5.3 Four networks
 
@@ -376,11 +376,11 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 >
 >                                             network  train_loss  test_accuracy
 >     0      no normalization or residual connections       2.303          0.107
->     1                           batch normalization       1.193          0.757
+>     1                           batch normalization       1.118          0.739
 >     2                          residual connections       1.434          0.561
->     3  batch normalization and residual connections       0.036          0.961
+>     3  batch normalization and residual connections       0.029          0.961
 >
-> The network with batch normalization and residual connections reaches the lowest training loss, 0.036, and classifies 96.1% of the test images correctly. The residual network without [batch normalization](#def-batch-norm) reaches 1.434. The residual networks of He et al. [\[6\]](#ref-he2016resnet) also put batch normalization inside each block.
+> The network with batch normalization and residual connections reaches the lowest training loss, 0.029, and classifies 96.1% of the test images correctly. The residual network without [batch normalization](#def-batch-norm) reaches 1.434. The residual networks of He et al. [\[6\]](#ref-he2016resnet) also put batch normalization inside each block.
 
 ## 5.4 Further reading
 

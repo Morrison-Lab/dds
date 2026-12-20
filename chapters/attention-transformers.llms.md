@@ -117,7 +117,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 >
 > $$\operatorname{Attention}\paren{\matr{Q}, \matr{K}, \matr{V}}
 > \eqdef
-> \operatorname{softmax}\paren{\frac{\matr{Q} \tp{\matr{K}}}{\sqrt{d_k}}} \matr{V},$$
+> \softmaxf{\frac{\matr{Q} \tp{\matr{K}}}{\sqrt{d_k}}} \matr{V},$$
 >
 > with the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) taken across each row [\[2, Sec. 3.2.1\]](#ref-vaswani2017attention). Row $i$ of the softmax holds weights $\attnweight_{i1}, \dots, \attnweight_{in}$, which are positive and sum to 1, so row $i$ of the output is a weighted average of the rows of $\matr{V}$. Bahdanau et al. [\[3\]](#ref-bahdanau2015neural) scored each key with a small network instead of a [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product). Vaswani et al. [\[2, Sec. 3.2.1\]](#ref-vaswani2017attention) call that form additive attention.
 
@@ -201,7 +201,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 > print(top_raw, top_scaled)
 > ```
 >
->     0.9229199886322021 0.10691014677286148
+>     0.9229199290275574 0.10691015422344208
 >
 > With $d_k = 512$ and 64 keys drawn as in [Exercise 2](#exr-dot-variance), the unscaled [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) gives its largest weight an average of 0.92, so each query mostly copies one value. After dividing by $\sqrt{d_k}$, the largest weight averages 0.11. Vaswani et al. [\[2, Sec. 3.2.1\]](#ref-vaswani2017attention) suggest why the scaling helps: where one weight is near 1, the softmax’s [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is near 0, and training slows.
 
@@ -381,7 +381,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 > print(pos_gap)
 > ```
 >
->     0.8557268381118774
+>     0.8557267785072327
 >
 > With a learnable (here untrained) [positional encoding](#def-positional-encoding) added to each character’s vector, the outputs for the reversed line are no longer the old outputs reversed: the largest difference is 0.86, against 1e-07 without it.
 
@@ -658,7 +658,7 @@ print(n_params(transformer), n_params(gru_lm))
 > print(transformer_ppl, gru_ppl)
 > ```
 >
->     5.072645644934747 5.448328173785684
+>     5.078182333358948 5.448328173785684
 >
 > Show code
 >
@@ -667,7 +667,7 @@ print(n_params(transformer), n_params(gru_lm))
 > assert transformer_ppl < gru_ppl
 > ```
 >
-> The Transformer. Its validation [perplexity](../chapters/language-models.llms.md#def-perplexity) is 5.07, against 5.45 for the [GRU](../chapters/rnns.llms.md#def-gru), after the same number of steps on the same windows. The Transformer also has about 1.7 times as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), so this comparison does not separate the architecture from the size.
+> The Transformer. Its validation [perplexity](../chapters/language-models.llms.md#def-perplexity) is 5.08, against 5.45 for the [GRU](../chapters/rnns.llms.md#def-gru), after the same number of steps on the same windows. The Transformer also has about 1.7 times as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), so this comparison does not separate the architecture from the size.
 
 ## 5.3 Inside the first block
 
@@ -700,7 +700,7 @@ print(n_params(transformer), n_params(gru_lm))
 > print(previous_share)
 > ```
 >
->     [0.14067575335502625, 0.027723116800189018, 0.9683735966682434, 0.9845013618469238]
+>     [0.16548001766204834, 0.03492312133312225, 0.9533673524856567, 0.9868413209915161]
 >
 > Show code
 >
@@ -729,7 +729,7 @@ print(n_params(transformer), n_params(gru_lm))
 > >
 > > Figure 1: The weights of the four heads of the first block over the first 32 validation characters. Row $i$ shows the weights that the query at character $i$ puts on each character $j$.
 >
-> Every map is 0 above the diagonal, from the [causal mask](#def-causal-mask). The heads differ. The average weight that each query puts on the character just before it is 0.14, 0.03, 0.97, 0.98 for heads 1 to 4. Of the four heads, 2 put more than 0.9 of their weight there, so those heads pass each position information about the character before it. No one taught the network to do that; training on the next character found it.
+> Every map is 0 above the diagonal, from the [causal mask](#def-causal-mask). The heads differ. The average weight that each query puts on the character just before it is 0.17, 0.03, 0.95, 0.99 for heads 1 to 4. Of the four heads, 2 put more than 0.9 of their weight there, so those heads pass each position information about the character before it. No one taught the network to do that; training on the next character found it.
 
 # 6 Targets from text
 

@@ -82,9 +82,9 @@ The exercises use the same digits, split and network as the [feedforward network
 > *Solution 1*. Write $\matr{W}_1, \vecf{b}_1$ for the first layer’s [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) and $\matr{W}_2, \vecf{b}_2$ for the second’s.
 >
 > 1.  $\vz_1 = \matr{W}_1 \vx + \vecf{b}_1$, an [affine function](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function) of the pixels;
-> 2.  $\vhidval = \operatorname{ReLU}(\vz_1)$, entry by entry;
+> 2.  $\vhidval = \reluf{\vz_1}$, entry by entry;
 > 3.  $\vz_2 = \matr{W}_2 \vhidval + \vecf{b}_2$, the [logits](../chapters/feedforward-networks.llms.md#def-logits);
-> 4.  $\loss = -\log \operatorname{softmax}(\vz_2)_y$, the [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) loss, where softmax is the [softmax function](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax).
+> 4.  $\loss = -\log \softmaxf{\vz_2}_y$, the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss), where softmax is the [softmax function](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax).
 >
 > Each step uses only the input and the results of earlier steps.
 
@@ -133,7 +133,7 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> **Exercise 2 (The gradient at the logits)** Find the derivative of the [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) loss $\loss = -\log \operatorname{softmax}(\vz)_y$, where softmax is the [softmax function](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax), with respect to each [logit](../chapters/feedforward-networks.llms.md#def-logits) $z_m$, for $m = 1, \dots, C$, where $C$ is the number of classes.
+> **Exercise 2 (The gradient at the logits)** Find the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) $\loss = -\log \softmaxf{\vz}_y$, where softmax is the [softmax function](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax), with respect to each [logit](../chapters/feedforward-networks.llms.md#def-logits) $z_m$, for $m = 1, \dots, C$, where $C$ is the number of classes.
 >
 > > **TIP:**
 > >
@@ -153,19 +153,19 @@ The exercises use the same digits, split and network as the [feedforward network
 > && \text{(only term $k = m$ depends on $z_m$)} \\
 > &= \frac{\e{z_m}}{\sumto{k}{C} \e{z_k}}
 > && \text{(derivative of the exponential)} \\
-> &= \operatorname{softmax}(\vz)_m
+> &= \softmaxf{\vz}_m
 > && \text{(definition of softmax)}
 > \end{aligned}$$
 >
 > The second term, $z_y$, has derivative 1 with respect to $z_y$ and 0 with respect to every other [logit](../chapters/feedforward-networks.llms.md#def-logits). So
 >
-> $$\derivf{\loss}{z_m} = \operatorname{softmax}(\vz)_m - \indicf{m = y}.$$
+> $$\derivf{\loss}{z_m} = \softmaxf{\vz}_m - \indicf{m = y}.$$
 
 > **NOTE:**
 >
-> **Theorem 1 (Gradient of the cross-entropy loss at the logits)** For [logits](../chapters/feedforward-networks.llms.md#def-logits) $\vz \in \reals^C$ and true class $y$, the [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) loss $\loss = -\log \operatorname{softmax}(\vz)_y$, where softmax is the [softmax function](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax), has [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient)
+> **Theorem 1 (Gradient of the cross-entropy loss at the logits)** For [logits](../chapters/feedforward-networks.llms.md#def-logits) $\vz \in \reals^C$ and true class $y$, the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) $\loss = -\log \softmaxf{\vz}_y$, where softmax is the [softmax function](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax), has [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient)
 >
-> $$\gradwrt{\vz} \loss = \operatorname{softmax}(\vz) - \ve_y,$$
+> $$\gradwrt{\vz} \loss = \softmaxf{\vz} - \ve_y,$$
 >
 > where $\ve_y$ has 1 in entry $y$ and 0 in every other entry.
 
@@ -266,7 +266,7 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> **Exercise 6 (Back through the ReLU)** The [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) is $\vhidval = \operatorname{ReLU}(\vz_1)$, entry by entry, and $\gradwrt{\vhidval} \loss$ is known. Find $\gradwrt{\vz_1} \loss$.
+> **Exercise 6 (Back through the ReLU)** The [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) is $\vhidval = \reluf{\vz_1}$, entry by entry, and $\gradwrt{\vhidval} \loss$ is known. Find $\gradwrt{\vz_1} \loss$.
 
 > **NOTE:**
 >
@@ -377,9 +377,9 @@ The exercises use the same digits, split and network as the [feedforward network
 > print(backprop_seconds, difference_seconds, fd_gap)
 > ```
 >
->     0.000574213449999661 0.04524623499997915 0.00042344233952462673
+>     0.0006039950000001681 0.04577918300003603 0.00042344233952462673
 >
-> One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took 0.57 milliseconds, for every parameter of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network). Finite differences for only the 320 entries of $\matr{W}_2$ took 45 milliseconds, 79 times as long, and agree with backpropagation only to within 0.00042, since a finite difference is an approximation. Timings vary from run to run; the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
+> One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took 0.60 milliseconds, for every parameter of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network). Finite differences for only the 320 entries of $\matr{W}_2$ took 46 milliseconds, 76 times as long, and agree with backpropagation only to within 0.00042, since a finite difference is an approximation. Timings vary from run to run; the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
 
 > **NOTE:**
 >

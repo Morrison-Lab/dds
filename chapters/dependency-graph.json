@@ -1048,16 +1048,6 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-weight"
   },
   {
-   "id": "pds/expectation#def-cross-entropy",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-cross-entropy",
-   "kind": "def",
-   "title": "cross entropy",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy"
-  },
-  {
    "id": "pds/expectation#def-input",
    "site": "pds",
    "page": "expectation",
@@ -1256,10 +1246,6 @@
   [
    "dds/backpropagation#thm-ce-logit-grad",
    "dds/feedforward-networks#def-logits"
-  ],
-  [
-   "dds/backpropagation#thm-ce-logit-grad",
-   "pds/expectation#def-cross-entropy"
   ],
   [
    "dds/cnns#def-fine-tuning",

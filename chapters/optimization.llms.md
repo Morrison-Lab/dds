@@ -226,7 +226,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(final_loss)
 > ```
 >
->     {'SGD': 0.5297544598579407, 'momentum': 0.5874407887458801, 'Adam': 0.10584727674722672}
+>     {'SGD': 0.5297544598579407, 'momentum': 0.5874408483505249, 'Adam': 0.10584728419780731}
 >
 > Show code
 >
@@ -359,7 +359,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 7 (How the starting scale grows or shrinks)** Suppose the training images are pushed through 10 layers, each computing $\operatorname{ReLU}\paren{\matr{W} \vhidval}$ with [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 256 and no bias. Every weight is drawn independently from a normal distribution with mean 0 and standard deviation $\sigma$. How does the standard deviation of the last layer’s values depend on $\sigma$, for $\sigma = 0.01$, for $\sigma = \sqrt{2 / n_{\text{in}}}$, where $n_{\text{in}}$ is the layer’s number of inputs, and for $\sigma = 0.2$?
+> **Exercise 7 (How the starting scale grows or shrinks)** Suppose the training images are pushed through 10 layers, each computing $\reluf{\matr{W} \vhidval}$ with [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 256 and no bias. Every weight is drawn independently from a normal distribution with mean 0 and standard deviation $\sigma$. How does the standard deviation of the last layer’s values depend on $\sigma$, for $\sigma = 0.01$, for $\sigma = \sqrt{2 / n_{\text{in}}}$, where $n_{\text{in}}$ is the layer’s number of inputs, and for $\sigma = 0.2$?
 
 > **NOTE:**
 >
