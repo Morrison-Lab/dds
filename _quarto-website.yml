@@ -29,7 +29,6 @@ project:
     - preview-no-pdf.*
   render:
     - chapters/index.qmd
-    - chapters/prerequisite-self-test.qmd
     - chapters/module-basics.qmd
     - chapters/course-overview.qmd
     - chapters/ml-review.qmd
@@ -89,8 +88,6 @@ website:
     left:
       - text: "Home"
         href: chapters/index.qmd
-      - text: "Self-Test"
-        href: chapters/prerequisite-self-test.qmd
       - text: "Notes"
         menu:
           - chapters/module-basics.qmd
@@ -122,7 +119,7 @@ website:
           - text: "---"
           - chapters/module-generative.qmd
           - chapters/generative-models.qmd
-      # The syllabus and calendar live on the course logistics site
+      # The syllabus, calendar and prerequisite self-test live on the course logistics site
       # (Morrison-Lab/csci481, dds#100).
       - text: "Course Logistics"
         href: https://morrison-lab.github.io/csci481/
@@ -139,7 +136,6 @@ website:
     contents:
       - text: "Home"
         href: chapters/index.qmd
-      - chapters/prerequisite-self-test.qmd
       - section: "Notes"
         contents:
           - section: "Module 1: Introduction and Machine Learning Basics"

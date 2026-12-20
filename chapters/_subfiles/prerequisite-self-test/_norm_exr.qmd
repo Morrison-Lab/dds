@@ -1,7 +1,0 @@
-::: {#exr-prereq-norm}
-
-#### The length of a vector
-
-Find the [Euclidean norm](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-norm) $\norm{\vecf{u}}$ of the vector $\vecf{u} = (3, 4)$ <!-- check-term-links: allow: no notes site publishes a definition of vector --> of @exr-prereq-dot-product.
-
-:::

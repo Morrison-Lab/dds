@@ -1,9 +1,0 @@
-::: {#exr-prereq-likelihood}
-
-#### A likelihood
-
-A coin lands heads with an unknown [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p$.
-Three [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) flips give heads, heads, tails.
-Write the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of $p$, the probability of these three [outcomes](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-outcome) as a function of $p$.
-
-:::

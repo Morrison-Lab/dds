@@ -1,8 +1,0 @@
-::: {#exr-prereq-bernoulli-moments}
-
-#### Mean and variance of a coin flip
-
-A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ is 1 with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$ and 0 otherwise.
-Find $\E{X}$ and $\var{X}$.
-
-:::
