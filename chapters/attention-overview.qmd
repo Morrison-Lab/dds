@@ -81,7 +81,7 @@ Sanderson explains how a [model](https://morrison-lab.github.io/lds/chapters/ana
 
 -   An $n$-gram [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) conditions on the previous $n-1$ [token](#def-token)s only:
 
-$$\Prf{w_t \given w_1, \dots, w_{t-1}} \approx \Prf{w_t \given w_{t-n+1}, \dots, w_{t-1}}$$ {#eq-ngram}
+$$\condPr{w_t}{w_1, \dots, w_{t-1}} \approx \condPr{w_t}{w_{t-n+1}, \dots, w_{t-1}}$$ {#eq-ngram}
 
 -   For a bigram ($n=2$) model the approximation is a table of transition probabilities, one [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) per vocabulary item
 
