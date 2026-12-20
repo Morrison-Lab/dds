@@ -79,7 +79,7 @@ $$\text{"lamp"} \;\longmapsto\; \begin{bmatrix} 0.6 & 0.1 & 0.8 & 0.3 & 0.5 \end
 
 - Such a vector is a *word [embedding](../chapters/rnns.llms.md#def-embedding)*. The [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) learns it rather than a person designing it. The geometry it learns carries meaning: tokens used in similar contexts are close to one another
 
-- That geometry supports analogy arithmetic. In the word vectors that Mikolov et al. [\[4\]](#ref-mikolov2013efficient), table 8 trained on 783 million words, the vector nearest to $\text{Paris} - \text{France} + \text{Italy}$ is the vector for `Rome`: the offset from `France` to `Paris` points in roughly the same [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction) as the offset from `Italy` to `Rome`
+- That geometry supports analogy arithmetic. For word vectors trained on 783 million words, Mikolov et al. [\[4, pp. 9–10\]](#ref-mikolov2013efficient) report in their Table 8 that the vector nearest to $\text{Paris} - \text{France} + \text{Italy}$ is the vector for `Rome`: the offset from `France` to `Paris` points in roughly the same [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction) as the offset from `Italy` to `Rome`
 
 ## 2.2 Why a static embedding is not enough
 
