@@ -23,12 +23,9 @@ jobs:
     with:
       # `**`, not `*`: gha's matcher stops a single `*` at a `/`.
       # `chapters/outtakes/` holds text kept exactly as its author wrote it.
-      # `chapters/calendar.qmd` is a schedule table, not exposition: its bold
-      # week and exam labels have no definition div, and its lecture titles
-      # are not linked at first use.
       # `chapters/midterm1-note-sheet.qmd` is a formula table, not exposition:
       # its row labels are not first uses in running prose.
-      paths-ignore: '_extensions/**,chapters/outtakes/**,chapters/calendar.qmd,chapters/midterm1-note-sheet.qmd'
+      paths-ignore: '_extensions/**,chapters/outtakes/**,chapters/midterm1-note-sheet.qmd'
       # A manual run has no PR to diff against, and would otherwise skip
       # having examined nothing; make it report the whole tree instead.
       whole-tree: ${{ github.event_name == 'workflow_dispatch' }}
