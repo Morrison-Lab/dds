@@ -13,7 +13,8 @@ chosen by hand so that `crane` and `lake` point in a similar [direction](https:/
 | `the` | $(0.1, 0.9, 0.0)$ |
 | `lake` | $(0.7, 0.2, 0.5)$ |
 
-Use the embedding [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mX$ as the queries, the keys and the values of [scaled dot-product attention](attention-transformers.qmd#def-attention).
+Let $\mX$ be the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) whose rows are these five embeddings, in order. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Use $\mX$ as the queries, the keys and the values of [scaled dot-product attention](attention-transformers.qmd#def-attention).
 Which token gets the largest of the [weights](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-weight) that `crane` puts on the other four tokens?
 
 ::: {.callout-tip}

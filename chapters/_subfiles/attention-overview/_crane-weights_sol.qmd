@@ -76,7 +76,8 @@ print(round(result$context[2, ], 3))
 against `r sprintf("%.3f", crane_weights[1])` for each `the`
 and `r sprintf("%.3f", crane_weights[3])` for `by`.
 `crane`'s weight on itself, `r sprintf("%.3f", crane_weights[2])`, is larger still,
-since in this example none of the five [embeddings](rnns.qmd#def-embedding) has a larger [inner product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-inner-product) with `crane`'s embedding than that embedding itself.
+since in this example none of the five [embeddings](rnns.qmd#def-embedding) has a larger [inner product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-inner-product) with `crane`'s embedding than that embedding itself,
+and the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) gives the largest score the largest weight.
 The two copies of `the` get the same weight,
 because a static embedding gives every copy of a word the same [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector).
 
