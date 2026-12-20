@@ -1,0 +1,32 @@
+::: {#exm-query}
+
+#### The query of a weighted average
+
+In @exr-weights the [query](#def-query) is $\vq = (1, 0)$.
+It asks which of the three items point along the first axis, <!-- check-term-links: allow: a verb here -->
+and @fig-query-scores shows its scores against them:
+`r sprintf("%.0f", py$score_list[[1]])`,
+`r sprintf("%.0f", py$score_list[[2]])`,
+and `r sprintf("%.0f", py$score_list[[3]])`.
+
+::: {#fig-query-scores}
+
+```{python}
+#| fig-alt: "Arrows from the origin: the query (1, 0) in black, and the three keys (2, 0), (0, 2) and (1, 1) in blue, each labeled with its score against the query, 2, 0 and 1."
+fig, ax = plt.subplots(figsize=(3.4, 3.4))
+ax.annotate("", xy=(1, 0), xytext=(0, 0), arrowprops=dict(arrowstyle="->", color="black", lw=2))
+ax.text(0.5, -0.25, "query", ha="center")
+for key, score in zip(keys.tolist(), score_list):
+    ax.annotate("", xy=key, xytext=(0, 0), arrowprops=dict(arrowstyle="->", color="tab:blue"))
+    ax.text(key[0] + 0.08, key[1] + 0.08, f"score {score:.0f}", color="tab:blue")
+ax.set_xlim(-0.3, 3.3);
+ax.set_ylim(-0.4, 2.5);
+ax.set_aspect("equal");
+plt.show()
+```
+
+The [query](#def-query) $(1, 0)$ and the three [keys](#def-key) of @exr-weights, each labeled with its score against the query.
+
+:::
+
+:::

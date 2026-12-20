@@ -1,0 +1,11 @@
+::: {#def-value}
+
+#### Value
+
+In an attention step, a **value** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\vv$ of an item that goes into the [query](#def-query)'s [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average),
+with the weight that the score of the item's [key](#def-key) earns
+[@vaswani2017attention, section 3.2].
+An item's key decides how much it is read,
+and its value decides what is read.
+
+:::
