@@ -81,7 +81,7 @@ Sanderson explains how a [model](https://morrison-lab.github.io/lds/chapters/ana
 
 -   An $n$-gram [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) conditions on the previous $n-1$ [token](#def-token)s only:
 
-$$P(w_t \mid w_1, \dots, w_{t-1}) \approx P(w_t \mid w_{t-n+1}, \dots, w_{t-1})$$
+$$\condPr{w_t}{w_1, \dots, w_{t-1}} \approx \condPr{w_t}{w_{t-n+1}, \dots, w_{t-1}}$$ {#eq-ngram}
 
 -   For a bigram ($n=2$) model the approximation is a table of transition probabilities, one [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) per vocabulary item
 
@@ -113,8 +113,10 @@ $$\text{"lamp"} \;\longmapsto\; \begin{bmatrix} 0.6 & 0.1 & 0.8 & 0.3 & 0.5 \end
     The [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) learns it rather than a person designing it.
     The geometry it learns carries meaning: tokens used in similar contexts are close to one another
 
--   That geometry makes the analogy arithmetic work:
-    the vector offset from `Paris` to `France` points in roughly the same [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction) as the offset from `Rome` to `Italy` <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+-   That geometry supports analogy arithmetic.
+    For word vectors trained on 783 million words,
+    @mikolov2013efficient [pp. 9--10] report in their Table 8 that the vector nearest to $\text{Paris} - \text{France} + \text{Italy}$ is the vector for `Rome`:
+    the offset from `France` to `Paris` points in roughly the same [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction) as the offset from `Italy` to `Rome` <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 ## Why a static embedding is not enough
 
@@ -231,8 +233,9 @@ $$\operatorname{Attention}\paren{\matr{Q}, \matr{K}, \matr{V}} = \operatorname{s
 
 -   The $\sqrt{d_k}$ in the denominator does not appear in the score of <!-- check-term-links: allow: an ordinary word here, not the defined term -->
     @eq-attention-score, and it matters.
-    With $d_k$ large, the entries of $\matr{Q}\tp{\matr{K}}$ have [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd)
-    growing like $\sqrt{d_k}$.
+    When the entries of the queries and keys are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), with mean 0 and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1,
+    each entry of $\matr{Q}\tp{\matr{K}}$ has variance $d_k$ ([Why divide by $\sqrt{d_k}$?](attention-transformers.qmd#exr-dot-variance)),
+    so its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) grows like $\sqrt{d_k}$.
     The [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of a vector with a few very large
     entries is nearly one-hot, and its [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is then nearly zero.
     Dividing by $\sqrt{d_k}$ keeps the scores in a range where the softmax still has a <!-- check-term-links: allow: an ordinary word here, not the defined term -->
@@ -285,9 +288,14 @@ GeeksforGeeks explains [self-attention](https://www.geeksforgeeks.org/nlp/self-a
 $$\operatorname{MultiHead}\paren{\mX} = \begin{bmatrix} \operatorname{head}_1 & \cdots & \operatorname{head}_h \end{bmatrix} \matr{W}^O$$
 
 -   Each head of [multi-head attention](attention-transformers.qmd#def-multi-head-attention) learns a different kind of relationship.
-    In a trained [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) the heads are interpretable often enough to be worth looking at:
-    some track syntactic dependencies, some track coreference,
-    and some attend almost entirely to the previous [token](#def-token)
+    In a trained [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) the heads are interpretable often enough to be worth looking at.
+    In the BERT model that @clark2019bert studied:
+
+    -   four heads put more than half of their attention on the previous [token](#def-token) [@clark2019bert, section 3.1];
+
+    -   one head attends from the direct object of a verb to the verb itself [@clark2019bert, section 4.2];
+
+    -   one head often attends from a mention of an entity to an earlier mention of it [@clark2019bert, section 4.3].
 
 -   In practice we give each head $d/h$ [dimensions](https://morrison-lab.github.io/mds/linear-algebra-bases.html#def-dimension) rather than $d$.
     Then [multi-head attention](attention-transformers.qmd#def-multi-head-attention) costs about the same as single-head attention on the full [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width)
@@ -418,88 +426,13 @@ GeeksforGeeks explains [the vision transformer](https://www.geeksforgeeks.org/de
 
 # Attention in code
 
-The code in this section computes [scaled dot-product attention](attention-transformers.qmd#def-attention) for a four-token sentence
-with a three-dimensional [embedding](rnns.qmd#def-embedding), and prints the attention distribution for <!-- check-term-links: allow: a probability distribution in the ordinary sense, which pds defines only through its CDF -->
-the first [token](#def-token).
-We chose the embeddings so that the first and last tokens
-point in a similar [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction) (the `crane`/`lake` case). <!-- check-term-links: allow: a verb here -->
-The [weight](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-weight) the first token puts on the last should then be the largest of its weights on the other three tokens.
+This section computes [scaled dot-product attention](attention-transformers.qmd#def-attention) for the sentence of the [Attention](#sec-attention) section.
 
-::: {.panel-tabset}
+{{< include _subfiles/attention-overview/_crane-weights_exr.qmd >}}
 
-## Python
+{{< slidebreak >}}
 
-```{python}
-#| code-fold: show
-import numpy as np
-
-
-def softmax_rows(scores):
-    shifted = scores - scores.max(axis=1, keepdims=True)
-    weights = np.exp(shifted)
-    return weights / weights.sum(axis=1, keepdims=True)
-
-
-def attention(queries, keys, values):
-    scores = queries @ keys.T / np.sqrt(keys.shape[1])
-    weights = softmax_rows(scores)
-    return weights @ values, weights
-
-
-# "the crane by the lake": token 0 and token 3 point the same way.
-# Hand-picked 3-dimensional embeddings keep the arithmetic checkable by eye;
-# a trained model learns embeddings with hundreds of dimensions.
-x = np.array([[0.8, 0.1, 0.4],     # crane
-              [0.0, 1.0, 0.1],     # by
-              [0.1, 0.9, 0.0],     # the
-              [0.7, 0.2, 0.5]])    # lake
-
-context, weights = attention(x, x, x)
-print(np.round(weights[0], 3))
-print(np.round(context[0], 3))
-```
-
-## R
-
-```{r}
-#| code-fold: show
-softmax_rows <- function(scores) {
-  shifted <- sweep(scores, 1, apply(scores, 1, max))
-  weights <- exp(shifted)
-  sweep(weights, 1, rowSums(weights), FUN = "/")
-}
-
-attention <- function(queries, keys, values) {
-  scores <- queries %*% t(keys) / sqrt(ncol(keys))
-  weights <- softmax_rows(scores)
-  list(context = weights %*% values, weights = weights)
-}
-
-# "the crane by the lake": token 1 and token 4 point the same way.
-# Hand-picked 3-dimensional embeddings keep the arithmetic checkable by eye;
-# a trained model learns embeddings with hundreds of dimensions.
-x <- rbind(
-  c(0.8, 0.1, 0.4),    # crane
-  c(0.0, 1.0, 0.1),    # by
-  c(0.1, 0.9, 0.0),    # the
-  c(0.7, 0.2, 0.5)     # lake
-)
-
-result <- attention(x, x, x)
-print(round(result$weights[1, ], 3))
-print(round(result$context[1, ], 3))
-```
-
-<!-- {{</* include outtakes/_attention-julia.qmd */>}} -->
-
-:::
-
-The function `softmax_rows` subtracts each [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row)'s maximum before exponentiating. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-That subtraction changes nothing mathematically, because the constant cancels between <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-numerator and denominator. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-Without it, a score of a few hundred overflows to `Inf`,
-and the whole row becomes `NaN`.
-Every [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) used in practice does this subtraction.
+{{< include _subfiles/attention-overview/_crane-weights_sol.qmd >}}
 
 # Further reading
 
