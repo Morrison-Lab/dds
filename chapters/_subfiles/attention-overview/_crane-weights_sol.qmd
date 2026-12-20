@@ -1,0 +1,90 @@
+::: {#sol-crane-weights}
+
+::: {.panel-tabset}
+
+## Python
+
+```{python}
+#| code-fold: show
+import numpy as np
+
+
+def softmax_rows(scores):
+    shifted = scores - scores.max(axis=1, keepdims=True)
+    weights = np.exp(shifted)
+    return weights / weights.sum(axis=1, keepdims=True)
+
+
+def attention(queries, keys, values):
+    scores = queries @ keys.T / np.sqrt(keys.shape[1])
+    weights = softmax_rows(scores)
+    return weights @ values, weights
+
+
+# "the crane by the lake": token 1 (crane) and token 4 (lake) point the same way.
+# Hand-picked 3-dimensional embeddings keep the arithmetic checkable by eye;
+# a trained model learns embeddings with hundreds of dimensions.
+x = np.array([[0.1, 0.9, 0.0],     # the
+              [0.8, 0.1, 0.4],     # crane
+              [0.0, 1.0, 0.1],     # by
+              [0.1, 0.9, 0.0],     # the
+              [0.7, 0.2, 0.5]])    # lake
+
+context, weights = attention(x, x, x)
+print(np.round(weights[1], 3))
+print(np.round(context[1], 3))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+softmax_rows <- function(scores) {
+  shifted <- sweep(scores, 1, apply(scores, 1, max))
+  weights <- exp(shifted)
+  sweep(weights, 1, rowSums(weights), FUN = "/")
+}
+
+attention <- function(queries, keys, values) {
+  scores <- queries %*% t(keys) / sqrt(ncol(keys))
+  weights <- softmax_rows(scores)
+  list(context = weights %*% values, weights = weights)
+}
+
+# "the crane by the lake": token 2 (crane) and token 5 (lake) point the same way.
+# Hand-picked 3-dimensional embeddings keep the arithmetic checkable by eye;
+# a trained model learns embeddings with hundreds of dimensions.
+x <- rbind(
+  c(0.1, 0.9, 0.0),    # the
+  c(0.8, 0.1, 0.4),    # crane
+  c(0.0, 1.0, 0.1),    # by
+  c(0.1, 0.9, 0.0),    # the
+  c(0.7, 0.2, 0.5)     # lake
+)
+
+result <- attention(x, x, x)
+crane_weights <- result$weights[2, ]
+print(round(crane_weights, 3))
+print(round(result$context[2, ], 3))
+```
+
+<!-- {{</* include outtakes/_attention-julia.qmd */>}} -->
+
+:::
+
+`lake` gets the largest of the other weights, `r sprintf("%.3f", crane_weights[5])`,
+against `r sprintf("%.3f", crane_weights[1])` for each `the`
+and `r sprintf("%.3f", crane_weights[3])` for `by`.
+`crane`'s weight on itself, `r sprintf("%.3f", crane_weights[2])`, is larger still,
+since in this example none of the five [embeddings](rnns.qmd#def-embedding) has a larger [inner product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-inner-product) with `crane`'s embedding than that embedding itself.
+The two copies of `the` get the same weight,
+because a static embedding gives every copy of a word the same [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector).
+
+The function `softmax_rows` subtracts each [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row)'s maximum before exponentiating. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+That subtraction changes nothing mathematically, because the constant cancels between <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+numerator and denominator. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Without it, a score of a few hundred overflows to `Inf`,
+and the whole row becomes `NaN`.
+Every [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) used in practice does this subtraction.
+
+:::

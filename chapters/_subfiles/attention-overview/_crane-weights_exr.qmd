@@ -1,0 +1,24 @@
+::: {#exr-crane-weights}
+
+#### Where does `crane` look?
+
+Give the five [tokens](#def-token) of "the crane by the lake" these three-dimensional [embeddings](rnns.qmd#def-embedding),
+chosen by hand so that `crane` and `lake` point in a similar [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction): <!-- check-term-links: allow: a verb here -->
+
+| Token | Embedding |
+|-------|-----------|
+| `the` | $(0.1, 0.9, 0.0)$ |
+| `crane` | $(0.8, 0.1, 0.4)$ |
+| `by` | $(0.0, 1.0, 0.1)$ |
+| `the` | $(0.1, 0.9, 0.0)$ |
+| `lake` | $(0.7, 0.2, 0.5)$ |
+
+Use the embedding [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mX$ as the queries, the keys and the values of [scaled dot-product attention](attention-transformers.qmd#def-attention).
+Which token gets the largest of the [weights](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-weight) that `crane` puts on the other four tokens?
+
+::: {.callout-tip}
+#### Hint
+Compute the row of attention weights for `crane`, the second row of $\mX$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+:::
+
+:::
