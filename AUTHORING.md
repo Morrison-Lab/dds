@@ -181,7 +181,9 @@ Each applies to every page, not only the one that prompted it.
 - **Organize the notes by topic, not by week** (2026-09-18).
   A chapter covers one subject, and the calendar says which week teaches it.
 - **Only the calendar discusses the schedule** (2026-10-06).
-  No page but `calendar.qmd` says when something is taught:
+  No page but the calendar, on the course logistics site
+  ([`Morrison-Lab/csci481`](https://github.com/Morrison-Lab/csci481), since 2026-12-19, dds#100),
+  says when something is taught:
   no week or day in a subtitle, no "on Tuesday", "Wednesday's lecture",
   "next week" or "the last week of the course".
   Point to the page that covers a topic instead,
@@ -199,9 +201,8 @@ Each applies to every page, not only the one that prompted it.
   so never link them from these notes.
 - **Include interactive content** (2026-09-24),
   such as a widget that lets a reader change a parameter and see the result.
-- **The course is CSCI 481**, and Spring 2027 has no CSCI 581 section (2026-10-22).
-  Never call this course "481/581";
-  Brian Hutchinson's cross-listed course keeps that name when it is his course being named.
+- **The course is stacked CSCI 481/581** (2026-12-19), undergraduate and graduate sections meeting together,
+  replacing the 2026-10-22 decision that Spring 2027 had no CSCI 581 section.
 - **Use Quarto's own mechanism before writing a new one** (2026-09-24).
   The last-modified date is the example: `date: last-modified` at the project level.
 - **PDF handouts are shared on their own through Canvas**, so:
@@ -214,7 +215,8 @@ Each applies to every page, not only the one that prompted it.
 - **Keep every mention of the start-of-quarter survey current** (2026-09-24):
   when the link or the questions change, update every page that mentions it,
   and check it against the live form.
-- **List comparable courses and their materials in the syllabus** (2026-09-24).
+- **List comparable courses and their materials in the syllabus** (2026-09-24),
+  which is on the course logistics site.
 - **Decompose heavily, and when it is a judgement call, decompose further**
   (2026-09-25).
   The chapter `.qmd` is a spine of headings, slide breaks and `{{< include >}}` calls,

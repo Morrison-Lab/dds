@@ -37,8 +37,9 @@ rather than defining it again.
 
 {{< slidebreak >}}
 
-The [Calendar](calendar.qmd) lists the topics week by week,
-and the [Syllabus](syllabus.qmd) gives the course's policies.
+The course's [calendar](https://morrison-lab.github.io/csci481/chapters/calendar.html) lists the topics week by week,
+and its [syllabus](https://morrison-lab.github.io/csci481/chapters/syllabus.html) gives the course's policies;
+both are on the [course logistics site](https://morrison-lab.github.io/csci481/).
 The main reference text is *Deep Learning* [@goodfellow2016deep],
 which can be read at no cost on [the book's webpage](https://www.deeplearningbook.org/).
 

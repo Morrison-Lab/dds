@@ -9,9 +9,9 @@ Working notes from earlier sessions, such as chapter-writing pitfalls, are in [`
 
 ## Project Overview
 
-This is a Quarto website of lecture notes for CSCI 481, Deep Learning,
+This is a Quarto website of lecture notes for CSCI 481/581, Deep Learning,
 taught by Ezra Morrison at Western Washington University in Spring 2027
-(CSCI 481 only; there is no CSCI 581 section).
+(stacked: undergraduate and graduate sections meet together, as of 2026-12-19).
 The course follows the module sequence of Brian Hutchinson's CSCI 481/581,
 whose labs, project and lectures may be adapted with credit (his permission, per Ezra, 2026-10-22).
 It is taught live from these notes, not flipped.
@@ -25,6 +25,7 @@ Pages execute Python (PyTorch) through R's `reticulate`, inside knitr.
 | Repository | Holds |
 | --- | --- |
 | `Morrison-Lab/dds` (here) | The course notes website |
+| `Morrison-Lab/csci481` | The course logistics website: syllabus, calendar (moved out of dds, dds#100) |
 | `Morrison-Lab/dlg` | Homework, exams, solutions --- whoever wrote them |
 | `Morrison-Lab/mlr` | Copyrighted material, large files, past offerings' originals |
 
@@ -33,7 +34,7 @@ This repository is meant to be public, like the lab's other notes sites;
 This repository is what students read,
 so **nothing that reveals an answer to a graded item belongs in it**.
 Before writing an exercise or solution, check it against the graded material in `dlg`.
-**Student records** (gradebooks, rosters, submissions) belong in none of the three repositories.
+**Student records** (gradebooks, rosters, submissions) belong in none of these repositories.
 
 Brian Hutchinson's video lectures sit behind a login that his site asks not be shared,
 and this site is served by Pages,
