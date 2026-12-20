@@ -2,8 +2,8 @@
 
 #### Keys that agree and disagree with the query
 
-In @exr-weights the [key](#def-key) $(2, 0)$ points the same way as the [query](#def-query) $(1, 0)$ and scores <!-- check-term-links: allow: a verb here -->
-`r sprintf("%.0f", py$score_list[[1]])`.
+In @exr-weights the [key](#def-key) $(2, 0)$ points the same way as the [query](#def-query) $(1, 0)$ <!-- check-term-links: allow: a verb here -->
+and scores `r sprintf("%.0f", py$score_list[[1]])`.
 The key $(0, 2)$ is at [right angles](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) to it and scores
 `r sprintf("%.0f", py$score_list[[2]])`.
 @fig-key-angles shows each key's [projection](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#def-projection) onto the query's direction,
@@ -27,7 +27,7 @@ ax.set_aspect("equal");
 plt.show()
 ```
 
-The [keys](#def-key) of @exr-weights, with dashed lines dropping each one onto the [query](#def-query)'s direction.
+The [keys](#def-key) of @exr-weights, with dashed [line segments](https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment) dropping each one onto the [query](#def-query)'s direction.
 The key $(0, 2)$ makes a [right angle](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) with the query,
 so its [projection](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#def-projection), and its score, is 0.
 
