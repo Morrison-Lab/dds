@@ -9,7 +9,7 @@ so it gets the largest weight,
 and the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) is
 `r sprintf("%.2f", py$average$item())`,
 as @fig-value-weights shows.
-Changing the values to other numbers would change the average but not the weights.
+Changing the values to other numbers would change the average but not the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight).
 
 ::: {#fig-value-weights}
 
