@@ -220,11 +220,11 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
 -   [Scaled dot-product attention](attention-transformers.qmd#def-attention) names the three roles a [token](#def-token) plays in those steps:
 
-    -   The token doing the asking supplies the query.
+    -   The token doing the asking supplies the [query](attention-transformers.qmd#def-query).
 
-    -   The tokens being compared against supply the keys.
+    -   The tokens being compared against supply the [keys](attention-transformers.qmd#def-key).
 
-    -   The vectors that get averaged are the values.
+    -   The vectors that get averaged are the [values](attention-transformers.qmd#def-value).
 
 -   Written with all $T$ tokens stacked into the [rows of](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $\matr{Q}$, $\matr{K}$ and $\matr{V}$,
     the whole computation is one expression: <!-- check-term-links: allow: an ordinary word here, not the defined term -->

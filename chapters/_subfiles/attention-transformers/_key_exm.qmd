@@ -1,0 +1,36 @@
+::: {#exm-key}
+
+#### Keys that agree and disagree with the query
+
+In @exr-weights the [key](#def-key) $(2, 0)$ points the same way as the [query](#def-query) $(1, 0)$ <!-- check-term-links: allow: a verb here -->
+and scores `r sprintf("%.0f", py$score_list[[1]])`.
+The key $(0, 2)$ is at [right angles](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) to it and scores
+`r sprintf("%.0f", py$score_list[[2]])`.
+@fig-key-angles shows each key's [projection](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#def-projection) onto the query's direction,
+which is the key's score divided by the query's [length](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-norm), 1.
+
+::: {#fig-key-angles}
+
+```{python}
+#| fig-alt: "The query (1, 0) along the horizontal axis, with the key (2, 0) lying on top of it and the key (0, 2) pointing straight up, marked with a right-angle square at the origin. A dashed line drops from the key (1, 1) to the point (1, 0) on the query's line."
+fig, ax = plt.subplots(figsize=(3.4, 3.4))
+for key in keys.tolist():
+    ax.annotate("", xy=key, xytext=(0, 0), arrowprops=dict(arrowstyle="->", color="tab:blue"))
+    ax.plot([key[0], key[0]], [key[1], 0], "--", color="gray", lw=1)
+    ax.text(key[0] + 0.08, key[1] + 0.08, f"key {tuple(int(v) for v in key)}", color="tab:blue")
+ax.annotate("", xy=(1, 0), xytext=(0, 0), arrowprops=dict(arrowstyle="->", color="black", lw=2))
+ax.text(0.5, -0.25, "query", ha="center")
+ax.plot([0.12, 0.12, 0], [0, 0.12, 0.12], color="black", lw=1)
+ax.set_xlim(-0.3, 3.3);
+ax.set_ylim(-0.4, 2.5);
+ax.set_aspect("equal");
+plt.show()
+```
+
+The [keys](#def-key) of @exr-weights, with dashed [line segments](https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment) dropping each one onto the [query](#def-query)'s direction.
+The key $(0, 2)$ makes a [right angle](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) with the query,
+so its [projection](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#def-projection), and its score, is 0.
+
+:::
+
+:::

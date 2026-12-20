@@ -2,9 +2,9 @@
 
 #### Scaled dot-product attention
 
-**Scaled dot-product attention** takes $m$ queries,
+**Scaled dot-product attention** takes $m$ [queries](#def-query),
 the rows of an $m \times d_k$ matrix $\matr{Q}$,
-and $n$ keys and $n$ values,
+and $n$ [keys](#def-key) and $n$ [values](#def-value),
 the rows of an $n \times d_k$ matrix $\matr{K}$ and an $n \times d_v$ matrix $\matr{V}$.
 It returns the $m \times d_v$ matrix
 

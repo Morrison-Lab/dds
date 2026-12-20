@@ -49,6 +49,30 @@ The exercises are new.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/attention-transformers/_query_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/attention-transformers/_query_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/attention-transformers/_key_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/attention-transformers/_key_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/attention-transformers/_value_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/attention-transformers/_value_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/attention-transformers/_attention_def.qmd >}}
 
 {{< slidebreak >}}

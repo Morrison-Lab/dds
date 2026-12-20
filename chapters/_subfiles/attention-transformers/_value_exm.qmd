@@ -1,0 +1,32 @@
+::: {#exm-value}
+
+#### Values weighted by their keys' scores
+
+In @exr-weights the [values](#def-value) are [vectors](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) with one entry each: 10, 20, and 30.
+The value 10 belongs to the highest-scoring [key](#def-key),
+so it gets the largest weight,
+`r sprintf("%.3f", py$weight_list[[1]])`,
+and the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) is
+`r sprintf("%.2f", py$average$item())`,
+as @fig-value-weights shows.
+Changing the values to other numbers would change the average but not the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight).
+
+::: {#fig-value-weights}
+
+```{python}
+#| fig-alt: "Bar chart of the weight each of the values 10, 20 and 30 gets: the bar for 10 is tallest, the bar for 20 shortest. A dashed vertical line marks the weighted average, between 10 and 20."
+fig, ax = plt.subplots(figsize=(4, 2.8))
+ax.bar(values.tolist(), weight_list, width=4, color="tab:blue")
+ax.axvline(average.item(), color="black", ls="--")
+ax.text(average.item() + 0.5, max(weight_list) * 0.9, "weighted average")
+ax.set_xlabel("value");
+ax.set_ylabel("weight");
+fig.tight_layout();
+plt.show()
+```
+
+The weight each value of @exr-weights gets, and the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) they give.
+
+:::
+
+:::

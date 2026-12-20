@@ -9,6 +9,7 @@ scores = keys @ q
 weights = torch.softmax(scores, dim=0)
 average = weights @ values
 weight_list = weights.tolist()
+score_list = scores.tolist()
 print(scores, weights, average)
 ```
 
