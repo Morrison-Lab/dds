@@ -114,8 +114,8 @@ $$\text{"lamp"} \;\longmapsto\; \begin{bmatrix} 0.6 & 0.1 & 0.8 & 0.3 & 0.5 \end
     The geometry it learns carries meaning: tokens used in similar contexts are close to one another
 
 -   That geometry supports analogy arithmetic.
-    In the word vectors that @mikolov2013efficient [table 8] trained on 783 million words,
-    the vector nearest to $\text{Paris} - \text{France} + \text{Italy}$ is the vector for `Rome`:
+    For word vectors trained on 783 million words,
+    @mikolov2013efficient [pp. 9--10] report in their Table 8 that the vector nearest to $\text{Paris} - \text{France} + \text{Italy}$ is the vector for `Rome`:
     the offset from `France` to `Paris` points in roughly the same [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction) as the offset from `Italy` to `Rome` <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 ## Why a static embedding is not enough
