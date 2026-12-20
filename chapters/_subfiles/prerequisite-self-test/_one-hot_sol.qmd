@@ -1,0 +1,9 @@
+::: {#sol-prereq-one-hot}
+
+$(0, 0, 1)$.
+A [one-hot encoding](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-one-hot-encoding) is a vector with one entry per [class](https://morrison-lab.github.io/sds/classification.html#def-class), <!-- check-term-links: allow: no notes site publishes a definition of vector -->
+which is 1 at the [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable)'s class and 0 everywhere else.
+
+To review, read the definition of [one-hot encoding](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-one-hot-encoding) in lds.
+
+:::

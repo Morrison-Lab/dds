@@ -1,0 +1,16 @@
+::: {#sol-prereq-bernoulli-mle}
+
+$\est{p} = 2/3$, the share of flips that were heads.
+Maximize the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\llikf{p} = 2 \lnf{p} + \lnf{1 - p}$, which has the same [maximizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax).
+Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is
+
+$$
+\dif{\llikf{p}}{p} = \frac{2}{p} - \frac{1}{1 - p},
+$$ {#eq-prereq-bernoulli-mle-derivative}
+
+which is zero when $2 (1 - p) = p$, that is, at $p = 2/3$.
+The derivative is positive below $2/3$ and negative above it, so $2/3$ is the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
+
+To review, read [fitting the model by maximum likelihood](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#fitting-the-model-by-maximum-likelihood) in lds.
+
+:::

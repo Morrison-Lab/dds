@@ -1,0 +1,18 @@
+::: {#sol-prereq-bayes-rule}
+
+A message that contains "prize" is spam with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $5/9$, about $0.56$.
+By the law of total probability, the share of messages that contain "prize" is <!-- check-term-links: allow: no notes site has a published definition of the law of total probability -->
+
+$$
+0.2 \cdot 0.5 + 0.8 \cdot 0.1 = 0.1 + 0.08 = 0.18,
+$$ {#eq-prereq-bayes-total}
+
+and by Bayes' rule the probability of spam given "prize" is
+
+$$
+\frac{0.2 \cdot 0.5}{0.18} = \frac{0.1}{0.18} = \frac{5}{9}.
+$$ {#eq-prereq-bayes-rule}
+
+To review, read [probability foundations and distributions](https://morrison-lab.github.io/lds/chapters/probability.html#sec-probability-foundations) in lds.
+
+:::

@@ -1,0 +1,13 @@
+::: {#exr-prereq-jacobian}
+
+#### A Jacobian
+
+Let $\vecf{f} : \reals^2 \to \reals^2$ be
+
+$$
+\vecf{f}(x_1, x_2) = \paren{x_1 x_2, \; x_1 + x_2^2}.
+$$ {#eq-prereq-jacobian-map}
+
+Find the [Jacobian matrix](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-jacobian-matrix) of $\vecf{f}$ at $(x_1, x_2) = (1, 2)$.
+
+:::

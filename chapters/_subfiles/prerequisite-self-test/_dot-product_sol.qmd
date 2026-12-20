@@ -1,0 +1,9 @@
+::: {#sol-prereq-dot-product}
+
+$\tp{\vecf{u}} \vecf{v} = 3 \cdot 1 + 4 \cdot (-2) = -5$.
+The dot product multiplies matching entries and adds the products. <!-- check-term-links: allow: product here is arithmetic, not an interaction term -->
+Its negative sign says that the two vectors point more away <!-- check-term-links: allow: point is the ordinary verb, and no notes site publishes a definition of vector --> from each other than toward each other.
+
+To review, read [vectors and inner products](https://morrison-lab.github.io/lds/chapters/math-prereqs.html#vectors-and-inner-products) in lds.
+
+:::
