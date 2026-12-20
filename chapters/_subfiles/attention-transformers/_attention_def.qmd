@@ -11,7 +11,7 @@ It returns the $m \times d_v$ matrix
 $$
 \operatorname{Attention}\paren{\matr{Q}, \matr{K}, \matr{V}}
 \eqdef
-\operatorname{softmax}\paren{\frac{\matr{Q} \tp{\matr{K}}}{\sqrt{d_k}}} \matr{V},
+\softmaxf{\frac{\matr{Q} \tp{\matr{K}}}{\sqrt{d_k}}} \matr{V},
 $$
 
 with the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) taken across each row

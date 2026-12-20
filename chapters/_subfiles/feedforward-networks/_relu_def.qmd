@@ -7,7 +7,7 @@
 The **[rectified linear unit](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu)**, or **ReLU**, is the [activation function](#def-activation-function)
 
 $$
-\operatorname{ReLU}(z) = \maxf{0, z}
+\reluf{z} = \maxf{0, z}
 $$
 
 [@nair2010rectified; @goodfellow2016deep, section 6.3.1].

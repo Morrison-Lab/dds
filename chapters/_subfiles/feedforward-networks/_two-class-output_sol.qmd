@@ -9,7 +9,7 @@ with $z$ computed by a network instead of from one [feature](https://morrison-la
 
 Two outputs with softmax would also work,
 but they carry one number too many:
-$\operatorname{softmax}(z_1, z_2)_2 = \sigmoidf{z_2 - z_1}$,
+$\softmaxf{z_1, z_2}_2 = \sigmoidf{z_2 - z_1}$,
 so only the difference of the two [logits](#def-logits) matters.
 
 :::
