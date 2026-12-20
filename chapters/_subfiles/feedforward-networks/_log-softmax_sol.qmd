@@ -2,7 +2,7 @@
 
 $$
 \begin{aligned}
-\log \operatorname{softmax}(\vz)_m
+\log \softmaxf{\vz}_m
 &= \log \frac{\e{z_m}}{\sumto{k}{C} \e{z_k}}
 && \text{(the softmax function)} \\
 &= \log \e{z_m} - \log \sumto{k}{C} \e{z_k}

@@ -229,7 +229,7 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 -   Written with all $T$ tokens stacked into the [rows of](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $\matr{Q}$, $\matr{K}$ and $\matr{V}$,
     the whole computation is one expression: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
-$$\operatorname{Attention}\paren{\matr{Q}, \matr{K}, \matr{V}} = \operatorname{softmax}\paren{\frac{\matr{Q}\tp{\matr{K}}}{\sqrt{d_k}}} \matr{V}$$
+$$\operatorname{Attention}\paren{\matr{Q}, \matr{K}, \matr{V}} = \softmaxf{\frac{\matr{Q}\tp{\matr{K}}}{\sqrt{d_k}}} \matr{V}$$
 
 -   The $\sqrt{d_k}$ in the denominator does not appear in the score of <!-- check-term-links: allow: an ordinary word here, not the defined term -->
     @eq-attention-score, and it matters.
@@ -319,7 +319,7 @@ GeeksforGeeks explains [multi-head attention](https://www.geeksforgeeks.org/nlp/
     It does no per-position processing at all, so we pair it with a [feedforward network](feedforward-networks.qmd#def-feedforward-network) (FFN)
     that processes each position separately:
 
-$$\operatorname{FFN}\paren{\vz} = \max\paren{0,\, \vz \matr{W}_1 + \vecf{b}_1} \matr{W}_2 + \vecf{b}_2$$
+$$\operatorname{FFN}\paren{\vz} = \reluf{\vz \matr{W}_1 + \vecf{b}_1} \matr{W}_2 + \vecf{b}_2$$
 
 -   We wrap both sublayers in a
     [residual connection](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-residual-connection) and a

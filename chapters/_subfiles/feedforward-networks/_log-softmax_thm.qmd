@@ -5,7 +5,7 @@
 For $\vz \in \reals^C$ and $m = 1, \dots, C$,
 
 $$
-\log \operatorname{softmax}(\vz)_m = z_m - \operatorname{LSE}(\vz).
+\log \softmaxf{\vz}_m = z_m - \operatorname{LSE}(\vz).
 $$
 
 :::

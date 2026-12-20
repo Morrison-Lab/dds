@@ -15,7 +15,7 @@ $$
 && \text{(only term $k = m$ depends on $z_m$)} \\
 &= \frac{\e{z_m}}{\sumto{k}{C} \e{z_k}}
 && \text{(derivative of the exponential)} \\
-&= \operatorname{softmax}(\vz)_m
+&= \softmaxf{\vz}_m
 && \text{(definition of softmax)}
 \end{aligned}
 $$
@@ -26,7 +26,7 @@ and 0 with respect to every other [logit](feedforward-networks.qmd#def-logits).
 So
 
 $$
-\derivf{\loss}{z_m} = \operatorname{softmax}(\vz)_m - \indicf{m = y}.
+\derivf{\loss}{z_m} = \softmaxf{\vz}_m - \indicf{m = y}.
 $$
 
 :::
