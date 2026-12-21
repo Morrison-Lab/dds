@@ -5,7 +5,7 @@
 Use the setup of @exr-gradient-clipping.
 
 On the [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of @exr-exploding-gradient,
-the [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of $\vg$ has [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) $`r sig3(median(scaled$one$total))`$,
+the [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of $\vg$ has [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) $`r sig3(median(scaled$one$total))`$,
 $`r sig3(median(scaled$root2$total))`$ and $`r sig3(median(scaled$two$total))`$ at $s = 1$, $\sqrt 2$ and $2$,
 and with $\clipthresh = `r tau_example`$ your rule would change $`r pct_clipped(scaled$one$total)`$%,
 $`r pct_clipped(scaled$root2$total)`$% and $`r pct_clipped(scaled$two$total)`$% of them.

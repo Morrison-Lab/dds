@@ -4,6 +4,6 @@
 
 Use the setup of @exr-vanishing-gradient.
 
-Say why the remedy of @exr-vanishing-gradient-part4 conflicts with [part 6c of the hidden-gradient exercise](https://morrison-lab.github.io/lds/chapters/backpropagation.html#exr-hidden-gradient-part6c) of the DATA 571 notes in the other [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction).
+Say why the remedy of @exr-vanishing-gradient-part4 conflicts with [part 6c of the hidden-gradient exercise](https://morrison-lab.github.io/lds/chapters/backpropagation.html#exr-hidden-gradient-part6c) of the DATA 571 notes in the other [direction](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-direction).
 
 :::

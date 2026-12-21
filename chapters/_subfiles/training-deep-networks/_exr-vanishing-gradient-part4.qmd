@@ -5,6 +5,6 @@
 Use the setup of @exr-vanishing-gradient.
 
 The bound is worst-case only if the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) do nothing. <!-- check-term-links: allow: a bound in its ordinary sense, an upper limit -->
-Say what a weight [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) could do to push in the opposite [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction).
+Say what a weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) could do to push in the opposite [direction](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-direction).
 
 :::
