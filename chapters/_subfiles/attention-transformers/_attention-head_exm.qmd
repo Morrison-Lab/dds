@@ -11,7 +11,7 @@ head_width <- 16
 head_weights <- 3 * head_d * head_width
 ```
 
-Take inputs of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) $d = `r head_d`$ and a [head](#def-attention-head) of width $d_h = `r head_width`$.
+Take [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) $d = `r head_d`$ and a [head](#def-attention-head) of width $d_h = `r head_width`$.
 Each of $\matr{W}_Q$, $\matr{W}_K$, and $\matr{W}_V$ is a $`r head_d` \times `r head_width`$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix),
 so the head has $3 \times `r head_d` \times `r head_width` = `r format(head_weights, big.mark = "{,}")`$ weights.
 Its [queries](#def-query), [keys](#def-key), and [values](#def-value) each have `r head_width` entries per position,
