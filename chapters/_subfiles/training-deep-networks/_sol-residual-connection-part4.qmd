@@ -4,7 +4,7 @@ The measurement uses the same draws as @sec-vanishing-experiment,
 so the two runs see the same $200$ [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network),
 [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input) and [targets](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable).
 Without the [residual connections](#def-residual-connection),
-it reproduces the [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) printed there,
+it reproduces the [norms](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) printed there,
 which the page checks before quoting either set. <!-- check-term-links: allow: a verb here -->
 
 ```{python}
