@@ -75,7 +75,7 @@ print(n_train, n_adapt, n_val)
 
     1000 200 597
 
-One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-test.csv) [\[1\]](#ref-alpaydin1998optdigits), each an 8 by 8 image. 1,000 random images form a [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set), another 200 are kept for adapting a trained network, and the other 597 form a [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set). `fit()` trains the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) it is given by full-batch [Adam](https://morrison-lab.github.io/mds/optimization-gradient-descent.html#def-adam), and `accuracy()` gives the share of images whose largest [logit](../chapters/feedforward-networks.llms.md#def-logits) is the true digit.
+One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-test.csv) [\[1\]](#ref-alpaydin1998optdigits), each an 8 by 8 image. 1,000 random images form a [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set), another 200 are kept for adapting a trained network, and the other 597 form a [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set). `fit()` trains the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) it is given by full-batch [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam), and `accuracy()` gives the share of images whose largest [logit](../chapters/feedforward-networks.llms.md#def-logits) is the true digit.
 
 # 2 Large language models
 
@@ -209,11 +209,11 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 >
 >     589824 12288 0.020833333333333332
 >
-> $\matr{B}$ and $\matr{A}$ hold 12,288 numbers between them, 2% of the 589,824 in $\matr{W}$. The product $\matr{B}\matr{A}$ is still a $768 \times 768$ matrix, but its [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) is at most 8.
+> $\matr{B}$ and $\matr{A}$ hold 12,288 numbers between them, 2% of the 589,824 in $\matr{W}$. The product $\matr{B}\matr{A}$ is still a $768 \times 768$ matrix, but its [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) is at most 8.
 
 > **NOTE:**
 >
-> **Definition 3 (Low-rank adaptation (LoRA))** **Low-rank adaptation**, or **LoRA**, adapts a [pretrained](../chapters/attention-transformers.llms.md#def-pretraining) layer with weight matrix $\matr{W}_0$ by keeping $\matr{W}_0$ fixed and learning an $m \times r$ matrix $\matr{B}$ and an $r \times n$ matrix $\matr{A}$, where $\matr{W}_0$ is $m \times n$ and the [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) $r$ is much smaller than $m$ and $n$. The adapted layer maps $\vx$ to $\matr{W}_0 \vx + \matr{B}\matr{A}\vx$ [\[7, Sec. 4.1\]](#ref-hu2022lora). $\matr{B}$ starts at zero, so the adapted network starts as the pretrained one. Hu et al. [\[7\]](#ref-hu2022lora) also scale $\matr{B}\matr{A}\vx$ by a constant.
+> **Definition 3 (Low-rank adaptation (LoRA))** **Low-rank adaptation**, or **LoRA**, adapts a [pretrained](../chapters/attention-transformers.llms.md#def-pretraining) layer with weight matrix $\matr{W}_0$ by keeping $\matr{W}_0$ fixed and learning an $m \times r$ matrix $\matr{B}$ and an $r \times n$ matrix $\matr{A}$, where $\matr{W}_0$ is $m \times n$ and the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) $r$ is much smaller than $m$ and $n$. The adapted layer maps $\vx$ to $\matr{W}_0 \vx + \matr{B}\matr{A}\vx$ [\[7, Sec. 4.1\]](#ref-hu2022lora). $\matr{B}$ starts at zero, so the adapted network starts as the pretrained one. Hu et al. [\[7\]](#ref-hu2022lora) also scale $\matr{B}\matr{A}\vx$ by a constant.
 
 > **NOTE:**
 >
@@ -269,7 +269,7 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 > print(lora_count, lora_acc, full_count_digits, full_acc, fresh_acc)
 > ```
 >
->     2560 0.8911222815513611 19210 0.9045225977897644 0.9195979833602905
+>     2560 0.8944723606109619 19210 0.9045225977897644 0.9195979833602905
 >
 > Show code
 >
@@ -280,7 +280,7 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 > assert fresh_acc > max(lora_acc, full_acc) - 0.02
 > ```
 >
-> `base` is an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 256 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit), trained on the 1,000 training digits. It classifies 96% of the validation digits correctly, but only 44% of the same digits mirrored left to right. [LoRA](#def-lora) with [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) 8 on its first layer trains 2,560 numbers on 200 mirrored digits, and raises the [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) on the mirrored validation digits to 89%. [Fine-tuning](../chapters/cnns.llms.md#def-fine-tuning) all 19,210 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) on the same images reaches 90%. A new network trained on the 200 mirrored digits alone reaches 92%, so in this run the first training gains this small network nothing. LoRA pays off where a [pretrained](../chapters/attention-transformers.llms.md#def-pretraining) model is too large to copy and train for each task: Hu et al. [\[7\]](#ref-hu2022lora) report that, for GPT-3, it cuts the trainable parameters by a factor of 10,000.
+> `base` is an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 256 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit), trained on the 1,000 training digits. It classifies 96% of the validation digits correctly, but only 44% of the same digits mirrored left to right. [LoRA](#def-lora) with [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) 8 on its first layer trains 2,560 numbers on 200 mirrored digits, and raises the [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) on the mirrored validation digits to 89%. [Fine-tuning](../chapters/cnns.llms.md#def-fine-tuning) all 19,210 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) on the same images reaches 90%. A new network trained on the 200 mirrored digits alone reaches 92%, so in this run the first training gains this small network nothing. LoRA pays off where a [pretrained](../chapters/attention-transformers.llms.md#def-pretraining) model is too large to copy and train for each task: Hu et al. [\[7\]](#ref-hu2022lora) report that, for GPT-3, it cuts the trainable parameters by a factor of 10,000.
 
 ## 3.2 Following instructions
 
@@ -441,9 +441,9 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 > print(vit_count, vit_acc)
 > ```
 >
->     18090 0.9413735270500183
+>     18090 0.9313232898712158
 >
-> `TinyViT` is a [vision Transformer](#def-vision-transformer) with 2 [Transformer block](../chapters/attention-transformers.llms.md#def-transformer-block)s of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 32, 18,090 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) in all. It averages the block outputs over the sequence before its last linear layer, rather than reading a special extra vector as Dosovitskiy et al. [\[11\]](#ref-dosovitskiy2021image) do. Trained for 30 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) on the 1,000 training digits, it classifies 94% of the validation digits correctly. Dosovitskiy et al. [\[11, Sec. 4.3\]](#ref-dosovitskiy2021image) find that ResNets, convolutional networks, do better than [ViT](#def-vision-transformer)s when both are first trained on small sets of labelled images, and ViTs do better after first training on the 303 million labelled images of JFT-300M.
+> `TinyViT` is a [vision Transformer](#def-vision-transformer) with 2 [Transformer block](../chapters/attention-transformers.llms.md#def-transformer-block)s of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 32, 18,090 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) in all. It averages the block outputs over the sequence before its last linear layer, rather than reading a special extra vector as Dosovitskiy et al. [\[11\]](#ref-dosovitskiy2021image) do. Trained for 30 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) on the 1,000 training digits, it classifies 93% of the validation digits correctly. Dosovitskiy et al. [\[11, Sec. 4.3\]](#ref-dosovitskiy2021image) find that ResNets, convolutional networks, do better than [ViT](#def-vision-transformer)s when both are first trained on small sets of labelled images, and ViTs do better after first training on the 303 million labelled images of JFT-300M.
 
 ## 5.2 Further reading
 
