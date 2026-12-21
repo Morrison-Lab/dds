@@ -2,8 +2,8 @@
 
 #### Query
 
-In an attention step, a **query** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\attnquery$ that a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) is computed for.
-Each item the query can read is scored by a [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with $\attnquery$,
+In an attention step, a **query** is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\attnquery$ that a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) is computed for.
+Each item the query can read is scored by a [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) with $\attnquery$,
 and the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of those scores gives the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) of the average
 [@vaswani2017attention, section 3.2].
 

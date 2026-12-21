@@ -4,7 +4,7 @@
 
 <!-- local-definition-ok: a value in attention is the vector an item contributes to a weighted average, not the output of a function (mcs#def-value) -->
 
-In an attention step, a **value** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\attnvalue$ of an item that goes into the [query](#def-query)'s [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average),
+In an attention step, a **value** is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\attnvalue$ of an item that goes into the [query](#def-query)'s [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average),
 with the weight that the score of the item's [key](#def-key) earns
 [@vaswani2017attention, section 3.2].
 An item's key decides how much it is read,

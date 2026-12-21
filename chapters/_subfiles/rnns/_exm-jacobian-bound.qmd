@@ -39,7 +39,7 @@ between = bool(1 < at30["1.5"] < bound30)
 ```
 
 In each table, the rows are $\rho$ and the columns are the lags. <!-- check-term-links: allow: rows and columns of a printed table, not of a matrix -->
-Every [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) is below its bound: `{r} py$all_below`. <!-- check-term-links: allow: a bound in its ordinary sense, an upper limit -->
+Every [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) is below its bound: `{r} py$all_below`. <!-- check-term-links: allow: a bound in its ordinary sense, an upper limit -->
 For $\rho = 0.5$ the norm falls to `{r} format(py$at30[["0.5"]], digits = 2, scientific = TRUE)` by lag $30$.
 Even for $\rho = 1$ it `{r} if (py$falls_at_one) "falls" else "does not fall"`, to `{r} format(py$at30[["1.0"]], digits = 2, scientific = TRUE)`, because the factors $\matr{D}_t$ shrink the product. <!-- check-term-links: allow: the product of the Jacobian factors, linked in the theorem -->
 For $\rho = 1.5$ the norm is `{r} format(py$at30[["1.5"]], digits = 2)` at lag $30$,

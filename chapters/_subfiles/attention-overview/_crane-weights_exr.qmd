@@ -3,7 +3,7 @@
 #### Where does `crane` look?
 
 Give the five [tokens](#def-token) of "the crane by the lake" these three-dimensional [embeddings](rnns.qmd#def-embedding),
-chosen by hand so that `crane` and `lake` point in a similar [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction): <!-- check-term-links: allow: a verb here -->
+chosen by hand so that `crane` and `lake` point in a similar [direction](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-direction): <!-- check-term-links: allow: a verb here -->
 
 | Token | Embedding |
 |-------|-----------|
@@ -15,7 +15,7 @@ chosen by hand so that `crane` and `lake` point in a similar [direction](https:/
 
 Let $\mX$ be the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) whose rows are these five embeddings, in order. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 Use $\mX$ as the queries, the keys and the values of [scaled dot-product attention](attention-transformers.qmd#def-attention).
-Which token gets the largest of the [weights](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-weight) that `crane` puts on the other four tokens?
+Which token gets the largest of the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) that `crane` puts on the other four tokens?
 
 ::: {.callout-tip}
 #### Hint

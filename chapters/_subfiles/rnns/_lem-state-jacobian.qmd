@@ -7,7 +7,7 @@ Then the Jacobian of the state $\vhidval_t$ with respect to the previous state $
 
 $$\derivf{\vhidval_t}{\vhidval_{t-1}} = \matr{D}_t \matr{W}_h,$$
 
-and for $k < T$, the Jacobian of $\vhidval_T$ with respect to $\vhidval_k$ is a [product](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-mult) of one factor $\matr{D}_t \matr{W}_h$ per step:
+and for $k < T$, the Jacobian of $\vhidval_T$ with respect to $\vhidval_k$ is a [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) of one factor $\matr{D}_t \matr{W}_h$ per step:
 
 $$\derivf{\vhidval_T}{\vhidval_k} = \matr{D}_T \matr{W}_h\, \matr{D}_{T-1} \matr{W}_h \cdots \matr{D}_{k+1} \matr{W}_h.$$
 
