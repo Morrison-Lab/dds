@@ -913,6 +913,16 @@
    "url": "https://morrison-lab.github.io/itds/entropy.html#def-perplexity"
   },
   {
+   "id": "lads/linear-algebra-inner-products#def-norm",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "def-norm",
+   "kind": "def",
+   "title": "norm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm"
+  },
+  {
    "id": "lads/linear-algebra-matrices#def-matrix",
    "site": "lads",
    "page": "linear-algebra-matrices",
@@ -951,6 +961,16 @@
    "title": "tensor",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-tensor"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-mean",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-mean",
+   "kind": "def",
+   "title": "mean",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean"
   },
   {
    "id": "lads/linear-algebra-vectors#def-weight",
@@ -1073,16 +1093,6 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-bases.html#def-dimension"
   },
   {
-   "id": "mds/linear-algebra-inner-products#def-norm",
-   "site": "mds",
-   "page": "linear-algebra-inner-products",
-   "div": "def-norm",
-   "kind": "def",
-   "title": "norm",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm"
-  },
-  {
    "id": "mds/linear-algebra-linear-maps#def-affine-offset",
    "site": "mds",
    "page": "linear-algebra-linear-maps",
@@ -1131,16 +1141,6 @@
    "title": "dot product",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-mean",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-mean",
-   "kind": "def",
-   "title": "mean",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean"
   },
   {
    "id": "mds/linear-algebra-vectors#def-vector",
@@ -1750,7 +1750,7 @@
   ],
   [
    "dds/training-deep-networks#def-glorot-initialization",
-   "mds/linear-algebra-vectors#def-mean"
+   "lads/linear-algebra-vectors#def-mean"
   ],
   [
    "dds/training-deep-networks#def-glorot-initialization",
@@ -1770,15 +1770,15 @@
   ],
   [
    "dds/training-deep-networks#def-gradient-clipping",
-   "mds/linear-algebra-inner-products#def-norm"
+   "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "dds/training-deep-networks#def-he-initialization",
+   "lads/linear-algebra-vectors#def-mean"
   ],
   [
    "dds/training-deep-networks#def-he-initialization",
    "mds/algebra-polynomials#def-intercept-term"
-  ],
-  [
-   "dds/training-deep-networks#def-he-initialization",
-   "mds/linear-algebra-vectors#def-mean"
   ],
   [
    "dds/training-deep-networks#def-he-initialization",

@@ -174,7 +174,7 @@ relu <- summarize_norms(py$relu_norms)
 >
 > [![Line plot of average gradient norm against layer number on a logarithmic vertical axis. The norm rises steadily from the layer nearest the input to the output layer, so on the log axis the points form a nearly straight line rising to the right, spanning many orders of magnitude. ](training-deep-networks_files/figure-html/gradient-norms-plot-1.png)](training-deep-networks_files/figure-html/gradient-norms-plot-1.png "Figure 1: Frobenius norm of the gradient of the loss with respect to each layer’s weights, averaged over the 200 sigmoid networks of the measurement, from the layer nearest the input to the output layer. The vertical axis is logarithmic.")
 >
-> Figure 1: [Frobenius norm](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-frobenius-norm) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) with respect to each [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter), averaged over the 200 [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of the measurement, from the layer nearest the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) to the [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer). The vertical axis is logarithmic.
+> Figure 1: [Frobenius norm](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-frobenius-norm) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) with respect to each [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter), averaged over the 200 [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of the measurement, from the layer nearest the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) to the [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer). The vertical axis is logarithmic.
 
 > **NOTE:**
 >
@@ -186,7 +186,7 @@ relu <- summarize_norms(py$relu_norms)
 >   = \sb{ \prod_{k=2}^{K+1} \text{(a matrix, then an elementwise } f'
 >     \text{)} } \vbackerr^{(K+1)}.$$
 >
-> Write that product out in full, as an alternating chain of [matrices](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) $W^{(k)}_{1:L_{k-1},:}$ and [diagonal matrices](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) holding $f'(\va^{(k)})$.
+> Write that product out in full, as an alternating chain of [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $W^{(k)}_{1:L_{k-1},:}$ and [diagonal matrices](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) holding $f'(\va^{(k)})$.
 
 > **NOTE:**
 >
@@ -236,7 +236,7 @@ relu <- summarize_norms(py$relu_norms)
 >
 > **Exercise 5 (Find out what the recursion does to the size of a gradient (part 3))** Use the setup of [Exercise 1](#exr-vanishing-gradient).
 >
-> Ignoring the [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [matrices](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) for a moment, evaluate the bound of [Solution 4](#sol-vanishing-gradient-part2b), with the $K$ factors of $f'$ of [Solution 2](#sol-vanishing-gradient-part1b), for $K = 2, 5, 10$ and $20$ [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer).
+> Ignoring the [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) for a moment, evaluate the bound of [Solution 4](#sol-vanishing-gradient-part2b), with the $K$ factors of $f'$ of [Solution 2](#sol-vanishing-gradient-part1b), for $K = 2, 5, 10$ and $20$ [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer).
 
 > **NOTE:**
 >
@@ -267,7 +267,7 @@ relu <- summarize_norms(py$relu_norms)
 >
 > **Exercise 7 (Find out what the recursion does to the size of a gradient (part 4))** Use the setup of [Exercise 1](#exr-vanishing-gradient).
 >
-> The bound is worst-case only if the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) do nothing. Say what a weight [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) could do to push in the opposite [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction).
+> The bound is worst-case only if the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) do nothing. Say what a weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) could do to push in the opposite [direction](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-direction).
 
 > **NOTE:**
 >
@@ -277,7 +277,7 @@ relu <- summarize_norms(py$relu_norms)
 >
 > **Exercise 8 (Find out what the recursion does to the size of a gradient (part 4b))** Use the setup of [Exercise 1](#exr-vanishing-gradient).
 >
-> Say why the remedy of [Exercise 7](#exr-vanishing-gradient-part4) conflicts with [part 6c of the hidden-gradient exercise](https://morrison-lab.github.io/lds/chapters/backpropagation.html#exr-hidden-gradient-part6c) of the DATA 571 notes in the other [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction).
+> Say why the remedy of [Exercise 7](#exr-vanishing-gradient-part4) conflicts with [part 6c of the hidden-gradient exercise](https://morrison-lab.github.io/lds/chapters/backpropagation.html#exr-hidden-gradient-part6c) of the DATA 571 notes in the other [direction](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-direction).
 
 > **NOTE:**
 >
@@ -299,7 +299,7 @@ relu <- summarize_norms(py$relu_norms)
 >
 > **Exercise 10 (Find out what the recursion does to the size of a gradient (part 5))** Use the setup of [Exercise 1](#exr-vanishing-gradient).
 >
-> [Section 2](#sec-vanishing-experiment) measures exactly this shrinkage, on $200$ freshly initialized [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with $10$ [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer) of $20$ [units](../chapters/feedforward-networks.llms.md#def-unit), $20$ [input](https://morrison-lab.github.io/pds/expectation.html#def-input)s and $3$ [classes](https://morrison-lab.github.io/sds/classification.html#def-class). Averaged over the $200$, the [Frobenius norm](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-frobenius-norm) of $\derivf{\loss}{W^{(k)}}$ runs from $1.11 \times 10^{-6}$ at layer $1$ to $2.12$ at the output — a ratio of $5.2 \times 10^{-7}$ — and the ratio between consecutive layers has geometric [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $4.25$. Say which of those numbers is the $1/4$ of [Exercise 3](#exr-vanishing-gradient-part2) reappearing.
+> [Section 2](#sec-vanishing-experiment) measures exactly this shrinkage, on $200$ freshly initialized [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with $10$ [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer) of $20$ [units](../chapters/feedforward-networks.llms.md#def-unit), $20$ [input](https://morrison-lab.github.io/pds/expectation.html#def-input)s and $3$ [classes](https://morrison-lab.github.io/sds/classification.html#def-class). Averaged over the $200$, the [Frobenius norm](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-frobenius-norm) of $\derivf{\loss}{W^{(k)}}$ runs from $1.11 \times 10^{-6}$ at layer $1$ to $2.12$ at the output — a ratio of $5.2 \times 10^{-7}$ — and the ratio between consecutive layers has geometric [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $4.25$. Say which of those numbers is the $1/4$ of [Exercise 3](#exr-vanishing-gradient-part2) reappearing.
 
 > **NOTE:**
 >
@@ -449,7 +449,7 @@ The diagnosis names the cause precisely enough to suggest a remedy: if $\max_a f
 >
 > **Exercise 23 (Change the activation function and see what moves (part 5))** Use the setup of [Exercise 14](#exr-relu-fix).
 >
-> [ReLU](../chapters/feedforward-networks.llms.md#def-relu) is linear on each side of the origin, and [the neural networks chapter](https://morrison-lab.github.io/lds/chapters/neural-nets.html#exr-why-nonlinear) showed that a linear $f$ collapses the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) to a single [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix). Explain why this argument does not apply.
+> [ReLU](../chapters/feedforward-networks.llms.md#def-relu) is linear on each side of the origin, and [the neural networks chapter](https://morrison-lab.github.io/lds/chapters/neural-nets.html#exr-why-nonlinear) showed that a linear $f$ collapses the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) to a single [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix). Explain why this argument does not apply.
 
 > **NOTE:**
 >
@@ -549,7 +549,7 @@ The diagnosis names the cause precisely enough to suggest a remedy: if $\max_a f
 
 > **NOTE:**
 >
-> *Solution 29*. [ReLU](../chapters/feedforward-networks.llms.md#def-relu) keeps the $a_j$ of [Solution 27](#sol-exploding-gradient) when it is positive and replaces it with $0$ otherwise. Since $a_j$ is symmetric about $0$, that keeps half the [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) square $s^2\norm{\vhidval}^2 / n$ of [Solution 28](#sol-exploding-gradient-part1f): $\Ep\sb{\max(a_j, 0)^2} = s^2\norm{\vhidval}^2 / (2n)$.
+> *Solution 29*. [ReLU](../chapters/feedforward-networks.llms.md#def-relu) keeps the $a_j$ of [Solution 27](#sol-exploding-gradient) when it is positive and replaces it with $0$ otherwise. Since $a_j$ is symmetric about $0$, that keeps half the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) square $s^2\norm{\vhidval}^2 / n$ of [Solution 28](#sol-exploding-gradient-part1f): $\Ep\sb{\max(a_j, 0)^2} = s^2\norm{\vhidval}^2 / (2n)$.
 
 > **NOTE:**
 >
@@ -559,7 +559,7 @@ The diagnosis names the cause precisely enough to suggest a remedy: if $\max_a f
 
 > **NOTE:**
 >
-> *Solution 30*. In the setting of [Solution 27](#sol-exploding-gradient), adding up the $n$ [units](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-unit) of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) as wide as its [input](https://morrison-lab.github.io/mcs/functions.html#def-argument) (using [Solution 29](#sol-exploding-gradient-part1b)), the output has [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) square $s^2\norm{\vhidval}^2 / 2$, so the layer multiplies the typical size of $\vhidval$ by $s/\sqrt 2$.
+> *Solution 30*. In the setting of [Solution 27](#sol-exploding-gradient), adding up the $n$ [units](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-unit) of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) as wide as its [input](https://morrison-lab.github.io/mcs/functions.html#def-argument) (using [Solution 29](#sol-exploding-gradient-part1b)), the output has [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) square $s^2\norm{\vhidval}^2 / 2$, so the layer multiplies the typical size of $\vhidval$ by $s/\sqrt 2$.
 
 > **NOTE:**
 >
@@ -569,7 +569,7 @@ The diagnosis names the cause precisely enough to suggest a remedy: if $\max_a f
 
 > **NOTE:**
 >
-> *Solution 31*. In the setting of [Solution 27](#sol-exploding-gradient), the backward pass has the same two ingredients: $\vbackerr^{(k)} = \matr{F}^{(k)} \matr{W}^{(k+1)}_{1:L,:} \vbackerr^{(k+1)}$ multiplies by a matrix of the same independent [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter), then by $\matr{F}^{(k)}$, whose diagonal is $1$ for the [units](../chapters/feedforward-networks.llms.md#def-unit) that are on and $0$ for the rest. Treating $\vbackerr^{(k+1)}$ as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\matr{W}^{(k+1)}$, and about half the units as on, as He and colleagues do [\[3, Sec. 2.2\]](#ref-he2015delving), the same count gives the same factor, $s/\sqrt 2$. Going backward the [bias](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) is dropped, so the factor there is in fact $\frac{s}{\sqrt 2}\sqrt{L/(L+1)}$, just under $1$ at $s = \sqrt 2$: part of why the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at $s = \sqrt 2$ still falls a little towards [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $1$.
+> *Solution 31*. In the setting of [Solution 27](#sol-exploding-gradient), the backward pass has the same two ingredients: $\vbackerr^{(k)} = \matr{F}^{(k)} \matr{W}^{(k+1)}_{1:L,:} \vbackerr^{(k+1)}$ multiplies by a matrix of the same independent [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter), then by $\matr{F}^{(k)}$, whose diagonal is $1$ for the [units](../chapters/feedforward-networks.llms.md#def-unit) that are on and $0$ for the rest. Treating $\vbackerr^{(k+1)}$ as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\matr{W}^{(k+1)}$, and about half the units as on, as He and colleagues do [\[3, Sec. 2.2\]](#ref-he2015delving), the same count gives the same factor, $s/\sqrt 2$. Going backward the [bias](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) is dropped, so the factor there is in fact $\frac{s}{\sqrt 2}\sqrt{L/(L+1)}$, just under $1$ at $s = \sqrt 2$: part of why the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at $s = \sqrt 2$ still falls a little towards [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $1$.
 
 > **NOTE:**
 >
@@ -595,7 +595,7 @@ The diagnosis names the cause precisely enough to suggest a remedy: if $\max_a f
 >
 > **Exercise 34 (Turn the weights up (part 3))** Use the setup of [Exercise 27](#exr-exploding-gradient).
 >
-> Repeating [Section 2](#sec-vanishing-experiment) with [ReLU units](../chapters/feedforward-networks.llms.md#def-relu) at those three values of $s$ gives these [averages](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) over the same $200$ [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network):
+> Repeating [Section 2](#sec-vanishing-experiment) with [ReLU units](../chapters/feedforward-networks.llms.md#def-relu) at those three values of $s$ gives these [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) over the same $200$ [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network):
 >
 > > **NOTE:**
 > >
@@ -608,11 +608,11 @@ The diagnosis names the cause precisely enough to suggest a remedy: if $\max_a f
 > >
 > > Table 3: Averages of four quantities at three values of the scale $s$.
 >
-> Compare the second [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) with [Exercise 33](#exr-exploding-gradient-part2).
+> Compare the second [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) with [Exercise 33](#exr-exploding-gradient-part2).
 
 > **NOTE:**
 >
-> *Solution 34*. The measurement uses the same draws as [Section 2](#sec-vanishing-experiment). At $s = 1$ it reproduces the [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of [Solution 18](#sol-relu-fix-part3), which the page checks before quoting any of these figures.
+> *Solution 34*. The measurement uses the same draws as [Section 2](#sec-vanishing-experiment). At $s = 1$ it reproduces the [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [norms](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of [Solution 18](#sol-relu-fix-part3), which the page checks before quoting any of these figures.
 >
 > ``` python
 > # The measurement with ReLU units, with every weight's standard
@@ -678,7 +678,7 @@ The diagnosis names the cause precisely enough to suggest a remedy: if $\max_a f
 >
 > $$m_k = r\,(m_{k-1} + 1), \qquad r = \frac{L s^2}{2(L+1)}.$$
 >
-> At $s = 1$, $r = \tfrac{10}{21}$, and $m_k$ settles at the fixed point $r/(1-r) = \tfrac{10}{11}$, a [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of about $0.953$, at which the norm of the $s = 1$ [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) stops falling.
+> At $s = 1$, $r = \tfrac{10}{21}$, and $m_k$ settles at the fixed point $r/(1-r) = \tfrac{10}{11}$, a [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of about $0.953$, at which the norm of the $s = 1$ [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) stops falling.
 
 > **NOTE:**
 >
@@ -695,21 +695,21 @@ The diagnosis names the cause precisely enough to suggest a remedy: if $\max_a f
 >
 > **Exercise 37 (Turn the weights up (part 3d))** Use the setup of [Exercise 27](#exr-exploding-gradient).
 >
-> Compare the recursion of [Solution 35](#sol-exploding-gradient-part3b), started from the measured [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) square of $\vx$, with the measured [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of $\vhidval^{(K)}$ in [Exercise 34](#exr-exploding-gradient-part3).
+> Compare the recursion of [Solution 35](#sol-exploding-gradient-part3b), started from the measured [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) square of $\vx$, with the measured [norms](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of $\vhidval^{(K)}$ in [Exercise 34](#exr-exploding-gradient-part3).
 
 > **NOTE:**
 >
-> *Solution 37*. The recursion of [Solution 35](#sol-exploding-gradient-part3b), like [Solution 30](#sol-exploding-gradient-part1c), [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) mean squares, where the table [averages](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm). Run from the measured [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) square of $\vx$, the recursion predicts root-mean-square norms for $\vhidval^{(K)}$ of $0.960$, $4.49$ and $119$; the [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) give $0.963$, $4.55$ and $115$. The average norm at $s = 2$, $87.1$, is smaller than its root mean square because the growth varies from network to network, and the networks that grow fastest raise a mean square more than a mean.
+> *Solution 37*. The recursion of [Solution 35](#sol-exploding-gradient-part3b), like [Solution 30](#sol-exploding-gradient-part1c), [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) mean squares, where the table [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) [norms](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm). Run from the measured [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) square of $\vx$, the recursion predicts root-mean-square norms for $\vhidval^{(K)}$ of $0.960$, $4.49$ and $119$; the [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) give $0.963$, $4.55$ and $115$. The average norm at $s = 2$, $87.1$, is smaller than its root mean square because the growth varies from network to network, and the networks that grow fastest raise a mean square more than a mean.
 
 > **NOTE:**
 >
 > **Exercise 38 (Turn the weights up (part 4))** Use the setup of [Exercise 27](#exr-exploding-gradient).
 >
-> At $s = 2$, $\norm{\matr{W}^{(1)}}$ [averages](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) $8.96$. [Gradient descent](https://morrison-lab.github.io/mds/optimization-gradient-descent.html#def-gradient-descent) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) $\learnrate = 0.1$ would move $\matr{W}^{(1)}$ by $\learnrate\norm{\derivf{\loss}{\matr{W}^{(1)}}}$ on its first step. Compare the two.
+> At $s = 2$, $\norm{\matr{W}^{(1)}}$ [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) $8.96$. [Gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) $\learnrate = 0.1$ would move $\matr{W}^{(1)}$ by $\learnrate\norm{\derivf{\loss}{\matr{W}^{(1)}}}$ on its first step. Compare the two.
 
 > **NOTE:**
 >
-> *Solution 38*. At $s = 2$, a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) step has length about $0.1 \times 91.7 = 9.17$, against the [norm](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-euclidean-norm) $\norm{\matr{W}^{(1)}} \approx 8.96$: one step changes $\matr{W}^{(1)}$ by about as much as $\matr{W}^{(1)}$ is.
+> *Solution 38*. At $s = 2$, a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) step has length about $0.1 \times 91.7 = 9.17$, against the [norm](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-norm) $\norm{\matr{W}^{(1)}} \approx 8.96$: one step changes $\matr{W}^{(1)}$ by about as much as $\matr{W}^{(1)}$ is.
 
 > **NOTE:**
 >
@@ -719,7 +719,7 @@ The diagnosis names the cause precisely enough to suggest a remedy: if $\max_a f
 
 > **NOTE:**
 >
-> *Solution 39*. Given the step of [Solution 38](#sol-exploding-gradient-part4), the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) describes the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) only near the current [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), as the [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope) of its linear (strictly, [affine](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function)) approximation there. A step that size lands where the approximation no longer holds: [units](../chapters/feedforward-networks.llms.md#def-unit) switch on and off, the loss can rise instead of fall, and a few such steps in a [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) can overflow to `Inf` and then `NaN`.
+> *Solution 39*. Given the step of [Solution 38](#sol-exploding-gradient-part4), the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) describes the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) only near the current [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), as the [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope) of its linear (strictly, [affine](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function)) approximation there. A step that size lands where the approximation no longer holds: [units](../chapters/feedforward-networks.llms.md#def-unit) switch on and off, the loss can rise instead of fall, and a few such steps in a [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) can overflow to `Inf` and then `NaN`.
 
 > **NOTE:**
 >
@@ -727,11 +727,11 @@ The diagnosis names the cause precisely enough to suggest a remedy: if $\max_a f
 
 > **NOTE:**
 >
-> **Definition 2 (He initialization)** **He initialization** draws each [weight](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) feeding a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) that applies the [ReLU](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu) from $\ndist{0, 2/n}$, where $n$ is the layer’s fan-in. It keeps the [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) square of the vector passing through a layer as wide as its [input](https://morrison-lab.github.io/pds/expectation.html#def-input) unchanged, on the forward pass and on the backward pass [\[3, Sec. 2.2\]](#ref-he2015delving). He and colleagues set the [biases](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) to zero. The experiment in [Exercise 27](#exr-exploding-gradient) draws them too, and its $s = \sqrt 2$ is the same rule with the bias counted in the fan-in.
+> **Definition 2 (He initialization)** **He initialization** draws each [weight](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) feeding a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) that applies the [ReLU](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu) from $\ndist{0, 2/n}$, where $n$ is the layer’s fan-in. It keeps the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) square of the vector passing through a layer as wide as its [input](https://morrison-lab.github.io/pds/expectation.html#def-input) unchanged, on the forward pass and on the backward pass [\[3, Sec. 2.2\]](#ref-he2015delving). He and colleagues set the [biases](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) to zero. The experiment in [Exercise 27](#exr-exploding-gradient) draws them too, and its $s = \sqrt 2$ is the same rule with the bias counted in the fan-in.
 
 > **NOTE:**
 >
-> **Definition 3 (Glorot initialization)** **Glorot initialization** takes the scale of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [random](https://morrison-lab.github.io/pds/notation.html#def-random) [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) from the layer’s [shape](../chapters/pytorch-basics.llms.md#def-shape) rather than from experiment [\[5\]](#ref-glorot2010understanding). For a layer with $n_{\text{in}}$ [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input) and $n_{\text{out}}$ outputs, draw each weight with [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) zero and
+> **Definition 3 (Glorot initialization)** **Glorot initialization** takes the scale of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [random](https://morrison-lab.github.io/pds/notation.html#def-random) [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) from the layer’s [shape](../chapters/pytorch-basics.llms.md#def-shape) rather than from experiment [\[5\]](#ref-glorot2010understanding). For a layer with $n_{\text{in}}$ [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input) and $n_{\text{out}}$ outputs, draw each weight with [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) zero and
 >
 > $$\Var{w} = \frac{2}{n_{\text{in}} + n_{\text{out}}},$$
 >
@@ -760,7 +760,7 @@ The diagnosis names the cause precisely enough to suggest a remedy: if $\max_a f
 >
 > [Glorot initialization](#def-glorot-initialization) draws each of the $784 \times 256$ [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $2/(784 + 256) =$ 0.00192, so a [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) draw has [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 0.0439, and a uniform draw is on $(-a, a)$ with $a =$ 0.076. [He initialization](#def-he-initialization), which counts only the inputs, would use variance $2/784 =$ 0.00255. Glorot’s is smaller, because its denominator counts the $256$ outputs as well as the inputs.
 
-[Glorot initialization](#def-glorot-initialization)’s denominator, $n_{\text{in}} + n_{\text{out}}$, is a compromise between two requirements that cannot both be met unless the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) is square. Holding the [variance of](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) the [activations](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation) steady from one layer to the next asks for $1/n_{\text{in}}$; holding the variance of the back-propagated error steady asks for $1/n_{\text{out}}$. The Glorot [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is the [harmonic mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-harmonic-mean) of those two. [He initialization](#def-he-initialization) makes the same trade for [ReLU units](../chapters/feedforward-networks.llms.md#def-relu), but keeps only the forward requirement, with the factor of $2$ that the rectifier’s discarded half calls for.
+[Glorot initialization](#def-glorot-initialization)’s denominator, $n_{\text{in}} + n_{\text{out}}$, is a compromise between two requirements that cannot both be met unless the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) is square. Holding the [variance of](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) the [activations](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation) steady from one layer to the next asks for $1/n_{\text{in}}$; holding the variance of the back-propagated error steady asks for $1/n_{\text{out}}$. The Glorot [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of those two. [He initialization](#def-he-initialization) makes the same trade for [ReLU units](../chapters/feedforward-networks.llms.md#def-relu), but keeps only the forward requirement, with the factor of $2$ that the rectifier’s discarded half calls for.
 
 The two schemes set the scale of the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter). [Biases](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) are a separate and less important choice, because a bias belongs to one unit and so breaks no symmetry by itself. Zero is the usual value. A common exception starts the biases of [rectified linear units](../chapters/feedforward-networks.llms.md#def-relu) at a small positive number, $0.1$ say, so that the [units](../chapters/feedforward-networks.llms.md#def-unit) begin on the active side of the rectifier where the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is not zero.
 
@@ -786,7 +786,7 @@ The two schemes set the scale of the [weights](https://morrison-lab.github.io/ld
 >
 > **Exercise 41 (Cap the length of a step (part 2))** Use the setup of [Exercise 40](#exr-gradient-clipping).
 >
-> On the [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of [Exercise 27](#exr-exploding-gradient), the [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of $\vg$ has [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) $1.50$, $6.64$ and $216$ at $s = 1$, $\sqrt 2$ and $2$, and with $\clipthresh = 10$ your rule would change $0$%, $34$% and $76$% of them. With $\learnrate = 0.1$, how long can a step now be?
+> On the [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of [Exercise 27](#exr-exploding-gradient), the [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of $\vg$ has [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) $1.50$, $6.64$ and $216$ at $s = 1$, $\sqrt 2$ and $2$, and with $\clipthresh = 10$ your rule would change $0$%, $34$% and $76$% of them. With $\learnrate = 0.1$, how long can a step now be?
 
 > **NOTE:**
 >
@@ -824,11 +824,11 @@ The two schemes set the scale of the [weights](https://morrison-lab.github.io/ld
 
 > **NOTE:**
 >
-> **Definition 4 (Gradient clipping)** **Gradient clipping** by [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) replaces the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) $\vg$ with $\minf{1, \clipthresh /\norm{\vg}} \vg$ before each update, for a chosen threshold $\clipthresh$ [\[4\]](#ref-wikipedia_vanishing_gradient_problem), [\[7, Sec. 3.2\]](#ref-pascanu2013difficulty).
+> **Definition 4 (Gradient clipping)** **Gradient clipping** by [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) replaces the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) $\vg$ with $\minf{1, \clipthresh /\norm{\vg}} \vg$ before each update, for a chosen threshold $\clipthresh$ [\[4\]](#ref-wikipedia_vanishing_gradient_problem), [\[7, Sec. 3.2\]](#ref-pascanu2013difficulty).
 
 > **NOTE:**
 >
-> **Example 2 (Clipping a large gradient)** Fit `mpg` on [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) `horsepower` in the `Auto` data [\[8\]](#ref-james2021islr) by [gradient descent](https://morrison-lab.github.io/mds/optimization-gradient-descent.html#def-gradient-descent) from $\vcoef = \vzero$. At the start the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the [sample mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse) ([sMSE](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse)) is large, because the [fitted](https://morrison-lab.github.io/lds/chapters/first-model.html#def-fitted-model) line is far from the data. Compute it, and clip it to [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) $\clipthresh = 5$:
+> **Example 2 (Clipping a large gradient)** Fit `mpg` on [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) `horsepower` in the `Auto` data [\[8\]](#ref-james2021islr) by [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) from $\vcoef = \vzero$. At the start the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the [sample mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse) ([sMSE](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse)) is large, because the [fitted](https://morrison-lab.github.io/lds/chapters/first-model.html#def-fitted-model) line is far from the data. Compute it, and clip it to [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) $\clipthresh = 5$:
 >
 > ``` python
 > import numpy as np
@@ -860,7 +860,7 @@ The two schemes set the scale of the [weights](https://morrison-lab.github.io/ld
 
 > **NOTE:**
 >
-> *Remark 1* (Clipping and cliffs). At a [cliff](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-cliff) the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is so large that one step of ordinary [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) can leave the low region, as in the [cliff-step exercise](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#exr-cliff-step) of the DATA 571 notes. [Gradient clipping](#def-gradient-clipping) shortens that step and keeps its [direction](https://morrison-lab.github.io/mds/vector-calculus.html#def-direction), so the step stays near the cliff [\[7, Sec. 3.2\]](#ref-pascanu2013difficulty).
+> *Remark 1* (Clipping and cliffs). At a [cliff](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-cliff) the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is so large that one step of ordinary [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) can leave the low region, as in the [cliff-step exercise](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#exr-cliff-step) of the DATA 571 notes. [Gradient clipping](#def-gradient-clipping) shortens that step and keeps its [direction](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-direction), so the step stays near the cliff [\[7, Sec. 3.2\]](#ref-pascanu2013difficulty).
 
 # 4 Choosing the hidden non-linearity
 
@@ -947,7 +947,7 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 
 > **NOTE:**
 >
-> *Solution 48*. $\sigmoid$ and $\tanh$ are [saturated](#def-saturation) when $|a|$ is large, in either [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction), and $\tanh$ more sharply: at $a = 5$ its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $0.000182$ against $\sigmoid$’s $0.00665$.
+> *Solution 48*. $\sigmoid$ and $\tanh$ are [saturated](#def-saturation) when $|a|$ is large, in either [direction](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-direction), and $\tanh$ more sharply: at $a = 5$ its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $0.000182$ against $\sigmoid$’s $0.00665$.
 >
 > [ReLU](../chapters/feedforward-networks.llms.md#def-relu)’s derivative is exactly $1$ for $a > 0$, so it is never saturated there, and exactly $0$ for $a < 0$: by the definition, saturated completely. The [leaky ReLU](#def-leaky-relu)’s derivative is $\leak$ for $a < 0$: nearly saturated, but not completely.
 
@@ -1027,7 +1027,7 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 >                                 "rms": rms, "flat": flat}
 > ```
 >
-> Each [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) multiplies $\vbackerr$ by $F^{(k)}$, the [diagonal matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) of its [units](../chapters/feedforward-networks.llms.md#def-unit)’ [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), so $\norm{F^{(k)} \vbackerr}^2 = \sum_j f'(a_j)^2 \backerr_j^2$. With the derivatives [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\vbackerr$, that multiplies the size of $\vbackerr$ by about the root [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) square of the derivatives, not their mean.
+> Each [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) multiplies $\vbackerr$ by $F^{(k)}$, the [diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) of its [units](../chapters/feedforward-networks.llms.md#def-unit)’ [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), so $\norm{F^{(k)} \vbackerr}^2 = \sum_j f'(a_j)^2 \backerr_j^2$. With the derivatives [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\vbackerr$, that multiplies the size of $\vbackerr$ by about the root [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) square of the derivatives, not their mean.
 >
 > At this initialization the [pre-activations](../chapters/feedforward-networks.llms.md#def-pre-activation) are small, and almost no unit of $\sigmoid$ or $\tanh$ is [saturated](#def-saturation) ($0.4$% and $0.7$%). Near $a = 0$, though, $\sigmoid'$ is about $1/4$ and $\tanh'$ is about $1$: $\sigmoid$ loses most of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at every layer even unsaturated, and $\tanh$ keeps most of it.
 
@@ -1039,7 +1039,7 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 
 > **NOTE:**
 >
-> *Solution 51*. In the table of [Exercise 50](#exr-choose-nonlinearity-part3), on each [input](https://morrison-lab.github.io/pds/expectation.html#def-input) about half of [ReLU](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu)’s [units](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-unit) are on, with [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $1$, and half are off, with derivative $0$. The [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) square of the derivatives is $1/2$, so the root mean square is $1/\sqrt 2 \approx 0.707$: the $s/\sqrt 2$ of [Solution 30](#sol-exploding-gradient-part1c) at $s = 1$.
+> *Solution 51*. In the table of [Exercise 50](#exr-choose-nonlinearity-part3), on each [input](https://morrison-lab.github.io/pds/expectation.html#def-input) about half of [ReLU](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu)’s [units](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-unit) are on, with [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $1$, and half are off, with derivative $0$. The [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) square of the derivatives is $1/2$, so the root mean square is $1/\sqrt 2 \approx 0.707$: the $s/\sqrt 2$ of [Solution 30](#sol-exploding-gradient-part1c) at $s = 1$.
 
 > **NOTE:**
 >
@@ -1188,7 +1188,7 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 >
 >     2.3048861143232218 3.0444300019616162e-09 6.5117504592403
 >
-> The [input](https://morrison-lab.github.io/pds/expectation.html#def-input) has [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) 2.30. After 20 plain layers it has norm 3.0e-09: each layer shrank the signal, and little of the input survives. The residual stack still has norm 6.51, because every layer starts from its input and only adds a correction. The same holds for [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) going backward, since the identity path contributes a factor of $1$ at each layer.
+> The [input](https://morrison-lab.github.io/pds/expectation.html#def-input) has [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) 2.30. After 20 plain layers it has norm 3.0e-09: each layer shrank the signal, and little of the input survives. The residual stack still has norm 6.51, because every layer starts from its input and only adds a correction. The same holds for [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) going backward, since the identity path contributes a factor of $1$ at each layer.
 
 > **NOTE:**
 >
@@ -1226,7 +1226,7 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 >
 > **Exercise 59 (Give the gradient a path around the chain (part 2))** Use the setup of [Exercise 57](#exr-residual-connection).
 >
-> Unroll your recursion from $\vhidgrad^{(K)}$ down to $\vhidgrad^{(1)}$ as a product of $K - 1$ [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) factors.
+> Unroll your recursion from $\vhidgrad^{(K)}$ down to $\vhidgrad^{(1)}$ as a product of $K - 1$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) factors.
 
 > **NOTE:**
 >
@@ -1291,7 +1291,7 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 >
 > **Exercise 65 (Give the gradient a path around the chain (part 4))** Use the setup of [Exercise 57](#exr-residual-connection).
 >
-> Repeating [Section 2](#sec-vanishing-experiment) on the same $200$ [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network), with a [residual connection](#def-residual-connection) around each of [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer) $2$ to $10$, moves the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) at [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $1$ from $1.11 \times 10^{-6}$ to $0.95$. The geometric-mean ratio between consecutive hidden layers, leaving out the [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer), falls from $4.22$ to $1.10$, and the gradient norm at the output layer rises from $2.12$ to $21.1$. Say which of these numbers [Exercise 60](#exr-residual-connection-part2b) [predicted](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction).
+> Repeating [Section 2](#sec-vanishing-experiment) on the same $200$ [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network), with a [residual connection](#def-residual-connection) around each of [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer) $2$ to $10$, moves the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) at [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $1$ from $1.11 \times 10^{-6}$ to $0.95$. The geometric-mean ratio between consecutive hidden layers, leaving out the [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer), falls from $4.22$ to $1.10$, and the gradient norm at the output layer rises from $2.12$ to $21.1$. Say which of these numbers [Exercise 60](#exr-residual-connection-part2b) [predicted](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction).
 
 > **NOTE:**
 >
@@ -1393,7 +1393,7 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 
 > **NOTE:**
 >
-> *Remark 2* (Shattered gradients). A [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can be the right size and still be useless. Balduzzi and colleagues compared the gradients of [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) rectifier [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) at nearby [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input). In a plain network the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between them falls like $2^{-L}$ with [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) $L$, until the gradient resembles white [noise](https://morrison-lab.github.io/lds/chapters/first-model.html#def-noise). [Residual connections](#def-residual-connection) like those of [Definition 7](#def-residual-connection) slow this decay to $(3/4)^{L}$, and with [batch normalization](../chapters/normalization.llms.md#def-batch-norm) added the correlation falls only like $1/\sqrt{L}$ [\[13, Secs. 3.1–3.3\]](#ref-balduzzi2017shattered). Descent on such a gradient makes no consistent progress, and checking the gradient’s [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm), which catches vanishing and [exploding gradients](#def-exploding-gradient), does not catch this shattering.
+> *Remark 2* (Shattered gradients). A [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can be the right size and still be useless. Balduzzi and colleagues compared the gradients of [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) rectifier [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) at nearby [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input). In a plain network the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between them falls like $2^{-L}$ with [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) $L$, until the gradient resembles white [noise](https://morrison-lab.github.io/lds/chapters/first-model.html#def-noise). [Residual connections](#def-residual-connection) like those of [Definition 7](#def-residual-connection) slow this decay to $(3/4)^{L}$, and with [batch normalization](../chapters/normalization.llms.md#def-batch-norm) added the correlation falls only like $1/\sqrt{L}$ [\[13, Secs. 3.1–3.3\]](#ref-balduzzi2017shattered). Descent on such a gradient makes no consistent progress, and checking the gradient’s [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm), which catches vanishing and [exploding gradients](#def-exploding-gradient), does not catch this shattering.
 
 # 6 Gradients with respect to the input
 
@@ -1452,7 +1452,7 @@ That [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#d
 > >
 > > Figure 2: One image of an 8 from the scikit-learn digits data (left) and its saliency map for the class 8 (right). Red pixels would raise the predicted probability of 8 if they were darker; blue pixels would lower it.
 >
-> The [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) gives this image a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of 0.985 of being an 8. Because the model’s [log odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) are [affine](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function) in the pixels, the map is the [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) vector times the [scalar](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-scalar) $p(1 - p)$, so its pattern is the same for every image and only its size changes with the confidence: it is largest for images the model is unsure about, and nearly zero for images it is sure of. For a [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network), where the gradient depends on the image, the map differs from image to image.
+> The [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) gives this image a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of 0.985 of being an 8. Because the model’s [log odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) are [affine](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function) in the pixels, the map is the [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) vector times the [scalar](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar) $p(1 - p)$, so its pattern is the same for every image and only its size changes with the confidence: it is largest for images the model is unsure about, and nearly zero for images it is sure of. For a [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network), where the gradient depends on the image, the map differs from image to image.
 
 > **NOTE:**
 >
