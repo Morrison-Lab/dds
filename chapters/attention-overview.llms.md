@@ -134,19 +134,19 @@ Take a sentence of $T$ [token](#def-token)s with [embeddings](../chapters/rnns.l
 
 - We need a number saying how relevant [token](#def-token) $j$ is to token $i$. The [inner product](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-inner-product) gives this number:
 
-$$s_{ij} = \dprod{\vx_i}{\vx_j} \tag{2}$$
+$$\attnscore_{ij} = \dprod{\vx_i}{\vx_j} \tag{2}$$
 
 - The sign of the inner product depends on the [projection](https://morrison-lab.github.io/lads/linear-algebra-direct-sums.html#def-projection) of $\vx_j$ onto $\vx_i$:
 
-  - **Positive projection:** $s_{ij} > 0$.
+  - **Positive projection:** $\attnscore_{ij} > 0$.
 
-  - **[Orthogonal vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors):** $s_{ij} = 0$.
+  - **[Orthogonal vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors):** $\attnscore_{ij} = 0$.
 
-  - **Negative projection:** $s_{ij} < 0$.
+  - **Negative projection:** $\attnscore_{ij} < 0$.
 
-- So a large $s_{ij}$ means that the two tokens point the same way in [embedding](../chapters/rnns.llms.md#def-embedding) space.
+- So a large $\attnscore_{ij}$ means that the two tokens point the same way in [embedding](../chapters/rnns.llms.md#def-embedding) space.
 
-- In “the crane by the lake”, $s_{\texttt{crane},\texttt{lake}}$ should come out largest of the scores of `crane` against the other tokens
+- In “the crane by the lake”, $\attnscore_{\texttt{crane},\texttt{lake}}$ should come out largest of the scores of `crane` against the other tokens
 
 > **NOTE:**
 >
@@ -156,7 +156,7 @@ $$s_{ij} = \dprod{\vx_i}{\vx_j} \tag{2}$$
 
 - We want [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) that are non-negative and sum to one, so that the result is a weighted *[average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean)* rather than an arbitrary combination. The [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) gives such weights:
 
-$$\attnweight_{ij} = \frac{\expf{s_{ij}}}{\sumto{k}{T} \expf{s_{ik}}}$$
+$$\attnweight_{ij} = \frac{\expf{\attnscore_{ij}}}{\sumto{k}{T} \expf{\attnscore_{ik}}} \tag{3}$$
 
 - The [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\attnweight_{i\cdot}$ holds the weights of [scaled dot-product attention](../chapters/attention-transformers.llms.md#def-attention) for [token](#def-token) $i$: how much of each other token it reads
 
@@ -182,7 +182,7 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
 - Written with all $T$ tokens stacked into the [rows of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\matr{Q}$, $\matr{K}$ and $\matr{V}$, the whole computation is one expression:
 
-$$\operatorname{Attention}\paren{\matr{Q}, \matr{K}, \matr{V}} = \softmaxf{\frac{\matr{Q}\tp{\matr{K}}}{\sqrt{d_k}}} \matr{V}$$
+$$\attentionf{\matr{Q}, \matr{K}, \matr{V}} = \softmaxf{\frac{\matr{Q}\tp{\matr{K}}}{\sqrt{d_k}}} \matr{V} \tag{4}$$
 
 - The $\sqrt{d_k}$ in the denominator does not appear in the score of [Equation 2](#eq-attention-score), and it matters. When the entries of the queries and keys are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), with mean 0 and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1, each entry of $\matr{Q}\tp{\matr{K}}$ has variance $d_k$ ([Why divide by](../chapters/attention-transformers.llms.md#exr-dot-variance) $\sqrt{d_k}$?), so its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) grows like $\sqrt{d_k}$. The [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of a vector with a few very large entries is nearly one-hot, and its [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is then nearly zero. Dividing by $\sqrt{d_k}$ keeps the scores in a range where the softmax still has a usable gradient
 
@@ -218,7 +218,7 @@ $$\matr{Q} = \mX \matr{W}^Q, \qquad \matr{K} = \mX \matr{W}^K, \qquad \matr{V} =
 
 - So we run $h$ blocks in parallel, each with its own $\matr{W}^Q_m, \matr{W}^K_m, \matr{W}^V_m$, and concatenate their outputs:
 
-$$\operatorname{MultiHead}\paren{\mX} = \begin{bmatrix} \operatorname{head}_1 & \cdots & \operatorname{head}_h \end{bmatrix} \matr{W}^O$$
+$$\multiheadf{\mX} = \begin{bmatrix} \attnhead_1 & \cdots & \attnhead_h \end{bmatrix} \matr{W}^O \tag{5}$$
 
 - Each [head](../chapters/attention-transformers.llms.md#def-attention-head) of [multi-head attention](../chapters/attention-transformers.llms.md#def-multi-head-attention) learns a different kind of relationship. In a trained [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) the heads are interpretable often enough to be worth looking at. In the BERT model that Clark et al. [\[15\]](#ref-clark2019bert) studied:
 
@@ -245,11 +245,13 @@ $$\operatorname{MultiHead}\paren{\mX} = \begin{bmatrix} \operatorname{head}_1 & 
 
 - [Multi-head attention](../chapters/attention-transformers.llms.md#def-multi-head-attention) mixes information *across* positions. It does no per-position processing at all, so we pair it with a [feedforward network](../chapters/feedforward-networks.llms.md#def-feedforward-network) (FFN) that processes each position separately:
 
-$$\operatorname{FFN}\paren{\vz} = \reluf{\vz \matr{W}_1 + \vecf{b}_1} \matr{W}_2 + \vecf{b}_2$$
+$$\ffnf{\vz} = \reluf{\vz \matr{W}_1 + \vecf{b}_1} \matr{W}_2 + \vecf{b}_2 \tag{6}$$
 
 - We wrap both sublayers in a [residual connection](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-residual-connection) and a [layer normalization](../chapters/normalization.llms.md#def-layer-norm) — the “Add & Norm” of the original diagram:
 
-$$\vz = \operatorname{LayerNorm}\paren{\vx + \operatorname{MultiHead}\paren{\vx}}$$ $$\vy = \operatorname{LayerNorm}\paren{\vz + \operatorname{FFN}\paren{\vz}}$$
+$$\vz = \layernormf{\vx + \multiheadf{\vx}} \tag{7}$$
+
+$$\vy = \layernormf{\vz + \ffnf{\vz}} \tag{8}$$
 
 - The residual connections make [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) trainable, for the same reason as in [Backpropagation](https://morrison-lab.github.io/lds/chapters/backpropagation.html#sec-residual-connections): they give the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) a path to the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) that does not pass through the sublayer’s [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter)
 

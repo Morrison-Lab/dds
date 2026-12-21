@@ -1425,6 +1425,10 @@
    "dds/training-deep-networks#def-residual-connection"
   ],
   [
+   "dds/attention-transformers#def-transformer-block",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
    "dds/attention-transformers#def-value",
    "dds/attention-transformers#def-key"
   ],
