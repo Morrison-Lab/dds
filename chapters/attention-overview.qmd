@@ -135,6 +135,10 @@ $$\text{"lamp"} \;\longmapsto\; \begin{bmatrix} 0.6 & 0.1 & 0.8 & 0.3 & 0.5 \end
 
 {{< include _subfiles/attention-overview/_contextualized-embedding_def.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/attention-overview/_contextualized-embedding_exm.qmd >}}
+
 ::: {.videos}
 - The first lecture of Stanford's Natural Language Processing with [Deep Learning](course-overview.qmd#def-deep-learning) course (CS224N) introduces word [embeddings](rnns.qmd#def-embedding),
   [from 23:33](https://www.youtube.com/watch?v=rmVRLeJRkl4&t=1413s) [@manning2021cs224n, Lecture 1].
@@ -153,13 +157,7 @@ GeeksforGeeks explains [word embeddings](https://www.geeksforgeeks.org/nlp/word-
 
 -   The simplest way to build such a vector is to [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) each [token](#def-token)'s [embedding](rnns.qmd#def-embedding) with its neighbors in a fixed window:
 
-$$\vecf{c}_t = \frac{1}{2k+1}\sum_{j=t-k}^{t+k} \vx_j$$ {#eq-window-average}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/attention-overview/_contextualized-embedding_exm.qmd >}}
-
-{{< slidebreak >}}
+$$\vecf{c}_t = \frac{1}{2k+1}\sum_{j=t-k}^{t+k} \vx_j$$
 
 -   Neighbors often carry the needed information.
     In "the pitcher threw a fastball", the word immediately after `pitcher` tells us it is a person rather than a jug
