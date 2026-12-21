@@ -207,7 +207,7 @@ Each applies to every page, not only the one that prompted it.
   in a `::: {.grad-only}` callout (titled "CSCI 581") right where the item belongs in the page,
   not in a separate graduate section at the end (Ezra, 2026-12-20, dds#102).
   The callout type is set in `_quarto-website.yml` under `custom-callout`,
-  so its label shows in the HTML, the slides and the PDF handout.
+  so its label shows in the HTML, the slides, and the PDF handout.
 - **Use Quarto's own mechanism before writing a new one** (2026-09-24).
   The last-modified date is the example: `date: last-modified` at the project level.
 - **PDF handouts are shared on their own through Canvas**, so:
