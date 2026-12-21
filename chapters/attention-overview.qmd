@@ -83,7 +83,7 @@ Sanderson explains how a [model](https://morrison-lab.github.io/lds/chapters/ana
 
 $$\condPr{w_t}{w_1, \dots, w_{t-1}} \approx \condPr{w_t}{w_{t-n+1}, \dots, w_{t-1}}$$ {#eq-ngram}
 
--   For a bigram ($n=2$) model the approximation is a table of transition probabilities, one [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) per vocabulary item
+-   For a bigram ($n=2$) model the approximation is a table of transition probabilities, one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per vocabulary item
 
 -   Two problems follow immediately:
 
@@ -116,7 +116,7 @@ $$\text{"lamp"} \;\longmapsto\; \begin{bmatrix} 0.6 & 0.1 & 0.8 & 0.3 & 0.5 \end
 -   That geometry supports analogy arithmetic.
     For word vectors trained on 783 million words,
     @mikolov2013efficient [pp. 9--10] report in their Table 8 that the vector nearest to $\text{Paris} - \text{France} + \text{Italy}$ is the vector for `Rome`:
-    the offset from `France` to `Paris` points in roughly the same [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction) as the offset from `Italy` to `Rome` <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+    the offset from `France` to `Paris` points in roughly the same [direction](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-direction) as the offset from `Italy` to `Rome` <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 ## Why a static embedding is not enough
 
@@ -155,7 +155,7 @@ GeeksforGeeks explains [word embeddings](https://www.geeksforgeeks.org/nlp/word-
 
 # Contextualizing by proximity
 
--   The simplest way to build such a vector is to [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) each [token](#def-token)'s [embedding](rnns.qmd#def-embedding) with its neighbors in a fixed window:
+-   The simplest way to build such a vector is to [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) each [token](#def-token)'s [embedding](rnns.qmd#def-embedding) with its neighbors in a fixed window:
 
 $$\vecf{c}_t = \frac{1}{2k+1}\sum_{j=t-k}^{t+k} \vx_j$$
 
@@ -180,15 +180,15 @@ and build the contextualized embedding for position $i$.
 ## Step 1: score every pair
 
 -   We need a number saying how relevant [token](#def-token) $j$ is to token $i$.
-    The [inner product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-inner-product) gives this number:
+    The [inner product](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-inner-product) gives this number:
 
 $$s_{ij} = \dprod{\vx_i}{\vx_j}$$ {#eq-attention-score}
 
--   The sign of the inner product depends on the [projection](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#def-projection) of $\vx_j$ onto $\vx_i$:
+-   The sign of the inner product depends on the [projection](https://morrison-lab.github.io/lads/linear-algebra-direct-sums.html#def-projection) of $\vx_j$ onto $\vx_i$:
 
     -   **Positive projection:** $s_{ij} > 0$.
 
-    -   **[Orthogonal vectors](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-orthogonal-vectors):** $s_{ij} = 0$.
+    -   **[Orthogonal vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors):** $s_{ij} = 0$.
 
     -   **Negative projection:** $s_{ij} < 0$.
 
@@ -199,18 +199,18 @@ $$s_{ij} = \dprod{\vx_i}{\vx_j}$$ {#eq-attention-score}
     of the scores of `crane` against the other tokens
 
 ::: {.videos}
-Starmer explains [cosine similarity](https://www.youtube.com/watch?v=e9U0QAFbfLI) [@starmer2023cosine], the [inner product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-inner-product) with the lengths divided out. <!-- check-term-links: allow: the Euclidean lengths, linked as a norm in this passage -->
+Starmer explains [cosine similarity](https://www.youtube.com/watch?v=e9U0QAFbfLI) [@starmer2023cosine], the [inner product](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-inner-product) with the lengths divided out. <!-- check-term-links: allow: the Euclidean lengths, linked as a norm in this passage -->
 :::
 
 ## Step 2: turn the scores into weights
 
 -   We want [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) that are non-negative and sum to one, so that the result is <!-- check-term-links: allow: a sum of numbers, in the ordinary sense -->
-    a weighted *[average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean)* rather than an arbitrary combination.
+    a weighted *[average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean)* rather than an arbitrary combination.
     The [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) gives such weights:
 
 $$\attnweight_{ij} = \frac{\expf{s_{ij}}}{\sumto{k}{T} \expf{s_{ik}}}$$
 
--   The [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $\attnweight_{i\cdot}$ holds the weights of [scaled dot-product attention](attention-transformers.qmd#def-attention) for [token](#def-token) $i$:
+-   The [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\attnweight_{i\cdot}$ holds the weights of [scaled dot-product attention](attention-transformers.qmd#def-attention) for [token](#def-token) $i$:
     how much of each other token it reads
 
 ::: {.reading}
@@ -234,7 +234,7 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
     -   The vectors that get averaged are the [values](attention-transformers.qmd#def-value).
 
--   Written with all $T$ tokens stacked into the [rows of](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $\matr{Q}$, $\matr{K}$ and $\matr{V}$,
+-   Written with all $T$ tokens stacked into the [rows of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\matr{Q}$, $\matr{K}$ and $\matr{V}$,
     the whole computation is one expression: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 $$\operatorname{Attention}\paren{\matr{Q}, \matr{K}, \matr{V}} = \softmaxf{\frac{\matr{Q}\tp{\matr{K}}}{\sqrt{d_k}}} \matr{V}$$
@@ -252,7 +252,7 @@ $$\operatorname{Attention}\paren{\matr{Q}, \matr{K}, \matr{V}} = \softmaxf{\frac
 ## Where are the trainable parameters?
 
 -   Steps 1 to 3 have none.
-    Every quantity is a fixed function of the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) [embeddings](rnns.qmd#def-embedding), so there is nothing for [gradient descent](https://morrison-lab.github.io/mds/optimization-gradient-descent.html#def-gradient-descent) to learn
+    Every quantity is a fixed function of the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) [embeddings](rnns.qmd#def-embedding), so there is nothing for [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) to learn
 
 -   We fix the missing [parameters](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) by giving the query, key and value roles their own linear [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer):
 
@@ -260,8 +260,8 @@ $$\matr{Q} = \mX \matr{W}^Q, \qquad \matr{K} = \mX \matr{W}^K, \qquad \matr{V} =
 
 -   Now $\matr{W}^Q, \matr{W}^K, \matr{W}^V$ are the [parameters](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter).
     The [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) learns *what to compare*
-    (the query and key [projections](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#def-projection)) separately from *what to pass along* (the value projection).
-    That separation is why we use three [matrices](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) rather than one
+    (the query and key [projections](https://morrison-lab.github.io/lads/linear-algebra-direct-sums.html#def-projection)) separately from *what to pass along* (the value projection).
+    That separation is why we use three [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) rather than one
 
 -   Together, the projections and the three steps form one
     **[self-attention](attention-transformers.qmd#def-self-attention) block**. <!-- check-term-links: allow: a building block or a transformer block, linked where the page defines it -->
@@ -287,7 +287,7 @@ GeeksforGeeks explains [self-attention](https://www.geeksforgeeks.org/nlp/self-a
 # Multi-head attention
 
 -   One block learns one notion of relevance. <!-- check-term-links: allow: a building block or a transformer block, linked where the page defines it -->
-    But `crane` relates to `lake` for a different reason than a verb relates to its subject, and a single attention distribution has to [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) those notions together <!-- check-term-links: allow: a probability distribution in the ordinary sense, which pds defines only through its CDF -->
+    But `crane` relates to `lake` for a different reason than a verb relates to its subject, and a single attention distribution has to [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) those notions together <!-- check-term-links: allow: a probability distribution in the ordinary sense, which pds defines only through its CDF -->
 
 -   So we run $h$ blocks in parallel, <!-- check-term-links: allow: attention blocks, not block matrices -->
     each with its own $\matr{W}^Q_m, \matr{W}^K_m, \matr{W}^V_m$,
@@ -305,7 +305,7 @@ $$\operatorname{MultiHead}\paren{\mX} = \begin{bmatrix} \operatorname{head}_1 & 
 
     -   one head often attends from a mention of an entity to an earlier mention of it [@clark2019bert, section 4.3].
 
--   In practice we give each head $d/h$ [dimensions](https://morrison-lab.github.io/mds/linear-algebra-bases.html#def-dimension) rather than $d$.
+-   In practice we give each head $d/h$ [dimensions](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension) rather than $d$.
     Then [multi-head attention](attention-transformers.qmd#def-multi-head-attention) costs about the same as single-head attention on the full [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width)
 
 ::: {.videos}
@@ -345,7 +345,7 @@ $$\vy = \operatorname{LayerNorm}\paren{\vz + \operatorname{FFN}\paren{\vz}}$$
 
 ## Position
 
--   Attention is [permutation-equivariant](attention-transformers.qmd#def-permutation-equivariance): permute the [rows of](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $\mX$ and every
+-   Attention is [permutation-equivariant](attention-transformers.qmd#def-permutation-equivariance): permute the [rows of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\mX$ and every
     $\vecf{c}_i$ is permuted with them, unchanged.
     The mechanism has no notion of order
 

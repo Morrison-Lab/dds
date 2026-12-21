@@ -43,7 +43,7 @@ to `{r} format(py$max_difference[["10"]], digits = 2)` at $k = 10$,
 and it is `{r} py$max_difference[["30"]]` at $k = 30$,
 where [truncated BPTT](#def-truncated-bptt) computes the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient).
 The dropped term for step $t \le T - k$ passes the gradient back through $m = T - t \ge k$ steps of the recurrence,
-and by @thm-jacobian-bound the [Jacobian matrix](https://morrison-lab.github.io/mds/vector-calculus-derivative-rules.html#def-jacobian-matrix) of those $m$ steps has [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) at most $\norm{\matr{W}_h}^m$,
+and by @thm-jacobian-bound the [Jacobian matrix](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-jacobian-matrix) of those $m$ steps has [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) at most $\norm{\matr{W}_h}^m$,
 where here $\norm{\matr{W}_h} = `{r} round(py$w_h_norm, 2)`$.
 Since $\norm{\matr{W}_h} < 1$,
 the dropped terms add up to at most $c\, \norm{\matr{W}_h}^k$ for a number $c$ that does not depend on $k$,
