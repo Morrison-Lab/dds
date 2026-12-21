@@ -8,7 +8,11 @@ Give each [token](#def-token) the average of its own [embedding](rnns.qmd#def-em
 In "the bat flew", the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) for `bat` is the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of the [embeddings](rnns.qmd#def-embedding) of `the`, `bat`, and `flew`.
 In "the bat was", it is the average of the embeddings of `the`, `bat`, and `was`.
 The static embedding of `bat` is the same in both sentences,
-but the two [averages](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) differ whenever `flew` and `was` have different embeddings,
+but the two [averages](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) differ
+whenever `flew` and `was` have different embeddings,
 so this average is a [contextualized embedding](#def-contextualized-embedding).
+It is a hand-built one:
+ELMo, the model of @peters2018deep, computes the vector with a trained network that reads the whole sentence,
+where this average takes a fixed share of the token on each side.
 
 :::
