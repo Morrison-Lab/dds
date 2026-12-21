@@ -923,6 +923,26 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix"
   },
   {
+   "id": "lads/linear-algebra-matrices#def-matrix-column",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-column",
+   "kind": "def",
+   "title": "matrix column",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix-row",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-row",
+   "kind": "def",
+   "title": "matrix row",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row"
+  },
+  {
    "id": "lads/linear-algebra-matrices#def-tensor",
    "site": "lads",
    "page": "linear-algebra-matrices",
@@ -1319,6 +1339,14 @@
   [
    "dds/attention-transformers#def-attention-head",
    "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "lads/linear-algebra-matrices#def-matrix-row"
   ],
   [
    "dds/attention-transformers#def-attention-head",
