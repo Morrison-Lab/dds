@@ -182,20 +182,20 @@ and build the contextualized embedding for position $i$.
 -   We need a number saying how relevant [token](#def-token) $j$ is to token $i$.
     The [inner product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-inner-product) gives this number:
 
-$$s_{ij} = \dprod{\vx_i}{\vx_j}$$ {#eq-attention-score}
+$$\attnscore_{ij} = \dprod{\vx_i}{\vx_j}$$ {#eq-attention-score}
 
 -   The sign of the inner product depends on the [projection](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#def-projection) of $\vx_j$ onto $\vx_i$:
 
-    -   **Positive projection:** $s_{ij} > 0$.
+    -   **Positive projection:** $\attnscore_{ij} > 0$.
 
-    -   **[Orthogonal vectors](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-orthogonal-vectors):** $s_{ij} = 0$.
+    -   **[Orthogonal vectors](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-orthogonal-vectors):** $\attnscore_{ij} = 0$.
 
-    -   **Negative projection:** $s_{ij} < 0$.
+    -   **Negative projection:** $\attnscore_{ij} < 0$.
 
--   So a large $s_{ij}$ means that the two tokens point the same way <!-- check-term-links: allow: a verb here -->
+-   So a large $\attnscore_{ij}$ means that the two tokens point the same way <!-- check-term-links: allow: a verb here -->
     in [embedding](rnns.qmd#def-embedding) space. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
--   In "the crane by the lake", $s_{\texttt{crane},\texttt{lake}}$ should come out largest
+-   In "the crane by the lake", $\attnscore_{\texttt{crane},\texttt{lake}}$ should come out largest
     of the scores of `crane` against the other tokens
 
 ::: {.videos}
@@ -208,7 +208,7 @@ Starmer explains [cosine similarity](https://www.youtube.com/watch?v=e9U0QAFbfLI
     a weighted *[average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean)* rather than an arbitrary combination.
     The [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) gives such weights:
 
-$$\attnweight_{ij} = \frac{\expf{s_{ij}}}{\sumto{k}{T} \expf{s_{ik}}}$$
+$$\attnweight_{ij} = \frac{\expf{\attnscore_{ij}}}{\sumto{k}{T} \expf{\attnscore_{ik}}}$$ {#eq-attention-weight}
 
 -   The [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $\attnweight_{i\cdot}$ holds the weights of [scaled dot-product attention](attention-transformers.qmd#def-attention) for [token](#def-token) $i$:
     how much of each other token it reads
@@ -237,7 +237,7 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 -   Written with all $T$ tokens stacked into the [rows of](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) $\matr{Q}$, $\matr{K}$ and $\matr{V}$,
     the whole computation is one expression: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
-$$\operatorname{Attention}\paren{\matr{Q}, \matr{K}, \matr{V}} = \softmaxf{\frac{\matr{Q}\tp{\matr{K}}}{\sqrt{d_k}}} \matr{V}$$
+$$\attentionf{\matr{Q}, \matr{K}, \matr{V}} = \softmaxf{\frac{\matr{Q}\tp{\matr{K}}}{\sqrt{d_k}}} \matr{V}$$ {#eq-attention-stacked}
 
 -   The $\sqrt{d_k}$ in the denominator does not appear in the score of <!-- check-term-links: allow: an ordinary word here, not the defined term -->
     @eq-attention-score, and it matters.
@@ -293,7 +293,7 @@ GeeksforGeeks explains [self-attention](https://www.geeksforgeeks.org/nlp/self-a
     each with its own $\matr{W}^Q_m, \matr{W}^K_m, \matr{W}^V_m$,
     and concatenate their outputs:
 
-$$\operatorname{MultiHead}\paren{\mX} = \begin{bmatrix} \operatorname{head}_1 & \cdots & \operatorname{head}_h \end{bmatrix} \matr{W}^O$$
+$$\multiheadf{\mX} = \begin{bmatrix} \attnhead_1 & \cdots & \attnhead_h \end{bmatrix} \matr{W}^O$$ {#eq-multihead}
 
 -   Each [head](attention-transformers.qmd#def-attention-head) of [multi-head attention](attention-transformers.qmd#def-multi-head-attention) learns a different kind of relationship.
     In a trained [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) the heads are interpretable often enough to be worth looking at.
@@ -327,14 +327,15 @@ GeeksforGeeks explains [multi-head attention](https://www.geeksforgeeks.org/nlp/
     It does no per-position processing at all, so we pair it with a [feedforward network](feedforward-networks.qmd#def-feedforward-network) (FFN)
     that processes each position separately:
 
-$$\operatorname{FFN}\paren{\vz} = \reluf{\vz \matr{W}_1 + \vecf{b}_1} \matr{W}_2 + \vecf{b}_2$$
+$$\ffnf{\vz} = \reluf{\vz \matr{W}_1 + \vecf{b}_1} \matr{W}_2 + \vecf{b}_2$$ {#eq-ffn}
 
 -   We wrap both sublayers in a
     [residual connection](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-residual-connection) and a
     [layer normalization](normalization.qmd#def-layer-norm) --- the "Add & Norm" of the original diagram: <!-- check-term-links: allow: a label in a diagram, short for layer normalization -->
 
-$$\vz = \operatorname{LayerNorm}\paren{\vx + \operatorname{MultiHead}\paren{\vx}}$$
-$$\vy = \operatorname{LayerNorm}\paren{\vz + \operatorname{FFN}\paren{\vz}}$$
+$$\vz = \layernormf{\vx + \multiheadf{\vx}}$$ {#eq-add-norm-attention}
+
+$$\vy = \layernormf{\vz + \ffnf{\vz}}$$ {#eq-add-norm-ffn}
 
 -   The residual connections make [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) trainable, for the same reason
     as in [Backpropagation](https://morrison-lab.github.io/lds/chapters/backpropagation.html#sec-residual-connections):
