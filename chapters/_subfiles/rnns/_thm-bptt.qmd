@@ -7,7 +7,7 @@ Then
 
 $$\vg_t = \matr{D}_t\, \derivf{\loss}{\vhidval_t}, \qquad \derivf{\loss}{\vhidval_{t-1}} = \tp{\matr{W}_h}\, \vg_t,$$
 
-and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) for the [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) shared across steps is
+and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) for the [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) shared across steps is
 
 $$\derivf{\loss}{\matr{W}_h} = \sum_{t=1}^{T} \vg_t\, \tp{\vhidval_{t-1}}.$$
 

@@ -25,7 +25,7 @@ The second step uses the [mean of a Bernoulli variable](https://morrison-lab.git
 Without a rescaling,
 the dropped connections shrink the [unit](feedforward-networks.qmd#def-unit)'s [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [pre-activation](feedforward-networks.qmd#def-pre-activation) to the share $1 - p$ of its full value.
 @wan2013regularization, who introduced the method,
-keep each [weight](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-weight) and each [bias](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-affine-offset) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - p$,
+keep each [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) and each [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - p$,
 and do not rescale the kept ones
 [@wan2013regularization, section 3.1].
 

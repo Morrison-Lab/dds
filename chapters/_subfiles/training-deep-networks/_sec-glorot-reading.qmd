@@ -2,7 +2,7 @@
 is a compromise between two requirements that cannot both be met unless the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) is square. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 Holding the [variance of](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) the [activations](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation) steady from one layer to the next asks for $1/n_{\text{in}}$;
 holding the variance of the back-propagated error steady asks for $1/n_{\text{out}}$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-The Glorot [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is the [harmonic mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-harmonic-mean) of those two.
+The Glorot [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of those two.
 [He initialization](#def-he-initialization) makes the same trade for [ReLU units](feedforward-networks.qmd#def-relu),
 but keeps only the forward requirement, with the factor of $2$ that the rectifier's discarded half calls for.
 

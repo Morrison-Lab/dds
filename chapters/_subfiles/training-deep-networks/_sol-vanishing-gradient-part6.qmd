@@ -1,6 +1,6 @@
 ::: {#sol-vanishing-gradient-part6}
 
-No, and it fails in both [directions](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction) at once.
+No, and it fails in both [directions](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-direction) at once.
 
 A [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) large enough to move the early [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) is
 $10^{`r floor(log10(1 / sig$ratio))`}$ times too

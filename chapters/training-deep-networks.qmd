@@ -56,8 +56,8 @@ Whether it matters in practice is a question about real initialized [networks](h
 so we measure it on $200$ [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) networks with $10$ [hidden layers](feedforward-networks.qmd#def-hidden-layer) of $20$ [units](feedforward-networks.qmd#def-unit), $20$ [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input) and $3$ [classes](https://morrison-lab.github.io/sds/classification.html#def-class), <!-- check-term-links: allow: a verb here -->
 each [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) drawn from $\ndist{0, 1/(\text{fan-in} + 1)}$,
 each fed one standard [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) input against one uniformly chosen one-hot [target](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable) under [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) and [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-We report the [Frobenius norm](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-frobenius-norm) of $\derivf{\loss}{W^{(k)}}$, averaged over the $200$ networks,
-together with the geometric [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of the ratios between consecutive [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+We report the [Frobenius norm](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-frobenius-norm) of $\derivf{\loss}{W^{(k)}}$, averaged over the $200$ networks,
+together with the geometric [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the ratios between consecutive [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 Replacing the sigmoid with $\max(a, 0)$ gives the [ReLU](feedforward-networks.qmd#def-relu) figures of @exr-relu-fix.
 
@@ -1063,7 +1063,7 @@ $$\derivf{\loss}{\vx_{1:\ninputvars}}
 That crossing is the one the
 [hidden-gradient exercise](https://morrison-lab.github.io/lds/chapters/backpropagation.html#exr-hidden-gradient)
 of the DATA 571 notes made across $\matr{U}$,
-with the [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) for the constant dropped for the same reason: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+with the [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for the constant dropped for the same reason: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 the constant is not an input anyone can change. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 That [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) answers a different question ---
@@ -1087,7 +1087,7 @@ GeeksforGeeks explains [saliency maps](https://www.geeksforgeeks.org/machine-lea
 
 {{< slidebreak >}}
 
-A [saliency map](#def-saliency-map) costs one backward sweep and one extra [matrix-vector product](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matvec-mult),
+A [saliency map](#def-saliency-map) costs one backward sweep and one extra [matrix-vector product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matvec-mult),
 because the computation already exists for [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 # References

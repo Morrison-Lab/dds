@@ -1,7 +1,7 @@
 ::: {#sol-exploding-gradient-part3}
 
 The measurement uses the same draws as @sec-vanishing-experiment.
-At $s = 1$ it reproduces the [ReLU](feedforward-networks.qmd#def-relu) [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of @sol-relu-fix-part3,
+At $s = 1$ it reproduces the [ReLU](feedforward-networks.qmd#def-relu) [norms](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of @sol-relu-fix-part3,
 which the page checks before quoting any of these figures.
 
 ```{python}

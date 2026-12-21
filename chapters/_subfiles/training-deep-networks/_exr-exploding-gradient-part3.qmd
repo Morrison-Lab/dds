@@ -4,7 +4,7 @@
 
 Use the setup of @exr-exploding-gradient.
 
-Repeating @sec-vanishing-experiment with [ReLU units](feedforward-networks.qmd#def-relu) at those three values of $s$ gives these [averages](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) over the same $200$ [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network):
+Repeating @sec-vanishing-experiment with [ReLU units](feedforward-networks.qmd#def-relu) at those three values of $s$ gives these [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) over the same $200$ [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network):
 
 | | $s = 1$ | $s = \sqrt 2$ | $s = 2$ |
 | --- | --- | --- | --- |
@@ -15,6 +15,6 @@ Repeating @sec-vanishing-experiment with [ReLU units](feedforward-networks.qmd#d
 
 : Averages of four quantities at three values of the scale $s$. {#tbl-exploding-norms}
 
-Compare the second [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) with @exr-exploding-gradient-part2.
+Compare the second [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) with @exr-exploding-gradient-part2.
 
 :::

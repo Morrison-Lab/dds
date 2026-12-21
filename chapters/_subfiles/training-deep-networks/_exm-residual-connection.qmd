@@ -27,7 +27,7 @@ assert np.linalg.norm(h_resid_rc) > 0.5 * np.linalg.norm(x_rc)  # the residual s
 print(np.linalg.norm(x_rc), np.linalg.norm(h_plain_rc), np.linalg.norm(h_resid_rc))
 ```
 
-The [input](https://morrison-lab.github.io/pds/expectation.html#def-input) has [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) `r sprintf("%.2f", sqrt(sum(py$x_rc^2)))`.
+The [input](https://morrison-lab.github.io/pds/expectation.html#def-input) has [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) `r sprintf("%.2f", sqrt(sum(py$x_rc^2)))`.
 After 20 plain layers it has norm `r sprintf("%.1e", sqrt(sum(py$h_plain_rc^2)))`: each layer shrank the signal, and little of the input survives.
 The residual stack still has norm `r sprintf("%.2f", sqrt(sum(py$h_resid_rc^2)))`, because every layer starts from its input and only adds a correction.
 The same holds for [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) going backward, since the identity path contributes a factor of $1$ at each layer. <!-- check-term-links: allow: the identity map, which has no definition div -->

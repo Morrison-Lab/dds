@@ -2,7 +2,7 @@
 
 #### Values weighted by their keys' scores
 
-In @exr-weights the [values](#def-value) are [vectors](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) with one entry each: 10, 20, and 30.
+In @exr-weights the [values](#def-value) are [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) with one entry each: 10, 20, and 30.
 The value 10 belongs to the highest-scoring [key](#def-key),
 so it gets the largest weight,
 `r sprintf("%.3f", py$weight_list[[1]])`,
