@@ -75,7 +75,7 @@ with `r format(py$n_train, big.mark = ",")` training images,
 but keep each image as a grid:
 a [tensor](pytorch-basics.qmd#def-tensor) of [shape](pytorch-basics.qmd#def-shape) $1 \times 8 \times 8$,
 for one [channel](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) of 8 rows and 8 columns.
-`train()` runs minibatch stochastic [gradient descent](https://morrison-lab.github.io/mds/optimization.html#def-gradient-descent)
+`train()` runs minibatch stochastic [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent)
 with [momentum](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-momentum) 0.9,
 [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.05
 and batch size 32.
