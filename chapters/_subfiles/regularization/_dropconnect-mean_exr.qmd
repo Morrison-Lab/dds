@@ -6,7 +6,7 @@
 so it drops every connection out of that unit at once.
 Suppose instead that each connection into a unit is kept or dropped on its own.
 Take unit $k$ of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with [input](https://morrison-lab.github.io/pds/expectation.html#def-input) $\vx = (x_1, \ldots, x_L)$,
-[weights](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-weight) $W_{k1}, \ldots, W_{kL}$ and [bias](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-affine-offset) $b_k$,
+[weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) $W_{k1}, \ldots, W_{kL}$ and [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) $b_k$,
 so its [pre-activation](feedforward-networks.qmd#def-pre-activation) is $a_k = \sum_{j=1}^{L} W_{kj} x_j + b_k$.
 At each [training step](pytorch-basics.qmd#def-training-step),
 keep each weight and the bias with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - p$,

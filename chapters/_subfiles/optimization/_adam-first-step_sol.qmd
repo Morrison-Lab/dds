@@ -36,7 +36,7 @@ The small difference is the effect of $\smallconst$.
 So the learning rate of [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) sets the size of each step
 on the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter)' own scale.
 Later steps are also bounded by about the learning rate [@kingma2015adam, section 2.1].
-A step of plain [gradient descent](https://morrison-lab.github.io/mds/optimization.html#def-gradient-descent)
+A step of plain [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent)
 is instead the learning rate times the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient).
 
 :::

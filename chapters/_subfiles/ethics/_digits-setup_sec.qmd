@@ -52,6 +52,6 @@ written by 13 people [@alpaydin1998optdigits].
 and the other `r py$n_val` form a [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set).
 `fit()` trains a network with one [hidden layer](feedforward-networks.qmd#def-hidden-layer) of [ReLU](feedforward-networks.qmd#def-relu) [units](feedforward-networks.qmd#def-unit),
 `r py$default_width` of them unless `width` says otherwise,
-on the given rows by `r py$default_steps` steps of full-batch [Adam](https://morrison-lab.github.io/mds/optimization-gradient-descent.html#def-adam).
+on the given rows by `r py$default_steps` steps of full-batch [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam).
 `accuracy()` gives the share of the rows that a network classifies correctly,
 and `digit_accuracy()` gives that share for each digit separately.
