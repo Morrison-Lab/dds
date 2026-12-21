@@ -9,10 +9,10 @@ the rows of an $n \times d_k$ matrix $\matr{K}$ and an $n \times d_v$ matrix $\m
 It returns the $m \times d_v$ matrix
 
 $$
-\operatorname{Attention}\paren{\matr{Q}, \matr{K}, \matr{V}}
+\attentionf{\matr{Q}, \matr{K}, \matr{V}}
 \eqdef
 \softmaxf{\frac{\matr{Q} \tp{\matr{K}}}{\sqrt{d_k}}} \matr{V},
-$$
+$$ {#eq-attention}
 
 with the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) taken across each row
 [@vaswani2017attention, section 3.2.1].
