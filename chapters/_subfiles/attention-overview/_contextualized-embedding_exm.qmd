@@ -12,7 +12,7 @@ but the two [averages](https://morrison-lab.github.io/mds/linear-algebra-vectors
 whenever `flew` and `was` have different embeddings,
 so this average is a [contextualized embedding](#def-contextualized-embedding).
 It is a hand-built one:
-ELMo, the model of @peters2018deep, computes the vector with a trained [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) that reads the whole sentence,
+ELMo, the [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) of @peters2018deep, computes the vector with a trained [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) that reads the whole sentence,
 where this average takes a fixed share of the token on each side.
 
 :::
