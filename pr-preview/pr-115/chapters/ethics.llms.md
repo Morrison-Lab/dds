@@ -86,7 +86,7 @@ print(n_train, n_val)
 
     1000 797
 
-The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-test.csv), each an 8 by 8 image, written by 13 people [\[1\]](#ref-alpaydin1998optdigits). 1,000 random images form a [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set), and the other 797 form a [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set). `fit()` trains a network with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit), 64 of them unless `width` says otherwise, on the given rows by 300 steps of full-batch [Adam](https://morrison-lab.github.io/mds/optimization-gradient-descent.html#def-adam). `accuracy()` gives the share of the rows that a network classifies correctly, and `digit_accuracy()` gives that share for each digit separately.
+The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-test.csv), each an 8 by 8 image, written by 13 people [\[1\]](#ref-alpaydin1998optdigits). 1,000 random images form a [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set), and the other 797 form a [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set). `fit()` trains a network with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit), 64 of them unless `width` says otherwise, on the given rows by 300 steps of full-batch [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam). `accuracy()` gives the share of the rows that a network classifies correctly, and `digit_accuracy()` gives that share for each digit separately.
 
 # 2 Who the errors fall on
 
@@ -423,7 +423,7 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 >
 > A [model card](#def-model-card) for the network of [Solution 1](#sol-few-eights) trained on every eight:
 >
-> - **Model details:** a network with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 64 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit), 4,810 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), trained by full-batch [Adam](https://morrison-lab.github.io/mds/optimization-gradient-descent.html#def-adam) for 300 steps, for these notes.
+> - **Model details:** a network with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 64 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit), 4,810 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), trained by full-batch [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) for 300 steps, for these notes.
 > - **Intended use:** teaching. It is not meant for reading real handwriting, such as on forms or checks.
 > - **Factors:** the digit, and the writer, which the data do not record.
 > - **Metrics:** [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy), overall and for each digit.

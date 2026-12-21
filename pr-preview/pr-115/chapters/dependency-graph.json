@@ -913,6 +913,36 @@
    "url": "https://morrison-lab.github.io/itds/entropy.html#def-perplexity"
   },
   {
+   "id": "lads/linear-algebra-bases#def-dimension",
+   "site": "lads",
+   "page": "linear-algebra-bases",
+   "div": "def-dimension",
+   "kind": "def",
+   "title": "dimension",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension"
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#def-norm",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "def-norm",
+   "kind": "def",
+   "title": "norm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm"
+  },
+  {
+   "id": "lads/linear-algebra-linear-maps#def-affine-offset",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-affine-offset",
+   "kind": "def",
+   "title": "affine offset",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset"
+  },
+  {
    "id": "lads/linear-algebra-matrices#def-matrix",
    "site": "lads",
    "page": "linear-algebra-matrices",
@@ -951,6 +981,56 @@
    "title": "tensor",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-tensor"
+  },
+  {
+   "id": "lads/linear-algebra-matrix-multiplication#def-matrix-mult",
+   "site": "lads",
+   "page": "linear-algebra-matrix-multiplication",
+   "div": "def-matrix-mult",
+   "kind": "def",
+   "title": "matrix mult",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult"
+  },
+  {
+   "id": "lads/linear-algebra-subspaces#def-rank",
+   "site": "lads",
+   "page": "linear-algebra-subspaces",
+   "div": "def-rank",
+   "kind": "def",
+   "title": "rank",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-column-vector",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-column-vector",
+   "kind": "def",
+   "title": "column vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-dot-product",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-dot-product",
+   "kind": "def",
+   "title": "dot product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-mean",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-mean",
+   "kind": "def",
+   "title": "mean",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean"
   },
   {
    "id": "lads/linear-algebra-vectors#def-weight",
@@ -1063,106 +1143,6 @@
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule"
   },
   {
-   "id": "mds/linear-algebra-bases#def-dimension",
-   "site": "mds",
-   "page": "linear-algebra-bases",
-   "div": "def-dimension",
-   "kind": "def",
-   "title": "dimension",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-bases.html#def-dimension"
-  },
-  {
-   "id": "mds/linear-algebra-inner-products#def-norm",
-   "site": "mds",
-   "page": "linear-algebra-inner-products",
-   "div": "def-norm",
-   "kind": "def",
-   "title": "norm",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm"
-  },
-  {
-   "id": "mds/linear-algebra-linear-maps#def-affine-offset",
-   "site": "mds",
-   "page": "linear-algebra-linear-maps",
-   "div": "def-affine-offset",
-   "kind": "def",
-   "title": "affine offset",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-affine-offset"
-  },
-  {
-   "id": "mds/linear-algebra-matrices#def-matrix",
-   "site": "mds",
-   "page": "linear-algebra-matrices",
-   "div": "def-matrix",
-   "kind": "def",
-   "title": "matrix",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix"
-  },
-  {
-   "id": "mds/linear-algebra-matrices#def-matrix-mult",
-   "site": "mds",
-   "page": "linear-algebra-matrices",
-   "div": "def-matrix-mult",
-   "kind": "def",
-   "title": "matrix mult",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-mult"
-  },
-  {
-   "id": "mds/linear-algebra-subspaces#def-rank",
-   "site": "mds",
-   "page": "linear-algebra-subspaces",
-   "div": "def-rank",
-   "kind": "def",
-   "title": "rank",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-dot-product",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-dot-product",
-   "kind": "def",
-   "title": "dot product",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-mean",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-mean",
-   "kind": "def",
-   "title": "mean",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-vector",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-vector",
-   "kind": "def",
-   "title": "vector",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-weight",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-weight",
-   "kind": "def",
-   "title": "weight",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-weight"
-  },
-  {
    "id": "pds/expectation#def-input",
    "site": "pds",
    "page": "expectation",
@@ -1270,7 +1250,7 @@
   ],
   [
    "dds/applications#def-lora",
-   "mds/linear-algebra-subspaces#def-rank"
+   "lads/linear-algebra-subspaces#def-rank"
   ],
   [
    "dds/applications#def-vision-transformer",
@@ -1290,11 +1270,11 @@
   ],
   [
    "dds/attention-overview#def-contextualized-embedding",
-   "mcs/functions#def-sequence"
+   "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
    "dds/attention-overview#def-contextualized-embedding",
-   "mds/linear-algebra-vectors#def-vector"
+   "mcs/functions#def-sequence"
   ],
   [
    "dds/attention-overview#def-token",
@@ -1318,7 +1298,7 @@
   ],
   [
    "dds/attention-transformers#def-attention",
-   "mds/linear-algebra-vectors#def-dot-product"
+   "lads/linear-algebra-vectors#def-dot-product"
   ],
   [
    "dds/attention-transformers#def-attention-head",
@@ -1338,6 +1318,10 @@
   ],
   [
    "dds/attention-transformers#def-attention-head",
+   "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
    "lads/linear-algebra-matrices#def-matrix"
   ],
   [
@@ -1347,10 +1331,6 @@
   [
    "dds/attention-transformers#def-attention-head",
    "lads/linear-algebra-matrices#def-matrix-row"
-  ],
-  [
-   "dds/attention-transformers#def-attention-head",
-   "mds/linear-algebra-bases#def-dimension"
   ],
   [
    "dds/attention-transformers#def-attention-head",
@@ -1370,11 +1350,11 @@
   ],
   [
    "dds/attention-transformers#def-key",
-   "mds/linear-algebra-vectors#def-dot-product"
+   "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
    "dds/attention-transformers#def-key",
-   "mds/linear-algebra-vectors#def-vector"
+   "lads/linear-algebra-vectors#def-dot-product"
   ],
   [
    "dds/attention-transformers#def-multi-head-attention",
@@ -1406,19 +1386,19 @@
   ],
   [
    "dds/attention-transformers#def-query",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "dds/attention-transformers#def-query",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "dds/attention-transformers#def-query",
    "lads/linear-algebra-vectors#def-weight"
   ],
   [
    "dds/attention-transformers#def-query",
    "lads/linear-algebra-vectors#def-weighted-average"
-  ],
-  [
-   "dds/attention-transformers#def-query",
-   "mds/linear-algebra-vectors#def-dot-product"
-  ],
-  [
-   "dds/attention-transformers#def-query",
-   "mds/linear-algebra-vectors#def-vector"
   ],
   [
    "dds/attention-transformers#def-self-attention",
@@ -1458,11 +1438,11 @@
   ],
   [
    "dds/attention-transformers#def-value",
-   "lads/linear-algebra-vectors#def-weighted-average"
+   "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
    "dds/attention-transformers#def-value",
-   "mds/linear-algebra-vectors#def-vector"
+   "lads/linear-algebra-vectors#def-weighted-average"
   ],
   [
    "dds/backpropagation#def-backpropagation",
@@ -1650,15 +1630,15 @@
   ],
   [
    "dds/regularization#def-dropconnect",
-   "mds/linear-algebra-linear-maps#def-affine-offset"
+   "lads/linear-algebra-linear-maps#def-affine-offset"
   ],
   [
    "dds/regularization#def-dropconnect",
-   "mds/linear-algebra-matrices#def-matrix"
+   "lads/linear-algebra-matrices#def-matrix"
   ],
   [
    "dds/regularization#def-dropconnect",
-   "mds/linear-algebra-vectors#def-weight"
+   "lads/linear-algebra-vectors#def-weight"
   ],
   [
    "dds/regularization#def-dropconnect",
@@ -1738,11 +1718,11 @@
   ],
   [
    "dds/rnns#lem-state-jacobian",
-   "mds/linear-algebra-matrices#def-matrix-mult"
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
   ],
   [
    "dds/rnns#thm-bptt",
-   "mds/linear-algebra-matrices#def-matrix"
+   "lads/linear-algebra-matrices#def-matrix"
   ],
   [
    "dds/rnns#thm-jacobian-bound",
@@ -1754,7 +1734,7 @@
   ],
   [
    "dds/training-deep-networks#def-glorot-initialization",
-   "mds/linear-algebra-vectors#def-mean"
+   "lads/linear-algebra-vectors#def-mean"
   ],
   [
    "dds/training-deep-networks#def-glorot-initialization",
@@ -1774,15 +1754,15 @@
   ],
   [
    "dds/training-deep-networks#def-gradient-clipping",
-   "mds/linear-algebra-inner-products#def-norm"
+   "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "dds/training-deep-networks#def-he-initialization",
+   "lads/linear-algebra-vectors#def-mean"
   ],
   [
    "dds/training-deep-networks#def-he-initialization",
    "mds/algebra-polynomials#def-intercept-term"
-  ],
-  [
-   "dds/training-deep-networks#def-he-initialization",
-   "mds/linear-algebra-vectors#def-mean"
   ],
   [
    "dds/training-deep-networks#def-he-initialization",

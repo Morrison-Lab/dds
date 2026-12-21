@@ -84,7 +84,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 > | $(0, 2)$ |    20 |
 > | $(1, 1)$ |    30 |
 >
-> What weighted average of the values do you get when the weights are the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of the keys’ [dot products](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with $\vq$?
+> What weighted average of the values do you get when the weights are the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of the keys’ [dot products](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) with $\vq$?
 >
 > > **TIP:**
 > >
@@ -114,7 +114,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 1 (Query)** In an attention step, a **query** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\attnquery$ that a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) is computed for. Each item the query can read is scored by a [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with $\attnquery$, and the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of those scores gives the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) of the average [\[2, Sec. 3.2\]](#ref-vaswani2017attention).
+> **Definition 1 (Query)** In an attention step, a **query** is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\attnquery$ that a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) is computed for. Each item the query can read is scored by a [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) with $\attnquery$, and the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of those scores gives the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) of the average [\[2, Sec. 3.2\]](#ref-vaswani2017attention).
 
 > **NOTE:**
 >
@@ -143,11 +143,11 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 2 (Key)** In an attention step, a **key** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\attnkey$ of an item that is compared with a [query](#def-query): the item’s score is the [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) $\dprod{\attnquery}{\attnkey}$ [\[2, Sec. 3.2\]](#ref-vaswani2017attention).
+> **Definition 2 (Key)** In an attention step, a **key** is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\attnkey$ of an item that is compared with a [query](#def-query): the item’s score is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) $\dprod{\attnquery}{\attnkey}$ [\[2, Sec. 3.2\]](#ref-vaswani2017attention).
 
 > **NOTE:**
 >
-> **Example 2 (Keys that agree and disagree with the query)** In [Exercise 1](#exr-weights) the [key](#def-key) $(2, 0)$ points the same way as the [query](#def-query) $(1, 0)$ and scores 2. The key $(0, 2)$ is at [right angles](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) to it and scores 0. [Figure 2](#fig-key-angles) shows each key’s [projection](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#def-projection) onto the query’s direction, which is the key’s score divided by the query’s [length](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-norm), 1.
+> **Example 2 (Keys that agree and disagree with the query)** In [Exercise 1](#exr-weights) the [key](#def-key) $(2, 0)$ points the same way as the [query](#def-query) $(1, 0)$ and scores 2. The key $(0, 2)$ is at [right angles](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) to it and scores 0. [Figure 2](#fig-key-angles) shows each key’s [projection](https://morrison-lab.github.io/lads/linear-algebra-direct-sums.html#def-projection) onto the query’s direction, which is the key’s score divided by the query’s [length](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-norm), 1.
 >
 > > **NOTE:**
 > >
@@ -170,15 +170,15 @@ The exercises use the text of the [language models chapter](../chapters/language
 > >
 > > [![The query (1, 0) along the horizontal axis, with the key (2, 0) lying on top of it and the key (0, 2) pointing straight up, marked with a right-angle square at the origin. A dashed line drops from the key (1, 1) to the point (1, 0) on the query's line.](attention-transformers_files/figure-html/unnamed-chunk-5-3.png)](attention-transformers_files/figure-html/unnamed-chunk-5-3.png "Figure 2: The keys of Exercise 1, with dashed line segments dropping each one onto the query’s direction. The key (0, 2) makes a right angle with the query, so its projection, and its score, is 0.")
 > >
-> > Figure 2: The [keys](#def-key) of [Exercise 1](#exr-weights), with dashed [line segments](https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment) dropping each one onto the [query](#def-query)’s direction. The key $(0, 2)$ makes a [right angle](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) with the query, so its [projection](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#def-projection), and its score, is 0.
+> > Figure 2: The [keys](#def-key) of [Exercise 1](#exr-weights), with dashed [line segments](https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment) dropping each one onto the [query](#def-query)’s direction. The key $(0, 2)$ makes a [right angle](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) with the query, so its [projection](https://morrison-lab.github.io/lads/linear-algebra-direct-sums.html#def-projection), and its score, is 0.
 
 > **NOTE:**
 >
-> **Definition 3 (Value)** In an attention step, a **value** is the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) $\attnvalue$ of an item that goes into the [query](#def-query)’s [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average), with the weight that the score of the item’s [key](#def-key) earns [\[2, Sec. 3.2\]](#ref-vaswani2017attention). An item’s key decides how much it is read, and its value decides what is read.
+> **Definition 3 (Value)** In an attention step, a **value** is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\attnvalue$ of an item that goes into the [query](#def-query)’s [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average), with the weight that the score of the item’s [key](#def-key) earns [\[2, Sec. 3.2\]](#ref-vaswani2017attention). An item’s key decides how much it is read, and its value decides what is read.
 
 > **NOTE:**
 >
-> **Example 3 (Values weighted by their keys’ scores)** In [Exercise 1](#exr-weights) the [values](#def-value) are [vectors](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) with one entry each: 10, 20, and 30. The value 10 belongs to the highest-scoring [key](#def-key), so it gets the largest weight, 0.665, and the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) is 15.79, as [Figure 3](#fig-value-weights) shows. Changing the values to other numbers would change the average but not the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight).
+> **Example 3 (Values weighted by their keys’ scores)** In [Exercise 1](#exr-weights) the [values](#def-value) are [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) with one entry each: 10, 20, and 30. The value 10 belongs to the highest-scoring [key](#def-key), so it gets the largest weight, 0.665, and the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) is 15.79, as [Figure 3](#fig-value-weights) shows. Changing the values to other numbers would change the average but not the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight).
 >
 > > **NOTE:**
 > >
@@ -208,7 +208,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 > \softmaxf{\frac{\matr{Q} \tp{\matr{K}}}{\sqrt{d_k}}} \matr{V},
 > \tag{1}$$
 >
-> with the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) taken across each row [\[2, Sec. 3.2.1\]](#ref-vaswani2017attention). Row $i$ of the softmax holds weights $\attnweight_{i1}, \dots, \attnweight_{in}$, which are positive and sum to 1, so row $i$ of the output is a weighted average of the rows of $\matr{V}$. Bahdanau et al. [\[3\]](#ref-bahdanau2015neural) scored each key with a small network instead of a [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product). Vaswani et al. [\[2, Sec. 3.2.1\]](#ref-vaswani2017attention) call that form additive attention.
+> with the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) taken across each row [\[2, Sec. 3.2.1\]](#ref-vaswani2017attention). Row $i$ of the softmax holds weights $\attnweight_{i1}, \dots, \attnweight_{in}$, which are positive and sum to 1, so row $i$ of the output is a weighted average of the rows of $\matr{V}$. Bahdanau et al. [\[3\]](#ref-bahdanau2015neural) scored each key with a small network instead of a [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product). Vaswani et al. [\[2, Sec. 3.2.1\]](#ref-vaswani2017attention) call that form additive attention.
 
 > **NOTE:**
 >
@@ -272,7 +272,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 >
 >     [3.969802141189575, 64.14726257324219, 1031.2110595703125]
 >
-> The variance grows in proportion to $d_k$. From 10,000 draws, the sample variances for $d_k = 4$, 64 and 1024 are 4.0, 64.1 and 1031. Dividing a quantity by a constant $c$ divides its variance by $c^2$, so dividing the [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) by $\sqrt{d_k}$ gives variance $d_k / d_k = 1$, whatever $d_k$ is.
+> The variance grows in proportion to $d_k$. From 10,000 draws, the sample variances for $d_k = 4$, 64 and 1024 are 4.0, 64.1 and 1031. Dividing a quantity by a constant $c$ divides its variance by $c^2$, so dividing the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) by $\sqrt{d_k}$ gives variance $d_k / d_k = 1$, whatever $d_k$ is.
 
 > **NOTE:**
 >
@@ -536,7 +536,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 10 (Attention head)** An **attention head** is [scaled dot-product attention](#def-attention) applied to [queries](#def-query), [keys](#def-key), and [values](#def-value) that its own three [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{W}_Q$, $\matr{W}_K$, and $\matr{W}_V$ compute from the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each matrix has $d$ [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) and $d_h$ [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column). Here $d$ is the [dimension](https://morrison-lab.github.io/mds/linear-algebra-bases.html#def-dimension) of each [input vector](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector), which we call the [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) of the input. And $d_h$ is the dimension of each query, key, and value of the head, which we call the width of the head.
+> **Definition 10 (Attention head)** An **attention head** is [scaled dot-product attention](#def-attention) applied to [queries](#def-query), [keys](#def-key), and [values](#def-value) that its own three [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{W}_Q$, $\matr{W}_K$, and $\matr{W}_V$ compute from the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each matrix has $d$ [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) and $d_h$ [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column). Here $d$ is the [dimension](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension) of each [input vector](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector), which we call the [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) of the input. And $d_h$ is the dimension of each query, key, and value of the head, which we call the width of the head.
 
 > **NOTE:**
 >
@@ -612,7 +612,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 > \end{aligned}
 > \tag{2}$$
 >
-> where $\multihead$ is [multi-head attention](#def-multi-head-attention), $\layernorm$ is [layer normalization](../chapters/normalization.llms.md#def-layer-norm) of each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), and $\ffn$ is a [feedforward network](../chapters/feedforward-networks.llms.md#def-feedforward-network) with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer), applied to each row. Vaswani et al. [\[2, Secs. 3.1, 3.3\]](#ref-vaswani2017attention) build each step this way, but normalize after each sum instead of before each step. The order here is the Pre-LN Transformer of Xiong et al. [\[8, Sec. 3\]](#ref-xiong2020layer), which they find trains without a warm-up of the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate).
+> where $\multihead$ is [multi-head attention](#def-multi-head-attention), $\layernorm$ is [layer normalization](../chapters/normalization.llms.md#def-layer-norm) of each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), and $\ffn$ is a [feedforward network](../chapters/feedforward-networks.llms.md#def-feedforward-network) (also called an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network)) with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer), applied to each row. Vaswani et al. [\[2, Secs. 3.1, 3.3\]](#ref-vaswani2017attention) build each step this way, but normalize after each sum instead of before each step. The order here is the Pre-LN Transformer of Xiong et al. [\[8, Sec. 3\]](#ref-xiong2020layer), which they find trains without a warm-up of the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate).
 
 > **NOTE:**
 >

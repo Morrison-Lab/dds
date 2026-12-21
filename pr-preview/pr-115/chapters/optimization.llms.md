@@ -25,7 +25,7 @@ Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which
 
 ## 1.1 Plan for this lecture
 
-The [feedforward networks chapter](../chapters/feedforward-networks.llms.md) trained its [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with full-batch [gradient descent](https://morrison-lab.github.io/mds/optimization.html#def-gradient-descent), and [lds’s chapter on gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html) covers the algorithms that do better. This lecture runs them in PyTorch on the digits:
+The [feedforward networks chapter](../chapters/feedforward-networks.llms.md) trained its [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with full-batch [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent), and [lds’s chapter on gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html) covers the algorithms that do better. This lecture runs them in PyTorch on the digits:
 
 1.  training on small random subsets of the training images instead of all of them at each step;
 2.  [momentum](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-momentum) and [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) as PyTorch optimizers;
@@ -79,7 +79,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 1 (Ten passes over the data)** Suppose one fresh [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) from `make_mlp()` is trained for 10 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) of full-batch [gradient descent](https://morrison-lab.github.io/mds/optimization.html#def-gradient-descent) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.5. Another is trained for 10 epochs of [minibatch gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch) with batch size 32 and learning rate 0.1. The minibatches of each pass come from a fresh shuffle of the training images, rather than being drawn with replacement. Which has the lower training loss after 10 epochs?
+> **Exercise 1 (Ten passes over the data)** Suppose one fresh [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) from `make_mlp()` is trained for 10 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) of full-batch [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.5. Another is trained for 10 epochs of [minibatch gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch) with batch size 32 and learning rate 0.1. The minibatches of each pass come from a fresh shuffle of the training images, rather than being drawn with replacement. Which has the lower training loss after 10 epochs?
 
 > **NOTE:**
 >
@@ -191,7 +191,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > && \text{(since $\beta^t \to 0$)}
 > \end{aligned}$$
 >
-> So the step approaches $\frac{\learnrate}{1 - \beta} \vg$: on a steady slope, [momentum](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-momentum) moves like plain [gradient descent](https://morrison-lab.github.io/mds/optimization.html#def-gradient-descent) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) $\learnrate / (1 - \beta)$. With $\beta = 0.9$, that learning rate is 10 times $\learnrate$.
+> So the step approaches $\frac{\learnrate}{1 - \beta} \vg$: on a steady slope, [momentum](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-momentum) moves like plain [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) $\learnrate / (1 - \beta)$. With $\beta = 0.9$, that learning rate is 10 times $\learnrate$.
 
 ## 3.3 Three optimizers on the digits
 
@@ -273,7 +273,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 >
 >     [0.009999990463256836, 0.009999871253967285]
 >
-> [Gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of 1,000 and 0.001 move their [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) by 0.0100000 and 0.0099999, both close to the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate), 0.01. The small difference is the effect of $\smallconst$. So the learning rate of [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) sets the size of each step on the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter)’ own scale. Later steps are also bounded by about the learning rate [\[4, Sec. 2.1\]](#ref-kingma2015adam). A step of plain [gradient descent](https://morrison-lab.github.io/mds/optimization.html#def-gradient-descent) is instead the learning rate times the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient).
+> [Gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of 1,000 and 0.001 move their [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) by 0.0100000 and 0.0099999, both close to the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate), 0.01. The small difference is the effect of $\smallconst$. So the learning rate of [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) sets the size of each step on the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter)’ own scale. Later steps are also bounded by about the learning rate [\[4, Sec. 2.1\]](#ref-kingma2015adam). A step of plain [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) is instead the learning rate times the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient).
 
 # 4 Changing the learning rate
 

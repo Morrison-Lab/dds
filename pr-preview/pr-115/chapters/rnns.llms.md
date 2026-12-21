@@ -185,7 +185,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 > print(pixel_acc)
 > ```
 >
->     0.4539363384246826
+>     0.6130653023719788
 >
 > Show code
 >
@@ -194,7 +194,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 > assert pixel_acc < row_acc
 > ```
 >
-> It classifies only 45.4% of the test digits correctly, against 94.3% for the row reader of [Solution 2](#sol-rows). Both see every pixel, and the pixel reader trains for twice as many [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch). What differs is the length of each sequence: 64 steps rather than 8. [Theorem 1](#thm-jacobian-bound) bounds how fast a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can shrink or grow over that many steps.
+> It classifies only 61.3% of the test digits correctly, against 94.3% for the row reader of [Solution 2](#sol-rows). Both see every pixel, and the pixel reader trains for twice as many [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch). What differs is the length of each sequence: 64 steps rather than 8. [Theorem 1](#thm-jacobian-bound) bounds how fast a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can shrink or grow over that many steps.
 
 # 3 Large gradients
 
@@ -202,7 +202,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> **Exercise 4 (The size of the gradient during training)** `train()` returned the [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) before each step of training the pixel reader in [Solution 3](#sol-pixels), as `rnn_norms`. How large does the gradient get?
+> **Exercise 4 (The size of the gradient during training)** `train()` returned the [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) before each step of training the pixel reader in [Solution 3](#sol-pixels), as `rnn_norms`. How large does the gradient get?
 
 > **NOTE:**
 >
@@ -241,15 +241,15 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 > >
 > > [![Gradient norm against training step, on a log scale, for the pixel-by-pixel recurrent network. The norms start below 1, then mostly stay between 1 and 10, with spikes above 10 now and then. A few of the spikes pass 50.](rnns_files/figure-html/unnamed-chunk-6-1.png)](rnns_files/figure-html/unnamed-chunk-6-1.png "Figure 1: The norm of the gradient before each training step of the pixel reader.")
 > >
-> > Figure 1: The [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) before each [training step](../chapters/pytorch-basics.llms.md#def-training-step) of the pixel reader.
+> > Figure 1: The [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) before each [training step](../chapters/pytorch-basics.llms.md#def-training-step) of the pixel reader.
 >
-> The median [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) is 2.1, but the largest is 177, 83 times the median. 3% of the steps have a norm above 10. Over the last 100 steps the median norm is 2.7, and the reader ends at 45.4% test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy), 48.9 percentage points below the row reader of [Solution 2](#sol-rows).
+> The median [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) is 2.6, but the largest is 96, 37 times the median. 2% of the steps have a norm above 10. Over the last 100 steps the median norm is 3.6, and the reader ends at 61.3% test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy), 33.0 percentage points below the row reader of [Solution 2](#sol-rows).
 
 ## 3.2 Clipping
 
 > **NOTE:**
 >
-> **Exercise 5 (Clipping the gradient)** `train(net, max_norm=1)` applies [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping): before each step, `nn.utils.clip_grad_norm_` rescales any [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) with [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) above 1 to norm 1 [\[3\]](#ref-pytorch_clip_grad_norm). Trained this way for 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch), does the pixel reader classify more test digits correctly than in [Solution 3](#sol-pixels)?
+> **Exercise 5 (Clipping the gradient)** `train(net, max_norm=1)` applies [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping): before each step, `nn.utils.clip_grad_norm_` rescales any [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) with [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) above 1 to norm 1 [\[3\]](#ref-pytorch_clip_grad_norm). Trained this way for 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch), does the pixel reader classify more test digits correctly than in [Solution 3](#sol-pixels)?
 
 > **NOTE:**
 >
@@ -264,7 +264,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 > print(clipped_acc)
 > ```
 >
->     0.5963149070739746
+>     0.6448911428451538
 >
 > Show code
 >
@@ -273,7 +273,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 > assert clipped_acc < row_acc
 > ```
 >
-> With [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping), the pixel reader classifies 59.6% of the test digits correctly, against 45.4% without it. So clipping helps. Clipping caps the size of each [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient), so no gradient [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) sees can be as large as the spikes of [Figure 1](#fig-grad-norms). The reader is still 34.7 percentage points below the row reader of [Solution 2](#sol-rows).
+> With [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping), the pixel reader classifies 64.5% of the test digits correctly, against 61.3% without it. So clipping helps. Clipping caps the size of each [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient), so no gradient [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) sees can be as large as the spikes of [Figure 1](#fig-grad-norms). The reader is still 29.8 percentage points below the row reader of [Solution 2](#sol-rows).
 
 # 4 Backpropagation through time
 
@@ -308,13 +308,13 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Exercise 6 (How the state depends on an earlier state)** Consider the [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-recurrent-layer) of the DATA 471 notes with $f = \tanh$ and write $\va_t = \matr{W}_x \vx_t + \matr{W}_h \vhidval_{t-1} + \vecf{b}$. The Jacobian $\derivf{\vhidval_t}{\vhidval_{t-1}}$ is the $H \times H$ [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) whose entry $(i,j)$ is $\partial \hidvalof{t,i} / \partial \hidvalof{t-1,j}$.
+> **Exercise 6 (How the state depends on an earlier state)** Consider the [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-recurrent-layer) of the DATA 471 notes with $f = \tanh$ and write $\va_t = \matr{W}_x \vx_t + \matr{W}_h \vhidval_{t-1} + \vecf{b}$. The Jacobian $\derivf{\vhidval_t}{\vhidval_{t-1}}$ is the $H \times H$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) whose entry $(i,j)$ is $\partial \hidvalof{t,i} / \partial \hidvalof{t-1,j}$.
 >
 > Find $\derivf{\vhidval_t}{\vhidval_{t-1}}$.
 
 > **NOTE:**
 >
-> *Solution 6*. The derivative of $\tanh$ is $1 - \tanh^2$, so $\vhidval_t = \tanh(\va_t)$ has the [diagonal](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) Jacobian $\derivf{\vhidval_t}{\va_t} = \matr{D}_t$, where $\matr{D}_t = \diagf{1 - \hidvalof{t,1}^2, \dots, 1 - \hidvalof{t,H}^2}$. Also $\derivf{\va_t}{\vhidval_{t-1}} = \matr{W}_h$. The chain rule multiplies the two:
+> *Solution 6*. The derivative of $\tanh$ is $1 - \tanh^2$, so $\vhidval_t = \tanh(\va_t)$ has the [diagonal](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) Jacobian $\derivf{\vhidval_t}{\va_t} = \matr{D}_t$, where $\matr{D}_t = \diagf{1 - \hidvalof{t,1}^2, \dots, 1 - \hidvalof{t,H}^2}$. Also $\derivf{\va_t}{\vhidval_{t-1}} = \matr{W}_h$. The chain rule multiplies the two:
 >
 > $$\derivf{\vhidval_t}{\vhidval_{t-1}} = \derivf{\vhidval_t}{\va_t}\,\derivf{\va_t}{\vhidval_{t-1}} = \matr{D}_t \matr{W}_h.$$
 
@@ -340,7 +340,7 @@ print(z_py[:3].round(3))
 >
 > $$\derivf{\vhidval_t}{\vhidval_{t-1}} = \matr{D}_t \matr{W}_h,$$
 >
-> and for $k < T$, the Jacobian of $\vhidval_T$ with respect to $\vhidval_k$ is a [product](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-mult) of one factor $\matr{D}_t \matr{W}_h$ per step:
+> and for $k < T$, the Jacobian of $\vhidval_T$ with respect to $\vhidval_k$ is a [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) of one factor $\matr{D}_t \matr{W}_h$ per step:
 >
 > $$\derivf{\vhidval_T}{\vhidval_k} = \matr{D}_T \matr{W}_h\, \matr{D}_{T-1} \matr{W}_h \cdots \matr{D}_{k+1} \matr{W}_h.$$
 
@@ -350,13 +350,13 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Exercise 8 (Why the gradient vanishes or explodes)** Let $\norm{\cdot}$ denote the spectral [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of a [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix), its largest [singular value](https://morrison-lab.github.io/mds/linear-algebra-decompositions.html#def-singular-values). Use [Lemma 1](#lem-state-jacobian).
+> **Exercise 8 (Why the gradient vanishes or explodes)** Let $\norm{\cdot}$ denote the spectral [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of a [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), its largest [singular value](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-singular-values). Use [Lemma 1](#lem-state-jacobian).
 >
 > Bound $\norm{\matr{D}_t}$.
 
 > **NOTE:**
 >
-> *Solution 8*. $\matr{D}_t$ is [diagonal](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) with entries $1 - \hidvalof{t,i}^2 \in (0, 1]$, so $\norm{\matr{D}_t} \le 1$.
+> *Solution 8*. $\matr{D}_t$ is [diagonal](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) with entries $1 - \hidvalof{t,i}^2 \in (0, 1]$, so $\norm{\matr{D}_t} \le 1$.
 
 > **NOTE:**
 >
@@ -366,7 +366,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> *Solution 9*. By [Lemma 1](#lem-state-jacobian), $\derivf{\vhidval_T}{\vhidval_k}$ is a [product](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matrix-mult) of the factors $\matr{D}_t \matr{W}_h$. The spectral [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of a product is at most the product of the [norms](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm), and $\norm{\matr{D}_t} \le 1$ by [Solution 8](#sol-jacobian-bound), so
+> *Solution 9*. By [Lemma 1](#lem-state-jacobian), $\derivf{\vhidval_T}{\vhidval_k}$ is a [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) of the factors $\matr{D}_t \matr{W}_h$. The spectral [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of a product is at most the product of the [norms](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm), and $\norm{\matr{D}_t} \le 1$ by [Solution 8](#sol-jacobian-bound), so
 >
 > $$\norm{\derivf{\vhidval_T}{\vhidval_k}} \le \prod_{t=k+1}^{T} \norm{\matr{D}_t}\,\norm{\matr{W}_h} \le \norm{\matr{W}_h}^{T-k}.$$
 
@@ -394,7 +394,7 @@ print(z_py[:3].round(3))
 >
 > **Exercise 12 (Why the gradient vanishes or explodes (part 4))** Use the setup of [Exercise 8](#exr-jacobian-bound).
 >
-> With the identity activation, what happens to the [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) of $\derivf{\vhidval_T}{\vhidval_k}$ if $\matr{W}_h$ has an eigenvalue of absolute value greater than $1$?
+> With the identity activation, what happens to the [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of $\derivf{\vhidval_T}{\vhidval_k}$ if $\matr{W}_h$ has an eigenvalue of absolute value greater than $1$?
 
 > **NOTE:**
 >
@@ -461,7 +461,7 @@ print(z_py[:3].round(3))
 > between = bool(1 < at30["1.5"] < bound30)
 > ```
 >
-> In each table, the rows are $\rho$ and the columns are the lags. Every [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) is below its bound: TRUE. For $\rho = 0.5$ the norm falls to 1.1e-10 by lag $30$. Even for $\rho = 1$ it falls, to 1.2e-02, because the factors $\matr{D}_t$ shrink the product. For $\rho = 1.5$ the norm is 11 at lag $30$, above $1$ but below the bound 1.9e+05 that the identity [activation](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation) attains.
+> In each table, the rows are $\rho$ and the columns are the lags. Every [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) is below its bound: TRUE. For $\rho = 0.5$ the norm falls to 1.1e-10 by lag $30$. Even for $\rho = 1$ it falls, to 1.2e-02, because the factors $\matr{D}_t$ shrink the product. For $\rho = 1.5$ the norm is 11 at lag $30$, above $1$ but below the bound 1.9e+05 that the identity [activation](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation) attains.
 
 > **NOTE:**
 >
@@ -497,7 +497,7 @@ print(z_py[:3].round(3))
 >   \qquad\text{that is,}\qquad
 >   \derivf{\loss}{\matr{W}_h} = \sum_{t=1}^{T} \vg_t\, \tp{\vhidval_{t-1}}.$$
 >
-> Each step contributes one [outer product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-outer-product), and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is their sum.
+> Each step contributes one [outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product), and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is their sum.
 
 > **NOTE:**
 >
@@ -505,7 +505,7 @@ print(z_py[:3].round(3))
 >
 > $$\vg_t = \matr{D}_t\, \derivf{\loss}{\vhidval_t}, \qquad \derivf{\loss}{\vhidval_{t-1}} = \tp{\matr{W}_h}\, \vg_t,$$
 >
-> and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) for the [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) shared across steps is
+> and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) for the [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) shared across steps is
 >
 > $$\derivf{\loss}{\matr{W}_h} = \sum_{t=1}^{T} \vg_t\, \tp{\vhidval_{t-1}}.$$
 
@@ -515,7 +515,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Example 2 (Checking the backward recursion on a small layer)** Take a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $H = 2$ [unit](../chapters/feedforward-networks.llms.md#def-unit)s and $T = 3$ steps, [scalar](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-scalar) [input](https://morrison-lab.github.io/pds/expectation.html#def-input)s, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \sum_i \hidvalof{T,i}$. Compute $\derivf{\loss}{\matr{W}_h}$ by the recursion of [Theorem 2](#thm-bptt), and compare it with a finite difference of the loss:
+> **Example 2 (Checking the backward recursion on a small layer)** Take a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $H = 2$ [unit](../chapters/feedforward-networks.llms.md#def-unit)s and $T = 3$ steps, [scalar](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar) [input](https://morrison-lab.github.io/pds/expectation.html#def-input)s, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \sum_i \hidvalof{T,i}$. Compute $\derivf{\loss}{\matr{W}_h}$ by the recursion of [Theorem 2](#thm-bptt), and compare it with a finite difference of the loss:
 >
 > ``` python
 > import numpy as np
@@ -646,7 +646,7 @@ print(z_py[:3].round(3))
 > assert all(max_difference[str(k)] < w_h_norm ** k for k in k_values)
 > ```
 >
-> The largest absolute difference in an entry falls from 0.099 at $k = 1$ to 6.4e-05 at $k = 10$, and it is 0 at $k = 30$, where [truncated BPTT](#def-truncated-bptt) computes the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient). The dropped term for step $t \le T - k$ passes the gradient back through $m = T - t \ge k$ steps of the recurrence, and by [Theorem 1](#thm-jacobian-bound) the [Jacobian matrix](https://morrison-lab.github.io/mds/vector-calculus-derivative-rules.html#def-jacobian-matrix) of those $m$ steps has [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) at most $\norm{\matr{W}_h}^m$, where here $\norm{\matr{W}_h} = 0.72$. Since $\norm{\matr{W}_h} < 1$, the dropped terms add up to at most $c\, \norm{\matr{W}_h}^k$ for a number $c$ that does not depend on $k$, so the difference goes to $0$ at least geometrically in $k$. That bound holds whatever the [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input). On these returns, each printed difference is also smaller than $\norm{\matr{W}_h}^k$, which the third column prints.
+> The largest absolute difference in an entry falls from 0.099 at $k = 1$ to 6.4e-05 at $k = 10$, and it is 0 at $k = 30$, where [truncated BPTT](#def-truncated-bptt) computes the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient). The dropped term for step $t \le T - k$ passes the gradient back through $m = T - t \ge k$ steps of the recurrence, and by [Theorem 1](#thm-jacobian-bound) the [Jacobian matrix](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-jacobian-matrix) of those $m$ steps has [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) at most $\norm{\matr{W}_h}^m$, where here $\norm{\matr{W}_h} = 0.72$. Since $\norm{\matr{W}_h} < 1$, the dropped terms add up to at most $c\, \norm{\matr{W}_h}^k$ for a number $c$ that does not depend on $k$, so the difference goes to $0$ at least geometrically in $k$. That bound holds whatever the [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input). On these returns, each printed difference is also smaller than $\norm{\matr{W}_h}^k$, which the third column prints.
 
 > **NOTE:**
 >
@@ -821,7 +821,7 @@ print(v_h, v_x, sep="\n")
 > print(lstm_acc, max(lstm_norms))
 > ```
 >
->     0.8324958086013794 31.990415573120117
+>     0.8291457295417786 10.462657928466797
 >
 > Show code
 >
@@ -830,7 +830,7 @@ print(v_h, v_x, sep="\n")
 > assert lstm_acc > max(clipped_acc, pixel_acc)
 > ```
 >
-> Yes. The [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) classifies 83.2% of the test digits correctly, against 59.6% for the clipped pixel reader. Its [cell state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) $\vecf{c}_t$ changes only by the [gates’](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-gate) products and sums, with no squashing activation between one step and the next. So a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can pass back along the cell state through many steps when the [forget gate](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) stays near 1 [\[11, Sec. 10.10.1\]](#ref-goodfellow2016deep). The LSTM’s largest gradient [norm](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-norm) during training was 32.0, smaller than the largest norm of the pixel reader of [Solution 3](#sol-pixels), 177.
+> Yes. The [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) classifies 82.9% of the test digits correctly, against 64.5% for the clipped pixel reader. Its [cell state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) $\vecf{c}_t$ changes only by the [gates’](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-gate) products and sums, with no squashing activation between one step and the next. So a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can pass back along the cell state through many steps when the [forget gate](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) stays near 1 [\[11, Sec. 10.10.1\]](#ref-goodfellow2016deep). The LSTM’s largest gradient [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) during training was 10.5, smaller than the largest norm of the pixel reader of [Solution 3](#sol-pixels), 96.
 
 ## 6.2 Two gates instead of three
 
@@ -886,7 +886,7 @@ print(v_h, v_x, sep="\n")
 > print(gru_acc)
 > ```
 >
->     0.8291457295417786
+>     0.839195966720581
 >
 > Show code
 >
@@ -898,12 +898,12 @@ print(v_h, v_x, sep="\n")
 >
 > | [Layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) reading the pixels | [Gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping) | [Test](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set) [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) |
 > |:---|:---|---:|
-> | `nn.RNN` | None | 45.4% |
-> | `nn.RNN` | To 1 | 59.6% |
-> | `nn.LSTM` | None | 83.2% |
-> | `nn.GRU` | None | 82.9% |
+> | `nn.RNN` | None | 61.3% |
+> | `nn.RNN` | To 1 | 64.5% |
+> | `nn.LSTM` | None | 82.9% |
+> | `nn.GRU` | None | 83.9% |
 >
-> The [GRU](#def-gru) reader classifies 82.9% of the test digits correctly, 0.3 percentage points below the [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) reader, with 75% as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) in its [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer). So no: the two readers differ by 2 of the 597 test digits. Both gated readers beat the plain recurrent readers. On other tasks, Chung et al. [\[14\]](#ref-chung2014empirical) found neither gated layer consistently better than the other.
+> The [GRU](#def-gru) reader classifies 83.9% of the test digits correctly, 1.0 percentage points above the [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) reader, with 75% as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) in its [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer). So yes: the two readers differ by 6 of the 597 test digits. Both gated readers beat the plain recurrent readers. On other tasks, Chung et al. [\[14\]](#ref-chung2014empirical) found neither gated layer consistently better than the other.
 
 # 7 Symbols as vectors
 

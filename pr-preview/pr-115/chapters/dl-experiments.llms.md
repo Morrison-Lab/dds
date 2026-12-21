@@ -301,7 +301,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Example 3 (What the sweep held fixed)** In [Solution 5](#sol-rate-sweep), the [fixed hyperparameter](#def-fixed-hyperparameter)s include the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch) size of 50, the 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch), the single [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) and the choice of [SGD](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-sgd). So the sweep shows that [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 512 beats width 8 after 20 epochs of SGD with [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch) of 50. It does not show it for 5 epochs, or for [Adam](https://morrison-lab.github.io/mds/optimization-gradient-descent.html#def-adam).
+> **Example 3 (What the sweep held fixed)** In [Solution 5](#sol-rate-sweep), the [fixed hyperparameter](#def-fixed-hyperparameter)s include the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch) size of 50, the 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch), the single [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) and the choice of [SGD](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-sgd). So the sweep shows that [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 512 beats width 8 after 20 epochs of SGD with [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch) of 50. It does not show it for 5 epochs, or for [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam).
 
 > **NOTE:**
 >
@@ -498,7 +498,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(torch.__version__)
 > ```
 >
->     2.15.0+cu132
+>     2.16.0+cu132
 >
 > Show code
 >
