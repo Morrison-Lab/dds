@@ -282,6 +282,10 @@ custom-callout:
     title: "Read"  # each callout sits beside the content it supports (AUTHORING.md)
     icon-symbol: "fa-book-open"
     color: "#00695C"  # dark teal
+  grad-only:
+    title: "CSCI 581"  # graduate-only items, in place in the page (AUTHORING.md)
+    icon-symbol: "fa-graduation-cap"
+    color: "#8D6E00"  # ochre, unlike every color above
 
 format:
   html:
