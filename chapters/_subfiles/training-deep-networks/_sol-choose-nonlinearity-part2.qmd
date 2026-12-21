@@ -1,6 +1,6 @@
 ::: {#sol-choose-nonlinearity-part2}
 
-$\sigmoid$ and $\tanh$ are [saturated](#def-saturation) when $|a|$ is large, in either [direction](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-direction),
+$\sigmoid$ and $\tanh$ are [saturated](#def-saturation) when $|a|$ is large, in either [direction](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-direction),
 and $\tanh$ more sharply:
 at $a = `r slope_points[3]`$ its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $`r sig3(slope_table$tanh[3])`$ against $\sigmoid$'s $`r sig3(slope_table$sigmoid[3])`$.
 
