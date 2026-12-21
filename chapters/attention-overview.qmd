@@ -128,8 +128,16 @@ $$\text{"lamp"} \;\longmapsto\; \begin{bmatrix} 0.6 & 0.1 & 0.8 & 0.3 & 0.5 \end
     In "she is a real **shark**", the word names an animal but describes a person, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
     and the animal's vector says nothing about that
 
--   So we want a *contextualized* [embedding](rnns.qmd#def-embedding): a vector for this [token](#def-token) *in this sentence*.
-    We build it by moving the static embedding towards the other tokens present
+-   So we want a vector for this [token](#def-token) *in this sentence*.
+    We build it by moving the static [embedding](rnns.qmd#def-embedding) towards the other tokens present
+
+{{< slidebreak >}}
+
+{{< include _subfiles/attention-overview/_contextualized-embedding_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/attention-overview/_contextualized-embedding_exm.qmd >}}
 
 ::: {.videos}
 - The first lecture of Stanford's Natural Language Processing with [Deep Learning](course-overview.qmd#def-deep-learning) course (CS224N) introduces word [embeddings](rnns.qmd#def-embedding),
@@ -287,7 +295,7 @@ GeeksforGeeks explains [self-attention](https://www.geeksforgeeks.org/nlp/self-a
 
 $$\operatorname{MultiHead}\paren{\mX} = \begin{bmatrix} \operatorname{head}_1 & \cdots & \operatorname{head}_h \end{bmatrix} \matr{W}^O$$
 
--   Each head of [multi-head attention](attention-transformers.qmd#def-multi-head-attention) learns a different kind of relationship.
+-   Each [head](attention-transformers.qmd#def-attention-head) of [multi-head attention](attention-transformers.qmd#def-multi-head-attention) learns a different kind of relationship.
     In a trained [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) the heads are interpretable often enough to be worth looking at.
     In the BERT model that @clark2019bert studied:
 

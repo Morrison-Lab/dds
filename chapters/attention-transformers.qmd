@@ -199,6 +199,14 @@ The exercises are new.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/attention-transformers/_attention-head_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/attention-transformers/_attention-head_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/attention-transformers/_multi-head-attention_def.qmd >}}
 
 {{< slidebreak >}}
