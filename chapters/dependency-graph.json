@@ -48,6 +48,15 @@
    "external": false
   },
   {
+   "id": "dds/attention-overview#def-contextualized-embedding",
+   "site": "dds",
+   "page": "attention-overview",
+   "div": "def-contextualized-embedding",
+   "kind": "def",
+   "title": "Contextualized embedding",
+   "external": false
+  },
+  {
    "id": "dds/attention-overview#def-token",
    "site": "dds",
    "page": "attention-overview",
@@ -63,6 +72,15 @@
    "div": "def-attention",
    "kind": "def",
    "title": "Scaled dot-product attention",
+   "external": false
+  },
+  {
+   "id": "dds/attention-transformers#def-attention-head",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-attention-head",
+   "kind": "def",
+   "title": "Attention head",
    "external": false
   },
   {
@@ -895,6 +913,36 @@
    "url": "https://morrison-lab.github.io/itds/entropy.html#def-perplexity"
   },
   {
+   "id": "lads/linear-algebra-matrices#def-matrix",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix",
+   "kind": "def",
+   "title": "matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix-column",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-column",
+   "kind": "def",
+   "title": "matrix column",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix-row",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-row",
+   "kind": "def",
+   "title": "matrix row",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row"
+  },
+  {
    "id": "lads/linear-algebra-matrices#def-tensor",
    "site": "lads",
    "page": "linear-algebra-matrices",
@@ -1015,6 +1063,16 @@
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule"
   },
   {
+   "id": "mds/linear-algebra-bases#def-dimension",
+   "site": "mds",
+   "page": "linear-algebra-bases",
+   "div": "def-dimension",
+   "kind": "def",
+   "title": "dimension",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-bases.html#def-dimension"
+  },
+  {
    "id": "mds/linear-algebra-inner-products#def-norm",
    "site": "mds",
    "page": "linear-algebra-inner-products",
@@ -1115,6 +1173,16 @@
    "url": "https://morrison-lab.github.io/pds/expectation.html#def-input"
   },
   {
+   "id": "pds/loss-risk#def-input",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-input",
+   "kind": "def",
+   "title": "input",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-input"
+  },
+  {
    "id": "pds/notation#def-random",
    "site": "pds",
    "page": "notation",
@@ -1213,6 +1281,22 @@
    "dds/attention-transformers#def-transformer-block"
   ],
   [
+   "dds/attention-overview#def-contextualized-embedding",
+   "dds/attention-overview#def-token"
+  ],
+  [
+   "dds/attention-overview#def-contextualized-embedding",
+   "dds/rnns#def-embedding"
+  ],
+  [
+   "dds/attention-overview#def-contextualized-embedding",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "dds/attention-overview#def-contextualized-embedding",
+   "mds/linear-algebra-vectors#def-vector"
+  ],
+  [
    "dds/attention-overview#def-token",
    "dds/language-models#def-language-model"
   ],
@@ -1237,6 +1321,42 @@
    "mds/linear-algebra-vectors#def-dot-product"
   ],
   [
+   "dds/attention-transformers#def-attention-head",
+   "dds/attention-transformers#def-attention"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "dds/attention-transformers#def-key"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "dds/attention-transformers#def-query"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "dds/attention-transformers#def-value"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "mds/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "pds/loss-risk#def-input"
+  ],
+  [
    "dds/attention-transformers#def-causal-mask",
    "dds/attention-transformers#def-self-attention"
   ],
@@ -1259,6 +1379,10 @@
   [
    "dds/attention-transformers#def-multi-head-attention",
    "dds/attention-transformers#def-attention"
+  ],
+  [
+   "dds/attention-transformers#def-multi-head-attention",
+   "dds/attention-transformers#def-attention-head"
   ],
   [
    "dds/attention-transformers#def-permutation-equivariance",

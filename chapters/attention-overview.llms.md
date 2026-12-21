@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-20
+Last modified: 2026-12-21
 
 Show code
 
@@ -89,12 +89,20 @@ $$\text{"lamp"} \;\longmapsto\; \begin{bmatrix} 0.6 & 0.1 & 0.8 & 0.3 & 0.5 \end
 
 - Figurative use has the same problem without the homonymy. In “she is a real **shark**”, the word names an animal but describes a person, and the animal’s vector says nothing about that
 
-- So we want a *contextualized* [embedding](../chapters/rnns.llms.md#def-embedding): a vector for this [token](#def-token) *in this sentence*. We build it by moving the static embedding towards the other tokens present
+- So we want a vector for this [token](#def-token) *in this sentence*. We build it by moving the static [embedding](../chapters/rnns.llms.md#def-embedding) towards the other tokens present
 
 > **NOTE:**
 >
-> - The first lecture of Stanford’s Natural Language Processing with [Deep Learning](../chapters/course-overview.llms.md#def-deep-learning) course (CS224N) introduces word [embeddings](../chapters/rnns.llms.md#def-embedding), [from 23:33](https://www.youtube.com/watch?v=rmVRLeJRkl4&t=1413s) [\[5\]](#ref-manning2021cs224n), Lecture 1.
-> - Starmer explains [word embeddings](https://www.youtube.com/watch?v=viZrOnJclY0) [\[6\]](#ref-starmer2023wordembedding).
+> **Definition 2 (Contextualized embedding)** A **contextualized embedding** of a [token](#def-token) in a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) is a [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) for that token that depends on the other tokens of the sequence, not only on the token itself. A static word [embedding](../chapters/rnns.llms.md#def-embedding) gives every copy of a word the same vector; a contextualized embedding can give each copy its own [\[5, Sec. 3\]](#ref-peters2018deep).
+
+> **NOTE:**
+>
+> **Example 2 (A window average of `bat`)** Give each [token](#def-token) the average of its own [embedding](../chapters/rnns.llms.md#def-embedding) and the embeddings of the token on each side. In “the bat flew”, the [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-vector) for `bat` is the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of the [embeddings](../chapters/rnns.llms.md#def-embedding) of `the`, `bat`, and `flew`. In “the bat was”, it is the average of the embeddings of `the`, `bat`, and `was`. The static embedding of `bat` is the same in both sentences, but the two [averages](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) differ whenever `flew` and `was` have different embeddings, so this average is a [contextualized embedding](#def-contextualized-embedding). It is a hand-built one: ELMo, the [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) of Peters et al. [\[5\]](#ref-peters2018deep), computes the vector with a trained [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) that reads the whole sentence, where this average takes a fixed share of the token on each side.
+
+> **NOTE:**
+>
+> - The first lecture of Stanford’s Natural Language Processing with [Deep Learning](../chapters/course-overview.llms.md#def-deep-learning) course (CS224N) introduces word [embeddings](../chapters/rnns.llms.md#def-embedding), [from 23:33](https://www.youtube.com/watch?v=rmVRLeJRkl4&t=1413s) [\[6\]](#ref-manning2021cs224n), Lecture 1.
+> - Starmer explains [word embeddings](https://www.youtube.com/watch?v=viZrOnJclY0) [\[7\]](#ref-starmer2023wordembedding).
 
 > **NOTE:**
 >
@@ -102,7 +110,7 @@ $$\text{"lamp"} \;\longmapsto\; \begin{bmatrix} 0.6 & 0.1 & 0.8 & 0.3 & 0.5 \end
 
 > **NOTE:**
 >
-> GeeksforGeeks explains [word embeddings](https://www.geeksforgeeks.org/nlp/word-embeddings-in-nlp/) [\[7\]](#ref-gfg2026wordembedding).
+> GeeksforGeeks explains [word embeddings](https://www.geeksforgeeks.org/nlp/word-embeddings-in-nlp/) [\[8\]](#ref-gfg2026wordembedding).
 
 # 3 Contextualizing by proximity
 
@@ -114,7 +122,7 @@ $$\vecf{c}_t = \frac{1}{2k+1}\sum_{j=t-k}^{t+k} \vx_j$$
 
 - But the window [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) tokens by *position*, when we want to weight them by *relevance*. In “the crane by the lake”, the token that disambiguates `crane` is `lake`, three positions away, while the two tokens in between contribute nothing
 
-- Attention, the subject of [the next section](#sec-attention), replaces the fixed positional weights with weights the [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) computes from the content of the tokens themselves [\[8\]](#ref-wikipedia_attention_machine_learning)
+- Attention, the subject of [the next section](#sec-attention), replaces the fixed positional weights with weights the [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) computes from the content of the tokens themselves [\[9\]](#ref-wikipedia_attention_machine_learning)
 
 # 4 Attention
 
@@ -142,7 +150,7 @@ $$s_{ij} = \dprod{\vx_i}{\vx_j} \tag{2}$$
 
 > **NOTE:**
 >
-> Starmer explains [cosine similarity](https://www.youtube.com/watch?v=e9U0QAFbfLI) [\[9\]](#ref-starmer2023cosine), the [inner product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-inner-product) with the lengths divided out.
+> Starmer explains [cosine similarity](https://www.youtube.com/watch?v=e9U0QAFbfLI) [\[10\]](#ref-starmer2023cosine), the [inner product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-inner-product) with the lengths divided out.
 
 ## 4.2 Step 2: turn the scores into weights
 
@@ -154,7 +162,7 @@ $$\attnweight_{ij} = \frac{\expf{s_{ij}}}{\sumto{k}{T} \expf{s_{ik}}}$$
 
 > **NOTE:**
 >
-> GeeksforGeeks explains [the softmax function](https://www.geeksforgeeks.org/deep-learning/the-role-of-softmax-in-neural-networks-detailed-explanation-and-applications/) [\[10\]](#ref-gfg2025softmax).
+> GeeksforGeeks explains [the softmax function](https://www.geeksforgeeks.org/deep-learning/the-role-of-softmax-in-neural-networks-detailed-explanation-and-applications/) [\[11\]](#ref-gfg2025softmax).
 
 ## 4.3 Step 3: take the weighted sum
 
@@ -193,16 +201,16 @@ $$\matr{Q} = \mX \matr{W}^Q, \qquad \matr{K} = \mX \matr{W}^K, \qquad \matr{V} =
 > **NOTE:**
 >
 > - Sanderson draws the attention pattern, [from 4:29](https://www.youtube.com/watch?v=eMlx5fFNoYc&t=269s) [\[2, Ch. 6\]](#ref-sanderson2017nn).
-> - Starmer explains [attention](https://www.youtube.com/watch?v=PSs6nxngL6k) [\[11\]](#ref-starmer2023attention).
+> - Starmer explains [attention](https://www.youtube.com/watch?v=PSs6nxngL6k) [\[12\]](#ref-starmer2023attention).
 
 > **NOTE:**
 >
-> - The CS224N lecture on [self-attention](../chapters/attention-transformers.llms.md#def-self-attention) and transformers explains self-attention, [from 16:22](https://www.youtube.com/watch?v=ptuGllU5SQQ&t=982s) [\[5\]](#ref-manning2021cs224n), Lecture 9.
-> - Starmer works through [the matrix math of attention](https://www.youtube.com/watch?v=KphmOJnLAdI) [\[12\]](#ref-starmer2024transformermatrix).
+> - The CS224N lecture on [self-attention](../chapters/attention-transformers.llms.md#def-self-attention) and transformers explains self-attention, [from 16:22](https://www.youtube.com/watch?v=ptuGllU5SQQ&t=982s) [\[6\]](#ref-manning2021cs224n), Lecture 9.
+> - Starmer works through [the matrix math of attention](https://www.youtube.com/watch?v=KphmOJnLAdI) [\[13\]](#ref-starmer2024transformermatrix).
 
 > **NOTE:**
 >
-> GeeksforGeeks explains [self-attention](https://www.geeksforgeeks.org/nlp/self-attention-in-nlp/) [\[13\]](#ref-gfg2026selfattention).
+> GeeksforGeeks explains [self-attention](https://www.geeksforgeeks.org/nlp/self-attention-in-nlp/) [\[14\]](#ref-gfg2026selfattention).
 
 # 5 Multi-head attention
 
@@ -212,24 +220,24 @@ $$\matr{Q} = \mX \matr{W}^Q, \qquad \matr{K} = \mX \matr{W}^K, \qquad \matr{V} =
 
 $$\operatorname{MultiHead}\paren{\mX} = \begin{bmatrix} \operatorname{head}_1 & \cdots & \operatorname{head}_h \end{bmatrix} \matr{W}^O$$
 
-- Each head of [multi-head attention](../chapters/attention-transformers.llms.md#def-multi-head-attention) learns a different kind of relationship. In a trained [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) the heads are interpretable often enough to be worth looking at. In the BERT model that Clark et al. [\[14\]](#ref-clark2019bert) studied:
+- Each [head](../chapters/attention-transformers.llms.md#def-attention-head) of [multi-head attention](../chapters/attention-transformers.llms.md#def-multi-head-attention) learns a different kind of relationship. In a trained [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) the heads are interpretable often enough to be worth looking at. In the BERT model that Clark et al. [\[15\]](#ref-clark2019bert) studied:
 
-  - four heads put more than half of their attention on the previous [token](#def-token) [\[14, Sec. 3.1\]](#ref-clark2019bert);
+  - four heads put more than half of their attention on the previous [token](#def-token) [\[15, Sec. 3.1\]](#ref-clark2019bert);
 
-  - one head attends from the direct object of a verb to the verb itself [\[14, Sec. 4.2\]](#ref-clark2019bert);
+  - one head attends from the direct object of a verb to the verb itself [\[15, Sec. 4.2\]](#ref-clark2019bert);
 
-  - one head often attends from a mention of an entity to an earlier mention of it [\[14, Sec. 4.3\]](#ref-clark2019bert).
+  - one head often attends from a mention of an entity to an earlier mention of it [\[15, Sec. 4.3\]](#ref-clark2019bert).
 
 - In practice we give each head $d/h$ [dimensions](https://morrison-lab.github.io/mds/linear-algebra-bases.html#def-dimension) rather than $d$. Then [multi-head attention](../chapters/attention-transformers.llms.md#def-multi-head-attention) costs about the same as single-head attention on the full [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width)
 
 > **NOTE:**
 >
 > - Sanderson explains multiple heads, [from 19:19](https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1159s) [\[2, Ch. 6\]](#ref-sanderson2017nn).
-> - The CS224N lecture explains multi-headed attention, [from 42:57](https://www.youtube.com/watch?v=ptuGllU5SQQ&t=2577s) [\[5\]](#ref-manning2021cs224n), Lecture 9.
+> - The CS224N lecture explains multi-headed attention, [from 42:57](https://www.youtube.com/watch?v=ptuGllU5SQQ&t=2577s) [\[6\]](#ref-manning2021cs224n), Lecture 9.
 
 > **NOTE:**
 >
-> GeeksforGeeks explains [multi-head attention](https://www.geeksforgeeks.org/nlp/multi-head-attention-mechanism/) [\[15\]](#ref-gfg2026multihead).
+> GeeksforGeeks explains [multi-head attention](https://www.geeksforgeeks.org/nlp/multi-head-attention-mechanism/) [\[16\]](#ref-gfg2026multihead).
 
 # 6 The transformer block
 
@@ -255,24 +263,24 @@ $$\vz = \operatorname{LayerNorm}\paren{\vx + \operatorname{MultiHead}\paren{\vx}
 
 > **NOTE:**
 >
-> - The CS224N lecture on [self-attention](../chapters/attention-transformers.llms.md#def-self-attention) builds the transformer, [from 36:18](https://www.youtube.com/watch?v=ptuGllU5SQQ&t=2178s) [\[5\]](#ref-manning2021cs224n), Lecture 9.
-> - Starmer explains [the transformer](https://www.youtube.com/watch?v=zxQyTK8quyY) [\[16\]](#ref-starmer2023transformer).
+> - The CS224N lecture on [self-attention](../chapters/attention-transformers.llms.md#def-self-attention) builds the transformer, [from 36:18](https://www.youtube.com/watch?v=ptuGllU5SQQ&t=2178s) [\[6\]](#ref-manning2021cs224n), Lecture 9.
+> - Starmer explains [the transformer](https://www.youtube.com/watch?v=zxQyTK8quyY) [\[17\]](#ref-starmer2023transformer).
 
 > **NOTE:**
 >
-> The first lecture of Stanford’s Transformers and [Large Language Models](../chapters/applications.llms.md#def-large-language-model) course (CME 295) goes from tokenization and [embeddings](../chapters/rnns.llms.md#def-embedding) through attention to the [full transformer](https://www.youtube.com/watch?v=114i2Kz-LZA) [\[17\]](#ref-amidi2026cme295), Lecture 1.
+> The first lecture of Stanford’s Transformers and [Large Language Models](../chapters/applications.llms.md#def-large-language-model) course (CME 295) goes from tokenization and [embeddings](../chapters/rnns.llms.md#def-embedding) through attention to the [full transformer](https://www.youtube.com/watch?v=114i2Kz-LZA) [\[18\]](#ref-amidi2026cme295), Lecture 1.
 
 > **NOTE:**
 >
 > GeeksforGeeks explains:
 >
-> - [the transformer](https://www.geeksforgeeks.org/machine-learning/getting-started-with-transformers/) [\[18\]](#ref-gfg2026transformer)
-> - [layer normalization](https://www.geeksforgeeks.org/deep-learning/what-is-layer-normalization/) [\[19\]](#ref-gfg2026layernorm)
-> - [positional encoding](https://www.geeksforgeeks.org/nlp/positional-encoding-in-transformers/) [\[20\]](#ref-gfg2026positional)
+> - [the transformer](https://www.geeksforgeeks.org/machine-learning/getting-started-with-transformers/) [\[19\]](#ref-gfg2026transformer)
+> - [layer normalization](https://www.geeksforgeeks.org/deep-learning/what-is-layer-normalization/) [\[20\]](#ref-gfg2026layernorm)
+> - [positional encoding](https://www.geeksforgeeks.org/nlp/positional-encoding-in-transformers/) [\[21\]](#ref-gfg2026positional)
 
 > **NOTE:**
 >
-> The University of Washington’s [Machine Learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) course (CSE 446) slides cover [attention](https://courses.cs.washington.edu/courses/cse446/26sp/schedule/lectures/22-attention.pdf) and [transformers](https://courses.cs.washington.edu/courses/cse446/26sp/schedule/lectures/23-transformers.pdf) [\[21\]](#ref-jaques2026cse446), Lectures 22 and 23.
+> The University of Washington’s [Machine Learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) course (CSE 446) slides cover [attention](https://courses.cs.washington.edu/courses/cse446/26sp/schedule/lectures/22-attention.pdf) and [transformers](https://courses.cs.washington.edu/courses/cse446/26sp/schedule/lectures/23-transformers.pdf) [\[22\]](#ref-jaques2026cse446), Lectures 22 and 23.
 
 # 7 From blocks to large language models
 
@@ -282,17 +290,17 @@ $$\mX \;\rightarrow\; \text{block} \;\rightarrow\; \text{block} \;\rightarrow\; 
 
 - A stack of them is the main body of a [large language model](../chapters/applications.llms.md#def-large-language-model). To [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) the next [token](#def-token), we take the final-layer vector at the last position and pass it through one more linear [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with a [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax), producing a distribution over the whole vocabulary
 
-- [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) is next-token [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) on very large quantities of text, most of it collected from the web. The [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) are large: GPT-3 has 175 billion trainable [parameters](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [\[22\]](#ref-brown2020gpt3). Parameter counts for later commercial models are mostly undisclosed, so read any figure you meet for them as an unverified estimate, and check where it came from before repeating it
+- [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) is next-token [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) on very large quantities of text, most of it collected from the web. The [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) are large: GPT-3 has 175 billion trainable [parameters](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [\[23\]](#ref-brown2020gpt3). Parameter counts for later commercial models are mostly undisclosed, so read any figure you meet for them as an unverified estimate, and check where it came from before repeating it
 
 - The model learns more than language from that corpus. It also absorbs the information in the text, the copyrighted material in the text, and the [biases](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) in the text. We take up this point in [Ethics and Fairness](https://morrison-lab.github.io/lds/chapters/ethics.html)
 
 > **NOTE:**
 >
-> Starmer explains [decoder-only transformers](https://www.youtube.com/watch?v=bQ5BoolX9Ag) [\[23\]](#ref-starmer2023decoderonly), the kind behind ChatGPT.
+> Starmer explains [decoder-only transformers](https://www.youtube.com/watch?v=bQ5BoolX9Ag) [\[24\]](#ref-starmer2023decoderonly), the kind behind ChatGPT.
 
 > **NOTE:**
 >
-> GeeksforGeeks [introduces large language models](https://www.geeksforgeeks.org/artificial-intelligence/large-language-model-llm/) [\[24\]](#ref-gfg2026llm).
+> GeeksforGeeks [introduces large language models](https://www.geeksforgeeks.org/artificial-intelligence/large-language-model-llm/) [\[25\]](#ref-gfg2026llm).
 
 # 8 Transformers beyond language
 
@@ -308,7 +316,7 @@ $$\mX \;\rightarrow\; \text{block} \;\rightarrow\; \text{block} \;\rightarrow\; 
 
 > **NOTE:**
 >
-> GeeksforGeeks explains [the vision transformer](https://www.geeksforgeeks.org/deep-learning/vision-transformer-vit-architecture/) [\[25\]](#ref-gfg2025vit), which embeds image patches as tokens.
+> GeeksforGeeks explains [the vision transformer](https://www.geeksforgeeks.org/deep-learning/vision-transformer-vit-architecture/) [\[26\]](#ref-gfg2025vit), which embeds image patches as tokens.
 
 # 9 Attention in code
 
@@ -428,17 +436,17 @@ This section computes [scaled dot-product attention](../chapters/attention-trans
 
 # 10 Further reading
 
-- Vaswani et al. [\[26\]](#ref-vaswani2017attention) — the paper the [transformer block](../chapters/attention-transformers.llms.md#def-transformer-block) comes from
+- Vaswani et al. [\[27\]](#ref-vaswani2017attention) — the paper the [transformer block](../chapters/attention-transformers.llms.md#def-transformer-block) comes from
 
-- Lin et al. [\[27\]](#ref-lin2022transformers) — a survey of the variants that followed, free on [arXiv:2106.04554](https://arxiv.org/abs/2106.04554)
+- Lin et al. [\[28\]](#ref-lin2022transformers) — a survey of the variants that followed, free on [arXiv:2106.04554](https://arxiv.org/abs/2106.04554)
 
-- Amidi and Amidi [\[17\]](#ref-amidi2026cme295) — Stanford’s course on transformers and [large language models](../chapters/applications.llms.md#def-large-language-model), whose first lecture, [Transformers](https://www.youtube.com/watch?v=114i2Kz-LZA) (1 h 44 min), goes from tokenization and [embeddings](../chapters/rnns.llms.md#def-embedding) through attention to the full transformer; [its syllabus](https://cme295.stanford.edu/syllabus/) lists what each later lecture covers
+- Amidi and Amidi [\[18\]](#ref-amidi2026cme295) — Stanford’s course on transformers and [large language models](../chapters/applications.llms.md#def-large-language-model), whose first lecture, [Transformers](https://www.youtube.com/watch?v=114i2Kz-LZA) (1 h 44 min), goes from tokenization and [embeddings](../chapters/rnns.llms.md#def-embedding) through attention to the full transformer; [its syllabus](https://cme295.stanford.edu/syllabus/) lists what each later lecture covers
 
-- Starmer [\[28\]](#ref-starmer2025nnguide), on word embeddings, attention and transformers, illustrated, with PyTorch tutorials
+- Starmer [\[29\]](#ref-starmer2025nnguide), on word embeddings, attention and transformers, illustrated, with PyTorch tutorials
 
 > **NOTE:**
 >
-> Andrew Ng’s lectures for DeepLearning.AI introduce attention for [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model): the intuition [\[29\]](#ref-ng2018attentionintuition); and the model itself [\[30\]](#ref-ng2018attentionmodel).
+> Andrew Ng’s lectures for DeepLearning.AI introduce attention for [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model): the intuition [\[30\]](#ref-ng2018attentionintuition); and the model itself [\[31\]](#ref-ng2018attentionmodel).
 
 # References
 
@@ -460,105 +468,109 @@ T. Mikolov, K. Chen, G. Corrado, and J. Dean, “Efficient estimation of word re
 
 \[5\]
 
-C. Manning *et al.*, “CS224N: Natural language processing with deep learning, winter 2021.” Stanford Online, lecture videos on YouTube, 2021. Available: <https://www.youtube.com/playlist?list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ>
+M. E. Peters *et al.*, “Deep contextualized word representations,” in *Proceedings of the 2018 conference of the north american chapter of the association for computational linguistics: Human language technologies, volume 1 (long papers)*, 2018, pp. 2227–2237. doi: [10.18653/v1/N18-1202](https://doi.org/10.18653/v1/N18-1202).
 
 \[6\]
 
-J. Starmer, “Word embedding and Word2Vec, clearly explained.” StatQuest, video on YouTube, 2023. Available: <https://www.youtube.com/watch?v=viZrOnJclY0>
+C. Manning *et al.*, “CS224N: Natural language processing with deep learning, winter 2021.” Stanford Online, lecture videos on YouTube, 2021. Available: <https://www.youtube.com/playlist?list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ>
 
 \[7\]
 
-GeeksforGeeks, “Word embeddings in NLP.” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/nlp/word-embeddings-in-nlp/>
+J. Starmer, “Word embedding and Word2Vec, clearly explained.” StatQuest, video on YouTube, 2023. Available: <https://www.youtube.com/watch?v=viZrOnJclY0>
 
 \[8\]
 
-Wikipedia contributors, “Attention (machine learning) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Attention_(machine_learning)>
+GeeksforGeeks, “Word embeddings in NLP.” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/nlp/word-embeddings-in-nlp/>
 
 \[9\]
 
-J. Starmer, “Cosine similarity, clearly explained.” StatQuest, video on YouTube, 2023. Available: <https://www.youtube.com/watch?v=e9U0QAFbfLI>
+Wikipedia contributors, “Attention (machine learning) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Attention_(machine_learning)>
 
 \[10\]
 
-GeeksforGeeks, “Softmax activation function in neural networks.” GeeksforGeeks, tutorial article, 2025. Available: <https://www.geeksforgeeks.org/deep-learning/the-role-of-softmax-in-neural-networks-detailed-explanation-and-applications/>
+J. Starmer, “Cosine similarity, clearly explained.” StatQuest, video on YouTube, 2023. Available: <https://www.youtube.com/watch?v=e9U0QAFbfLI>
 
 \[11\]
 
-J. Starmer, “Attention for neural networks, clearly explained.” StatQuest, video on YouTube, 2023. Available: <https://www.youtube.com/watch?v=PSs6nxngL6k>
+GeeksforGeeks, “Softmax activation function in neural networks.” GeeksforGeeks, tutorial article, 2025. Available: <https://www.geeksforgeeks.org/deep-learning/the-role-of-softmax-in-neural-networks-detailed-explanation-and-applications/>
 
 \[12\]
 
-J. Starmer, “The matrix math behind transformer neural networks, one step at a time.” StatQuest, video on YouTube, 2024. Available: <https://www.youtube.com/watch?v=KphmOJnLAdI>
+J. Starmer, “Attention for neural networks, clearly explained.” StatQuest, video on YouTube, 2023. Available: <https://www.youtube.com/watch?v=PSs6nxngL6k>
 
 \[13\]
 
-GeeksforGeeks, “Self - attention in NLP.” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/nlp/self-attention-in-nlp/>
+J. Starmer, “The matrix math behind transformer neural networks, one step at a time.” StatQuest, video on YouTube, 2024. Available: <https://www.youtube.com/watch?v=KphmOJnLAdI>
 
 \[14\]
 
-K. Clark, U. Khandelwal, O. Levy, and C. D. Manning, “What does BERT look at? An analysis of BERT’s attention,” in *Proceedings of the 2019 ACL workshop BlackboxNLP: Analyzing and interpreting neural networks for NLP*, 2019, pp. 276–286. doi: [10.18653/v1/W19-4828](https://doi.org/10.18653/v1/W19-4828).
+GeeksforGeeks, “Self - attention in NLP.” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/nlp/self-attention-in-nlp/>
 
 \[15\]
 
-GeeksforGeeks, “Multi-head attention mechanism.” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/nlp/multi-head-attention-mechanism/>
+K. Clark, U. Khandelwal, O. Levy, and C. D. Manning, “What does BERT look at? An analysis of BERT’s attention,” in *Proceedings of the 2019 ACL workshop BlackboxNLP: Analyzing and interpreting neural networks for NLP*, 2019, pp. 276–286. doi: [10.18653/v1/W19-4828](https://doi.org/10.18653/v1/W19-4828).
 
 \[16\]
 
-J. Starmer, “Transformer neural networks, ChatGPT’s foundation, clearly explained.” StatQuest, video on YouTube, 2023. Available: <https://www.youtube.com/watch?v=zxQyTK8quyY>
+GeeksforGeeks, “Multi-head attention mechanism.” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/nlp/multi-head-attention-mechanism/>
 
 \[17\]
 
-A. Amidi and S. Amidi, “CME 295: Transformers and large language models, autumn 2026.” Stanford University, course webpage with lecture slides and recorded lectures, 2026. Available: <https://cme295.stanford.edu/>
+J. Starmer, “Transformer neural networks, ChatGPT’s foundation, clearly explained.” StatQuest, video on YouTube, 2023. Available: <https://www.youtube.com/watch?v=zxQyTK8quyY>
 
 \[18\]
 
-GeeksforGeeks, “Transformers in machine learning.” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/machine-learning/getting-started-with-transformers/>
+A. Amidi and S. Amidi, “CME 295: Transformers and large language models, autumn 2026.” Stanford University, course webpage with lecture slides and recorded lectures, 2026. Available: <https://cme295.stanford.edu/>
 
 \[19\]
 
-GeeksforGeeks, “What is layer normalization?” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/deep-learning/what-is-layer-normalization/>
+GeeksforGeeks, “Transformers in machine learning.” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/machine-learning/getting-started-with-transformers/>
 
 \[20\]
 
-GeeksforGeeks, “Positional encoding in transformers.” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/nlp/positional-encoding-in-transformers/>
+GeeksforGeeks, “What is layer normalization?” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/deep-learning/what-is-layer-normalization/>
 
 \[21\]
 
-N. Jaques, “CSE 446/546: Machine learning, lecture slides.” University of Washington, 2026. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://courses.cs.washington.edu/courses/cse446/26sp/schedule/lectures/>
+GeeksforGeeks, “Positional encoding in transformers.” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/nlp/positional-encoding-in-transformers/>
 
 \[22\]
 
-T. B. Brown *et al.*, “Language models are few-shot learners,” in *Advances in neural information processing systems*, 2020, pp. 1877–1901. Available: <https://arxiv.org/abs/2005.14165>
+N. Jaques, “CSE 446/546: Machine learning, lecture slides.” University of Washington, 2026. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://courses.cs.washington.edu/courses/cse446/26sp/schedule/lectures/>
 
 \[23\]
 
-J. Starmer, “Decoder-only transformers, ChatGPTs specific transformer, clearly explained.” StatQuest, video on YouTube, 2023. Available: <https://www.youtube.com/watch?v=bQ5BoolX9Ag>
+T. B. Brown *et al.*, “Language models are few-shot learners,” in *Advances in neural information processing systems*, 2020, pp. 1877–1901. Available: <https://arxiv.org/abs/2005.14165>
 
 \[24\]
 
-GeeksforGeeks, “Introduction to large language model (LLM).” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/artificial-intelligence/large-language-model-llm/>
+J. Starmer, “Decoder-only transformers, ChatGPTs specific transformer, clearly explained.” StatQuest, video on YouTube, 2023. Available: <https://www.youtube.com/watch?v=bQ5BoolX9Ag>
 
 \[25\]
 
-GeeksforGeeks, “Vision transformer (ViT) architecture.” GeeksforGeeks, tutorial article, 2025. Available: <https://www.geeksforgeeks.org/deep-learning/vision-transformer-vit-architecture/>
+GeeksforGeeks, “Introduction to large language model (LLM).” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/artificial-intelligence/large-language-model-llm/>
 
 \[26\]
 
-A. Vaswani *et al.*, “Attention is all you need,” in *Advances in neural information processing systems*, 2017. Available: <https://arxiv.org/abs/1706.03762>
+GeeksforGeeks, “Vision transformer (ViT) architecture.” GeeksforGeeks, tutorial article, 2025. Available: <https://www.geeksforgeeks.org/deep-learning/vision-transformer-vit-architecture/>
 
 \[27\]
 
-T. Lin, Y. Wang, X. Liu, and X. Qiu, “A survey of transformers,” *AI Open*, vol. 3, pp. 111–132, 2022, doi: [10.1016/j.aiopen.2022.10.001](https://doi.org/10.1016/j.aiopen.2022.10.001).
+A. Vaswani *et al.*, “Attention is all you need,” in *Advances in neural information processing systems*, 2017. Available: <https://arxiv.org/abs/1706.03762>
 
 \[28\]
 
-J. Starmer, *The StatQuest illustrated guide to neural networks and AI: With hands-on examples in PyTorch*. Independently published, 2025. Available: <https://statquest.org/statquest-store/>
+T. Lin, Y. Wang, X. Liu, and X. Qiu, “A survey of transformers,” *AI Open*, vol. 3, pp. 111–132, 2022, doi: [10.1016/j.aiopen.2022.10.001](https://doi.org/10.1016/j.aiopen.2022.10.001).
 
 \[29\]
 
-A. Ng, “Attention model intuition.” DeepLearning.AI, Deep Learning Specialization, Course 5; video on YouTube, 2018. Available: <https://www.youtube.com/watch?v=SysgYptB198>
+J. Starmer, *The StatQuest illustrated guide to neural networks and AI: With hands-on examples in PyTorch*. Independently published, 2025. Available: <https://statquest.org/statquest-store/>
 
 \[30\]
+
+A. Ng, “Attention model intuition.” DeepLearning.AI, Deep Learning Specialization, Course 5; video on YouTube, 2018. Available: <https://www.youtube.com/watch?v=SysgYptB198>
+
+\[31\]
 
 A. Ng, “Attention model.” DeepLearning.AI, Deep Learning Specialization, Course 5; video on YouTube, 2018. Available: <https://www.youtube.com/watch?v=quoGRI-1l0A>
 

@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-20
+Last modified: 2026-12-21
 
 Show code
 
@@ -535,11 +535,19 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 10 (Multi-head attention)** **Multi-head attention** with $h$ heads runs $h$ copies of [scaled dot-product attention](#def-attention) side by side, head $i$ with its own matrices $\matr{W}_Q^{(i)}$, $\matr{W}_K^{(i)}$ and $\matr{W}_V^{(i)}$ of size $d \times d / h$. It joins the $h$ outputs, each $n \times d / h$, into one $n \times d$ matrix, and multiplies that by a $d \times d$ matrix $\matr{W}_O$ of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each head can weight the positions in its own way.
+> **Definition 10 (Attention head)** An **attention head** is [scaled dot-product attention](#def-attention) applied to [queries](#def-query), [keys](#def-key), and [values](#def-value) that its own three [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{W}_Q$, $\matr{W}_K$, and $\matr{W}_V$ compute from the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each matrix has $d$ [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) and $d_h$ [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column). Here $d$ is the [dimension](https://morrison-lab.github.io/mds/linear-algebra-bases.html#def-dimension) of each [input vector](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector), which we call the [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) of the input. And $d_h$ is the dimension of each query, key, and value of the head, which we call the width of the head.
 
 > **NOTE:**
 >
-> **Example 10 (Counting the parameters)**  
+> **Example 10 (The weights of one head)** Take [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) $d = 64$ and a [head](#def-attention-head) of width $d_h = 16$. Each of $\matr{W}_Q$, $\matr{W}_K$, and $\matr{W}_V$ is a $64 \times 16$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), so the head has $3 \times 64 \times 16 = 3{,}072$ [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter). Its [queries](#def-query), [keys](#def-key), and [values](#def-value) each have 16 entries per position, against the input’s 64.
+
+> **NOTE:**
+>
+> **Definition 11 (Multi-head attention)** **Multi-head attention** with $h$ [heads](#def-attention-head) runs $h$ copies of [scaled dot-product attention](#def-attention) side by side, head $i$ with its own matrices $\matr{W}_Q^{(i)}$, $\matr{W}_K^{(i)}$ and $\matr{W}_V^{(i)}$ of size $d \times d / h$. It joins the $h$ outputs, each $n \times d / h$, into one $n \times d$ matrix, and multiplies that by a $d \times d$ matrix $\matr{W}_O$ of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each head can weight the positions in its own way.
+
+> **NOTE:**
+>
+> **Example 11 (Counting the parameters)**  
 >
 > Show code
 >
@@ -581,7 +589,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 >
 >     {'1': 16640, '16': 16640}
 >
-> No. It has 16,640 with 1 head, and 16,640 with 16. The count is the same as with 4 heads in [Example 10](#exm-multi-head-attention), because each of $h$ heads projects to $d / h$ columns, so the projections always have $d$ columns in all.
+> No. It has 16,640 with 1 head, and 16,640 with 16. The count is the same as with 4 heads in [Example 11](#exm-multi-head-attention), because each of $h$ heads projects to $d / h$ columns, so the projections always have $d$ columns in all.
 
 ## 4.2 The block
 
@@ -595,7 +603,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 11 (Transformer block)** A **Transformer block** maps an $n \times d$ matrix $\matr{H}$ to another $n \times d$ matrix in two steps, each wrapped in a [residual connection](../chapters/training-deep-networks.llms.md#def-residual-connection):
+> **Definition 12 (Transformer block)** A **Transformer block** maps an $n \times d$ matrix $\matr{H}$ to another $n \times d$ matrix in two steps, each wrapped in a [residual connection](../chapters/training-deep-networks.llms.md#def-residual-connection):
 >
 > $$\begin{aligned}
 > \matr{H}' &= \matr{H} + \operatorname{MultiHead}\paren{\operatorname{LN}\paren{\matr{H}}}, \\
@@ -606,7 +614,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Example 11 (One block in PyTorch)**  
+> **Example 12 (One block in PyTorch)**  
 >
 > Show code
 >
@@ -813,7 +821,7 @@ print(n_params(transformer), n_params(gru_lm))
 > > plt.show()
 > > ```
 > >
-> > [![Four heat maps, one per attention head, each 32 by 32, with the query position down the side and the key position across. Every map is dark above the diagonal. The heads differ in where along and below the diagonal their weight sits.](attention-transformers_files/figure-html/unnamed-chunk-22-7.png)](attention-transformers_files/figure-html/unnamed-chunk-22-7.png "Figure 4: The weights of the four heads of the first block over the first 32 validation characters. Row i shows the weights that the query at character i puts on each character j.")
+> > [![Four heat maps, one per attention head, each 32 by 32, with the query position down the side and the key position across. Every map is dark above the diagonal. The heads differ in where along and below the diagonal their weight sits.](attention-transformers_files/figure-html/unnamed-chunk-23-1.png)](attention-transformers_files/figure-html/unnamed-chunk-23-1.png "Figure 4: The weights of the four heads of the first block over the first 32 validation characters. Row i shows the weights that the query at character i puts on each character j.")
 > >
 > > Figure 4: The weights of the four heads of the first block over the first 32 validation characters. Row $i$ shows the weights that the query at character $i$ puts on each character $j$.
 >
@@ -833,11 +841,11 @@ print(n_params(transformer), n_params(gru_lm))
 
 > **NOTE:**
 >
-> **Definition 12 (Pretraining)** **Pretraining** trains a network on unlabelled data, using targets that come from the data itself. Radford et al. [\[7, Sec. 3.1\]](#ref-radford2018improving) pretrain a Transformer with a [causal mask](#def-causal-mask) to predict each next token. Devlin et al. [\[10, Sec. 3.1\]](#ref-devlin2019bert) pretrain one without a [causal mask](#def-causal-mask) to predict tokens hidden from its input, choosing 15% of the positions at random. Both then [fine-tune](../chapters/cnns.llms.md#def-fine-tuning) the pretrained network on tasks with labels.
+> **Definition 13 (Pretraining)** **Pretraining** trains a network on unlabelled data, using targets that come from the data itself. Radford et al. [\[7, Sec. 3.1\]](#ref-radford2018improving) pretrain a Transformer with a [causal mask](#def-causal-mask) to predict each next token. Devlin et al. [\[10, Sec. 3.1\]](#ref-devlin2019bert) pretrain one without a [causal mask](#def-causal-mask) to predict tokens hidden from its input, choosing 15% of the positions at random. Both then [fine-tune](../chapters/cnns.llms.md#def-fine-tuning) the pretrained network on tasks with labels.
 
 > **NOTE:**
 >
-> **Example 12 (Hiding characters)**  
+> **Example 13 (Hiding characters)**  
 >
 > Show code
 >
