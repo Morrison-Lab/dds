@@ -2,7 +2,7 @@
 
 #### Does the schedule help?
 
-The digits [MLP](feedforward-networks.qmd#def-feedforward-network) is trained for 10 [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch)s on [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) of 32,
+The [MLP](feedforward-networks.qmd#def-feedforward-network) that `make_mlp()` builds is trained for 10 [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch)s on [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) of 32,
 by `torch.optim.SGD` with [momentum](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-momentum) 0.9 and [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.2,
 under three schedules:
 

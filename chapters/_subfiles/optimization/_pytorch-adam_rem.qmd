@@ -27,8 +27,8 @@ $$
 
 The square, the square root and the division act on each entry separately. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 PyTorch's defaults are $\beta_1 = 0.9$, $\beta_2 = 0.999$ and $\smallconst = 10^{-8}$ [@pytorch_adam].
-Kingma and Ba write $v_t$ for the average of the squares [@kingma2015adam]; <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-these notes write $\vu_t$,
+Kingma and Ba denote the average of the squares by $v_t$ [@kingma2015adam]; <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+these notes denote it by $\vu_t$, <!-- check-term-links: allow: naming a symbol, in the ordinary sense -->
 since $\vv_t$ is already [momentum](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-momentum)'s velocity. <!-- check-term-links: allow: the velocity is part of the linked definition of momentum -->
 
 :::

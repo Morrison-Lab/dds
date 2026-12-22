@@ -69,8 +69,8 @@ from PyTorch's starting [weights](https://morrison-lab.github.io/lds/chapters/bi
 
 :::
 
-The run from [He initialization](training-deep-networks.qmd#def-he-initialization) does,
-with [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) `r sprintf("%.3f", py$he_losses[[10]])` and `r sprintf("%.1f", 100 * py$he_acc)`% of the [test images](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set) [classified](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) correctly.
+The run from [He initialization](training-deep-networks.qmd#def-he-initialization) ends with the smaller [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function), `r sprintf("%.3f", py$he_losses[[10]])`,
+and `r sprintf("%.1f", 100 * py$he_acc)`% of the [test images](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set) [classified](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) correctly.
 The run from PyTorch's [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) never leaves loss `r sprintf("%.2f", py$default_losses[[10]])`,
 which is $\logf{10}$,
 the loss of giving every digit [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\frac{1}{10}$ ([feedforward networks chapter](feedforward-networks.qmd#sol-loss-at-start)).
