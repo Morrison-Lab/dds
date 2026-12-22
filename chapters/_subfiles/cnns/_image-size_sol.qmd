@@ -1,6 +1,6 @@
 ::: {#sol-image-size}
 
-The last one, `nn.Linear`.
+`nn.Linear`, the last [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer), does.
 
 ```{python}
 #| code-fold: show

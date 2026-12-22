@@ -1,6 +1,6 @@
 ::: {#sol-one-by-one}
 
-It applies one linear [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer),
+`nn.Conv2d(16, 4, 1)` applies one linear [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer),
 with 16 [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) and 4 outputs,
 to the pixel's 16 [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel).
 
