@@ -17,11 +17,39 @@ p_u_after_q = counted[index["q"], index["u"]].item()
 print(repr(top_after_t), p_top_after_t, p_u_after_q)
 ```
 
+::: {#fig-bigram-model}
+
+```{python}
+#| fig-alt: "A 27 by 27 heat map of the probability of the next character, with the character before it down the side and the next character across, for the space and the letters a to z. Most cells are near 0. The row for q has one bright cell, at u."
+shown = " abcdefghijklmnopqrstuvwxyz"
+shown_ids = [index[ch] for ch in shown]
+shown_p = counted[shown_ids][:, shown_ids]
+# The alt text says most cells are near 0, and that q is always followed by u.
+assert (shown_p < 0.05).float().mean() > 0.5
+assert p_u_after_q > 0.99
+fig, ax = plt.subplots(figsize=(5.5, 5))
+image = ax.imshow(shown_p, cmap="viridis", vmin=0, vmax=1);
+labels = ["space"] + list(shown[1:])
+ax.set_xticks(range(27), labels, fontsize=7);
+ax.set_yticks(range(27), labels, fontsize=7);
+ax.tick_params(axis="x", labelrotation=90);
+ax.set_xlabel("next character");
+ax.set_ylabel("character before it");
+fig.colorbar(image, ax=ax, label="probability");
+fig.tight_layout();
+plt.show()
+```
+
+The [bigram model](#def-bigram-model)'s [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each next character, for the space and the lowercase letters.
+
+:::
+
 Row $a$ of `pair_counts` holds $N(a, b)$ for every $b$.
 So row $a$ of `counted` is the [bigram model](#def-bigram-model)'s distribution of the character after $a$.
 Its most likely character after `t` is `r if (py$top_after_t == " ") "the space" else py$top_after_t`,
 with probability `r sprintf("%.2f", py$p_top_after_t)`.
 It gives a `u` after a `q` probability `r sprintf("%.2f", py$p_u_after_q)`,
 the share found in @sol-after-q.
+@fig-bigram-model shows the rows and [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) for the space and the lowercase letters.
 
 :::

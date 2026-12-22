@@ -1,0 +1,24 @@
+::: {#exm-ngram-model}
+
+#### A trigram model of the training text
+
+```{python}
+#| code-fold: show
+pair_runs, triples = count_runs(2)
+n_th, n_the = pair_runs["th"], triples["the"]
+p_e_after_th = n_the / n_th
+n_pairs_seen, n_pairs_possible = len(pair_runs), n_chars ** 2
+print(n_th, n_the, p_e_after_th)
+print(n_pairs_seen, n_pairs_possible)
+```
+
+Using two earlier characters makes an [$n$-gram model](#def-ngram-model) with $n = 3$.
+The [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) text follows `th` with some character `r format(py$n_th, big.mark = ",")` times,
+and `r format(py$n_the, big.mark = ",")` of those times the character is `e`.
+So before smoothing the model gives `e` after `th` [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) `r sprintf("%.2f", py$p_e_after_th)`.
+Its table needs a [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each of the $`r py$n_chars`^2$,
+or `r format(py$n_pairs_possible, big.mark = ",")`,
+possible [pairs](https://morrison-lab.github.io/mcs/sets.html#def-ordered-pair) of earlier characters,
+and the training text shows only `r format(py$n_pairs_seen, big.mark = ",")` of them.
+
+:::

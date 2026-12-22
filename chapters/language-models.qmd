@@ -15,7 +15,7 @@ resources:
 # Attaching reticulate gives the inline R its `py` object.
 library(reticulate)
 source("../tools/use-torch.R")
-use_torch(c("numpy"))
+use_torch(c("numpy", "matplotlib"))
 ```
 
 ::: notes
@@ -114,6 +114,28 @@ The exercises are new.
 
 {{< include _subfiles/language-models/_perplexity_read.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_comparing-perplexities_rem.qmd >}}
+
+## Longer contexts
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/language-models/_longer-contexts_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_longer-contexts_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_ngram-model_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_ngram-model_exm.qmd >}}
+
 # A recurrent language model
 
 ## The network
@@ -161,6 +183,24 @@ The exercises are new.
 {{< include _subfiles/language-models/_sample_sol.qmd >}}
 
 {{< include _subfiles/language-models/_sample_read.qmd >}}
+
+## The most likely character
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/language-models/_greedy_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_greedy_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_greedy-decoding_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_greedy-decoding_exm.qmd >}}
 
 ## Temperature
 

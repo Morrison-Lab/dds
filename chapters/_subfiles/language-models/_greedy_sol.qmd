@@ -1,0 +1,41 @@
+::: {#sol-greedy}
+
+```{python}
+#| code-fold: show
+def most_likely_text(net, prompt, n):
+    # Feeds `prompt`, then `n` times takes the most likely next character
+    # and feeds it back in.
+    x = torch.tensor([[index[ch] for ch in prompt]])
+    taken = []
+    net.eval()
+    with torch.no_grad():
+        logits, state = net(x)
+        for _ in range(n):
+            nxt = logits[0, -1].argmax()
+            taken.append(nxt.item())
+            logits, state = net(nxt.view(1, 1), state)
+    return decode(torch.tensor(taken))
+
+
+def loop_length(s):
+    # The smallest shift that maps the string `s` onto itself.
+    return next(k for k in range(1, len(s) + 1) if s[k:] == s[:len(s) - k])
+
+
+likeliest = most_likely_text(lm, prompt, 1000)
+n_tail = 400
+loop = loop_length(likeliest[-n_tail:])
+print(likeliest[:300])
+print(loop)
+# The prose below says the end of the text repeats one short passage.
+assert loop <= n_tail / 3
+```
+
+The [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) gets stuck in a loop:
+the last `r py$n_tail` of its 1,000 characters repeat one passage of `r py$loop` characters over and over.
+Each step depends only on the network's [state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) and the character just taken,
+and nothing is random.
+So once the state comes back close enough to an earlier one,
+the network takes the same characters again.
+
+:::

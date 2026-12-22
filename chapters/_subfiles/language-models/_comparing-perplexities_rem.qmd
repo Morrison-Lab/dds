@@ -1,0 +1,15 @@
+::: {#rem-comparing-perplexities}
+
+#### Comparing two perplexities
+
+A [perplexity](#def-perplexity) belongs to a model and a text together.
+Of two [language models](#def-language-model) scored on the same text,
+the one with the lower perplexity gives that text the higher [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+because the perplexity is that probability raised to the power $-1/n$.
+Two models that use different symbols,
+such as characters and words,
+have perplexities that cannot be compared
+[@jurafsky2026slp, section 3.3]:
+the average for each is over a different number of symbols $n$.
+
+:::
