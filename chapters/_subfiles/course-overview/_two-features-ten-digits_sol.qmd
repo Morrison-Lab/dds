@@ -14,7 +14,7 @@ acc_hand = nearest_mean_accuracy(hand_features, labels)
 print(round(acc_hand, 3))
 ```
 
-The two [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) get `r sprintf("%.1f", 100 * py$acc_hand)`% of the images right,
+The two [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) get `r sprintf("%.1f", 100 * py$acc_hand)`% of the images right,
 so more than half of the images are still misread.
 This share is measured on the same images the digit averages were computed from,
 so it is a training accuracy, and new images would likely do a little worse.

@@ -22,7 +22,7 @@ ax.set_ylabel("mean log loss")
 plt.show()
 ```
 
-The mean [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-log-loss) of the soft 0-or-1 rule among the images of 0s and 1s,
+The mean [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss) of the soft 0-or-1 rule among the images of 0s and 1s,
 against the cutoff.
 
 :::

@@ -15,7 +15,7 @@ where
 - and $\hprob$ is the probability the rule gives that the image is a 1.
 
 Among the 0s and 1s,
-plot the mean [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-log-loss) of this rule against $\param$,
+plot the mean [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss) of this rule against $\param$,
 over the cutoffs of @exr-error-rate-curve.
 
 :::
