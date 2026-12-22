@@ -61,9 +61,10 @@ website:
   title: "Deep Learning"
   site-url: &site-url https://morrison-lab.github.io/dds/
   description: "Lecture materials for CSCI 481: Deep Learning"
-  # No `repo-url` or `repo-actions` yet: this repository is meant to be
-  # public but is still private, so an "edit" or "report an issue" link
-  # would go nowhere for a student. Add them once it is public.
+  # Adds "Edit this page" and "Report an issue" links to each web page.
+  # https://quarto.org/docs/websites/website-navigation.html#github-links
+  repo-url: https://github.com/Morrison-Lab/dds
+  repo-actions: [edit, issue]
   # Publishes llms.txt, a plain-text index of the site for language models.
   # https://quarto.org/docs/websites/website-llms.html
   llms-txt: true
@@ -403,6 +404,9 @@ format:
       - Morrison-Lab/callouty-theorem
       - _extensions/coatless-quarto/custom-callout/customcallout.lua
       - _extensions/coatless-quarto/custom-callout/fa.lua
+      # An exercise, solution or other environment inside another callout
+      # (.grad-only) keeps only its own heading; must follow custom-callout.
+      - filters/unbox-nested-theorems.lua
       - filters/unlink-pages.lua
       - filters/rule-table-rows.lua
     # unlink-pages.lua points links to published files, such as data/auto.csv,

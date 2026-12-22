@@ -6,7 +6,7 @@ For a [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html
 
 $$\norm{\derivf{\vhidval_T}{\vhidval_k}} \le \norm{\matr{W}_h}^{T-k},$$
 
-whatever the [input](https://morrison-lab.github.io/pds/expectation.html#def-input)s [@bengio1994difficult; @pascanu2013difficulty].
+whatever the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)s [@bengio1994difficult; @pascanu2013difficulty].
 If $\norm{\matr{W}_h} < 1$, the gradient of a loss at step $T$ with respect to earlier states vanishes exponentially in $T - k$. <!-- check-term-links: allow: gradient and loss, linked in the definition of backpropagation through time -->
 
 :::

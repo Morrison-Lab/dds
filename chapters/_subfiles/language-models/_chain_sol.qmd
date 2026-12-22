@@ -1,6 +1,6 @@
 ::: {#sol-chain}
 
-The [chain rule of probability](https://morrison-lab.github.io/lds/chapters/probability.html#thm-chain-rule) conditions each character on the ones before it:
+The [chain rule of probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events) conditions each character on the ones before it:
 
 $$\begin{aligned}
 &\Prf{X_1 = \texttt{t}, X_2 = \texttt{h}, X_3 = \texttt{e}} \\

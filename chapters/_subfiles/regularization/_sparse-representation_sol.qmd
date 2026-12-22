@@ -10,7 +10,7 @@ $$
 $$ {#eq-activation-penalty}
 
 The $\lpnorm{1}$ norm charges for every entry of $\vhidval_i$ that is not zero.
-As with the [lasso](https://morrison-lab.github.io/lds/chapters/regularization.html#def-lasso),
+As with the [lasso](https://morrison-lab.github.io/lds/chapters/lasso.html#def-lasso),
 [units](feedforward-networks.qmd#def-unit) that can give exactly zero,
 such as [ReLU](feedforward-networks.qmd#def-relu) units, which give $\maxf{0, z}$,
 are pushed to exactly zero at many images. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->

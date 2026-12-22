@@ -2,7 +2,7 @@
 
 Write $W^{(k)}_{1:L,:}$ for $W^{(k)}$ without its [bias](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), as in @sol-vanishing-gradient,
 and $F^{(k)} = \diag(f'(\va^{(k)}))$.
-The output of the block depends on its [input](https://morrison-lab.github.io/pds/expectation.html#def-input) twice: directly, and through $\va^{(k)}$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+The output of the block depends on its [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) twice: directly, and through $\va^{(k)}$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 So
 
 $$\derivf{\vhidval^{(k)}}{\vhidval^{(k-1)}}

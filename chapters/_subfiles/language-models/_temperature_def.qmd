@@ -8,8 +8,10 @@ where $\vz$ is the vector of the model's [logits](feedforward-networks.qmd#def-l
 and note that a higher $T$ gives a softer distribution.
 At $T = 1$ sampling uses the model's own distribution.
 As $T$ falls toward 0,
-the distribution puts more of its weight on the most likely symbols,
-and as $T$ grows,
+the distribution puts more of its weight on the most likely symbol,
+which is the one [greedy decoding](#def-greedy-decoding) takes
+[@jurafsky2026slp, section 7.6.3].
+As $T$ grows,
 the distribution approaches the uniform distribution.
 
 :::

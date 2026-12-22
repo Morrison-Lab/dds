@@ -9,6 +9,42 @@ print(torch.broadcast_shapes(images.shape, mean_image[0].shape))
 print(torch.broadcast_shapes(images.shape, (len(images), 1, 1)))
 ```
 
+```{python}
+#| include: false
+# The alt text says that the differences go both ways in every image drawn.
+assert all(centered[k].min() < 0 < centered[k].max() for k in range(5))
+```
+
+::: {#fig-broadcasting}
+
+```{python}
+#| fig-alt: >-
+#|   Three rows of five 8 by 8 grids.
+#|   The first row holds the first five images, the digits 0 to 4.
+#|   The second row holds one blurred image, the average, drawn five times.
+#|   The third row holds their differences,
+#|   each with red pixels where the image has more ink than the average
+#|   and blue pixels where it has less.
+row_names = ["images", "minus\nmean_image", "equals\ncentered"]
+fig, axes = plt.subplots(3, 5, figsize=(6, 3.8), layout="constrained")
+for k in range(5):
+    axes[0, k].imshow(images[k], cmap="gray_r", vmin=0, vmax=16);
+    axes[1, k].imshow(mean_image, cmap="gray_r", vmin=0, vmax=16);
+    axes[2, k].imshow(centered[k], cmap="RdBu_r", vmin=-16, vmax=16);
+for ax in axes.flat:
+    ax.set_xticks([]);
+    ax.set_yticks([]);
+for ax, name in zip(axes[:, 0], row_names):
+    ax.set_ylabel(name, rotation=0, ha="right", va="center");
+plt.show()
+```
+
+The subtraction of @sol-center-images for the first five images. <!-- check-term-links: allow: the digit images -->
+The one average image is used again for each of them. <!-- check-term-links: allow: one of the digit images -->
+Red pixels are above the average and blue ones below it.
+
+:::
+
 In @sol-center-images,
 the [shapes](#def-shape) (`r py$n_images`, 8, 8) and (8, 8) line up as 8 with 8, 8 with 8,
 and `r py$n_images` with a missing dimension,

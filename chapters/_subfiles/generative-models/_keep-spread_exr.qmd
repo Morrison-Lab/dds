@@ -1,0 +1,16 @@
+::: {#exr-keep-spread}
+
+#### Adding noise without spreading the data
+
+Let $x_0$ be one coordinate of a data point, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+[standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) to have mean 0 and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1.
+One step of noising multiplies it by a constant $c > 0$ and adds noise of variance $\gb_1$, <!-- check-term-links: allow: random draws that a diffusion process adds, not the noise of a regression model -->
+
+$$
+x_1 = c \, x_0 + \sqrt{\gb_1} \, \noise_1,
+$$
+
+where $\noise_1 \sim \dNf{0, 1}$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $x_0$ and $0 < \gb_1 < 1$.
+Which $c$ gives $x_1$ a [variance of](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1?
+
+:::

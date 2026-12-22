@@ -19,6 +19,5 @@ The DATA 471 notes define it for any classifier in [the same way](https://morris
 and find that a model
 which gives probability $1/K$ to each of $K$ symbols
 has perplexity $K$.
-Lower is better.
 
 :::

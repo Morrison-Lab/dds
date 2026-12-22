@@ -7,7 +7,7 @@ With $K$ possible symbols,
 the estimate becomes
 
 $$
-\hPr{}\paren{X_t = b \given X_{t-1} = a} = \frac{N(a, b) + 1}{N(a) + K},
+\Est{\Pr}\paren{X_t = b \given X_{t-1} = a} = \frac{N(a, b) + 1}{N(a) + K},
 $$
 
 so every pair gets a probability above 0,

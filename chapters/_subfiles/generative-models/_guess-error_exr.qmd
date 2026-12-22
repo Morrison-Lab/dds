@@ -1,0 +1,9 @@
+::: {#exr-guess-error}
+
+#### When the guess is slightly wrong
+
+Suppose the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)'s guess of the noise is off by a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vecf{d}$, <!-- check-term-links: allow: random draws that a diffusion process adds, not the noise of a regression model -->
+so that $\est{\vnoise} = \vnoise + \vecf{d}$.
+How far is the estimate $\est{\vx}_0$ of @sol-undo-noise from $\vx_0$? <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

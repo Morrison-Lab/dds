@@ -8,7 +8,7 @@ print(torch.__version__)
 assert first == second
 ```
 
-Yes: all 20 validation [accuracies](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) agree,
+Yes: all 20 validation [accuracies](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) agree,
 because each call reseeds both generators of @sol-random-draws before it draws anything.
 That holds on one machine,
 with one version of each library.

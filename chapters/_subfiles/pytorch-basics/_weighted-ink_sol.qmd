@@ -1,0 +1,43 @@
+::: {#sol-weighted-ink}
+
+Each entry of `rows.float() @ w` multiplies one image's 64 pixels by the 64 numbers in `w`, <!-- check-term-links: allow: one of the digit images -->
+pixel by pixel, and adds up the 64 results.
+That sum is the average of the 8 center pixels <!-- check-term-links: allow: "sum" in its everyday sense -->
+when `w` is 1/8 at those pixels and 0 at the other 56.
+
+```{python}
+#| code-fold: show
+weight_grid = torch.zeros(8, 8)
+weight_grid[2:6, 3:5] = 1 / 8
+w = weight_grid.reshape(64)
+ink = rows.float() @ w
+
+ink_by_slice = images[:, 2:6, 3:5].float().mean(dim=(1, 2))
+ink_gap = (ink - ink_by_slice).abs().max().item()
+print(rows.shape, w.shape, ink.shape)
+print(ink[:5], ink_gap)
+```
+
+```{python}
+#| include: false
+# The prose says that the two ways of computing center ink agree.
+assert ink_gap < 1e-5
+assert torch.allclose((rows * w).sum(dim=1), ink)
+```
+
+- Setting the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) on an 8 by 8 grid and then reshaping it, as in @sol-flatten,
+  puts each weight at its own pixel's place among the 64.
+- The [shapes](#def-shape) (`r py$n_images`, 64) and (64,) give a result of shape (`r py$n_images`,),
+  one number per image. <!-- check-term-links: allow: one of the digit images -->
+- `.float()` is needed
+  because `@` refuses two different [data types](#def-dtype):
+  `rows` holds [integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers),
+  and `torch.zeros` makes 32-bit floats.
+- The average of the center pixels taken directly, `ink_by_slice`, holds the same numbers,
+  `r if (py$ink_gap == 0) "exactly" else paste("to within", format(py$ink_gap, digits = 2))`.
+- `rows * w` is not a [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult).
+  `*` multiplies entry by entry, with [broadcasting](#def-broadcasting),
+  and gives a [tensor](#def-tensor) of shape (`r py$n_images`, 64).
+  Summing each of its rows gives the matrix product. <!-- check-term-links: allow: a row of an array, in the everyday sense -->
+
+:::

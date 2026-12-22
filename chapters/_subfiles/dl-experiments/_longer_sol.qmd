@@ -27,14 +27,14 @@ fig.tight_layout();
 plt.show()
 ```
 
-Validation [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) after each [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) of one 100-epoch run of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 512 at [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) `r py$best_rate_512`;
+Validation [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) after each [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of one 100-epoch run of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 512 at [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) `r py$best_rate_512`;
 the dashed line marks epoch 20.
 
 :::
 
 Hardly.
-After 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) the validation [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) is `r sprintf("%.3f", py$at_20)`.
-Its highest value over 100 epochs is `r sprintf("%.3f", py$best_long)`, at [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) `r py$best_epoch`,
+After 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) the validation [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) is `r sprintf("%.3f", py$at_20)`.
+Its highest value over 100 epochs is `r sprintf("%.3f", py$best_long)`, at [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) `r py$best_epoch`,
 less above the 20-epoch value than the seed alone moved [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 64 in @sol-seed-spread.
 With the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) the sweep tuned for 20 epochs,
 training 5 times as long buys nothing that this experiment can detect.

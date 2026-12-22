@@ -11,7 +11,7 @@ There is no single number that serves both.
 Fixing that needs either a per-layer [step size](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) --- the direction the
 adaptive optimizers of
 [gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#exr-condition-number) take --- or an
-[activation function](feedforward-networks.qmd#def-activation-function) that does not shrink the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at all.
+[activation function](feedforward-networks.qmd#def-activation-function) that does not shrink the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at all.
 @exr-relu-fix takes the second route.
 
 :::

@@ -45,7 +45,7 @@ and another `r py$n_val` the [validation set](https://morrison-lab.github.io/lds
 The other `r py$n_unused` stay unused,
 as a [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set) would until the model is final.
 `train_and_score()` builds an [MLP](feedforward-networks.qmd#def-feedforward-network) with one [hidden layer](feedforward-networks.qmd#def-hidden-layer) of `width` [ReLU](feedforward-networks.qmd#def-relu) [units](feedforward-networks.qmd#def-unit).
-It trains the MLP by [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch) [SGD](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-sgd) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) `lr`,
+It trains the MLP by [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) [SGD](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-sgd) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) `lr`,
 50 images to a minibatch,
-for 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) unless asked for more.
-It returns the [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) on the validation set after each [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch).
+for 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) unless asked for more.
+It returns the [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) on the validation set after each [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch).

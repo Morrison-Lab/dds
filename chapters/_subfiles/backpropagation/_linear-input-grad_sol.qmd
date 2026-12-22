@@ -16,6 +16,6 @@ $$
 $$
 
 So $\gradwrt{\vhidval} \loss = \tp{\matr{W}} \vbackerr$:
-the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) travels back through the layer by the transpose of its weight matrix.
+the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) travels back through the layer by the transpose of its weight matrix.
 
 :::

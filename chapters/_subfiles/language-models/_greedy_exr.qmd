@@ -1,0 +1,9 @@
+::: {#exr-greedy}
+
+#### Taking the most likely character every time
+
+What does the trained [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) write after `"MENENIUS:\n"`
+if each step takes the most likely next character
+instead of drawing one?
+
+:::

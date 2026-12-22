@@ -4,7 +4,7 @@ it gives each image the probability $\hprob = \sigmoidf{\predvar - \param}$ of b
 where $\predvar$ is the image's [center ink](course-overview.qmd#sol-zero-or-one),
 its average pixel over rows 2 to 5 and columns 3 and 4,
 and $\param$ is the rule's cutoff.
-Its mean [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-log-loss) over those $\nobs$ images,
+Its mean [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss) over those $\nobs$ images,
 its [empirical risk](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-empirical-risk) under that loss, is
 
 $$

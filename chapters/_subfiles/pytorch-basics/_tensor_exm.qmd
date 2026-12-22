@@ -4,16 +4,55 @@
 
 ```{python}
 #| code-fold: show
-print(images.ndim, images[0].ndim, images[0, 3].ndim, images[0, 3, 4].ndim)
+print(images.ndim, images[0].ndim, images[0, 3].ndim, images[0, 3, 2].ndim)
 print(images[0, 3])
-print(images[0, 3, 4])
+print(images[0, 3, 2])
 ```
 
+```{python}
+#| include: false
+# The caption and the alt text state these values; stop the render if they change.
+assert images[0, 3].tolist() == [0, 4, 12, 0, 0, 8, 8, 0]
+assert images[0, 3, 2].item() == 12 and labels[0].item() == 0
+```
+
+::: {#fig-first-image}
+
+```{python}
+#| fig-alt: >-
+#|   The first image, a handwritten 0, as an 8 by 8 grid of gray squares
+#|   with each pixel's number written on it.
+#|   A blue box surrounds row 3, which reads 0, 4, 12, 0, 0, 8, 8, 0,
+#|   and an orange box surrounds the 12 in its column 2.
+from matplotlib.patches import Rectangle
+
+fig, ax = plt.subplots(figsize=(3.6, 3.6), layout="constrained")
+ax.imshow(images[0], cmap="gray_r", vmin=0, vmax=16);
+for row in range(8):
+    for column in range(8):
+        value = images[0, row, column].item()
+        shade = "white" if value > 8 else "black"
+        ax.text(column, row, value, ha="center", va="center", color=shade);
+for left, width, color in [(-0.5, 8, "tab:blue"), (1.5, 1, "tab:orange")]:
+    box = Rectangle((left, 2.5), width, 1, fill=False, edgecolor=color, linewidth=3)
+    ax.add_patch(box);
+ax.set_xlabel("column");
+ax.set_ylabel("row");
+plt.show()
+```
+
+The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) `images[0]`,
+with the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) `images[0, 3]` in the blue box
+and the [scalar](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar) `images[0, 3, 2]` in the orange one.
+
+:::
+
 `images` from @sol-load-tensor has three dimensions:
-image, row and column.
-Indexing it once, as `images[0]`, gives the first image, a matrix;
-indexing twice, as `images[0, 3]`, gives that image's row 3, a vector of 8 pixels;
-and indexing three times, as `images[0, 3, 4]`, gives one pixel, a scalar,
-with rows and columns counted from 0.
+image, row and column, each counted from 0. <!-- check-term-links: allow: a row or column of the pixel grid, in the everyday sense -->
+
+- Indexing it once, as `images[0]`, gives the first image, a matrix. <!-- check-term-links: allow: "matrix" is linked in the figure caption above -->
+- Indexing it twice, as `images[0, 3]`, gives that image's row 3, a vector of 8 pixels. <!-- check-term-links: allow: "vector" is linked in the figure caption above -->
+- Indexing it three times, as `images[0, 3, 2]`, gives one pixel,
+  a [scalar](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar).
 
 :::

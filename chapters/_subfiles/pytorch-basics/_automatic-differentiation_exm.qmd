@@ -1,12 +1,72 @@
 ::: {#exm-automatic-differentiation}
 
-#### The cutoff's slope by autodiff
+#### The slope at three cutoffs
 
 @sol-autograd-slope is [automatic differentiation](#def-automatic-differentiation):
 PyTorch was given only the code for $\emprisk$,
-and returned its derivative at $\param = 5$,
-which matches the formula of @thm-log-loss-slope
-`r if (py$slope_gap == 0) "exactly" else paste("to within", format(py$slope_gap, digits = 2))`,
-as @sol-autograd-vs-hand found.
+and returned its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $\param = 5$.
+The same code gives the derivative at any other cutoff: <!-- check-term-links: allow: the soft rule's cutoff, introduced with the rule -->
+
+```{python}
+#| code-fold: show
+three_cutoffs = [2.0, 5.0, 12.0]
+three_losses, three_slopes = [], []
+for c in three_cutoffs:
+    theta = torch.tensor(c, dtype=torch.float64, requires_grad=True)
+    loss = mean_log_loss(theta)
+    (slope,) = torch.autograd.grad(loss, theta)
+    three_losses.append(loss.item())
+    three_slopes.append(slope.item())
+print([round(s, 3) for s in three_slopes])
+```
+
+```{python}
+#| code-fold: show
+# The loss at a grid of cutoffs, to draw its curve.
+cutoffs = np.arange(0, 16.005, 0.01)
+with torch.no_grad():
+    grid_loss = [mean_log_loss(torch.tensor(c)).item() for c in cutoffs]
+print(len(cutoffs))
+```
+
+The figure's curve joins the losses at these `r length(py$cutoffs)` cutoffs, from 0 to 16. <!-- check-term-links: allow: the soft rule's cutoff, introduced with the rule -->
+
+```{python}
+#| include: false
+# The alt text and the prose describe the three slopes.
+assert three_slopes[0] < three_slopes[1] < 0 < three_slopes[2]
+assert abs(three_slopes[1]) < min(abs(three_slopes[0]), abs(three_slopes[2])) / 2
+```
+
+::: {#fig-three-slopes}
+
+```{python}
+#| fig-alt: >-
+#|   The U-shaped curve of mean log loss against the cutoff, from 0 to 16,
+#|   with a short straight line touching it at cutoffs 2, 5 and 12.
+#|   The line at 2 slopes down, the one at 5 slopes down less steeply,
+#|   and the one at 12 slopes up.
+fig, ax = plt.subplots(figsize=(6, 3.2), layout="constrained")
+ax.plot(cutoffs, grid_loss, color="gray");
+for c, height, slope_c in zip(three_cutoffs, three_losses, three_slopes):
+    ends = np.array([c - 1.5, c + 1.5])
+    line = height + slope_c * (ends - c)
+    ax.plot(ends, line, linewidth=2.5, label=f"slope {slope_c:.2f}");
+    ax.plot(c, height, "o", color="black", markersize=4);
+ax.set_xlabel(r"cutoff $\theta$");
+ax.set_ylabel("mean log loss");
+ax.legend();
+plt.show()
+```
+
+The mean [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss) $\emprisk$ against the cutoff. <!-- check-term-links: allow: the soft rule's cutoff, introduced with the rule -->
+Each short line has the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) that PyTorch computed at its black point. <!-- check-term-links: allow: an ordinary use of the word, a line in the figure or the verb; "point" in its everyday sense -->
+
+:::
+
+The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is negative at 2 and at 5,
+so a slightly larger cutoff gives a smaller [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) there. <!-- check-term-links: allow: the soft rule's cutoff, introduced with the rule -->
+It is positive at 12,
+so a slightly smaller cutoff gives a smaller loss there. <!-- check-term-links: allow: the soft rule's cutoff, introduced with the rule -->
 
 :::

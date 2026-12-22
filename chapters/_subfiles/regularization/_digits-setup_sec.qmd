@@ -73,6 +73,6 @@ and the other `r format(py$n_test, big.mark = ",")` a [test set](https://morriso
 `make_net()` builds an [MLP](feedforward-networks.qmd#def-feedforward-network) with one [hidden layer](feedforward-networks.qmd#def-hidden-layer) of 256 [ReLU](feedforward-networks.qmd#def-relu) [units](feedforward-networks.qmd#def-unit),
 which has `r format(py$n_params, big.mark = ",")` [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
 `fit()` trains it by full-batch AdamW,
-PyTorch's variant of [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) with weight decay,
+PyTorch's variant of [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) with weight decay,
 with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.01 and no weight decay unless asked.
-It records the training and validation losses after every [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch).
+It records the training and validation losses after every [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch).

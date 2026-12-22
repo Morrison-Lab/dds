@@ -49,7 +49,7 @@ The fits at the four [penalty weights](https://morrison-lab.github.io/lds/chapte
   No test image leaves more than `r py$sparse_table$most_nonzero[2]` nonzero. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
   The final validation [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) is `r sprintf("%.3f", py$sparse_table$val_loss[2])`,
   against `r sprintf("%.3f", py$sparse_table$val_loss[1])` without the penalty.
-  Test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) is `r sprintf("%.3f", py$sparse_table$test_accuracy[2])`,
+  Test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) is `r sprintf("%.3f", py$sparse_table$test_accuracy[2])`,
   against `r sprintf("%.3f", py$sparse_table$test_accuracy[1])` without the penalty.
 - **Penalty weight $0.01$:**
   The median image uses `r py$sparse_table$median_nonzero[3]` units. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->

@@ -12,6 +12,6 @@ $$
 \derivf{\loss}{z_{1k}} = \derivf{\loss}{h_k} \, \indicf{z_{1k} > 0}:
 $$
 
-the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) passes through each [unit](feedforward-networks.qmd#def-unit) that was positive and stops at each unit that was 0.
+the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) passes through each [unit](feedforward-networks.qmd#def-unit) that was positive and stops at each unit that was 0.
 
 :::
