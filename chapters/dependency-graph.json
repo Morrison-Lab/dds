@@ -552,12 +552,30 @@
    "external": false
   },
   {
+   "id": "dds/language-models#def-greedy-decoding",
+   "site": "dds",
+   "page": "language-models",
+   "div": "def-greedy-decoding",
+   "kind": "def",
+   "title": "Greedy decoding",
+   "external": false
+  },
+  {
    "id": "dds/language-models#def-language-model",
    "site": "dds",
    "page": "language-models",
    "div": "def-language-model",
    "kind": "def",
    "title": "Language model",
+   "external": false
+  },
+  {
+   "id": "dds/language-models#def-ngram-model",
+   "site": "dds",
+   "page": "language-models",
+   "div": "def-ngram-model",
+   "kind": "def",
+   "title": "$n$-gram model",
    "external": false
   },
   {
@@ -648,6 +666,15 @@
    "div": "def-dtype",
    "kind": "def",
    "title": "Data type",
+   "external": false
+  },
+  {
+   "id": "dds/pytorch-basics#def-module",
+   "site": "dds",
+   "page": "pytorch-basics",
+   "div": "def-module",
+   "kind": "def",
+   "title": "PyTorch module",
    "external": false
   },
   {
@@ -1193,6 +1220,16 @@
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-probability"
   },
   {
+   "id": "pds/random-variables#def-distribution",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-distribution",
+   "kind": "def",
+   "title": "distribution",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-distribution"
+  },
+  {
    "id": "pds/random-variables#def-normal",
    "site": "pds",
    "page": "random-variables",
@@ -1575,6 +1612,26 @@
    "dds/language-models#def-language-model"
   ],
   [
+   "dds/language-models#def-greedy-decoding",
+   "dds/language-models#def-language-model"
+  ],
+  [
+   "dds/language-models#def-greedy-decoding",
+   "pds/notation#def-random"
+  ],
+  [
+   "dds/language-models#def-ngram-model",
+   "dds/language-models#def-bigram-model"
+  ],
+  [
+   "dds/language-models#def-ngram-model",
+   "dds/language-models#def-language-model"
+  ],
+  [
+   "dds/language-models#def-ngram-model",
+   "pds/random-variables#def-distribution"
+  ],
+  [
    "dds/language-models#def-perplexity",
    "dds/language-models#def-language-model"
   ],
@@ -1589,6 +1646,10 @@
   [
    "dds/language-models#def-temperature",
    "dds/feedforward-networks#def-logits"
+  ],
+  [
+   "dds/language-models#def-temperature",
+   "dds/language-models#def-greedy-decoding"
   ],
   [
    "dds/normalization#def-batch-norm",
@@ -1617,6 +1678,10 @@
   [
    "dds/pytorch-basics#def-dtype",
    "dds/pytorch-basics#def-tensor"
+  ],
+  [
+   "dds/pytorch-basics#def-module",
+   "pds/loss-risk#def-input"
   ],
   [
    "dds/pytorch-basics#def-shape",

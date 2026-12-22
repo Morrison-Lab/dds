@@ -52,7 +52,7 @@ Lecture page: [Language models](../chapters/language-models.llms.md)
 | Lecture section | Book section |
 |:---|:---|
 | [Counting](../chapters/language-models.llms.md#counting) | [12.4.1 n-grams](https://www.deeplearningbook.org/contents/applications.html) |
-| [Scoring a language model](../chapters/language-models.llms.md#scoring-a-language-model) | [12.4 Natural Language Processing](https://www.deeplearningbook.org/contents/applications.html) |
+| [Scoring a language model](../chapters/language-models.llms.md#scoring-a-language-model) | [12.4 Natural Language Processing](https://www.deeplearningbook.org/contents/applications.html); [12.4.1 n-grams](https://www.deeplearningbook.org/contents/applications.html) |
 | [A recurrent language model](../chapters/language-models.llms.md#a-recurrent-language-model) | [10.2 Recurrent Neural Networks](https://www.deeplearningbook.org/contents/rnn.html); [12.4.2 Neural Language Models](https://www.deeplearningbook.org/contents/applications.html) |
 | [Generating text](../chapters/language-models.llms.md#generating-text) | [10.2 Recurrent Neural Networks](https://www.deeplearningbook.org/contents/rnn.html) |
 
