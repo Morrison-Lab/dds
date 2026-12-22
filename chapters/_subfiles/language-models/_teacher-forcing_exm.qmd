@@ -7,7 +7,9 @@
 x = train_ids[0:seq_len].unsqueeze(0)
 y = train_ids[1:seq_len + 1].unsqueeze(0)
 logits, _ = lm(x)
-window_loss = nn.functional.cross_entropy(logits.reshape(-1, n_chars), y.reshape(-1)).item()
+window_loss = nn.functional.cross_entropy(
+    logits.reshape(-1, n_chars), y.reshape(-1)
+).item()
 print(logits.shape, y.shape, window_loss)
 ```
 
