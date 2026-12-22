@@ -1,0 +1,54 @@
+::: {#exm-three-cutoffs}
+
+#### Three cutoffs and their empirical risks
+
+<!-- no-figure: the counts in the table are the result; the next figure plots every cutoff -->
+
+@tbl-three-cutoffs counts the mistakes of three members of the set in @sol-cutoff-choice.
+
+```{python}
+#| code-fold: show
+is_01 = (labels == 0) | (labels == 1)
+ink_01 = center_ink[is_01]
+is_one = labels[is_01] == 1
+
+three_cutoffs = pd.DataFrame({"cutoff": [4, 7, 10]})
+three_cutoffs["zeros_called_1"] = [
+    np.sum((ink_01 > c) & ~is_one) for c in three_cutoffs["cutoff"]
+]
+three_cutoffs["ones_called_0"] = [
+    np.sum((ink_01 <= c) & is_one) for c in three_cutoffs["cutoff"]
+]
+three_cutoffs["risk"] = (
+    three_cutoffs["zeros_called_1"] + three_cutoffs["ones_called_0"]
+) / len(ink_01)
+```
+
+::: {#tbl-three-cutoffs}
+
+```{r}
+knitr::kable(
+  py$three_cutoffs,
+  digits = 3,
+  col.names = c("Cutoff", "0s called 1", "1s called 0", "Empirical risk")
+)
+```
+
+Mistakes and [empirical risk](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-empirical-risk) of three cutoffs on the `r sum(py$is_01)` images of 0s and 1s, under the 0-1 [loss function](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function). <!-- check-term-links: allow: the cutoff on center ink and pictures of digits, not a testing cutoff or the image of a function -->
+
+:::
+
+A low cutoff calls 0s with a little center ink 1s, <!-- check-term-links: allow: the cutoff on center ink, not a testing cutoff -->
+and a high cutoff calls 1s with less center ink 0s. <!-- check-term-links: allow: the cutoff on center ink, not a testing cutoff -->
+The cutoff 7 has the lowest [empirical risk](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-empirical-risk) of the three, <!-- check-term-links: allow: the cutoff on center ink, not a testing cutoff -->
+so [empirical risk minimization](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-empirical-risk-minimization) over these three cutoffs picks it. <!-- check-term-links: allow: the cutoff on center ink, not a testing cutoff -->
+
+```{python}
+#| include: false
+# Stops the render if the comparison in the prose stops being true.
+assert three_cutoffs["risk"].idxmin() == 1
+assert three_cutoffs["zeros_called_1"].is_monotonic_decreasing
+assert three_cutoffs["ones_called_0"].is_monotonic_increasing
+```
+
+:::

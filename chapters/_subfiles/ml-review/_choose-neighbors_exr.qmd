@@ -1,0 +1,7 @@
+::: {#exr-choose-neighbors}
+
+#### Choosing the number of neighbors
+
+Which $k$ in @fig-neighbor-count would you use to [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable) new images? <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+
+:::

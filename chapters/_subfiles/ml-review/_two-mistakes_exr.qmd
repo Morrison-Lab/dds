@@ -1,0 +1,45 @@
+::: {#exr-two-mistakes}
+
+#### Two mistakes under the log loss
+
+```{python}
+#| code-fold: true
+# Of the 1s that the cutoff 8 calls 0s,
+# take the ones with the least and the most center ink.
+missed = np.flatnonzero(is_01)[is_one & (ink_01 <= 8)]
+faint = missed[center_ink[missed].argmin()]
+near = missed[center_ink[missed].argmax()]
+faint_ink, near_ink = center_ink[faint], center_ink[near]
+```
+
+The 0-or-1 rule with cutoff 8 calls both images in @fig-two-mistakes 0s, <!-- check-term-links: allow: the cutoff on center ink and pictures of digits, not a testing cutoff or the image of a function -->
+and both are 1s.
+Their center inks are `r py$faint_ink` and `r py$near_ink`.
+
+::: {#fig-two-mistakes}
+
+```{python}
+#| code-fold: true
+#| fig-alt: >-
+#|   Two 8 by 8 grayscale images of handwritten 1s side by side.
+#|   In the left one, the stroke fills only one of the two center columns.
+#|   In the right one, the other center column holds gray ink too.
+def show_digit(ax, i):
+    """Draw image `i` in `ax`, titled with its center ink."""
+    ax.imshow(images[i], cmap="gray_r", vmin=0, vmax=16)
+    ax.set(title=f"center ink {center_ink[i]}", xticks=[], yticks=[])
+
+fig, axes = plt.subplots(1, 2, figsize=(4, 2.3), layout="constrained")
+show_digit(axes[0], faint)
+show_digit(axes[1], near)
+plt.show()
+```
+
+Two images of 1s whose center ink is below 8. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+
+:::
+
+Both mistakes count the same in the [error rate](https://morrison-lab.github.io/lds/chapters/first-model.html#def-error-rate).
+Which one has the larger [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss) under the soft rule of @exr-log-loss-curve, with $\param = 8$?
+
+:::

@@ -56,6 +56,10 @@ The exercises are new.
 
 {{< include _subfiles/ml-review/_cutoff-criterion_sol.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/ml-review/_three-cutoffs_exm.qmd >}}
+
 # Losses to train on
 
 ## The error rate
@@ -88,6 +92,14 @@ The exercises are new.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/ml-review/_two-mistakes_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/ml-review/_two-mistakes_sol.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/ml-review/_smooth-loss_exr.qmd >}}
 
 {{< slidebreak >}}
@@ -113,6 +125,24 @@ The exercises are new.
 {{< slidebreak >}}
 
 {{< include _subfiles/ml-review/_nearest-image_sol.qmd >}}
+
+## Between memorizing and guessing
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/ml-review/_neighbor-count_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/ml-review/_neighbor-count_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/ml-review/_choose-neighbors_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/ml-review/_choose-neighbors_sol.qmd >}}
 
 # What carries over
 

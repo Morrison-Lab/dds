@@ -1,0 +1,13 @@
+::: {#exr-neighbor-count}
+
+#### Letting more neighbors vote
+
+Change the rule of @exr-nearest-image so that the $k$ nearest images vote, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+and the digit with the most votes is the [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable).
+Split the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) of @sol-held-out-averages again:
+600 images that vote, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+and a [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set) of the other 298.
+Plot the rule's [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) on each of these two sets against $k$,
+for 13 values of $k$ from 1 to 600.
+
+:::
