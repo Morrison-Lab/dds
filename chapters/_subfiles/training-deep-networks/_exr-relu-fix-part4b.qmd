@@ -4,6 +4,6 @@
 
 Use the setup of @exr-relu-fix.
 
-What will the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the [unit](feedforward-networks.qmd#def-unit) in @exr-relu-fix-part4 be at the next step?
+What will the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of the [unit](feedforward-networks.qmd#def-unit) in @exr-relu-fix-part4 be at the next step?
 
 :::

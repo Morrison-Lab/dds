@@ -59,4 +59,4 @@ The digits are the handwritten digits of the [feedforward networks chapter](feed
 `r format(py$n_train, big.mark = ",")` images are for training
 and the other `r py$n_test` for testing.
 `mlp()` builds an [MLP](feedforward-networks.qmd#def-feedforward-network) from a list of layer sizes,
-and `train_model()` runs [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) on minibatches of 64 training images.
+and `train_model()` runs [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) on minibatches of 64 training images.

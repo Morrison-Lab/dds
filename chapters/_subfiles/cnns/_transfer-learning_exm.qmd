@@ -15,7 +15,7 @@ print(n_trainable, n_params(reused))
 from the digits 0 to 4 to the digits 5 to 9.
 It kept the [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) fixed by handing the optimizer only the new layer's [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
 Another common way marks the reused parameters with `requires_grad_(False)`.
-Then [backpropagation](backpropagation.qmd#def-backpropagation) computes no [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) for them.
+Then [backpropagation](backpropagation.qmd#def-backpropagation) computes no [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) for them.
 Of the `r format(py$n_params(py$reused), big.mark = ",")` parameters of the copy,
 `r format(py$n_trainable, big.mark = ",")` still require gradients.
 

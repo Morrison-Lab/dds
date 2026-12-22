@@ -13,7 +13,7 @@ print(cnn_acc, cnn_shift_acc, mlp_acc, mlp_shift_acc)
 assert mlp_acc - mlp_shift_acc > cnn_acc - cnn_shift_acc
 ```
 
-| Network | Test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) | Shifted test accuracy |
+| Network | Test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) | Shifted test accuracy |
 |:--|--:|--:|
 | Convolutional | `r sprintf("%.1f%%", 100 * py$cnn_acc)` | `r sprintf("%.1f%%", 100 * py$cnn_shift_acc)` |
 | [MLP](feedforward-networks.qmd#def-feedforward-network) | `r sprintf("%.1f%%", 100 * py$mlp_acc)` | `r sprintf("%.1f%%", 100 * py$mlp_shift_acc)` |

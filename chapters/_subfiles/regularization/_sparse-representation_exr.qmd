@@ -9,7 +9,7 @@ Write a loss whose penalty instead pushes most of a [hidden layer](feedforward-n
 
 #### Hint
 
-The [lasso](https://morrison-lab.github.io/lds/chapters/regularization.html#def-lasso) penalizes the [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of a [linear model](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-linear-model)'s [slopes](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-slope), and drives many of them to exactly zero.
+The [lasso](https://morrison-lab.github.io/lds/chapters/lasso.html#def-lasso) penalizes the [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of a [linear model](https://morrison-lab.github.io/lds/chapters/linear-functions.html#def-linear-model)'s [slopes](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-slope-affine-map), and drives many of them to exactly zero.
 
 :::
 

@@ -96,7 +96,7 @@ the other exercises are new.
 # Backpropagation through time
 
 A [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) reuses its [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) at every step,
-and that reuse is also what makes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) hard.
+and that reuse is also what makes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) hard.
 
 {{< include _subfiles/rnns/_toy-layer_sec.qmd >}}
 

@@ -29,7 +29,7 @@ backward_gap = max((mine - p.grad).abs().max().item() for mine, p in pairs)
 print(backward_gap)
 ```
 
-The four [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) match autograd's to within `r format(py$backward_gap, digits = 2)`.
+The four [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) match autograd's to within `r format(py$backward_gap, digits = 2)`.
 The code runs the steps of @sol-loss-operations forward,
 then their derivatives in reverse:
 

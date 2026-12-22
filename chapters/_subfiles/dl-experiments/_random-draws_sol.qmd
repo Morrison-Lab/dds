@@ -3,9 +3,9 @@
 -   **The starting weights.**
     `torch.manual_seed(seed)` seeds PyTorch's global random number generator,
     and each `nn.Linear` draws its starting weights and biases from it.
--   **The order of the [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch).**
+-   **The order of the [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch).**
     `shuffler`, a generator of its own seeded with `seed`,
-    draws a new order of the training images in each [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch).
+    draws a new order of the training images in each [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch).
 -   **The split.**
     `order`, drawn once outside the function from a generator seeded with 481,
     decides which images are for training and which for validation.

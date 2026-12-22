@@ -15,7 +15,7 @@ that multiplies the size of $\vbackerr$ by about the root [mean](https://morriso
 
 At this initialization the [pre-activations](feedforward-networks.qmd#def-pre-activation) are small,
 and almost no unit of $\sigmoid$ or $\tanh$ is [saturated](#def-saturation) ($`r pct(acts$sigmoid$flat)`$% and $`r pct(acts$tanh$flat)`$%).
-Near $a = 0$, though, $\sigmoid'$ is about $1/4$ and $\tanh'$ is about $1$: $\sigmoid$ loses most of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at every layer even unsaturated,
+Near $a = 0$, though, $\sigmoid'$ is about $1/4$ and $\tanh'$ is about $1$: $\sigmoid$ loses most of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at every layer even unsaturated,
 and $\tanh$ keeps most of it.
 
 :::

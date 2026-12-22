@@ -4,7 +4,7 @@
 
 The [ReLU](feedforward-networks.qmd#def-relu) removes the $\frac{1}{4}$ bound on each layer's slopes.
 Other remedies are
-starting the weights at a scale that keeps the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient)'s size steady from layer to layer,
+starting the weights at a scale that keeps the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient)'s size steady from layer to layer,
 such as [He initialization](training-deep-networks.qmd#def-he-initialization) or [Glorot initialization](training-deep-networks.qmd#def-glorot-initialization),
 normalizing each layer's values,
 and [residual connections](training-deep-networks.qmd#def-residual-connection),

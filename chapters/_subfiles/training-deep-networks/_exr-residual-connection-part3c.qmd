@@ -5,6 +5,6 @@
 Use the setup of @exr-residual-connection.
 
 Now set every [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) in $W^{(2)}, \ldots, W^{(K)}$ to zero with $f = \sigmoid$, <!-- check-term-links: allow: a verb here -->
-and say what each block adds to its [input](https://morrison-lab.github.io/mcs/functions.html#def-argument) instead. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and say what each block adds to its [input](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) instead. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 :::

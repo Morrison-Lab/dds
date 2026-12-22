@@ -14,7 +14,7 @@ print(np.round(tuned_accs, 3))
 assert tuned_acc > scratch_acc
 ```
 
-| Starting weights of the [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) | Layers trained | Mean test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) |
+| Starting weights of the [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) | Layers trained | Mean test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) |
 |:--|:--|--:|
 | Random | All | `r sprintf("%.1f%%", 100 * py$scratch_acc)` |
 | Learned on the digits 0 to 4 | Last only | `r sprintf("%.1f%%", 100 * py$frozen_acc)` |
