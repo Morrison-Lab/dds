@@ -1,0 +1,81 @@
+::: {#sol-schedule-helps}
+
+```{python}
+#| code-fold: show
+n_epochs, n_seeds = 10, 10
+steps_per_epoch = math.ceil(n_train / 32)
+total_steps = n_epochs * steps_per_epoch
+schedules = {
+    "constant": lambda step: 1.0,
+    "cosine decay": lambda step: warmup_cosine(step, 0, total_steps),
+    "warmup, then cosine decay": lambda step: warmup_cosine(
+        step, steps_per_epoch, total_steps
+    ),
+}
+schedule_losses = {}
+for name, factor in schedules.items():
+    runs = []
+    for seed in range(n_seeds):
+        mlp = make_mlp(seed)
+        sgd = torch.optim.SGD(mlp.parameters(), lr=0.2, momentum=0.9)
+        scheduler = torch.optim.lr_scheduler.LambdaLR(sgd, factor)
+        runs.append(train(mlp, sgd, n_epochs, 32, scheduler, seed))
+    schedule_losses[name] = np.array(runs)
+constant, cosine, warmed = schedule_losses.values()
+final = pd.DataFrame({
+    name: runs[:, -1] for name, runs in schedule_losses.items()
+})
+final_summary = final.agg(["mean", "min", "max"])
+print(final_summary.round(3).to_string())
+```
+
+```{python}
+#| include: false
+# The alt text and the prose describe these runs; stop the render if they do not fit.
+assert warmed[:, 0].mean() > max(constant[:, 0].mean(), cosine[:, 0].mean())
+assert all(constant[:, -3:].mean(axis=0) > 1.5 * np.maximum(cosine[:, -3:].mean(axis=0), warmed[:, -3:].mean(axis=0)))
+assert 1 / 1.5 < warmed[:, -1].mean() / cosine[:, -1].mean() < 1.5
+assert np.ptp(constant[:, -1]) > 3 * max(np.ptp(cosine[:, -1]), np.ptp(warmed[:, -1]))
+```
+
+::: {#fig-schedule-helps}
+
+```{python}
+#| fig-alt: >-
+#|   Mean training loss on a log scale after each of 10 epochs, under three schedules.
+#|   After the first epoch the run with warmup has the highest loss.
+#|   Over the last epochs both runs with cosine decay fall well below the constant learning rate,
+#|   and they end close together.
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+for (name, runs), marker in zip(schedule_losses.items(), ["o", "s", "^"]):
+    mean_loss = runs.mean(axis=0)
+    ax.semilogy(range(1, n_epochs + 1), mean_loss, marker=marker, label=name);
+ax.set_xlabel("epoch");
+ax.set_ylabel("mean training loss");
+ax.legend();
+plt.show()
+```
+
+[Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of the digits [MLP](feedforward-networks.qmd#def-feedforward-network) under three schedules of the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate),
+each averaged over the same 10 [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed).
+
+:::
+
+Both schedules with [cosine decay](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-cosine-decay) end well below the constant [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate):
+the mean final [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is `r sprintf("%.3f", py$final_summary["mean", "cosine decay"])` with cosine decay alone
+and `r sprintf("%.3f", py$final_summary["mean", "warmup, then cosine decay"])` with [warmup](#def-warmup) first,
+against `r sprintf("%.3f", py$final_summary["mean", "constant"])` at the constant rate. <!-- check-term-links: allow: the learning rate, linked at the start of this passage -->
+The constant learning rate's final loss also varies most from run to run,
+from `r sprintf("%.3f", py$final_summary["min", "constant"])` to `r sprintf("%.3f", py$final_summary["max", "constant"])`.
+Each [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch)'s [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is a noisy [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) (@sol-gradient-noise),
+and a large learning rate turns that noise into large steps, <!-- check-term-links: allow: the noise of the gradient estimate, not the noise of an outcome -->
+so the loss keeps bouncing.
+Lowering the learning rate shrinks those steps near the end of [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training).
+
+The [warmup](#def-warmup) costs this small [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) some progress in the first [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch),
+and the two schedules with cosine decay end close together.
+The reasons for warmup in @rem-why-warmup,
+large minibatches and [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam),
+do not apply to these runs.
+
+:::

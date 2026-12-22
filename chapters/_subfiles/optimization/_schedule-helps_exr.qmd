@@ -1,0 +1,18 @@
+::: {#exr-schedule-helps}
+
+#### Does the schedule help?
+
+The digits [MLP](feedforward-networks.qmd#def-feedforward-network) is trained for 10 [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch)s on [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) of 32,
+by `torch.optim.SGD` with [momentum](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-momentum) 0.9 and [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.2,
+under three schedules:
+
+- the same learning rate at every step;
+- [cosine decay](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-cosine-decay) to 0 at the end of [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training);
+- [learning-rate warmup](#def-warmup) over the first epoch,
+  then cosine decay to 0 at the end of training.
+
+Each schedule is run 10 times,
+from 10 different draws of the starting [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) and orders of the images. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+Which schedule reaches the lowest training [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) on average?
+
+:::

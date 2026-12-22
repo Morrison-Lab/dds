@@ -1,3 +1,5 @@
+<!-- no-figure: fig-warmup-cosine plots this same warmup -->
+
 ::: {#exm-warmup}
 
 #### Warmup to 0.1 over 100 steps

@@ -1,0 +1,12 @@
+::: {#exr-deep-init}
+
+#### Training a deep network from two starts
+
+An [MLP](feedforward-networks.qmd#def-feedforward-network) for the digits has 10 [hidden layer](feedforward-networks.qmd#def-hidden-layer)s of 256 [unit](feedforward-networks.qmd#def-unit)s.
+It is trained for 10 [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch)s on [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) of 32,
+with `torch.optim.SGD` at [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.03,
+once from PyTorch's starting [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) and [biases](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term),
+and once from [He initialization](training-deep-networks.qmd#def-he-initialization) with every bias at 0.
+Which run ends with the lower [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function)? <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::
