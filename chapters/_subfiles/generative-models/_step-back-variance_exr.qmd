@@ -1,0 +1,18 @@
+:::: {.grad-only}
+
+::: {#exr-step-back-variance}
+
+#### How far the real step varies
+
+Take one coordinate and a step $t > 1$.
+What is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) of $x_{t - 1}$ given $x_t$ and all the noise $\noise$ in it? <!-- check-term-links: allow: random draws that a diffusion process adds, not the noise of a regression model -->
+
+::: {.callout-tip}
+#### Hint
+In the hint of @exr-last-noise,
+the [variance of](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\noise_t$ given $\noise$ is [$1 - \rho^2$](https://morrison-lab.github.io/pds/multivariate-gaussian.html#exm-mvn-conditional).
+:::
+
+:::
+
+::::

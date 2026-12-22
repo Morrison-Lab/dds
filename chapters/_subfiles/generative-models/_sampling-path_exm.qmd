@@ -1,0 +1,55 @@
+::: {#exm-sampling-path}
+
+#### The way back from noise
+
+```{python}
+#| code-fold: show
+def gap_share(points):
+    # Share of standardized points between the clusters, at 2.6 to 3.4 minutes.
+    minutes = points[:, 0] * scale[0] + center[0]
+    return ((minutes > 2.6) & (minutes < 3.4)).float().mean().item()
+
+
+gap_100, gap_50, gap_10, gap_0 = [gap_share(path[t]) for t in [100, 50, 10, 0]]
+gap_real = gap_share(standardized)
+for share in [gap_100, gap_50, gap_10, gap_0, gap_real]:
+    print(round(share, 3))
+```
+
+```{python}
+#| include: false
+# Hidden: these checks stop the render if a claim in the alt text or prose fails.
+assert abs(gap_50 - gap_100) < 0.1
+assert gap_10 < 0.7 * gap_50
+assert gap_0 < 0.5 * gap_50
+```
+
+::: {#fig-sampling-path}
+
+```{python}
+#| fig-alt: "Four scatter plots of the same 1,000 points on the way back from noise, at steps 100, 50, 10 and 0. At steps 100 and 50 the points form one cloud. At step 10 they are pulling apart into two groups, with fewer points between them. At step 0 they form two separate clusters."
+fig, axes = plt.subplots(1, 4, figsize=(12, 3), sharex=True, sharey=True)
+for ax, t in zip(axes, [100, 50, 10, 0]):
+    ax.scatter(path[t][:, 0], path[t][:, 1], s=4);
+    ax.set_title(f"step {t}");
+    ax.set_xlabel("eruption (standardized)");
+axes[0].set_ylabel("wait (standardized)");
+fig.tight_layout();
+plt.show()
+```
+
+The 1,000 points of @fig-diffusion-model at four of the steps back. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::
+
+@fig-sampling-path runs @fig-forward-process in reverse.
+The share of the points that lie between the two clusters, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+at 2.6 to 3.4 minutes,
+is `r sprintf("%.0f%%", 100 * py$gap_100)` at step 100,
+`r sprintf("%.0f%%", 100 * py$gap_50)` at step 50,
+`r sprintf("%.0f%%", 100 * py$gap_10)` at step 10,
+and `r sprintf("%.0f%%", 100 * py$gap_0)` at the end,
+against `r sprintf("%.0f%%", 100 * py$gap_real)` of the real eruptions. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+The clusters form in the second half of the steps. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

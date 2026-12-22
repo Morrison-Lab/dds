@@ -1,0 +1,9 @@
+::: {#exr-needs-step}
+
+#### A network that is not told the step
+
+`NoisePredictor` takes $t$ as well as $\vx_t$.
+[Train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of the same hidden sizes that sees only $\vx_t$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Does it make eruptions as good as those of `predictor`?
+
+:::

@@ -1,0 +1,21 @@
+::: {#sol-keep-spread}
+
+$$
+\begin{aligned}
+\Var{x_1}
+&= \Var{c \, x_0 + \sqrt{\gb_1} \, \noise_1} && \text{(definition of } x_1 \text{)} \\
+&= \Var{c \, x_0} + \Var{\sqrt{\gb_1} \, \noise_1} && \text{(} x_0 \text{ and } \noise_1 \text{ are independent)} \\
+&= c^2 \, \Var{x_0} + \gb_1 \, \Var{\noise_1} && \text{(constants come out squared)} \\
+&= c^2 + \gb_1. && \text{(both variances are 1)}
+\end{aligned}
+$$
+
+Setting $c^2 + \gb_1 = 1$ gives $c = \sqrt{1 - \gb_1}$.
+With $c = 1$,
+each step would add its noise [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) to the total, <!-- check-term-links: allow: random draws that a diffusion process adds, not the noise of a regression model -->
+and the points would spread further at every step. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+With $c = \sqrt{1 - \gb_1}$,
+the noise replaces part of the data, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and the variance stays 1 after any number of steps.
+
+:::
