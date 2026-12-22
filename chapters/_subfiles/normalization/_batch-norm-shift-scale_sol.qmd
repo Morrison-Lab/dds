@@ -1,0 +1,45 @@
+::: {#sol-batch-norm-shift-scale}
+
+[Batch normalization](#def-batch-norm) gives the same output as before.
+The new mean is
+
+$$
+\begin{aligned}
+\smean{z'}_j
+&= \avgto{i}{B} \paren{c z_{ij} + d}
+&& \text{(definition of the mean)} \\
+&= c \, \avgto{i}{B} z_{ij} + d
+&& \text{(linearity of the sum)} \\
+&= c \, \smean{z}_j + d
+&& \text{(definition of $\smean{z}_j$)},
+\end{aligned}
+$$
+
+so each deviation from the mean is multiplied by $c$: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+$$
+\begin{aligned}
+z'_{ij} - \smean{z'}_j
+&= \paren{c z_{ij} + d} - \paren{c \, \smean{z}_j + d}
+&& \text{(substitute both)} \\
+&= c \paren{z_{ij} - \smean{z}_j}
+&& \text{($d$ cancels)}.
+\end{aligned}
+$$
+
+The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) the squared deviations, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so it is multiplied by $c\sq$,
+and its square root by $c$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+since $c > 0$.
+In the normalized value the two factors of $c$ cancel:
+
+$$
+\frac{z'_{ij} - \smean{z'}_j}{\sigma'_j}
+= \frac{c \paren{z_{ij} - \smean{z}_j}}{c \, \sigma_j}
+= \frac{z_{ij} - \smean{z}_j}{\sigma_j}.
+$$
+
+So however much the earlier [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) shrink a [pre-activation](feedforward-networks.qmd#def-pre-activation),
+[batch normalization](#def-batch-norm) returns it at the same size. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

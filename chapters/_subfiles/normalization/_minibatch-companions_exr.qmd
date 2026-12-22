@@ -1,0 +1,10 @@
+::: {#exr-minibatch-companions}
+
+#### The other images in the minibatch
+
+[Train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) `make_deep(make_norm=nn.BatchNorm1d)`,
+then put one [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) image in two [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch), <!-- check-term-links: allow: a picture, not the image of a function -->
+each with 31 other images. <!-- check-term-links: allow: pictures, not images of a function -->
+In which mode do its predicted probabilities depend on the other 31 images? <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

@@ -1,0 +1,19 @@
+::: {#def-running-average}
+
+#### Running average (exponential moving average)
+
+A **running average**, or **exponential moving average**,
+of the values $a_1, a_2, \dots$
+starts from a value $r_0$
+and moves a fraction $m$ of the way to each new value: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+$$
+r_t = (1 - m) \, r_{t - 1} + m \, a_t,
+\qquad 0 < m < 1.
+$$
+
+PyTorch's [batch normalization](#def-batch-norm) [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) call $m$ the `momentum`,
+and its documentation notes that it is not the [momentum](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-momentum) of an optimizer
+[@pytorch_batchnorm1d].
+
+:::

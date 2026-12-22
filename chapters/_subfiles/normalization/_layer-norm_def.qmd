@@ -1,18 +1,26 @@
 ::: {#def-layer-norm}
 
-#### Layer normalization
+#### Layer normalization (layer norm)
 
-**Layer normalization** rescales the [pre-activation](feedforward-networks.qmd#def-pre-activation)s of a layer across the [units](feedforward-networks.qmd#def-unit) of one example.
-For an example with pre-activations $z_1, \dots, z_L$,
+**Layer normalization**, or **layer norm**,
+rescales the [pre-activation](feedforward-networks.qmd#def-pre-activation)s of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) across the [unit](feedforward-networks.qmd#def-unit)s of one example.
+For example $i$,
+with pre-activations $z_{i1}, \dots, z_{iD}$,
 it uses their mean and variance
 
 $$
-\mu = \frac{1}{L} \sumto{j}{L} z_j,
+\smean{z}_i = \avgto{j}{D} z_{ij},
 \qquad
-\sigma^2 = \frac{1}{L} \sumto{j}{L} \paren{z_j - \mu}^2,
+\sigma_i\sq = \avgto{j}{D} \paren{z_{ij} - \smean{z}_i}\sq,
 $$
 
-and replaces each $z_j$ with $\gamma_j \paren{z_j - \mu} / \sqrt{\sigma^2 + \smallconst} + \beta_j$
+and replaces each $z_{ij}$ with
+
+$$
+\gamma_j \frac{z_{ij} - \smean{z}_i}{\sqrt{\sigma_i\sq + \smallconst}} + \beta_j,
+$$
+
+with learned $\gamma_j$ and $\beta_j$ as in @def-batch-norm
 [@ba2016layer].
 It does the same in training and in prediction,
 since it never looks at other examples.

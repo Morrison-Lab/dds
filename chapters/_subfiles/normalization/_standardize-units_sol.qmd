@@ -1,0 +1,10 @@
+::: {#sol-standardize-units}
+
+A block could subtract the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the [unit](feedforward-networks.qmd#def-unit)'s [pre-activation](feedforward-networks.qmd#def-pre-activation)s over the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch), <!-- check-term-links: allow: a building block of the network, not a block matrix -->
+and divide by their [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) over the minibatch.
+This step is the [standardization](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-standardization) that the DATA 471 notes apply to each [feature](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) before [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training), <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+now applied inside the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network),
+to every unit,
+at every minibatch.
+
+:::

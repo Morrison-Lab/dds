@@ -4,23 +4,56 @@
 
 ```{python}
 #| code-fold: show
+linear = nn.Linear(64, 64)
 batch_norm = nn.BatchNorm1d(64)
-pre = nn.Linear(64, 64)(x_train[:32]).detach()
+pre = linear(x_train[:32]).detach()
 normed = batch_norm(pre).detach()
-print(pre.mean(dim=0)[:4], pre.std(dim=0, correction=0)[:4])
-print(normed.mean(dim=0)[:4], normed.std(dim=0, correction=0)[:4])
 largest_mean = normed.mean(dim=0).abs().max().item()
 std_min = normed.std(dim=0, correction=0).min().item()
 std_max = normed.std(dim=0, correction=0).max().item()
+print(largest_mean, std_min, std_max)
+# Stop the render if the figure's alt text stops being true.
+pre_means, pre_stds = pre.mean(dim=0), pre.std(dim=0, correction=0)
+assert pre_means.min() < -0.5 and pre_means.max() > 0.5
+assert pre_stds.max() < 0.5
+assert largest_mean < 0.01 and std_min > 0.99 and std_max < 1.01
 ```
+
+::: {#fig-batch-norm}
+
+```{python}
+#| code-fold: true
+#| fig-alt: "Two panels, each with a dot and a vertical bar for each of 64 units, sorted by mean. Before batch normalization the dots climb from below -0.5 to above 0.5, and the bars, one standard deviation each way, are short and uneven. After it every dot sits at 0 and every bar runs from -1 to 1."
+import matplotlib.pyplot as plt
+
+by_mean = pre_means.argsort()
+fig, axes = plt.subplots(1, 2, figsize=(7.5, 3.2), sharey=True, layout="constrained")
+panels = [
+    (pre, "before batch normalization"),
+    (normed, "after batch normalization"),
+]
+for ax, (values, title) in zip(axes, panels):
+    ax.errorbar(
+        range(64), values.mean(dim=0)[by_mean],
+        yerr=values.std(dim=0, correction=0)[by_mean],
+        fmt="o", markersize=2.5, linewidth=0.8,
+    );
+    ax.set_title(title);
+    ax.set_xlabel("unit, sorted by its mean before");
+axes[0].set_ylabel("mean ± standard deviation");
+plt.show()
+```
+
+Mean and [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of 64 [pre-activation](feedforward-networks.qmd#def-pre-activation)s over a [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch) of 32 [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images, <!-- check-term-links: allow: pictures, not images of a function -->
+before and after `nn.BatchNorm1d(64)`.
+
+:::
 
 `nn.BatchNorm1d(64)` applies [batch normalization](#def-batch-norm) to 64 [pre-activation](feedforward-networks.qmd#def-pre-activation)s.
 It starts with every $\gamma_j = 1$ and every $\beta_j = 0$ [@pytorch_batchnorm1d].
-For 32 training images,
-the first 4 pre-activations of a random layer have the means and standard deviations on the first line.
+The pre-activations come from a random [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 After batch normalization,
-on the second line,
-no column's mean is farther from 0 than `r sprintf("%.1e", py$largest_mean)`,
+no [unit](feedforward-networks.qmd#def-unit)'s mean is farther from 0 than `r sprintf("%.1e", py$largest_mean)`,
 and the standard deviations run from `r sprintf("%.3f", py$std_min)` to `r sprintf("%.3f", py$std_max)`.
 
 :::

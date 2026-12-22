@@ -1,0 +1,40 @@
+::: {#sol-minibatch-companions}
+
+```{python}
+#| code-fold: show
+batch_net = make_deep(make_norm=nn.BatchNorm1d)
+batch_loss, batch_acc = train(batch_net)
+
+
+def first_image_probs(others):
+    # Predicted probabilities for the first test image,
+    # in a minibatch with the images in `others`.
+    with torch.no_grad():
+        logits = batch_net(torch.cat([x_test[:1], others]))
+    return torch.softmax(logits, dim=1)[0]
+
+
+def largest_change():
+    # Largest change in a probability when the other 31 images change.
+    change = first_image_probs(x_test[1:32]) - first_image_probs(x_test[32:63])
+    return change.abs().max().item()
+
+
+_ = batch_net.eval()
+eval_change = largest_change()
+_ = batch_net.train()
+train_change = largest_change()
+_ = batch_net.eval()
+print(eval_change, train_change)
+assert eval_change < 1e-5 and train_change > 0.01
+```
+
+Only in [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) mode. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+There the [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) and [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) come from the whole [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch),
+so changing the other 31 images moves one of the 10 [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) by `r sprintf("%.3f", py$train_change)`. <!-- check-term-links: allow: pictures, not images of a function -->
+In evaluation mode the largest change is `r if (py$eval_change < 1e-5) "0, up to rounding" else sprintf("%.3f", py$eval_change)`, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+because the [running averages](#def-running-average) do not depend on the minibatch.
+A [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) left in training mode makes predictions that depend on how the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images are grouped, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and it raises no error. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

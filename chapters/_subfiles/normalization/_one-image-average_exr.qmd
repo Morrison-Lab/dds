@@ -1,0 +1,9 @@
+::: {#exr-one-image-average}
+
+#### Normalizing with one image
+
+[Batch normalization](#def-batch-norm) needs other images to compute a mean and a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). <!-- check-term-links: allow: pictures, not images of a function -->
+Which numbers could a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) average over
+if it has only one image? <!-- check-term-links: allow: a picture, not the image of a function -->
+
+:::

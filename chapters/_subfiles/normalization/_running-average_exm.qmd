@@ -1,0 +1,60 @@
+::: {#exm-running-average}
+
+#### The running mean of one unit
+
+```{python}
+#| code-fold: show
+tracker = nn.BatchNorm1d(64)
+pre_all = linear(x_train).detach()
+tracked_unit = pre_all.mean(dim=0).argmax().item()
+batch_means, running_means = [], [tracker.running_mean[tracked_unit].item()]
+for start in range(0, n_train, 32):
+    pre_batch = pre_all[start:start + 32]
+    _ = tracker(pre_batch)
+    batch_means.append(pre_batch[:, tracked_unit].mean().item())
+    running_means.append(tracker.running_mean[tracked_unit].item())
+n_updates = len(batch_means)
+epoch_mean = np.mean(batch_means)
+start_weight = (1 - tracker.momentum) ** n_updates
+print(tracker.momentum, n_updates, start_weight)
+# Stop the render if the figure's alt text or the prose stops being true.
+assert running_means[0] == 0
+assert abs(running_means[1] - 0.1 * batch_means[0]) < 1e-6
+assert running_means[10] < 0.75 * epoch_mean
+assert abs(running_means[-1] - epoch_mean) < 0.05 * epoch_mean
+assert np.std(running_means[-10:]) < np.std(batch_means)
+```
+
+::: {#fig-running-average}
+
+```{python}
+#| code-fold: true
+#| fig-alt: "The mean of one unit's pre-activation against the number of minibatches seen, from 0 to 38. Dots for the minibatch means scatter around one level. A line for the running mean starts at 0, climbs quickly at first and then more slowly, and ends close to that level, varying less than the dots."
+fig, ax = plt.subplots(figsize=(6, 3.2), layout="constrained")
+ax.plot(
+    range(1, n_updates + 1), batch_means, "o", markersize=4,
+    label="mean of each minibatch",
+);
+ax.plot(range(n_updates + 1), running_means, label="running mean");
+ax.set_xlabel("minibatches seen");
+ax.set_ylabel("mean of the pre-activation");
+ax.legend();
+plt.show()
+```
+
+The running mean that `nn.BatchNorm1d` stores for one [unit](feedforward-networks.qmd#def-unit),
+over one [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) of [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch) of 32 images. <!-- check-term-links: allow: pictures, not images of a function -->
+
+:::
+
+For each [unit](feedforward-networks.qmd#def-unit),
+`nn.BatchNorm1d` stores a [running average](#def-running-average) of the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch) [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean),
+with $m = `r py$tracker$momentum`$ and $r_0 = 0$.
+Every update multiplies the weight of the starting value by $1 - m$,
+so after the `r py$n_updates` minibatches of one [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) that weight is
+$`r 1 - py$tracker$momentum`^{`r py$n_updates`} \approx `r sprintf("%.3f", py$start_weight)`$.
+The [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) keeps a running average of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) too,
+which starts at 1
+and divides each minibatch's sum of squares by $B - 1$ instead of $B$ [@pytorch_batchnorm1d]. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

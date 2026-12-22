@@ -1,0 +1,8 @@
+::: {#sol-one-image-average}
+
+One image gives a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) of 64 [units](feedforward-networks.qmd#def-unit) <!-- check-term-links: allow: a picture, not the image of a function -->
+64 [pre-activation](feedforward-networks.qmd#def-pre-activation)s,
+one per unit.
+The layer could compute a mean and a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) from those 64 numbers.
+
+:::

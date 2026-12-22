@@ -14,4 +14,35 @@ For the first training image alone,
 its 64 outputs have mean `r sprintf("%.1e", py$row_normed$mean()$item())`
 and standard deviation `r sprintf("%.3f", py$row_normed$std(correction = 0L)$item())`.
 
+::: {#fig-normalization-axes}
+
+```{python}
+#| code-fold: true
+#| fig-alt: "Two copies of one heat map of pre-activations, with 8 images down the side and 12 units across. In the left copy, for batch normalization, a box surrounds one column: one unit, all images. In the right copy, for layer normalization, a box surrounds one row: one image, all units."
+from matplotlib.patches import Rectangle
+
+fig, axes = plt.subplots(1, 2, figsize=(8, 3.2), sharey=True, layout="constrained")
+boxes = [
+    ("batch normalization: one unit", Rectangle((2.5, -0.5), 1, 8)),
+    ("layer normalization: one image", Rectangle((-0.5, 2.5), 12, 1)),
+]
+for ax, (title, box) in zip(axes, boxes):
+    heat = ax.imshow(pre[:8, :12], cmap="viridis")
+    box.set(fill=False, edgecolor="red", linewidth=3, clip_on=False)
+    _ = ax.add_patch(box)
+    ax.set_title(title);
+    ax.set_xlabel("unit $j$");
+    ax.set_xticks(range(12), range(1, 13));
+    ax.set_yticks(range(8), range(1, 9));
+axes[0].set_ylabel("image $i$");
+_ = fig.colorbar(heat, ax=axes, label="pre-activation $z_{ij}$")
+plt.show()
+```
+
+[Pre-activation](feedforward-networks.qmd#def-pre-activation)s of the first 12 [units](feedforward-networks.qmd#def-unit) for the first 8 [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images. <!-- check-term-links: allow: pictures, not images of a function -->
+The box holds values that share one mean and one [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
+Each box would run on over the other images of the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch), or over the other units of the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). <!-- check-term-links: allow: pictures, not images of a function -->
+
+:::
+
 :::

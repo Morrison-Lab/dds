@@ -68,11 +68,17 @@ def first_layer_grad(net):
     return net[0].weight.grad.norm().item()
 
 
-def last_block_std(net):
-    # Standard deviation of the last block's output, on 256 training images.
+def image_spread(net):
+    # For each block of an untrained network: the standard deviation of each unit's
+    # output across 256 training images, averaged over the units.
     net.train()
+    spreads = []
     with torch.no_grad():
-        return net[:-1](x_train[:256]).std().item()
+        h = net[:2](x_train[:256])
+        for block in net[2:-1]:
+            h = block(h)
+            spreads.append(h.std(dim=0, correction=0).mean().item())
+    return spreads
 
 
 chance_loss = np.log(10)
@@ -89,6 +95,9 @@ then 20 copies of `Block`.
 with batch size 32
 and [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.01.
 `first_layer_grad()` measures the size of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) that reaches the first layer.
+`image_spread()` measures how much the images differ after each block: <!-- check-term-links: allow: a building block of the network, not a block matrix -->
+the [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of each [unit](feedforward-networks.qmd#def-unit)'s output across 256 images,
+averaged over the units.
 The exercises count a network as having learned something
-when its training loss after `train()` is below 90% of $\log 10 \approx `r sprintf("%.3f", py$chance_loss)`$,
+when its training [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) after `train()` is below 90% of $\logf{10} \approx `r sprintf("%.3f", py$chance_loss)`$,
 the loss of predicting $\frac{1}{10}$ for every digit.

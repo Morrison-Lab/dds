@@ -1,0 +1,15 @@
+::: {#rem-why-batch-norm}
+
+#### Why batch normalization helps
+
+@ioffe2015batch proposed [batch normalization](#def-batch-norm) to reduce *internal covariate shift*, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+their name for the change in the distribution of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input) as the earlier layers [train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+@santurkar2018batch tested that explanation,
+and found that the stability of those distributions has little to do with the method's success. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+They argue that batch normalization makes the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) surface smoother,
+so the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) changes less from one step to the next.
+@sol-batch-norm-deep shows a third effect,
+present before any [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training):
+without normalization, the images have almost the same values by the last block. <!-- check-term-links: allow: a building block of the network, not a block matrix; pictures, not images of a function -->
+
+:::

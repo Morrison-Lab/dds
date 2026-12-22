@@ -50,6 +50,16 @@ The exercises are new.
 
 # Batch normalization
 
+## Keeping the images apart
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/normalization/_standardize-units_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/normalization/_standardize-units_sol.qmd >}}
+
 ## Definition
 
 {{< include _subfiles/normalization/_batch-norm_def.qmd >}}
@@ -57,6 +67,32 @@ The exercises are new.
 {{< slidebreak >}}
 
 {{< include _subfiles/normalization/_batch-norm_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/normalization/_batch-norm-notation_rem.qmd >}}
+
+## Shifting and scaling
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/normalization/_batch-norm-shift-scale_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/normalization/_batch-norm-shift-scale_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/normalization/_batch-norm-bias_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/normalization/_scale-gradient_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/normalization/_scale-gradient_sol.qmd >}}
 
 ## A batch of one
 
@@ -68,6 +104,24 @@ The exercises are new.
 
 {{< include _subfiles/normalization/_batch-of-one_sol.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/normalization/_running-average_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/normalization/_running-average_exm.qmd >}}
+
+## The rest of the minibatch
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/normalization/_minibatch-companions_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/normalization/_minibatch-companions_sol.qmd >}}
+
 ## Batch normalization in the deep network
 
 <!-- heading shares the slide; do not re-flag -->
@@ -78,7 +132,21 @@ The exercises are new.
 
 {{< include _subfiles/normalization/_batch-norm-deep_sol.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/normalization/_why-batch-norm_rem.qmd >}}
+
 # Layer normalization
+
+## Averaging over units
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/normalization/_one-image-average_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/normalization/_one-image-average_sol.qmd >}}
 
 ## Definition
 
@@ -97,6 +165,10 @@ The exercises are new.
 {{< slidebreak >}}
 
 {{< include _subfiles/normalization/_layer-norm-deep_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/normalization/_which-normalization_rem.qmd >}}
 
 # Residual connections
 
