@@ -1,0 +1,53 @@
+::: {#sol-diffusion-sample}
+
+```{python}
+#| code-fold: show
+def step_back_from_noise(model, n_points=1000, seed=1):
+    # Returns [x_0, x_1, ..., x_T], so path[t] holds the points at step t.
+    generator = torch.Generator().manual_seed(seed)
+    points = torch.randn(n_points, 2, generator=generator)
+    path = [points]
+    with torch.no_grad():
+        for t in range(n_steps, 0, -1):
+            beta, alpha_bar = betas[t - 1], alpha_bars[t - 1]
+            guess = model(points, torch.full((n_points,), float(t)))
+            points = points - beta / (1 - alpha_bar).sqrt() * guess
+            points = points / (1 - beta).sqrt()
+            if t > 1:
+                fresh_noise = torch.randn(n_points, 2, generator=generator)
+                points = points + beta.sqrt() * fresh_noise
+            path.append(points)
+    return path[::-1]
+
+
+path = step_back_from_noise(predictor)
+diffusion_points = path[0] * scale + center
+diffusion_long_share = (diffusion_points[:, 0] > 3).float().mean().item()
+diffusion_long_sd = long_wait_sd(diffusion_points)
+print(diffusion_long_share, diffusion_long_sd)
+```
+
+::: {#fig-diffusion-model}
+
+```{python}
+#| fig-alt: "Two scatter plots side by side, the 272 real eruptions on the left and 1,000 made by the diffusion model on the right. Both show a cluster of short eruptions and a cluster of long ones."
+fig, axes = plt.subplots(1, 2, figsize=(8, 3.5), sharex=True, sharey=True)
+plot_eruptions(axes[0], eruptions, "real");
+plot_eruptions(axes[1], diffusion_points, "diffusion");
+fig.tight_layout();
+plt.show()
+```
+
+The real eruptions and 1,000 made by the [denoising diffusion model](#def-diffusion-model).
+
+:::
+
+Of the points it makes,
+`r sprintf("%.0f%%", 100 * py$diffusion_long_share)` last longer than 3 minutes,
+against `r sprintf("%.0f%%", 100 * py$long_share)` of the real eruptions.
+They spread around each cluster: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+among the eruptions longer than 3 minutes,
+the waits have standard deviation `r sprintf("%.1f", py$diffusion_long_sd)` minutes,
+against `r sprintf("%.1f", py$real_long_sd)` for the real ones.
+
+:::

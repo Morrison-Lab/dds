@@ -1,10 +1,11 @@
 ::: {#exr-shared-memory}
 
-#### A tensor that shares its array
+#### Changing a tensor made from an array
 
 [`torch.from_numpy`](https://docs.pytorch.org/docs/stable/generated/torch.from_numpy.html) also makes a [tensor](#def-tensor) from a NumPy array.
-Make one this way from a copy of `pixels`,
-change an entry of the tensor,
-and look at the same entry of the array.
+Make one tensor with `torch.from_numpy` from a copy of `pixels`,
+and one with `torch.tensor` from another copy.
+Set the first entry of each tensor to 99.
+Which of the two arrays changes?
 
 :::

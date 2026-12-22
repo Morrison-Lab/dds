@@ -2,6 +2,8 @@
 
 #### The slope at a cutoff of 5
 
+<!-- no-figure: @fig-three-slopes draws this slope on the loss curve -->
+
 ```{python}
 #| code-fold: show
 x_np, y_np = ink_01.numpy(), is_one.numpy()
@@ -16,7 +18,8 @@ By @thm-log-loss-slope, the slope is the share of 1s among the images minus the 
 The 1s make up a share of `r sprintf("%.3f", py$share_of_ones)` of the `r py$n_01` images,
 and at $\param = 5$ the rule's average probability of a 1 is `r sprintf("%.3f", py$mean_prob_at_5)`.
 So the slope at $\param = 5$ is `r sprintf("%.4f", py$slope_by_hand)`.
-It is negative, so raising the cutoff from 5 lowers the [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss).
+It is negative,
+so raising the cutoff slightly from 5 lowers the [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss). <!-- check-term-links: allow: the soft rule's cutoff, introduced with the rule; an ordinary use of the verb -->
 The slope is 0 at the cutoff where the average probability equals the share of 1s.
 
 :::

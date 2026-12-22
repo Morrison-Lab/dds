@@ -1,0 +1,27 @@
+::: {#exm-module}
+
+#### Modules with and without parameters
+
+<!-- no-figure: the example lists parameters, which are names and numbers -->
+
+```{python}
+#| code-fold: show
+logistic = nn.Sigmoid()
+rule_names = [name for name, _ in rule.named_parameters()]
+logistic_names = [name for name, _ in logistic.named_parameters()]
+same_output = torch.equal(rule(ink_01), logistic(ink_01 - rule.cutoff))
+print(rule_names, logistic_names, same_output)
+```
+
+```{python}
+#| include: false
+assert rule_names == ["cutoff"] and logistic_names == [] and same_output
+```
+
+`rule` from @sol-soft-rule-module is a [PyTorch module](#def-module) with one [parameter](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), named `cutoff`.
+`nn.Sigmoid()` is a PyTorch module too, the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function),
+and it has no parameters:
+there is nothing in it to fit.
+Subtracting the cutoff and calling `nn.Sigmoid()` gives the same [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) as calling `rule`. <!-- check-term-links: allow: the soft rule's cutoff, introduced with the rule -->
+
+:::

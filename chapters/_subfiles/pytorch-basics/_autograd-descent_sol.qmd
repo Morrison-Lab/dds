@@ -4,22 +4,65 @@
 #| code-fold: show
 learning_rate = 4.0
 theta = torch.tensor(0.0, dtype=torch.float64, requires_grad=True)
+descent_path = [theta.item()]
 for step in range(100):
     (slope,) = torch.autograd.grad(mean_log_loss(theta), theta)
     with torch.no_grad():
         theta -= learning_rate * slope
-theta_descent = theta.item()
+    descent_path.append(theta.item())
+theta_descent = descent_path[-1]
 (final_slope,) = torch.autograd.grad(mean_log_loss(theta), theta)
-print(theta_descent, final_slope.item())
+theta_grid = cutoffs[np.argmin(grid_loss)]
+print(theta_descent, final_slope.item(), theta_grid)
+```
+
+```{python}
+#| include: false
+# The prose, the caption and the alt text describe this path.
+moves = np.diff(descent_path)
+assert np.all(moves[:20] > 0) and np.all(np.diff(moves[:20]) < 0)
+assert abs(theta_descent - theta_grid) < 0.01 and abs(final_slope.item()) < 1e-5
 ```
 
 [Gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#the-algorithm) ends at $\param$ = `r sprintf("%.4f", py$theta_descent)`,
 where the slope is `r format(py$final_slope$item(), digits = 2)`.
+The lowest [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) on the grid is at `r sprintf("%.2f", py$theta_grid)`,
+the cutoff found in [the review's solution](ml-review.qmd#sol-smooth-loss).
+
+::: {#fig-descent-path}
+
+```{python}
+#| fig-alt: >-
+#|   The U-shaped curve of mean log loss against the cutoff,
+#|   with a dot at the start and after each of the first 10 steps.
+#|   The dots start at cutoff 0, high on the left side, and move right and down the curve.
+#|   Each move is shorter than the one before it.
+#|   A star marks the cutoff after 100 steps, at the lowest point of the curve.
+first_steps = np.array(descent_path[:11])
+with torch.no_grad():
+    first_losses = [mean_log_loss(torch.tensor(c)).item() for c in first_steps]
+    last_loss = mean_log_loss(torch.tensor(theta_descent)).item()
+fig, ax = plt.subplots(figsize=(6, 3.2), layout="constrained")
+ax.plot(cutoffs, grid_loss, color="gray");
+ax.plot(first_steps, first_losses, "o", label="start and steps 1 to 10");
+ax.plot(theta_descent, last_loss, "*", markersize=14, label="after 100 steps");
+ax.set_xlabel(r"cutoff $\theta$");
+ax.set_ylabel("mean log loss");
+ax.legend();
+plt.show()
+```
+
+The path of [gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#the-algorithm) down the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) curve.
+The [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) is the same at every step,
+so the moves get shorter
+because the [slope](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) gets closer to 0.
+
+:::
 
 The update runs inside `torch.no_grad()`,
 which tells PyTorch not to record it:
 the step is a change to $\param$, not part of the loss.
-Without it, PyTorch would record the in-place subtraction on `theta`,
-and it raises an error for a recorded in-place change to a [tensor](#def-tensor) that was created with `requires_grad=True`.
+Without it, the in-place subtraction would raise an error, <!-- check-term-links: allow: a Python error -->
+because PyTorch refuses to record an in-place change to a [tensor](#def-tensor) that was created with `requires_grad=True`.
 
 :::

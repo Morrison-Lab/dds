@@ -1,0 +1,24 @@
+::: {#sol-last-noise}
+
+$\noise$ and $\noise_t$ are both sums of multiples of the [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) variables $\noise'$ and $\noise_t$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so their [joint distribution](https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution) is normal.
+Let $a = \sqrt{(1 - \gb_t)(1 - \cumkeep_{t - 1})}$,
+and find their [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov):
+
+$$
+\begin{aligned}
+\Covs{\noise_t}{\noise}
+&= \Covs{\noise_t}{\frac{a \, \noise' + \sqrt{\gb_t} \, \noise_t}{\sqrt{1 - \cumkeep_t}}} && \text{(substitute } \noise \text{)} \\
+&= \frac{a \, \Covs{\noise_t}{\noise'} + \sqrt{\gb_t} \, \Covs{\noise_t}{\noise_t}}{\sqrt{1 - \cumkeep_t}} && \text{(covariance is linear)} \\
+&= \frac{\sqrt{\gb_t} \, \Covs{\noise_t}{\noise_t}}{\sqrt{1 - \cumkeep_t}} && \text{(by independence)} \\
+&= \frac{\sqrt{\gb_t}}{\sqrt{1 - \cumkeep_t}}. && \text{(} \noise_t \text{ has variance 1)}
+\end{aligned}
+$$
+
+By the hint,
+
+$$
+\condE{\noise_t}{\noise} = \frac{\sqrt{\gb_t}}{\sqrt{1 - \cumkeep_t}} \, \noise.
+$$
+
+:::
