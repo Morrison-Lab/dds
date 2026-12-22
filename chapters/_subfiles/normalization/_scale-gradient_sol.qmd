@@ -54,7 +54,7 @@ assert torch.allclose(grad_after, grad_before / 10, atol=1e-6)
 ```
 
 With the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) of a small [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) multiplied by 10,
-PyTorch's [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is `r sprintf("%.2f", py$grad_ratio)` times smaller.
+PyTorch's [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) is `r sprintf("%.2f", py$grad_ratio)` times smaller.
 So larger weights take smaller [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) steps [@ioffe2015batch, section 3.3].
 
 :::

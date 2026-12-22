@@ -37,7 +37,7 @@ assert eval_change < 1e-5 and train_change > 0.01
 ```
 
 The predictions depend on the other 31 images only in [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) mode. <!-- check-term-links: allow: pictures, not images of a function; mode is an ordinary word -->
-There the [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) and [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) come from the whole [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch),
+There the [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) and [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) come from the whole [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch),
 so changing the other 31 images moves one of the 10 [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) by `r sprintf("%.3f", py$train_change)`. <!-- check-term-links: allow: pictures, not images of a function -->
 In evaluation mode the largest change is `r if (py$eval_change < 1e-5) "0, up to rounding" else sprintf("%.3f", py$eval_change)`, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 because the [running averages](#def-running-average) do not depend on the minibatch.

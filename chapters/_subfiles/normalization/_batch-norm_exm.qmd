@@ -48,7 +48,7 @@ axes[0].set_ylabel("mean ± standard deviation");
 plt.show()
 ```
 
-Mean and [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of 64 [pre-activation](feedforward-networks.qmd#def-pre-activation)s over a [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch) of 32 [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images, <!-- check-term-links: allow: pictures, not images of a function -->
+Mean and [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of 64 [pre-activation](feedforward-networks.qmd#def-pre-activation)s over a [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) of 32 [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images, <!-- check-term-links: allow: pictures, not images of a function -->
 before and after `nn.BatchNorm1d(64)`.
 
 :::

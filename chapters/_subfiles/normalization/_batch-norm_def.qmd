@@ -3,7 +3,7 @@
 #### Batch normalization (batch norm)
 
 **Batch normalization**, or **batch norm**,
-rescales each [pre-activation](feedforward-networks.qmd#def-pre-activation) of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) across the examples of a [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch).
+rescales each [pre-activation](feedforward-networks.qmd#def-pre-activation) of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) across the examples of a [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch).
 For a minibatch of $B$ examples,
 let $z_{ij}$ be pre-activation $j$ for example $i$,
 with mean and variance over the minibatch

@@ -6,7 +6,7 @@ residual_grad = first_layer_grad(make_deep(residual=True))
 print(residual_grad, plain_grad)
 ```
 
-The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) has size `r sprintf("%.1e", py$residual_grad)`,
+The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) has size `r sprintf("%.1e", py$residual_grad)`,
 against `r sprintf("%.1e", py$plain_grad)` without [residual connections](training-deep-networks.qmd#def-residual-connection).
 A block computes $\vhidval + f(\vhidval)$,
 with $f(\vhidval) = \reluf{\matr{W} \vhidval + \vecf{b}}$ from @rem-residual-block,

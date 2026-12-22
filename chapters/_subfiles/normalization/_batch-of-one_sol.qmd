@@ -1,6 +1,6 @@
 ::: {#sol-batch-of-one}
 
-A [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch) of one image has $\smean{z}_j = z_{1j}$ <!-- check-term-links: allow: a picture, not the image of a function -->
+A [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) of one image has $\smean{z}_j = z_{1j}$ <!-- check-term-links: allow: a picture, not the image of a function -->
 and $\sigma_j\sq = 0$,
 so every normalized [pre-activation](feedforward-networks.qmd#def-pre-activation) would be 0,
 whatever the image.
@@ -29,6 +29,6 @@ print(one_image_output.shape)
 
 Evaluation mode is what makes predictions use the stored averages.
 That is why `train()` calls `net.eval()`
-before it computes the test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy).
+before it computes the test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy).
 
 :::

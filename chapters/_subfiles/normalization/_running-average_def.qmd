@@ -16,7 +16,7 @@ Elsewhere, "running average" can also mean the plain average of all the values s
 which weights them equally. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 PyTorch's [batch normalization](#def-batch-norm) [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) call $m$ the `momentum`,
-and its documentation notes that it is not the [momentum](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-momentum) of an optimizer
+and its documentation notes that it is not the [momentum](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-momentum) of an optimizer
 [@pytorch_batchnorm1d].
 
 :::

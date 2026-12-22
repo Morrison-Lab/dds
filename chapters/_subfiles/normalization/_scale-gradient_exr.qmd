@@ -6,7 +6,7 @@
 
 Suppose the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) depends on a weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{W}$ only through the [batch normalization](#def-batch-norm) of $\matr{W} \vhidval$,
 with $\smallconst = 0$.
-How does the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) with respect to $\matr{W}$ change
+How does the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) with respect to $\matr{W}$ change
 when $\matr{W}$ is multiplied by $c > 0$?
 
 :::

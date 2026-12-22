@@ -41,7 +41,7 @@ plt.show()
 
 [Pre-activation](feedforward-networks.qmd#def-pre-activation)s of the first 12 [units](feedforward-networks.qmd#def-unit) for the first 8 [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images. <!-- check-term-links: allow: pictures, not images of a function -->
 The box holds values that share one mean and one [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
-Each box would run on over the other images of the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch), or over the other units of the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). <!-- check-term-links: allow: pictures, not images of a function -->
+Each box would run on over the other images of the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch), or over the other units of the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). <!-- check-term-links: allow: pictures, not images of a function -->
 
 :::
 

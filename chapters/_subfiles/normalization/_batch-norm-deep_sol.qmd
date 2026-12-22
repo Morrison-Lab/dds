@@ -19,9 +19,9 @@ assert all(later < earlier for earlier, later in zip(plain_spread, plain_spread[
 
 `r if (py$batch_loss < 0.9 * py$chance_loss) "Yes" else "No"`.
 With [batch normalization](#def-batch-norm) in every block,
-the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) is `r sprintf("%.3f", py$batch_loss)`,
+the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) is `r sprintf("%.3f", py$batch_loss)`,
 and the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) classifies `r sprintf("%.1f", 100 * py$batch_acc)`% of the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images correctly. <!-- check-term-links: allow: pictures, not images of a function -->
-The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at the first layer has size `r sprintf("%.1e", py$batch_grad)`,
+The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at the first layer has size `r sprintf("%.1e", py$batch_grad)`,
 against `r sprintf("%.1e", py$plain_grad)` without it.
 The larger gradient lets the first layer learn.
 
@@ -46,7 +46,7 @@ with and without [batch normalization](#def-batch-norm).
 
 :::
 
-Each block brings every [pre-activation](feedforward-networks.qmd#def-pre-activation) back to [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) 1 across the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch) before the [ReLU](feedforward-networks.qmd#def-relu), <!-- check-term-links: allow: a building block of the network, not a block matrix -->
+Each block brings every [pre-activation](feedforward-networks.qmd#def-pre-activation) back to [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) 1 across the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) before the [ReLU](feedforward-networks.qmd#def-relu), <!-- check-term-links: allow: a building block of the network, not a block matrix -->
 so the images stay as far apart at the last block as at the first. <!-- check-term-links: allow: pictures, not images of a function -->
 
 :::
