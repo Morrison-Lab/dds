@@ -1,0 +1,46 @@
+::: {#exm-two-arrows}
+
+#### Adding up over two arrows
+
+[The log softmax theorem](feedforward-networks.qmd#thm-log-softmax) writes the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) of one image as <!-- check-term-links: allow: a picture of a digit, not the image of a function -->
+$\loss = \operatorname{LSE}(\vz_2) - z_{2y}$,
+where $\operatorname{LSE}$ is [log-sum-exp](feedforward-networks.qmd#def-log-sum-exp).
+On the [computational graph](#def-computational-graph) of that formula, <!-- check-term-links: allow: ordinary word -->
+the [logits](feedforward-networks.qmd#def-logits) $\vz_2$ have an arrow to each of the two terms.
+
+::: {#fig-two-arrows}
+
+```{python}
+#| fig-alt: >-
+#|   Four boxes: the logits z2 on the left, LSE of z2 and entry y of z2 in the middle, and the loss L on the right.
+#|   Arrows run back from L to both middle boxes, and from each middle box to z2.
+#|   The arrow from LSE to z2 is labeled softmax of z2, and the arrow from entry y to z2 is labeled minus e y.
+branch_nodes = {
+    "z2": (0, 0.5, r"$\underset{\sim}{z}_2$"),
+    "lse": (2, 1, r"$\mathrm{LSE}(\underset{\sim}{z}_2)$"),
+    "entry": (2, 0, r"$z_{2y}$"),
+    "loss": (4, 0.5, "$L$"),
+}
+branch_arrows = [("loss", "lse"), ("loss", "entry"), ("lse", "z2"), ("entry", "z2")]
+fig, ax = plt.subplots(figsize=(6, 2.2), layout="constrained")
+draw_graph(ax, branch_nodes, branch_arrows, color="teal")
+# Not `_ = ax.text(...)`: a plot object in `_` hides what later chunks print.
+for x_at, y_at, text in [(0.8, 1.0, r"$\mathrm{softmax}(\underset{\sim}{z}_2)$"),
+                         (0.8, 0.0, r"$-\underset{\sim}{e}_y$")]:
+    label = ax.text(x_at, y_at, text, ha="center", va="center",
+                    fontsize=11, color="teal")
+plt.show()
+```
+
+The backward pass from the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) to the [logits](feedforward-networks.qmd#def-logits), with the two terms of the loss as separate nodes.
+Each arrow into $\vz_2$ is labeled with what it contributes.
+
+:::
+
+The first arrow contributes $\softmaxf{\vz_2}$,
+which @sol-ce-logit-grad derives,
+and the second contributes $-\ve_y$.
+Their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), $\softmaxf{\vz_2} - \ve_y$,
+is the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of @thm-ce-logit-grad.
+
+:::

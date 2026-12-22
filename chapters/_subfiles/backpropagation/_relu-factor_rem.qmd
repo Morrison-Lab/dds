@@ -1,0 +1,12 @@
+::: {#rem-relu-factor}
+
+#### The factor for the ReLU network
+
+The [ReLU](feedforward-networks.qmd#def-relu)'s slope has no $\frac{1}{4}$ bound:
+it is 1 at each [unit](feedforward-networks.qmd#def-unit) that is positive and 0 at each unit that is not.
+About half the units are positive here,
+which halves the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square),
+so the predicted factor is about $\sqrt{\frac{1}{2} \cdot \frac{1}{3}} \approx `r sprintf("%.2f", sqrt(1 / 6))`$, <!-- check-term-links: allow: predicted by the argument, not by a model -->
+and the measured one is `r sprintf("%.2f", py$layer_factor[["ReLU"]])`.
+
+:::

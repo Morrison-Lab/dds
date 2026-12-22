@@ -1,0 +1,37 @@
+::: {#exm-recorded-graph}
+
+#### The graph PyTorch records
+
+<!-- no-figure: the printed list is PyTorch's own record of the graph that @fig-computational-graph draws -->
+
+```{python}
+#| code-fold: show
+loss = loss_fn(mlp(x_train[:1]), y_train[:1])
+node = loss.grad_fn
+recorded = []
+while node is not None:
+    recorded.append(type(node).__name__)
+    # Follow the first input that is not a leaf parameter.
+    earlier = [f for f, _ in node.next_functions
+               if f is not None and type(f).__name__ != "AccumulateGrad"]
+    node = earlier[0] if earlier else None
+print(*recorded, sep="\n")
+```
+
+PyTorch records the same [computational graph](#def-computational-graph) as it runs,
+but its nodes are the operations rather than the variables:
+the `grad_fn` of a [tensor](pytorch-basics.qmd#def-tensor) names the operation that made it.
+For the first training image,
+read from the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) back to the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input):
+
+- `NllLossBackward0` and `LogSoftmaxBackward0` are step 4 of @sol-loss-operations,
+  which `nn.CrossEntropyLoss` computes as a log softmax followed by picking out entry $y$;
+- `AddmmBackward0` ("add matrix multiply") is each affine step, 3 and then 1;
+- `ReluBackward0` is step 2;
+- `TBackward0` is the transpose of $\matr{W}_1$ in `x @ weight.T`.
+
+The only node after the transpose is the one for $\matr{W}_1$ itself, which the code leaves out.
+The image has no node,
+since it was not made with `requires_grad=True`.
+
+:::

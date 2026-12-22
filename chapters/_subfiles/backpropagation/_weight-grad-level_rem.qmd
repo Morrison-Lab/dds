@@ -1,0 +1,17 @@
+::: {#rem-weight-grad-level}
+
+#### Why the ReLU network's weight gradients level off
+
+For one image, <!-- check-term-links: allow: a picture of a digit, not the image of a function -->
+the weight [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $\layeridx$ is $\oprod{\vbackerr_{\layeridx}}{\vhidval_{\layeridx - 1}}$,
+by @sol-linear-param-grad.
+Its size is the size of $\vbackerr_{\layeridx}$ times the size of the layer's [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vhidval_{\layeridx - 1}$. <!-- check-term-links: allow: magnitude, not the size of a set -->
+In the [ReLU](feedforward-networks.qmd#def-relu) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of @fig-deep-grad-norms,
+going back from layer 4 to layer 1 makes $\vbackerr_{\layeridx}$ about `r sprintf("%.0f", py$relu_delta_shrink)` times smaller,
+and the layer's input about `r sprintf("%.0f", py$relu_input_growth)` times larger,
+on average over the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images: <!-- check-term-links: allow: pictures of digits, not the image of a function -->
+layer 1's input is the image itself, <!-- check-term-links: allow: a picture of a digit, not the image of a function -->
+and each layer after it passes on smaller values.
+The two nearly cancel.
+
+:::

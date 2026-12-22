@@ -1,0 +1,82 @@
+::: {#exm-layer-factor}
+
+#### Checking the predicted factor
+
+```{python}
+#| code-fold: show
+def back_sizes(net):
+    # The average size, over the images, of each layer's input h
+    # and of the gradient at its output z.
+    inputs, outputs, h = [], [], x_train
+    for step in net:
+        if isinstance(step, nn.Linear):
+            inputs.append(h)
+        h = step(h)
+        if isinstance(step, nn.Linear):
+            h.retain_grad()
+            outputs.append(h)
+    # The sum, not the mean, so that each row is the gradient of one image's loss.
+    nn.functional.cross_entropy(h, y_train, reduction="sum").backward()
+    return ([z.grad.norm(dim=1).mean().item() for z in outputs],
+            [h.norm(dim=1).mean().item() for h in inputs])
+
+
+delta_sizes, input_sizes, layer_factor = {}, {}, {}
+for name, net in deep_nets.items():
+    delta_sizes[name], input_sizes[name] = back_sizes(net)
+    layer_factor[name] = (delta_sizes[name][0] / delta_sizes[name][-1]) ** (1 / 10)
+print({name: f"{factor:.2f}" for name, factor in layer_factor.items()})
+```
+
+```{python}
+#| include: false
+# The alt text and the prose describe these sizes; stop the render if they do not fit.
+steps = {name: np.array(sizes[:-1]) / np.array(sizes[1:]) for name, sizes in delta_sizes.items()}
+assert 0.12 < steps["logistic"].min() and steps["logistic"].max() < 0.17
+assert 0.25 < steps["ReLU"].min() and steps["ReLU"].max() < 0.55
+assert abs(layer_factor["logistic"] - 0.144) < 0.01 and abs(layer_factor["ReLU"] - 0.41) < 0.03
+default_weights = deep_nets["ReLU"][2].weight
+assert default_weights.abs().max().item() <= 1 / 32 ** 0.5
+positive = []
+h = x_train
+with torch.no_grad():
+    for step in deep_nets["ReLU"]:
+        h = step(h)
+        if isinstance(step, nn.ReLU):
+            positive.append((h > 0).float().mean().item())
+assert 0.45 < np.mean(positive) < 0.55
+relu_inputs = input_sizes["ReLU"]
+relu_input_growth = relu_inputs[0] / relu_inputs[3]
+relu_delta_shrink = delta_sizes["ReLU"][3] / delta_sizes["ReLU"][0]
+assert relu_inputs[0] > relu_inputs[1] > relu_inputs[2] > relu_inputs[3]
+assert max(relu_inputs[3:]) < 2 * min(relu_inputs[3:])
+assert 0.5 < relu_input_growth / relu_delta_shrink < 2
+```
+
+::: {#fig-layer-factor}
+
+```{python}
+#| fig-alt: >-
+#|   Average size of the gradient at each layer's output on a log scale, for the 11 layers of two deep networks.
+#|   Both sets of points fall along nearly straight lines from the last layer to the first.
+#|   The logistic network's line is much steeper than the ReLU network's.
+fig, ax = plt.subplots(figsize=(6, 3.2), layout="constrained")
+for (name, sizes), marker in zip(delta_sizes.items(), ["o", "s"]):
+    ax.semilogy(range(1, 12), sizes, marker=marker, label=name);
+ax.set_xlabel("layer (1 = first)");
+ax.set_ylabel("size of gradient at layer's output");
+ax.legend();
+plt.show()
+```
+
+Average size over the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images of $\vbackerr_{\layeridx}$, <!-- check-term-links: allow: pictures and magnitude, not a function's image or a set's size -->
+the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of one image's [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) with respect to [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $\layeridx$'s output, <!-- check-term-links: allow: a picture of a digit, not the image of a function -->
+in the two [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of @sol-deep-grad-norms.
+
+:::
+
+A constant factor per [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) is a straight line on the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) scale of @fig-layer-factor. <!-- check-term-links: allow: a line on a plot -->
+The logistic [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)'s average factor is `r sprintf("%.2f", py$layer_factor[["logistic"]])`,
+close to the `r sprintf("%.2f", sqrt(1 / 3) / 4)` that @sol-why-shrink predicts. <!-- check-term-links: allow: predicted by the argument, not by a model -->
+
+:::

@@ -1,7 +1,7 @@
 ::: {#sol-why-shrink}
 
 Applying @sol-relu-grad's reasoning to $g$, then @sol-linear-input-grad,
-takes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) back one layer:
+takes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) back one layer:
 
 $$
 \gradwrt{\vhidval_{\layeridx - 1}} \loss
@@ -11,22 +11,17 @@ $$
 $$
 
 where $\odot$ multiplies entry by entry.
-Each layer back multiplies the gradient by the slopes $g'(\vz_{\layeridx})$ and by $\tp{\matr{W}_{\layeridx}}$.
-The [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function)'s slope is at most $\frac{1}{4}$ ([lds's bound on it](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#thm-logistic-derivative-bound)),
-and less where [unit](feedforward-networks.qmd#def-unit)s [saturate](training-deep-networks.qmd#def-saturation),
-so unless the weights are large,
-every layer shrinks the gradient by a factor less than 1,
-and 10 layers multiply 10 such factors.
-The [ReLU](feedforward-networks.qmd#def-relu)'s slope has no $\frac{1}{4}$ bound:
-it is 1 at each [unit](feedforward-networks.qmd#def-unit) that is positive and 0 at each unit that is not.
-In the ReLU network of @sol-deep-grad-norms,
-the gradient going back still shrinks, both because the weights PyTorch starts with are small
-and because the [unit](feedforward-networks.qmd#def-unit)s at 0 pass none of it back.
+Each layer back multiplies the gradient by $\tp{\matr{W}_{\layeridx}}$ and by the slopes $g'(\vz_{\layeridx - 1})$, <!-- check-term-links: allow: the derivative of g, not the slope of a line -->
+and at the starting weights both make it smaller: <!-- check-term-links: allow: a network's weights, not those of a weighted sum -->
 
-The weight gradient of layer $\layeridx$ is $\oprod{\vbackerr_{\layeridx}}{\vhidval_{\layeridx - 1}}$,
-by @sol-linear-param-grad,
-so its size depends on the layer's input $\vhidval_{\layeridx - 1}$ as well as on the gradient $\vbackerr_{\layeridx}$ at its output.
-In the ReLU network the layer inputs grow toward the first layers,
-which is why its weight [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) level off there while the gradients $\vbackerr_{\layeridx}$ keep shrinking.
+- **Slopes:** the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function)'s slope is at most $\frac{1}{4}$ ([lds's bound on it](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#thm-logistic-derivative-bound)), <!-- check-term-links: allow: the derivative of g, not the slope of a line -->
+  and less where [unit](feedforward-networks.qmd#def-unit)s [saturate](training-deep-networks.qmd#def-saturation).
+- **Weights:** PyTorch draws each weight of a layer with $n$ [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [uniformly](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) from $-1/\sqrt{n}$ to $1/\sqrt{n}$, <!-- check-term-links: allow: a network's weights, not those of a weighted sum -->
+  which has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\frac{1}{3n}$.
+  Each of the $n$ entries of $\tp{\matr{W}_{\layeridx}} \vbackerr_{\layeridx}$ then has mean [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) about $\frac{1}{3n}$ of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $\vbackerr_{\layeridx}$,
+  so the size is multiplied by about $\sqrt{n \cdot \frac{1}{3n}} = \sqrt{\frac{1}{3}} \approx `r sprintf("%.2f", sqrt(1 / 3))`$. <!-- check-term-links: allow: magnitude, not the size of a set -->
+
+Each layer therefore multiplies the gradient by about $\frac{1}{4} \times `r sprintf("%.2f", sqrt(1 / 3))` \approx `r sprintf("%.2f", sqrt(1 / 3) / 4)`$,
+and 10 layers multiply 10 such factors.
 
 :::

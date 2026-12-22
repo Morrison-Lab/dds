@@ -2,10 +2,6 @@
 
 ```{python}
 #| code-fold: show
-#| fig-alt: >-
-#|   Size of the weight gradient at each of the 11 layers of two deep networks, on a log scale.
-#|   For the logistic network it falls by many orders of magnitude from the last layer to the first;
-#|   for the ReLU network it falls by far less.
 def deep_mlp(activation, n_hidden=10, width=32):
     _ = torch.manual_seed(0)
     layers, n_in = [], 64
@@ -16,12 +12,34 @@ def deep_mlp(activation, n_hidden=10, width=32):
     return nn.Sequential(*layers)
 
 
-grad_norms = {}
+grad_norms, deep_nets = {}, {}
 for name, activation in [("logistic", nn.Sigmoid), ("ReLU", nn.ReLU)]:
     net = deep_mlp(activation)
     loss_fn(net(x_train), y_train).backward()
-    grad_norms[name] = [m.weight.grad.norm().item() for m in net if isinstance(m, nn.Linear)]
+    linear_layers = [m for m in net if isinstance(m, nn.Linear)]
+    grad_norms[name] = [m.weight.grad.norm().item() for m in linear_layers]
+    deep_nets[name] = net
+shrink = {name: norms[-1] / norms[0] for name, norms in grad_norms.items()}
+print({name: f"{ratio:.2g}" for name, ratio in shrink.items()})
+```
 
+```{python}
+#| include: false
+# The alt text and the prose describe these sizes; stop the render if they do not fit.
+logistic_norms, relu_norms = grad_norms["logistic"], grad_norms["ReLU"]
+assert all(earlier < later for earlier, later in zip(logistic_norms, logistic_norms[1:]))
+assert max(relu_norms) == relu_norms[-1]
+assert shrink["logistic"] > 1e6 and 50 < shrink["ReLU"] < 5000
+assert max(relu_norms[:4]) / min(relu_norms[:4]) < 5 < relu_norms[-1] / relu_norms[-5]
+```
+
+::: {#fig-deep-grad-norms}
+
+```{python}
+#| fig-alt: >-
+#|   Size of the weight gradient at each of the 11 layers of two deep networks, on a log scale.
+#|   For the logistic network it falls at every layer from the last to the first, by more than six orders of magnitude.
+#|   For the ReLU network it falls over the last layers by far less, and is nearly level over the first four.
 fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
 for name, norms in grad_norms.items():
     ax.semilogy(range(1, len(norms) + 1), norms, marker="o", label=name);
@@ -29,13 +47,16 @@ ax.set_xlabel("layer (1 = first)");
 ax.set_ylabel("size of weight gradient");
 ax.legend();
 plt.show()
-shrink = {name: norms[-1] / norms[0] for name, norms in grad_norms.items()}
-print(shrink)
 ```
 
+Size of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of the mean [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) with respect to each [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), <!-- check-term-links: allow: magnitude, not the size of a set -->
+in two [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with 10 [hidden layers](feedforward-networks.qmd#def-hidden-layer) at their starting weights. <!-- check-term-links: allow: a network's weights, not those of a weighted sum -->
+
+:::
+
 The size of a matrix here is the square root of the sum of its squared entries.
-In both networks the weight [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is largest at the last layer.
-With the [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function),
+In both networks the weight [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) is largest at the last layer.
+With the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function),
 the weight gradient shrinks at every layer going back,
 and the last layer's weight gradient is about $10^{`r round(log10(py$shrink[["logistic"]]))`}$ times the first layer's.
 With the [ReLU](feedforward-networks.qmd#def-relu),

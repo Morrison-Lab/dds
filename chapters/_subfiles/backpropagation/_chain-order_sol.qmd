@@ -1,0 +1,50 @@
+::: {#sol-chain-order}
+
+```{python}
+#| code-fold: show
+n_pixels, n_hidden, n_classes = 64, 32, 10
+from_loss = [1 * n_classes * n_hidden,         # the row times W2
+             1 * n_hidden,                     # the result times D
+             1 * n_hidden * n_pixels]          # the result times W1
+from_input = [n_hidden * n_pixels,             # D times W1
+              n_classes * n_hidden * n_pixels, # W2 times the result
+              1 * n_classes * n_pixels]        # the row times the result
+print(from_loss, sum(from_loss))
+print(from_input, sum(from_input))
+```
+
+```{python}
+#| include: false
+# The product in the exercise is the gradient autograd gives, in either order.
+image = x_train[:1].clone().requires_grad_()
+loss_fn(mlp(image), y_train[:1]).backward()
+with torch.no_grad():
+    row = torch.softmax(z2[:1], dim=1) - nn.functional.one_hot(y_train[:1], 10)
+    gate = torch.diag((z1[0] > 0).float())
+    left_first = ((row @ second.weight) @ gate) @ first.weight
+    right_first = row @ (second.weight @ (gate @ first.weight))
+assert torch.allclose(left_first, image.grad, atol=1e-6)
+assert torch.allclose(right_first, image.grad, atol=1e-6)
+assert first.weight.shape == (n_hidden, n_pixels)
+assert second.weight.shape == (n_classes, n_hidden)
+```
+
+The [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) end takes fewer:
+
+- **From the loss end:** `r paste(format(py$from_loss, big.mark = ",", trim = TRUE), collapse = " + ")` = `r format(sum(py$from_loss), big.mark = ",")` multiplications,
+  for multiplying by $\matr{W}_2$, $\matr{D}$ and $\matr{W}_1$ in turn. <!-- check-term-links: allow: ordinary multiplication of numbers -->
+- **From the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) end:** `r paste(format(py$from_input, big.mark = ",", trim = TRUE), collapse = " + ")` = `r format(sum(py$from_input), big.mark = ",")`,
+  for $\matr{D} \matr{W}_1$, then $\matr{W}_2$ times the result, then the [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\tp{\paren{\gradwrt{\vz_2} \loss}}$ times that result:
+  about `r sprintf("%.0f", sum(py$from_input) / sum(py$from_loss))` times as many.
+
+The loss is one number,
+so every partial [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) from the loss end is a single [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row).
+From the input end,
+every partial product is a [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) for each of the `r py$n_pixels` pixels.
+The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) with respect to the `r format(py$n_hidden * py$n_pixels, big.mark = ",")` entries of $\matr{W}_1$ would need one column for each of those weights. <!-- check-term-links: allow: a network's weights, not those of a weighted sum -->
+[Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) always differentiates one loss with respect to many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter),
+so [backpropagation](#def-backpropagation) starts from the loss.
+Starting from the input end is cheaper for a calculation with few inputs and many outputs
+[@goodfellow2016deep, section 6.5].
+
+:::

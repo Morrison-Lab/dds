@@ -2,6 +2,8 @@
 
 #### Checking the gradient at the logits
 
+<!-- no-figure: the ten printed numbers are the whole comparison -->
+
 ```{python}
 #| code-fold: show
 logits = mlp(x_train[:1]).detach().requires_grad_()
@@ -14,8 +16,15 @@ print(logits.grad.numpy().round(3))
 print(logit_grad_gap)
 ```
 
+```{python}
+#| include: false
+# The prose says every probability is near one tenth; stop the render if one is not.
+start_probs = torch.softmax(logits, dim=1)
+assert 0.05 < start_probs.min().item() and start_probs.max().item() < 0.15
+```
+
 For the first training image, a `r py$y_train[0]$item()`,
-autograd's [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at the [logits](feedforward-networks.qmd#def-logits) matches @thm-ce-logit-grad to within `r format(py$logit_grad_gap, digits = 2)`.
+autograd's [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at the [logits](feedforward-networks.qmd#def-logits) matches @thm-ce-logit-grad to within `r format(py$logit_grad_gap, digits = 2)`.
 Every entry is a predicted probability,
 near $\frac{1}{10}$,
 except entry `r py$y_train[0]$item()`,
