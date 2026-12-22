@@ -186,6 +186,14 @@ The exercises are new.
 
 <!-- heading shares the slide; do not re-flag -->
 
+{{< include _subfiles/generative-models/_keep-spread_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_keep-spread_sol.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/generative-models/_noise-twice_exr.qmd >}}
 
 {{< slidebreak >}}
@@ -208,7 +216,7 @@ The exercises are new.
 
 {{< include _subfiles/generative-models/_forward-marginal_exm.qmd >}}
 
-## Removing noise
+## Removing noise in one jump
 
 <!-- heading shares the slide; do not re-flag -->
 
@@ -220,11 +228,73 @@ The exercises are new.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/generative-models/_guess-error_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_guess-error_sol.qmd >}}
+
+## Removing noise a step at a time
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/generative-models/_last-noise_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_last-noise_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_step-back_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_step-back_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_step-back-variance_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_step-back-variance_sol.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/generative-models/_diffusion-model_def.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/generative-models/_diffusion-model_exm.qmd >}}
+
+## Sampling from the model
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/generative-models/_diffusion-sample_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_diffusion-sample_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_sampling-path_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_one-jump_exm.qmd >}}
+
+## Telling the network the step
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/generative-models/_needs-step_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_needs-step_sol.qmd >}}
 
 ## Further reading
 

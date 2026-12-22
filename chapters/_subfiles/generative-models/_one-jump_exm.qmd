@@ -1,0 +1,57 @@
+::: {#exm-one-jump}
+
+#### One jump from noise
+
+```{python}
+#| code-fold: show
+def far_share(points):
+    # Share of standardized points more than 0.3 from every real eruption.
+    nearest = torch.cdist(points, standardized).min(dim=1).values
+    return (nearest > 0.3).float().mean().item()
+
+
+with torch.no_grad():
+    guess = predictor(path[n_steps], torch.full((1000,), float(n_steps)))
+last_bar = alpha_bars[-1]
+jumped = (path[n_steps] - (1 - last_bar).sqrt() * guess) / last_bar.sqrt()
+far_jump, far_steps = far_share(jumped), far_share(path[0])
+print(far_jump, far_steps)
+```
+
+```{python}
+#| include: false
+# Hidden: stops the render if the jump is not clearly worse, as the prose says.
+assert far_jump > 0.05
+assert far_jump > 3 * far_steps
+assert far_steps < 0.05
+```
+
+::: {#fig-one-jump}
+
+```{python}
+#| fig-alt: "Two scatter plots side by side, each of 1,000 points made from the same noise, with the real eruptions in grey behind them. On the left, many of the points made in one jump lie where there are no real eruptions. On the right, the points made in 100 steps cover the two real clusters."
+fig, axes = plt.subplots(1, 2, figsize=(8, 3.5), sharex=True, sharey=True)
+for ax, made, title in zip(axes, [jumped, path[0]], ["one jump", "100 steps"]):
+    ax.scatter(standardized[:, 0], standardized[:, 1], s=30, color="lightgrey");
+    ax.scatter(made[:, 0], made[:, 1], s=4);
+    ax.set_xlabel("eruption (standardized)");
+    ax.set_title(title);
+axes[0].set_ylabel("wait (standardized)");
+fig.tight_layout();
+plt.show()
+```
+
+Eruptions made from the same 1,000 draws of noise by the same [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network), <!-- check-term-links: allow: random draws that a diffusion process adds, not the noise of a regression model -->
+in one jump and in 100 steps.
+The real eruptions are in grey. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::
+
+The left panel of @fig-one-jump applies the formula of @sol-undo-noise once, at step 100. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+By @sol-guess-error,
+that jump multiplies the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)'s error by `r sprintf("%.0f", py$factor_100)`. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Of the points it makes,
+`r sprintf("%.0f%%", 100 * py$far_jump)` lie more than 0.3 [standard deviations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) from every real eruption, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+against `r sprintf("%.1f%%", 100 * py$far_steps)` of the points made in 100 steps.
+
+:::
