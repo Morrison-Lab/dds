@@ -1,0 +1,38 @@
+::: {#exr-vgg-parameters}
+
+#### Where VGG-16 keeps its parameters
+
+VGG-16 has 13 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer),
+with a [max pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) after every second or third of them,
+and then 3 [fully connected layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected) [@simonyan2015vgg, section 2].
+`vgg_dense` holds the last 3 layers,
+and `vgg_convs` holds all the others.
+PyTorch's `meta` device records the [shape](pytorch-basics.qmd#def-shape) of each weight tensor without storing its values. <!-- check-term-links: allow: "tensor" names the PyTorch object here -->
+Which part has more [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter)?
+
+```{python}
+#| code-fold: show
+def make_vgg_convs():
+    layers, n_in = [], 3
+    for width, n_convs in [(64, 2), (128, 2), (256, 3), (512, 3), (512, 3)]:
+        for _ in range(n_convs):
+            layers += [nn.Conv2d(n_in, width, 3, padding=1), nn.ReLU()]
+            n_in = width
+        layers.append(nn.MaxPool2d(2))
+    return nn.Sequential(*layers)
+
+
+with torch.device("meta"):
+    photo = torch.empty(1, 3, 224, 224)
+    vgg_convs = make_vgg_convs()
+    vgg_maps = vgg_convs(photo)
+    vgg_dense = nn.Sequential(
+        nn.Flatten(),
+        nn.Linear(vgg_maps[0].numel(), 4096), nn.ReLU(),
+        nn.Linear(4096, 4096), nn.ReLU(),
+        nn.Linear(4096, 1000),
+    )
+print(vgg_maps.shape)
+```
+
+:::

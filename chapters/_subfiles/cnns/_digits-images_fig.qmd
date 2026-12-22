@@ -1,0 +1,17 @@
+::: {#fig-cnn-digits}
+
+```{python}
+#| code-fold: true
+#| fig-alt: "Ten small grayscale images of handwritten digits in one row, one training image of each digit from 0 to 9, in order, drawn as dark ink on a white background at 8 by 8 pixel resolution."
+fig, axes = plt.subplots(1, 10, figsize=(8, 1.2), layout="constrained")
+for digit_class, ax in enumerate(axes):
+    ax.imshow(x_train[y_train == digit_class][0, 0], cmap="gray_r", vmin=0, vmax=1);
+    ax.set_title(str(digit_class));
+    ax.set_xticks([]);
+    ax.set_yticks([]);
+plt.show()
+```
+
+The first [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) image of each digit. <!-- check-term-links: allow: a picture, not the image of a function -->
+
+:::

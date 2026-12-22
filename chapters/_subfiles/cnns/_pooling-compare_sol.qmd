@@ -1,0 +1,44 @@
+::: {#sol-pooling-compare}
+
+[Max pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) does.
+
+::: {#fig-pooling-compare}
+
+```{python}
+#| code-fold: show
+#| fig-alt: "Three grayscale images of one test digit side by side: the 8 by 8 original, its 4 by 4 max-pooled version and its 4 by 4 average-pooled version. No pixel of the average-pooled image is darker than the same pixel of the max-pooled image."
+one_digit = x_test[:1]
+max_pooled = nn.MaxPool2d(2)(one_digit)
+avg_pooled = nn.AvgPool2d(2)(one_digit)
+# The prose and the alt text say this; stop the render if it is false.
+assert (max_pooled >= avg_pooled).all()
+
+panels = {
+    "digit": one_digit,
+    "max pooling": max_pooled,
+    "average pooling": avg_pooled,
+}
+fig, axes = plt.subplots(1, 3, figsize=(6, 2.3), layout="constrained")
+for ax, (name, image) in zip(axes, panels.items()):
+    ax.imshow(image[0, 0], cmap="gray_r", vmin=0, vmax=1);
+    ax.set_title(name);
+    ax.set_xticks([]);
+    ax.set_yticks([]);
+plt.show()
+n_darker = (max_pooled > avg_pooled).sum().item()
+n_pooled = max_pooled.numel()
+```
+
+One [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) digit before and after two kinds of [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling).
+
+:::
+
+The [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of four numbers is never more than the largest of them,
+so no pixel is lighter after [max pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) than after [average pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling).
+For this digit,
+`r py$n_darker` of the `r py$n_pooled` pixels are darker after max pooling,
+and the others are equal. <!-- check-term-links: allow: equal in the ordinary sense, two numbers that agree -->
+A thin stroke covers only part of a $2 \times 2$ block. <!-- check-term-links: allow: a block of pixels, not a block matrix -->
+[Averaging](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) mixes the stroke with the blank pixels beside it.
+
+:::

@@ -1,0 +1,25 @@
+::: {#sol-average-pool-conv}
+
+All four [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) equal to $\frac{1}{4}$. <!-- check-term-links: allow: equal in the ordinary sense, two numbers that agree -->
+Each output of the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) is then a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of four pixels,
+each times $\frac{1}{4}$.
+That sum is their [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean).
+
+```{python}
+#| code-fold: show
+quarter_conv = nn.Conv2d(1, 1, 2, stride=2, bias=False)
+with torch.no_grad():
+    _ = quarter_conv.weight.fill_(1 / 4)
+    conv_pool_diff = quarter_conv(x_test) - nn.AvgPool2d(2)(x_test)
+conv_pool_gap = conv_pool_diff.abs().max().item()
+print(conv_pool_gap)
+# The prose says the two agree; stop the render if they do not.
+assert conv_pool_gap < 1e-6
+```
+
+The printed number is the largest gap between the outputs of the two layers on the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images. <!-- check-term-links: allow: a picture, not the image of a function -->
+[Average pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) is therefore a [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) whose weights are fixed.
+A layer with [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 2 that learns its weights shrinks the image too. <!-- check-term-links: allow: a picture, not the image of a function -->
+ResNets shrink most of their [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) that way [@he2016resnet, section 3.3].
+
+:::

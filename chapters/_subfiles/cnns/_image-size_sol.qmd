@@ -1,0 +1,31 @@
+::: {#sol-image-size}
+
+The last one, `nn.Linear`.
+
+```{python}
+#| code-fold: show
+size_net = make_cnn()
+large_digit = nn.functional.pad(x_test[:1], (2, 2, 2, 2))
+with torch.no_grad():
+    large_maps = size_net[:5](large_digit)
+    print(large_digit.shape, large_maps.shape)
+    try:
+        size_net(large_digit)
+        size_error = None
+    except RuntimeError as error:
+        size_error = str(error)
+print(size_error)
+# The prose says that the network stops; stop the render if it runs.
+assert size_error is not None
+```
+
+`large_digit` is a [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) digit with a border of 2 blank pixels.
+The [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) and the [max pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) move the same small window over an image of any size, <!-- check-term-links: allow: a picture and its height and width, in the ordinary sense -->
+so they accept the larger digit and return larger [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map).
+`nn.Linear` has one [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) for each [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input),
+so it accepts only the number of inputs it was built for.
+A layer that turned each [feature map](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) into one number,
+such as its [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean),
+would give `nn.Linear` the same number of inputs for every image size. <!-- check-term-links: allow: a picture and its height and width, in the ordinary sense -->
+
+:::
