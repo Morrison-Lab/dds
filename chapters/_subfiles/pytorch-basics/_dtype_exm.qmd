@@ -2,9 +2,11 @@
 
 #### Two data types for one image
 
+<!-- no-figure: the two data types draw the same picture; only the printed form differs -->
+
 ```{python}
 #| code-fold: show
-pixel_int = images[0, 3, 4]
+pixel_int = images[0, 3, 2]
 pixel_float = pixel_int.float()
 print(pixel_int, pixel_int.dtype)
 print(pixel_float, pixel_float.dtype)

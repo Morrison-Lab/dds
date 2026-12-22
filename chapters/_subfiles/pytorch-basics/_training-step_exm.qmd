@@ -2,6 +2,8 @@
 
 #### One step of the soft rule
 
+<!-- no-figure: @fig-descent-path draws this step as its first move -->
+
 ```{python}
 #| code-fold: show
 one_rule = SoftRule()

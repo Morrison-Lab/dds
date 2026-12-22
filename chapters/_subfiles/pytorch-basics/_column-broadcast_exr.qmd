@@ -1,0 +1,12 @@
+::: {#exr-column-broadcast}
+
+#### A difference that should be zero
+
+Store the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) of @sol-weighted-ink as a column instead, <!-- check-term-links: allow: a column of an array, in the everyday sense -->
+a [tensor](#def-tensor) `w_column` of [shape](#def-shape) (64, 1).
+Then `ink_column = rows.float() @ w_column` holds the same numbers as `ink`,
+but its shape is (`r py$n_images`, 1) where that of `ink` is (`r py$n_images`,).
+What is the average of the squared differences,
+`((ink_column - ink) ** 2).mean()`?
+
+:::

@@ -1,0 +1,11 @@
+::: {#exr-weighted-ink}
+
+#### The center ink as a matrix product
+
+An image's [center ink](course-overview.qmd#sol-zero-or-one) is the average of 8 of its pixels, <!-- check-term-links: allow: one of the digit images -->
+the ones in rows 2 to 5 and columns 3 and 4, counting from 0. <!-- check-term-links: allow: a row or column of the pixel grid, in the everyday sense -->
+PyTorch computes a [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) with `@`.
+Take `rows` from @exr-flatten, with one image's 64 pixels in each row. <!-- check-term-links: allow: a row of an array, in the everyday sense -->
+Which [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) `w` of 64 numbers makes `rows.float() @ w` the center ink of every image? <!-- check-term-links: allow: one of the digit images -->
+
+:::
