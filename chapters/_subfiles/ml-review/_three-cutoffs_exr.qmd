@@ -33,6 +33,6 @@ Mistakes of three cutoffs on the `r sum(py$is_01)` images of 0s and 1s. <!-- che
 
 :::
 
-Which of these three cutoffs has the lowest [empirical risk](https://morrison-lab.github.io/lds/chapters/first-model.html#def-empirical-risk) under the 0-1 [loss function](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function)? <!-- check-term-links: allow: the cutoff on center ink, not a testing cutoff -->
+Which of these three cutoffs has the lowest [empirical risk](https://morrison-lab.github.io/lds/chapters/first-model.html#def-empirical-risk) under the 0-1 [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function)? <!-- check-term-links: allow: the cutoff on center ink, not a testing cutoff -->
 
 :::

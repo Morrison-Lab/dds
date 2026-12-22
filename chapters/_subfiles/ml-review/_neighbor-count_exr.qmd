@@ -23,8 +23,8 @@ acc_validation = np.array(
 )
 ```
 
-Change the rule of @exr-nearest-image
-so that the $k$ nearest images vote, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+Suppose that in the rule of @exr-nearest-image,
+the $k$ nearest images vote instead, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 and the digit with the most votes is the [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable).
 In @fig-neighbor-count, `r length(py$voters)` images of the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set) vote, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 and the other `r length(py$validation)` are a [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set).

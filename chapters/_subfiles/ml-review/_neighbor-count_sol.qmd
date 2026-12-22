@@ -16,13 +16,12 @@ and `r sprintf("%.1f", 100 * tail(py$acc_validation, 1))`% of the [validation se
 The rule is too rigid to fit even the images that vote, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 which is [underfitting](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-underfitting).
 
-At $k = 1$ the rule fails in the opposite way.
-It gets `r sprintf("%.1f", 100 * py$acc_voters[1])`% of the images that vote right, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
-but only `r sprintf("%.1f", 100 * py$acc_validation[1])`% of the validation set.
-This gap is [overfitting](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-overfitting), as in @sol-nearest-image.
+At $k = 1$ the rule is the one in @exr-nearest-image.
 The best values on the validation set lie between these two ends.
 The DATA 471 notes show the same pattern on another [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), <!-- check-term-links: allow: DATA 471 is a course name -->
 in [error against the number of neighbors](https://morrison-lab.github.io/lds/chapters/non-parametric-models.html#fig-knn-error-vs-k).
+The number $k$ is a [hyperparameter](https://morrison-lab.github.io/lds/chapters/model-selection.html#def-hyperparameter):
+it is set before the rule is fit, not fit with it.
 
 ```{python}
 #| include: false
