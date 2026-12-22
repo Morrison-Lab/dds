@@ -651,6 +651,15 @@
    "external": false
   },
   {
+   "id": "dds/pytorch-basics#def-module",
+   "site": "dds",
+   "page": "pytorch-basics",
+   "div": "def-module",
+   "kind": "def",
+   "title": "PyTorch module",
+   "external": false
+  },
+  {
    "id": "dds/pytorch-basics#def-shape",
    "site": "dds",
    "page": "pytorch-basics",
@@ -1183,6 +1192,16 @@
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-normal"
   },
   {
+   "id": "pds/variance-covariance#def-cov-vec-x",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "def-cov-vec-x",
+   "kind": "def",
+   "title": "cov vec x",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x"
+  },
+  {
    "id": "pds/variance-covariance#def-sd",
    "site": "pds",
    "page": "variance-covariance",
@@ -1529,6 +1548,10 @@
    "dds/generative-models#def-forward-process"
   ],
   [
+   "dds/generative-models#thm-forward-marginal",
+   "pds/variance-covariance#def-cov-vec-x"
+  ],
+  [
    "dds/language-models#def-add-one-smoothing",
    "dds/language-models#def-bigram-model"
   ],
@@ -1583,6 +1606,10 @@
   [
    "dds/pytorch-basics#def-dtype",
    "dds/pytorch-basics#def-tensor"
+  ],
+  [
+   "dds/pytorch-basics#def-module",
+   "pds/loss-risk#def-input"
   ],
   [
    "dds/pytorch-basics#def-shape",
