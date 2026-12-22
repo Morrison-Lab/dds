@@ -1,0 +1,38 @@
+::: {#exr-three-cutoffs}
+
+#### Comparing three cutoffs
+
+```{python}
+#| code-fold: true
+is_01 = (labels == 0) | (labels == 1)
+ink_01 = center_ink[is_01]
+is_one = labels[is_01] == 1
+
+three_cutoffs = pd.DataFrame({"cutoff": [4, 7, 10]})
+three_cutoffs["zeros_missed"] = [
+    np.sum((ink_01 > c) & ~is_one) for c in three_cutoffs["cutoff"]
+]
+three_cutoffs["ones_missed"] = [
+    np.sum((ink_01 <= c) & is_one) for c in three_cutoffs["cutoff"]
+]
+```
+
+@tbl-three-cutoffs counts the mistakes of three members of the set in @sol-cutoff-choice.
+
+::: {#tbl-three-cutoffs}
+
+```{r}
+#| code-fold: true
+knitr::kable(
+  py$three_cutoffs,
+  col.names = c("Cutoff", "0s labeled as 1", "1s labeled as 0")
+)
+```
+
+Mistakes of three cutoffs on the `r sum(py$is_01)` images of 0s and 1s. <!-- check-term-links: allow: the cutoff on center ink, not a testing cutoff -->
+
+:::
+
+Which of these three cutoffs has the lowest [empirical risk](https://morrison-lab.github.io/lds/chapters/first-model.html#def-empirical-risk) under the 0-1 [loss function](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function)? <!-- check-term-links: allow: the cutoff on center ink, not a testing cutoff -->
+
+:::

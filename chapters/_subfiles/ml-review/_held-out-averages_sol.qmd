@@ -45,10 +45,11 @@ def test_minus_train(seed):
     return accuracy(predicted, labels[held_out]) - acc_fit
 
 gaps = np.array([test_minus_train(seed) for seed in range(200)])
-print(np.mean(gaps > 0), np.mean(np.abs(gaps)).round(3))
+print(f"test share higher in {np.mean(gaps > 0):.1%} of splits")
+print(f"average distance between the shares: {np.mean(np.abs(gaps)):.3f}")
 ```
 
-The [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set)'s share is higher here by the luck of this split:
+The [test set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set)'s share is higher here by the luck of this split:
 over 200 other random splits, <!-- check-term-links: allow: random splits, in the ordinary sense -->
 it is the higher of the two in `r sprintf("%.0f", 100 * mean(py$gaps > 0))`%,
 and the two shares differ by `r sprintf("%.1f", 100 * mean(abs(py$gaps)))` percentage points on average. <!-- check-term-links: allow: percentage points is the ordinary unit -->
