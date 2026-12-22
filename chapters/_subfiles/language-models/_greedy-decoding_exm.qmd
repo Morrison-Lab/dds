@@ -1,0 +1,21 @@
+::: {#exm-greedy-decoding}
+
+#### Greedy decoding from the bigram model
+
+```{python}
+#| code-fold: show
+greedy_bigram = "t"
+for _ in range(20):
+    greedy_bigram += chars[counted[index[greedy_bigram[-1]]].argmax().item()]
+bigram_loop = loop_length(greedy_bigram)
+print(repr(greedy_bigram))
+# The prose below says the text loops.
+assert bigram_loop <= 10
+```
+
+With the [bigram model](#def-bigram-model) of @exm-bigram-model,
+[greedy decoding](#def-greedy-decoding) from `t` repeats `r py$bigram_loop` characters forever.
+That [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) looks only at the last character,
+so the text starts to loop as soon as any character comes back.
+
+:::

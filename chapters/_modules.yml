@@ -210,7 +210,7 @@ modules:
         "Symbols as vectors": ["12.4.2"]
       language-models:
         "Counting": ["12.4.1"]
-        "Scoring a language model": ["12.4"]
+        "Scoring a language model": ["12.4", "12.4.1"]
         "A recurrent language model": ["10.2", "12.4.2"]
         "Generating text": ["10.2"]
   practice:
