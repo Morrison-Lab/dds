@@ -80,9 +80,9 @@ jobs:
     # + `pull-requests: read` with no association check in the path. That read
     # scope belongs in the list rather than being waved through as the small
     # one. This repository is public, so the read exposes nothing, but
-    # `actions: write` lets a comment start a review that spends quota, and on
-    # a fork's PR that review runs with secrets over an outsider's diff. Drop
-    # the entry if Cursor is not meant to have that.
+    # `actions: write` lets a comment start a review that spends quota. (gha's
+    # callee skips a dispatched review of a fork's PR.) Drop the entry if
+    # Cursor is not meant to have that.
     #
     # claude[bot] is here because this is the ONLY review-request pathway such a
     # session has. Its pushes carry `sender.type == 'Bot'`, which skips the

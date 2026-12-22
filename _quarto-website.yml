@@ -404,8 +404,8 @@ format:
       - Morrison-Lab/callouty-theorem
       - _extensions/coatless-quarto/custom-callout/customcallout.lua
       - _extensions/coatless-quarto/custom-callout/fa.lua
-      # An exercise or solution inside another callout (.grad-only) keeps only
-      # its own heading; must follow custom-callout.
+      # An exercise, solution or other environment inside another callout
+      # (.grad-only) keeps only its own heading; must follow custom-callout.
       - filters/unbox-nested-theorems.lua
       - filters/unlink-pages.lua
       - filters/rule-table-rows.lua
