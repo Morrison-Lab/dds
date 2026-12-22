@@ -1,0 +1,15 @@
+::: {#def-module}
+
+#### PyTorch module
+
+A **PyTorch module** is an object whose class inherits from `nn.Module` [@paszke2019pytorch]. <!-- check-term-links: allow: a Python class -->
+Its `forward` method computes its output from its [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input).
+It can hold [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), each stored as an `nn.Parameter`,
+and it can hold other modules.
+Its `.parameters()` method returns its own parameters and those of every module assigned to one of its attributes, <!-- check-term-links: allow: a Python object's attributes -->
+so one call returns all the parameters of a [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) that is built from smaller parts.
+
+Python also uses "module" for a file of code that `import` loads, such as `textwrap`.
+The two meanings are unrelated.
+
+:::

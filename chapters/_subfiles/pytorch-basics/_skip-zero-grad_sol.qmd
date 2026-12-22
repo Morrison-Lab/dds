@@ -4,7 +4,7 @@
 #| code-fold: show
 stale_rule = SoftRule()
 stale_optimizer = torch.optim.SGD(stale_rule.parameters(), lr=learning_rate)
-stale_grads, stale_cutoffs = [], []
+stale_grads, stale_cutoffs = [], [0.0]
 for step in range(100):
     loss = nn.functional.binary_cross_entropy(stale_rule(ink_01), is_one)
     loss.backward()
@@ -14,16 +14,51 @@ for step in range(100):
 theta_stale = stale_cutoffs[-1]
 sides = np.sign(np.array(stale_cutoffs) - theta_module)
 n_crossings = int(np.sum(sides[1:] != sides[:-1]))
-# Steps taken from a cutoff already past theta_module with a summed gradient
-# that is still negative, so the step moves the cutoff further past it.
-cutoffs_before = np.array([0.0] + stale_cutoffs[:-1])
-n_overshoot = int(np.sum((cutoffs_before > theta_module) & (np.array(stale_grads) < 0)))
 print(theta_stale, stale_grads[:2], min(stale_cutoffs), max(stale_cutoffs))
-print(n_crossings, n_overshoot)
+print(n_crossings)
+```
+
+```{python}
+#| include: false
+# The prose, the caption and the alt text describe the two paths.
+assert module_gap < 1e-9 and np.allclose(stale_cutoffs[1], descent_path[1])
+assert n_crossings >= 5 and abs(theta_stale - theta_module) > 1
+late = np.array(stale_cutoffs[80:])
+assert late.max() - late.min() > 10
+# After the first crossing, the summed gradient is still negative.
+first_past = int(np.argmax(np.array(stale_cutoffs) > theta_module))
+assert stale_grads[first_past] < 0
 ```
 
 The cutoff ends at `r sprintf("%.4f", py$theta_stale)`,
 not at `r sprintf("%.4f", py$theta_module)`.
+
+::: {#fig-skip-zero-grad}
+
+```{python}
+#| fig-alt: >-
+#|   The cutoff against the step number, for 100 steps.
+#|   With the stored gradient cleared at each step,
+#|   the cutoff rises and levels off at a dotted line, the cutoff with the lowest loss.
+#|   Without clearing it, the cutoff swings from far below the line to far above it and back,
+#|   and the swings are as large at the end as at the start.
+fig, ax = plt.subplots(figsize=(6, 3.2), layout="constrained")
+ax.axhline(theta_module, color="gray", linestyle=":");
+ax.plot(descent_path, label="with zero_grad");
+ax.plot(stale_cutoffs, label="without zero_grad");
+ax.set_xlabel("step");
+ax.set_ylabel(r"cutoff $\theta$");
+ax.set_ylim(-1, 20);
+ax.legend(loc="upper center", ncols=2);
+plt.show()
+```
+
+The cutoff during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) with and without `optimizer.zero_grad()`. <!-- check-term-links: allow: the soft rule's cutoff, introduced with the rule -->
+The dotted line marks `r sprintf("%.4f", py$theta_module)`, <!-- check-term-links: allow: an ordinary use of the word, a line in the figure or the verb -->
+the final cutoff of the run with the call. <!-- check-term-links: allow: an ordinary use of the word, a line in the figure or the verb -->
+
+:::
+
 `loss.backward()` adds each new gradient to the one already in `.grad`.
 So without `optimizer.zero_grad()`,
 the gradient used at each step is the sum of the gradients of every step so far.
@@ -32,14 +67,13 @@ with `.grad` at `r sprintf("%.4f", py$stale_grads[[1]])`.
 At the second step,
 `.grad` is `r sprintf("%.4f", py$stale_grads[[2]])`,
 the first step's gradient plus the second's.
-At `r py$n_overshoot` of the 100 steps,
-the cutoff was already past `r sprintf("%.4f", py$theta_module)`, the lowest point of $\emprisk$,
-and the summed gradient was still negative,
-so the step moved the cutoff further past it.
-The cutoff overshoots and swings back.
+When the cutoff first passes the dotted line, <!-- check-term-links: allow: the soft rule's cutoff, introduced with the rule; an ordinary use of the word, a line in the figure or the verb -->
+the sum is still negative,
+so the next step moves the cutoff further past it. <!-- check-term-links: allow: the soft rule's cutoff, introduced with the rule -->
 Over the 100 steps,
-it ranges from `r sprintf("%.2f", min(unlist(py$stale_cutoffs)))` to `r sprintf("%.2f", max(unlist(py$stale_cutoffs)))`
-and crosses `r sprintf("%.4f", py$theta_module)` `r py$n_crossings` times.
+the cutoff goes from `r sprintf("%.2f", min(unlist(py$stale_cutoffs)))` to `r sprintf("%.2f", max(unlist(py$stale_cutoffs)))` <!-- check-term-links: allow: the soft rule's cutoff, introduced with the rule -->
+and crosses the line `r py$n_crossings` times. <!-- check-term-links: allow: an ordinary use of the word, a line in the figure or the verb -->
+
 PyTorch adds rather than replaces
 so that a gradient can be built up over several backward passes,
 for example over pieces of a batch too large to fit in memory at once.
