@@ -44,7 +44,7 @@ every partial product is a [matrix](https://morrison-lab.github.io/lads/linear-a
 The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) with respect to the `r format(py$n_hidden * py$n_pixels, big.mark = ",")` entries of $\matr{W}_1$ would need one column for each of those weights. <!-- check-term-links: allow: a network's weights, not those of a weighted sum -->
 [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) always differentiates one loss with respect to many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter),
 so [backpropagation](#def-backpropagation) starts from the loss.
-Starting from the input end is cheaper for a calculation with few inputs and many outputs
-[@goodfellow2016deep, section 6.5].
+Starting from the input end can take fewer multiplications when a calculation has more outputs than inputs
+[@goodfellow2016deep, section 6.5.9].
 
 :::

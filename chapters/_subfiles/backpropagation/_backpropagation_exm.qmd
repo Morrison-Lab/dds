@@ -30,7 +30,8 @@ plt.show()
 
 [Backpropagation](#def-backpropagation) on the [computational graph](#def-computational-graph) of @fig-computational-graph,
 with the name @sol-manual-backward's code gives the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at each node.
-The image and its digit are gray because [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) needs no gradient with respect to them. <!-- check-term-links: allow: a picture of a digit, not the image of a function -->
+The image and its digit are gray <!-- check-term-links: allow: a picture of a digit, not the image of a function -->
+because [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) needs no gradient with respect to them.
 
 :::
 
