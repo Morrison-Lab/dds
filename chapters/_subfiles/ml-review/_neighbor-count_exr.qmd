@@ -23,12 +23,13 @@ acc_validation = np.array(
 )
 ```
 
-Change the rule of @exr-nearest-image so that the $k$ nearest images vote, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+Change the rule of @exr-nearest-image
+so that the $k$ nearest images vote, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 and the digit with the most votes is the [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable).
-In @fig-neighbor-count, 600 images of the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set) vote, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+In @fig-neighbor-count, `r length(py$voters)` images of the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set) vote, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 and the other `r length(py$validation)` are a [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set).
 
-Why is the rule so poor on both sets at $k = 600$?
+Why is the rule so poor on both sets at $k = `r max(py$ks)`$?
 
 ::: {#fig-neighbor-count}
 
@@ -54,19 +55,21 @@ ax.legend()
 plt.show()
 ```
 
-The [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) of the voting rule on the 600 images that vote and on the [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set), for 13 values of $k$ from 1 to 600. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+The [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) of the voting rule on the `r length(py$voters)` images that vote and on the [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set), for `r length(py$ks)` values of $k$ from `r min(py$ks)` to `r max(py$ks)`. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 
 :::
 
 ```{python}
 #| include: false
 # Stops the render if the figure stops showing what the alt text says.
-assert np.all(np.diff(acc_voters) < 0) and acc_voters[0] > 0.95
-assert 0.4 < acc_validation[0] < 0.5
-assert np.ptp(acc_validation[(ks >= 10) & (ks <= 50)]) < 0.04
-assert np.all(acc_validation[(ks >= 10) & (ks <= 50)] > 0.5)
-assert abs(acc_validation[-1] - 0.1) < 0.03
-assert np.abs(acc_voters - acc_validation)[ks >= 10].max() < 0.07
+assert np.all(np.diff(acc_voters) < 0) and acc_voters[0] > 0.95, "voters' line"
+assert 0.4 < acc_validation[0] < 0.5, "validation line at 1 neighbor"
+middle = acc_validation[(ks >= 10) & (ks <= 50)]
+assert np.ptp(middle) < 0.04, "validation line not flat from 10 to 50"
+assert np.all(middle > 0.5), "validation line below one half from 10 to 50"
+assert abs(acc_validation[-1] - 0.1) < 0.03, "validation line at the last k"
+gap = np.abs(acc_voters - acc_validation)
+assert gap[ks >= 10].max() < 0.07, "lines not close together from 10 on"
 ```
 
 :::

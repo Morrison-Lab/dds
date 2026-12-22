@@ -50,15 +50,15 @@ print(f"average distance between the shares: {np.mean(np.abs(gaps)):.3f}")
 ```
 
 The [test set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set)'s share is higher here by the luck of this split:
-over 200 other random splits, <!-- check-term-links: allow: random splits, in the ordinary sense -->
+over `r length(py$gaps)` other random splits, <!-- check-term-links: allow: random splits, in the ordinary sense -->
 it is the higher of the two in `r sprintf("%.0f", 100 * mean(py$gaps > 0))`%,
 and the two shares differ by `r sprintf("%.1f", 100 * mean(abs(py$gaps)))` percentage points on average. <!-- check-term-links: allow: percentage points is the ordinary unit -->
 
 ```{python}
 #| include: false
 # Stops the render if either share is almost always the higher one.
-assert acc_mean_test > acc_mean_train
-assert 0.25 < np.mean(gaps > 0) < 0.75
+assert acc_mean_test > acc_mean_train, "test share no longer higher"
+assert 0.25 < np.mean(gaps > 0) < 0.75, "one share is almost always higher"
 ```
 
 :::
