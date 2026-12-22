@@ -119,7 +119,7 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 > >
 > > Table 1: Mistakes of three cutoffs on the 360 images of 0s and 1s.
 >
-> Which of these three cutoffs has the lowest [empirical risk](https://morrison-lab.github.io/lds/chapters/first-model.html#def-empirical-risk) under the 0-1 [loss function](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function)?
+> Which of these three cutoffs has the lowest [empirical risk](https://morrison-lab.github.io/lds/chapters/first-model.html#def-empirical-risk) under the 0-1 [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function)?
 
 > **NOTE:**
 >
@@ -337,7 +337,7 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 >
 >     average distance between the shares: 0.019
 >
-> The [test set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set)’s share is higher here by the luck of this split: over 200 other random splits, it is the higher of the two in 44%, and the two shares differ by 1.9 percentage points on average.
+> The [test set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set)’s share is higher here by the luck of this split: over 200 other random splits, it is the higher of the two in 43.5%, and the two shares differ by 1.9 percentage points on average.
 
 > **NOTE:**
 >
@@ -394,7 +394,7 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 > )
 > ```
 >
-> Change the rule of [Exercise 9](#exr-nearest-image) so that the $k$ nearest images vote, and the digit with the most votes is the [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable). In [Figure 3](#fig-neighbor-count), 600 images of the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set) vote, and the other 298 are a [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set).
+> Suppose that in the rule of [Exercise 9](#exr-nearest-image), the $k$ nearest images vote instead, and the digit with the most votes is the [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable). In [Figure 3](#fig-neighbor-count), 600 images of the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set) vote, and the other 298 are a [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set).
 >
 > Why is the rule so poor on both sets at $k = 600$?
 >
@@ -424,7 +424,7 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 >
 > *Solution 10*. All 600 images vote on every image, so every image gets the same [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable): 6, the commonest digit among the 600. That label is right for 11.8% of the images that vote and 8.1% of the [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set). The rule is too rigid to fit even the images that vote, which is [underfitting](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-underfitting).
 >
-> At $k = 1$ the rule fails in the opposite way. It gets 97.7% of the images that vote right, but only 44.0% of the validation set. This gap is [overfitting](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-overfitting), as in [Solution 9](#sol-nearest-image). The best values on the validation set lie between these two ends. The DATA 471 notes show the same pattern on another [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), in [error against the number of neighbors](https://morrison-lab.github.io/lds/chapters/non-parametric-models.html#fig-knn-error-vs-k).
+> At $k = 1$ the rule is the one in [Exercise 9](#exr-nearest-image). The best values on the validation set lie between these two ends. The DATA 471 notes show the same pattern on another [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), in [error against the number of neighbors](https://morrison-lab.github.io/lds/chapters/non-parametric-models.html#fig-knn-error-vs-k). The number $k$ is a [hyperparameter](https://morrison-lab.github.io/lds/chapters/model-selection.html#def-hyperparameter): it is set before the rule is fit, not fit with it.
 
 # 5 What carries over
 
@@ -438,7 +438,7 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 > | [Parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) | The cutoff $\param$ | The weights of every layer |
 > | Training loss | [Log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-log-loss) of the soft rule | [Cross-entropy](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-log-loss), the log loss of a [softmax](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#sec-multiclass) output |
 > | Fitting | A search over a grid of cutoffs | [Stochastic gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#sec-sgd) on minibatches of the loss |
-> | [Hyperparameters](https://morrison-lab.github.io/lds/chapters/model-selection.html#def-hyperparameter) | The number of neighbors $k$ | The number of [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) and the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) |
+> | Settings | The [hyperparameter](https://morrison-lab.github.io/lds/chapters/model-selection.html#def-hyperparameter) $k$, the number of neighbors | The number of [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) and the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) |
 > | Judging | [Accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) of the digit-average and nearest-neighbor rules on a held-out [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set) | Accuracy on held-out images |
 >
 > Table 2: Each piece of a learning problem on this page, and its counterpart in a deep network.
