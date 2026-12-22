@@ -15,7 +15,7 @@ Yes.
 After training,
 the network's [perplexity](#def-perplexity) on the validation text is `r sprintf("%.1f", py$gru_ppl)`,
 against `r sprintf("%.1f", py$bigram_ppl)` for the [bigram model](#def-bigram-model)
-and `r sprintf("%.1f", min(unlist(py$run_ppls)))` for the best add-one counting model of @sol-longer-contexts.
+and `r sprintf("%.1f", min(unlist(py$run_ppls)))` for the best add-one counting [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) of @sol-longer-contexts.
 Before training it was `r sprintf("%.1f", py$untrained_ppl)`,
 close to the `r py$n_chars` of the uniform model.
 The best counting model sees `r py$best_m` earlier characters.

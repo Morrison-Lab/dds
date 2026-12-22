@@ -34,7 +34,7 @@ assert loop <= n_tail / 3
 The [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) gets stuck in a loop:
 the last `r py$n_tail` of its 1,000 characters repeat one passage of `r py$loop` characters over and over.
 Each step depends only on the network's [state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) and the character just taken,
-and nothing is random.
+and nothing is [random](https://morrison-lab.github.io/pds/notation.html#def-random).
 So when the state and the character are nearly the same as at an earlier step,
 the network tends to take the same characters again.
 

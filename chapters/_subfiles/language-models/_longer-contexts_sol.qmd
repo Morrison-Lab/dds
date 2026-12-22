@@ -49,7 +49,7 @@ fig.tight_layout();
 plt.show()
 ```
 
-[Perplexity](#def-perplexity) on the validation text of six counting models, by the number of earlier characters each one uses.
+[Perplexity](#def-perplexity) on the validation text of six counting [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model), by the number of earlier characters each one uses.
 
 :::
 
@@ -64,6 +64,6 @@ With $m = 5$,
 against `r sprintf("%.1f%%", 100 * py$unseen_shares[[3]])` with $m = 2$.
 Each of those characters has a count of 0,
 so its smoothed [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is at most $1 / `r py$n_chars`$,
-no more than the uniform model gives it.
+no more than the uniform [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) gives it.
 
 :::
