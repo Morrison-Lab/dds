@@ -23,8 +23,9 @@ the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-trai
 and the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) classifies `r sprintf("%.1f", 100 * py$batch_acc)`% of the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images correctly. <!-- check-term-links: allow: pictures, not images of a function -->
 The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at the first layer has size `r sprintf("%.1e", py$batch_grad)`,
 against `r sprintf("%.1e", py$plain_grad)` without it.
-The larger gradient lets the first layer learn,
-though larger is not always better.
+The larger gradient lets the first layer learn.
+If the gradient grew much more on its way back,
+it would be an [exploding gradient](training-deep-networks.qmd#def-exploding-gradient).
 
 ::: {#fig-image-spread}
 

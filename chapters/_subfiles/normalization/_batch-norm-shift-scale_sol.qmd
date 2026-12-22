@@ -36,6 +36,8 @@ $$
 && \text{(definition of the variance)} \\
 &= \avgto{i}{B} \paren{c \paren{z_{ij} - \smean{z}_j}}\sq
 && \text{(substitute the deviation)} \\
+&= \avgto{i}{B} c\sq \paren{z_{ij} - \smean{z}_j}\sq
+&& \text{(square of a product)} \\
 &= c\sq \, \avgto{i}{B} \paren{z_{ij} - \smean{z}_j}\sq
 && \text{(linearity of the sum)} \\
 &= c\sq \, \sigma_j\sq

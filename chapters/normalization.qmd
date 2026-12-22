@@ -132,13 +132,11 @@ The exercises are new.
 
 # Layer normalization
 
-## Definition
-
-<!-- heading shares the slide; do not re-flag -->
+## Averaging over units
 
 {{< include _subfiles/normalization/_one-image-average_sec.qmd >}}
 
-{{< slidebreak >}}
+## Definition
 
 {{< include _subfiles/normalization/_layer-norm_def.qmd >}}
 
