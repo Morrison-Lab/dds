@@ -2,7 +2,7 @@
 
 #### A layer from 784 inputs to 256 units
 
-Take a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with $n_{\text{in}} = 784$ [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input), the pixels of a $28 \times 28$ image, <!-- check-term-links: allow: a picture, not the image of a function -->
+Take a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with $n_{\text{in}} = 784$ [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input), the pixels of a $28 \times 28$ image, <!-- check-term-links: allow: a picture, not the image of a function -->
 and $n_{\text{out}} = 256$ [units](feedforward-networks.qmd#def-unit).
 
 ```{r}

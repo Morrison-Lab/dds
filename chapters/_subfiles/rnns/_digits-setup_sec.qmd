@@ -79,4 +79,4 @@ with `r format(py$n_train, big.mark = ",")` training images.
 and classifies it with a linear layer on the last [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state).
 With `step_size=8`,
 each step reads one row of the image.
-`train()` runs [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) `r py$LR` and batch size `r py$BATCH_SIZE`.
+`train()` runs [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) `r py$LR` and batch size `r py$BATCH_SIZE`.

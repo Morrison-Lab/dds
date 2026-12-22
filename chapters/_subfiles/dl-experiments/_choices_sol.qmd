@@ -1,12 +1,12 @@
 ::: {#sol-choices}
 
-[SGD](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-sgd) changes only the weights and biases of the two `nn.Linear` layers.
+[SGD](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-sgd) changes only the weights and biases of the two `nn.Linear` layers.
 These numbers are set before training starts, and stay as set:
 
 -   the [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) of the [hidden layer](feedforward-networks.qmd#def-hidden-layer), `width`;
 -   the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate), `lr`;
--   the number of [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch), `n_epochs`;
--   the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch) size, `batch_size`;
+-   the number of [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch), `n_epochs`;
+-   the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) size, `batch_size`;
 -   the random seed, `seed`;
 -   the sizes of the training and [validation sets](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set), `r py$n_train` and `r py$n_val`.
 

@@ -3,7 +3,7 @@
 #### Clipping a large gradient
 
 Fit `mpg` on [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) `horsepower` in the `Auto` data [@james2021islr] by [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) from $\vcoef = \vzero$.
-At the start the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the [sample mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse) ([sMSE](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse)) is large,
+At the start the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of the [sample mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse) ([sMSE](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse)) is large,
 because the [fitted](https://morrison-lab.github.io/lds/chapters/first-model.html#def-fitted-model) line is far from the data.
 Compute it, and clip it to [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) $\clipthresh = 5$:
 

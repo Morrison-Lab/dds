@@ -1,6 +1,6 @@
 ::: {#sol-relu-fix-part5b}
 
-Following the explanation of @sol-relu-fix-part5, XOR in two [units](feedforward-networks.qmd#def-unit), on binary [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input):
+Following the explanation of @sol-relu-fix-part5, XOR in two [units](feedforward-networks.qmd#def-unit), on binary [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input):
 
 $$\hidvalof{1} = \max(x_1 + x_2,\; 0), \qquad
   \hidvalof{2} = \max(x_1 + x_2 - 1,\; 0), \qquad

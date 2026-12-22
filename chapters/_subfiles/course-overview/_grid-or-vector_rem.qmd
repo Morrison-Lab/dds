@@ -3,7 +3,7 @@
 #### One image, two arrangements
 
 The file stores each image as a row of 64 numbers,
-a [feature vector](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature-vector) in $\reals^{64}$,
+a [feature vector](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector) in $\reals^{64}$,
 the form that models such as
 [logistic regression](https://morrison-lab.github.io/lds/chapters/logistic-regression.html)
 take as input.

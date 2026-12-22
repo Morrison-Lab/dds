@@ -24,7 +24,7 @@ ax.set_ylabel("error rate")
 plt.show()
 ```
 
-The [error rate](https://morrison-lab.github.io/lds/chapters/metrics.html#def-error-rate) of the 0-or-1 rule among the `r sum(py$is_01)` images of 0s and 1s,
+The [error rate](https://morrison-lab.github.io/lds/chapters/first-model.html#def-error-rate) of the 0-or-1 rule among the `r sum(py$is_01)` images of 0s and 1s,
 against the cutoff.
 
 :::

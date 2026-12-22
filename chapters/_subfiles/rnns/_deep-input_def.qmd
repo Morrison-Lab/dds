@@ -4,8 +4,8 @@
 
 A [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn) has a **deep input-to-hidden function**, or a **deep input**,
 when it passes each [input](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector) $\vx_t$ through one or more [hidden layers](feedforward-networks.qmd#def-hidden-layer),
-which together form a [map](https://morrison-lab.github.io/mcs/functions.html#def-function) $\phi$,
-and feeds the [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence)
+which together form a [map](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\phi$,
+and feeds the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence)
 
 $$\phi\paren{\vx_1}, \dots, \phi\paren{\vx_T}$$ {#eq-deep-input}
 

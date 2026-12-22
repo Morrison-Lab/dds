@@ -2,8 +2,8 @@
 
 #### How much gradient passes through a unit
 
-A non-linearity's [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is the factor that multiplies the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) on its way back through the [unit](feedforward-networks.qmd#def-unit).
-Compute it for the [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function), $\tanh$ and [ReLU](feedforward-networks.qmd#def-relu) at several [pre-activations](feedforward-networks.qmd#def-pre-activation) $a$:
+A non-linearity's [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is the factor that multiplies the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) on its way back through the [unit](feedforward-networks.qmd#def-unit).
+Compute it for the [sigmoid](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), $\tanh$ and [ReLU](feedforward-networks.qmd#def-relu) at several [pre-activations](feedforward-networks.qmd#def-pre-activation) $a$:
 
 ```{python}
 #| code-fold: false

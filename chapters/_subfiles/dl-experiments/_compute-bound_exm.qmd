@@ -34,13 +34,13 @@ fig.tight_layout();
 plt.show()
 ```
 
-Validation [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) after each [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) of 100-epoch runs of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 512 at two [learning rates](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate);
+Validation [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) after each [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of 100-epoch runs of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 512 at two [learning rates](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate);
 the dashed line marks epoch 20.
 
 :::
 
 At [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.03,
-[width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 512's validation [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) rises from `r sprintf("%.3f", py$slow_run[[20]])` after 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch)
+[width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 512's validation [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) rises from `r sprintf("%.3f", py$slow_run[[20]])` after 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch)
 to `r sprintf("%.3f", py$slow_run[[100]])` after 100.
 That run alone would suggest that 20 epochs hold the model back.
 But at its best learning rate the network gets `r sprintf("%.3f", py$at_20)` in 20 epochs,
