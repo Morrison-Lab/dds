@@ -532,7 +532,7 @@ All code in these notes, and in the homework, uses PyTorch [\[1\]](#ref-paszke20
 >
 >     25.488109588623047 0.0
 >
-> It is 25.5, not 0. By [Definition 4](#def-broadcasting), the [shapes](#def-shape) line up as 1 with 1797, and 1797 with a missing dimension. Both pairs of sizes are compatible, so the result has shape (1797, 1797). Its entry in row $i$ and column $j$ is image $i$’s ink minus image $j$’s ink.
+> The average of the squared differences is 25.5, not 0. By [Definition 4](#def-broadcasting), the [shapes](#def-shape) line up as 1 with 1797, and 1797 with a missing dimension. Both pairs of sizes are compatible, so the result has shape (1797, 1797). Its entry in row $i$ and column $j$ is image $i$’s ink minus image $j$’s ink.
 >
 > > **NOTE:**
 > >
@@ -726,7 +726,7 @@ where $\outvar_i$ is 1 if image $i$ is a 1 and 0 if it is a 0.
 >
 >     0.5055555555555555 0.5473628863066621 -0.04180733075110654
 >
-> By [Theorem 1](#thm-log-loss-slope), the slope is the share of 1s among the images minus the average probability the rule gives them. The 1s make up a share of 0.506 of the 360 images, and at $\param = 5$ the rule’s average probability of a 1 is 0.547. So the slope at $\param = 5$ is -0.0418. It is negative, so raising the cutoff from 5 lowers the [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss). The slope is 0 at the cutoff where the average probability equals the share of 1s.
+> By [Theorem 1](#thm-log-loss-slope), the slope is the share of 1s among the images minus the average probability the rule gives them. The 1s make up a share of 0.506 of the 360 images, and at $\param = 5$ the rule’s average probability of a 1 is 0.547. So the slope at $\param = 5$ is -0.0418. It is negative, so raising the cutoff slightly from 5 lowers the [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss). The slope is 0 at the cutoff where the average probability equals the share of 1s.
 
 ## 3.3 The slope by autograd
 
@@ -885,7 +885,7 @@ where $\outvar_i$ is 1 if image $i$ is a 1 and 0 if it is a 0.
 > >
 > > Figure 6: The path of [gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#the-algorithm) down the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) curve. The [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) is the same at every step, so the moves get shorter because the [slope](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) gets closer to 0.
 >
-> The update runs inside `torch.no_grad()`, which tells PyTorch not to record it: the step is a change to $\param$, not part of the loss. Without it, PyTorch would record the in-place subtraction on `theta`, and it raises an error for a recorded in-place change to a [tensor](#def-tensor) that was created with `requires_grad=True`.
+> The update runs inside `torch.no_grad()`, which tells PyTorch not to record it: the step is a change to $\param$, not part of the loss. Without it, the in-place subtraction would raise an error, because PyTorch refuses to record an in-place change to a [tensor](#def-tensor) that was created with `requires_grad=True`.
 
 # 4 Training a model
 
@@ -1072,9 +1072,9 @@ where $\outvar_i$ is 1 if image $i$ is a 1 and 0 if it is a 0.
 > > plt.show()
 > > ```
 > >
-> > [![The cutoff against the step number, for 100 steps. With the stored gradient cleared at each step, the cutoff rises and levels off at a dotted line, the cutoff with the lowest loss. Without clearing it, the cutoff swings from far below the line to far above it and back, and the swings are as large at the end as at the start.](pytorch-basics_files/figure-html/unnamed-chunk-45-13.png)](pytorch-basics_files/figure-html/unnamed-chunk-45-13.png "Figure 7: The cutoff during training with and without optimizer.zero_grad().  The dotted line is where the training that calls it ends, 6.5996. ")
+> > [![The cutoff against the step number, for 100 steps. With the stored gradient cleared at each step, the cutoff rises and levels off at a dotted line, the cutoff with the lowest loss. Without clearing it, the cutoff swings from far below the line to far above it and back, and the swings are as large at the end as at the start.](pytorch-basics_files/figure-html/unnamed-chunk-45-13.png)](pytorch-basics_files/figure-html/unnamed-chunk-45-13.png "Figure 7: The cutoff during training with and without optimizer.zero_grad().  The dotted line marks 6.5996,  the final cutoff of the run with the call. ")
 > >
-> > Figure 7: The cutoff during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) with and without `optimizer.zero_grad()`. The dotted line is where the training that calls it ends, 6.5996.
+> > Figure 7: The cutoff during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) with and without `optimizer.zero_grad()`. The dotted line marks 6.5996, the final cutoff of the run with the call.
 >
 > `loss.backward()` adds each new gradient to the one already in `.grad`. So without `optimizer.zero_grad()`, the gradient used at each step is the sum of the gradients of every step so far. The first step is the same as in [Example 9](#exm-training-step), with `.grad` at -0.3759. At the second step, `.grad` is -0.6199, the first step’s gradient plus the second’s. When the cutoff first passes the dotted line, the sum is still negative, so the next step moves the cutoff further past it. Over the 100 steps, the cutoff goes from -0.20 to 14.86 and crosses the line 13 times.
 >
