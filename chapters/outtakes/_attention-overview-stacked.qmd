@@ -1,0 +1,17 @@
+<!-- Cut from the "Queries, keys and values" section of chapters/attention-overview.qmd (2026-12-22, dds#69),
+because chapters/attention-transformers.qmd covers the same content. -->
+
+-   Written with all $T$ tokens stacked into the [rows of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\matr{Q}$, $\matr{K}$ and $\matr{V}$,
+    the whole computation is one expression: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+$$\attentionf{\matr{Q}, \matr{K}, \matr{V}} = \softmaxf{\frac{\matr{Q}\tp{\matr{K}}}{\sqrt{d_k}}} \matr{V}$$ {#eq-attention-stacked}
+
+-   The $\sqrt{d_k}$ in the denominator does not appear in the score of <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+    @eq-attention-score, and it matters.
+    When the entries of the queries and keys are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), with mean 0 and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1,
+    each entry of $\matr{Q}\tp{\matr{K}}$ has variance $d_k$ ([Why divide by $\sqrt{d_k}$?](attention-transformers.qmd#exr-dot-variance)),
+    so its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) grows like $\sqrt{d_k}$.
+    The [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of a vector with a few very large
+    entries is nearly one-hot, and its [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is then nearly zero.
+    Dividing by $\sqrt{d_k}$ keeps the scores in a range where the softmax still has a <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+    usable gradient
