@@ -11,7 +11,8 @@
 local environments = { Theorem = true, Proof = true }
 
 -- How callouty-theorem starts the title of a proof-type box; in PDF it gives a
--- theorem-type box no title.
+-- theorem-type box no title. Titles are matched by their start, so an author's
+-- own title such as "Proof strategy" counts too, and loses its box and title.
 local environment_titles = { "Solution", "Proof", "Remark" }
 
 -- Inside a callout's content, a custom node is still its serialized Div:
