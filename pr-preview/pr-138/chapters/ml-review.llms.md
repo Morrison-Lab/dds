@@ -28,7 +28,7 @@ The order of topics in these notes follows Brian Hutchinson’s CSCI 481/581, us
 
 1.  the parts of a learning problem: a set of candidate rules, the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) that pick one out, and a [loss function](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function);
 2.  why models are trained on a smooth loss rather than on their [error rate](https://morrison-lab.github.io/lds/chapters/metrics.html#def-error-rate);
-3.  why a model is chosen and judged on data it was not fit to.
+3.  why a model is judged on data it was not fit to.
 
 ## 1.2 The digits again
 
@@ -80,7 +80,7 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 
 > **NOTE:**
 >
-> **Example 1 (Three cutoffs and their empirical risks)** [Table 1](#tbl-three-cutoffs) counts the mistakes of three members of the set in [Solution 1](#sol-cutoff-choice).
+> **Exercise 3 (Comparing three cutoffs)**  
 >
 > Show code
 >
@@ -90,16 +90,15 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 > is_one = labels[is_01] == 1
 >
 > three_cutoffs = pd.DataFrame({"cutoff": [4, 7, 10]})
-> three_cutoffs["zeros_called_1"] = [
+> three_cutoffs["zeros_missed"] = [
 >     np.sum((ink_01 > c) & ~is_one) for c in three_cutoffs["cutoff"]
 > ]
-> three_cutoffs["ones_called_0"] = [
+> three_cutoffs["ones_missed"] = [
 >     np.sum((ink_01 <= c) & is_one) for c in three_cutoffs["cutoff"]
 > ]
-> three_cutoffs["risk"] = (
->     three_cutoffs["zeros_called_1"] + three_cutoffs["ones_called_0"]
-> ) / len(ink_01)
 > ```
+>
+> [Table 1](#tbl-three-cutoffs) counts the mistakes of three members of the set in [Solution 1](#sol-cutoff-choice).
 >
 > > **NOTE:**
 > >
@@ -108,20 +107,36 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 > > ``` downlit
 > > knitr::kable(
 > >   py$three_cutoffs,
-> >   digits = 3,
-> >   col.names = c("Cutoff", "0s called 1", "1s called 0", "Empirical risk")
+> >   col.names = c("Cutoff", "0s labeled as 1", "1s labeled as 0")
 > > )
 > > ```
 > >
-> > | Cutoff | 0s called 1 | 1s called 0 | Empirical risk |
-> > |-------:|------------:|------------:|---------------:|
-> > |      4 |          19 |           0 |          0.053 |
-> > |      7 |           2 |           7 |          0.025 |
-> > |     10 |           0 |          22 |          0.061 |
+> > | Cutoff | 0s labeled as 1 | 1s labeled as 0 |
+> > |-------:|----------------:|----------------:|
+> > |      4 |              19 |               0 |
+> > |      7 |               2 |               7 |
+> > |     10 |               0 |              22 |
 > >
-> > Table 1: Mistakes and [empirical risk](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-empirical-risk) of three cutoffs on the 360 images of 0s and 1s, under the 0-1 [loss function](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function).
+> > Table 1: Mistakes of three cutoffs on the 360 images of 0s and 1s.
 >
-> A low cutoff calls 0s with a little center ink 1s, and a high cutoff calls 1s with less center ink 0s. The cutoff 7 has the lowest [empirical risk](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-empirical-risk) of the three, so [empirical risk minimization](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-empirical-risk-minimization) over these three cutoffs picks it.
+> Which of these three cutoffs has the lowest [empirical risk](https://morrison-lab.github.io/lds/chapters/first-model.html#def-empirical-risk) under the 0-1 [loss function](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function)?
+
+> **NOTE:**
+>
+> *Solution 3*.
+>
+> Show code
+>
+> ``` python
+> three_cutoffs["mistakes"] = (
+>     three_cutoffs["zeros_missed"] + three_cutoffs["ones_missed"]
+> )
+> three_cutoffs["risk"] = three_cutoffs["mistakes"] / len(ink_01)
+> ```
+>
+> The cutoff 7. Its [empirical risk](https://morrison-lab.github.io/lds/chapters/first-model.html#def-empirical-risk) is its number of mistakes divided by the number of images: 9 / 360 = 0.025, against 0.053 for the cutoff 4 and 0.061 for the cutoff 10. So [empirical risk minimization](https://morrison-lab.github.io/lds/chapters/first-model.html#def-empirical-risk-minimization) over these three picks it.
+>
+> The low cutoff mislabels 0s whose center ink is above 4, and the high cutoff mislabels 1s whose center ink is 10 or less.
 
 # 3 Losses to train on
 
@@ -129,11 +144,11 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 
 > **NOTE:**
 >
-> **Exercise 3 (The error rate against the cutoff)** Among the 0s and 1s, plot the [error rate](https://morrison-lab.github.io/lds/chapters/metrics.html#def-error-rate) of the 0-or-1 rule against its cutoff $\param$, for every $\param$ from 0 to 16 in steps of 0.01.
+> **Exercise 4 (The error rate against the cutoff)** Among the 0s and 1s, plot the [error rate](https://morrison-lab.github.io/lds/chapters/metrics.html#def-error-rate) of the 0-or-1 rule against its cutoff $\param$, for every $\param$ from 0 to 16 in steps of 0.01.
 
 > **NOTE:**
 >
-> *Solution 3*.
+> *Solution 4*.
 >
 > > **NOTE:**
 > >
@@ -150,17 +165,17 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 > > plt.show()
 > > ```
 > >
-> > [![A staircase line of error rate against cutoff, from 0 to 16. Between its steps the line is flat. It falls in steps from the low cutoffs to a low, bumpy stretch at middle cutoffs, where it touches its lowest level on several short separate pieces, then climbs in steps toward the high cutoffs.](ml-review_files/figure-html/unnamed-chunk-6-1.png)](ml-review_files/figure-html/unnamed-chunk-6-1.png "Figure 1: The error rate of the 0-or-1 rule among the 360 images of 0s and 1s, against the cutoff.")
+> > [![A staircase line of error rate against cutoff, from 0 to 16. Between its steps the line is flat. It falls in steps from the low cutoffs to a low, bumpy stretch at middle cutoffs, where it touches its lowest level on several short separate pieces, then climbs in steps toward the high cutoffs.](ml-review_files/figure-html/unnamed-chunk-7-1.png)](ml-review_files/figure-html/unnamed-chunk-7-1.png "Figure 1: The error rate of the 0-or-1 rule among the 360 images of 0s and 1s, against the cutoff.")
 > >
 > > Figure 1: The [error rate](https://morrison-lab.github.io/lds/chapters/metrics.html#def-error-rate) of the 0-or-1 rule among the 360 images of 0s and 1s, against the cutoff.
 
 > **NOTE:**
 >
-> **Exercise 4 (Fitting by following the error rate)** Could [gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#the-algorithm) find the best cutoff by following the slope of the curve in [Figure 1](#fig-error-rate-curve)?
+> **Exercise 5 (Fitting by following the error rate)** Could [gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#the-algorithm) find the best cutoff by following the slope of the curve in [Figure 1](#fig-error-rate-curve)?
 
 > **NOTE:**
 >
-> *Solution 4*.
+> *Solution 5*.
 >
 > Show code
 >
@@ -190,7 +205,7 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 
 > **NOTE:**
 >
-> **Exercise 5 (The log loss against the cutoff)** Swap the 0-or-1 rule for a soft version, which gives each image a probability of being a 1:
+> **Exercise 6 (The log loss against the cutoff)** Swap the 0-or-1 rule for a soft version, which gives each image a probability of being a 1:
 >
 > $$\hprob = \sigmoidf{\predvar - \param},$$
 >
@@ -201,11 +216,11 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 > - $\sigmoid$ is the [logistic function](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#exm-logistic-function), $\sigmoidf{z} = 1 / (1 + \expf{-z})$,
 > - and $\hprob$ is the probability the rule gives that the image is a 1.
 >
-> Among the 0s and 1s, plot the mean [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-log-loss) of this rule against $\param$, over the cutoffs of [Exercise 3](#exr-error-rate-curve).
+> Among the 0s and 1s, plot the mean [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-log-loss) of this rule against $\param$, over the cutoffs of [Exercise 4](#exr-error-rate-curve).
 
 > **NOTE:**
 >
-> *Solution 5*.
+> *Solution 6*.
 >
 > > **NOTE:**
 > >
@@ -226,78 +241,9 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 > > plt.show()
 > > ```
 > >
-> > [![A smooth U-shaped curve of mean log loss against cutoff, from 0 to 16. It is high at both ends, falls steadily to a single lowest point at a middle cutoff, and rises steadily after it.](ml-review_files/figure-html/unnamed-chunk-8-3.png)](ml-review_files/figure-html/unnamed-chunk-8-3.png "Figure 2: The mean log loss of the soft 0-or-1 rule among the images of 0s and 1s, against the cutoff.")
+> > [![A smooth U-shaped curve of mean log loss against cutoff, from 0 to 16. It is high at both ends, falls steadily to a single lowest point at a middle cutoff, and rises steadily after it.](ml-review_files/figure-html/unnamed-chunk-9-3.png)](ml-review_files/figure-html/unnamed-chunk-9-3.png "Figure 2: The mean log loss of the soft 0-or-1 rule among the images of 0s and 1s, against the cutoff.")
 > >
 > > Figure 2: The mean [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-log-loss) of the soft 0-or-1 rule among the images of 0s and 1s, against the cutoff.
-
-> **NOTE:**
->
-> **Exercise 6 (Two mistakes under the log loss)**  
->
-> Show code
->
-> ``` python
-> # Of the 1s that the cutoff 8 calls 0s,
-> # take the ones with the least and the most center ink.
-> missed = np.flatnonzero(is_01)[is_one & (ink_01 <= 8)]
-> faint = missed[center_ink[missed].argmin()]
-> near = missed[center_ink[missed].argmax()]
-> faint_ink, near_ink = center_ink[faint], center_ink[near]
-> ```
->
-> The 0-or-1 rule with cutoff 8 calls both images in [Figure 3](#fig-two-mistakes) 0s, and both are 1s. Their center inks are 4.125 and 7.5.
->
-> > **NOTE:**
-> >
-> > Show code
-> >
-> > ``` python
-> > def show_digit(ax, i):
-> >     """Draw image `i` in `ax`, titled with its center ink."""
-> >     ax.imshow(images[i], cmap="gray_r", vmin=0, vmax=16)
-> >     ax.set(title=f"center ink {center_ink[i]}", xticks=[], yticks=[])
-> >
-> > fig, axes = plt.subplots(1, 2, figsize=(4, 2.3), layout="constrained")
-> > show_digit(axes[0], faint)
-> > show_digit(axes[1], near)
-> > plt.show()
-> > ```
-> >
-> > [![Two 8 by 8 grayscale images of handwritten 1s side by side. In the left one, the stroke fills only one of the two center columns. In the right one, the other center column holds gray ink too.](ml-review_files/figure-html/unnamed-chunk-10-5.png)](ml-review_files/figure-html/unnamed-chunk-10-5.png "Figure 3: Two images of 1s whose center ink is below 8. ")
-> >
-> > Figure 3: Two images of 1s whose center ink is below 8.
->
-> Both mistakes count the same in the [error rate](https://morrison-lab.github.io/lds/chapters/first-model.html#def-error-rate). Which one has the larger [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss) under the soft rule of [Exercise 5](#exr-log-loss-curve), with $\param = 8$?
-
-> **NOTE:**
->
-> *Solution 6*. The left image, the one with less [center ink](../chapters/course-overview.llms.md#sol-zero-or-one).
->
-> Show code
->
-> ``` python
-> def soft_rule(ink, c):
->     """Probability that an image with center ink `ink` is a 1."""
->     return 1 / (1 + np.exp(-(ink - c)))
->
-> p_faint, p_near = soft_rule(faint_ink, 8), soft_rule(near_ink, 8)
-> loss_faint, loss_near = -np.log(p_faint), -np.log(p_near)
-> print(p_faint, loss_faint)
-> ```
->
->     0.020332353342658753 3.895541900901097
->
-> Show code
->
-> ``` python
-> print(p_near, loss_near)
-> ```
->
->     0.3775406687981454 0.9740769841801068
->
-> The soft rule gives it a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of only 0.020 of being a 1, against 0.378 for the right image. The [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss) of an image is $-\log$ of the probability given to its true [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable), so it is 3.90 for the left image and 0.97 for the right one.
->
-> The log loss grows with how sure the rule was of the wrong label, and the 0-1 [loss function](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) is 1 for both. A small move of $\param$ changes both probabilities a little, so it changes the log loss a little, even when no label changes.
 
 > **NOTE:**
 >
@@ -319,7 +265,7 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 >
 > Yes. The curve in [Figure 2](#fig-log-loss-curve) is smooth, with one lowest point. Its slope is nonzero at every other cutoff, so a small enough step against the slope always goes downhill, and gradient descent has a direction to follow.
 >
-> The lowest [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-log-loss) is at $\param$ = 6.60. The hard rule with that cutoff gets 11 of the 360 images of 0s and 1s wrong, against 8 for the best cutoffs in [Solution 4](#sol-train-on-errors). Minimizing the log loss does not minimize the [error rate](https://morrison-lab.github.io/lds/chapters/metrics.html#def-error-rate), but, unlike the error rate, it can be minimized by gradient descent.
+> The lowest [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-log-loss) is at $\param$ = 6.60. The hard rule with that cutoff gets 11 of the 360 images of 0s and 1s wrong, against 8 for the best cutoffs in [Solution 5](#sol-train-on-errors). Minimizing the log loss does not minimize the [error rate](https://morrison-lab.github.io/lds/chapters/metrics.html#def-error-rate), but, unlike the error rate, it can be minimized by gradient descent.
 >
 > Deep networks are trained the same way: on a smooth loss such as the log loss, which is also called [cross-entropy](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-log-loss), while their error rate or [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) is what gets reported.
 
@@ -378,12 +324,20 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 >     return accuracy(predicted, labels[held_out]) - acc_fit
 >
 > gaps = np.array([test_minus_train(seed) for seed in range(200)])
-> print(np.mean(gaps > 0), np.mean(np.abs(gaps)).round(3))
+> print(f"test share higher in {np.mean(gaps > 0):.1%} of splits")
 > ```
 >
->     0.435 0.019
+>     test share higher in 43.5% of splits
 >
-> The [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set)’s share is higher here by the luck of this split: over 200 other random splits, it is the higher of the two in 44%, and the two shares differ by 1.9 percentage points on average.
+> Show code
+>
+> ``` python
+> print(f"average distance between the shares: {np.mean(np.abs(gaps)):.3f}")
+> ```
+>
+>     average distance between the shares: 0.019
+>
+> The [test set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set)’s share is higher here by the luck of this split: over 200 other random splits, it is the higher of the two in 44%, and the two shares differ by 1.9 percentage points on average.
 
 > **NOTE:**
 >
@@ -412,15 +366,11 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 >
 > This rule has learned the training images themselves rather than what the digits look like, which lds calls [overfitting](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-overfitting). Deep networks are flexible enough to memorize their training sets too, even when the labels are assigned at random [\[2\]](#ref-zhang2017rethinking), so these notes judge every network on images it was not trained on.
 
-## 4.2 Between memorizing and guessing
+## 4.2 The number of neighbors
 
 > **NOTE:**
 >
-> **Exercise 10 (Letting more neighbors vote)** Change the rule of [Exercise 9](#exr-nearest-image) so that the $k$ nearest images vote, and the digit with the most votes is the [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable). Split the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) of [Solution 8](#sol-held-out-averages) again: 600 images that vote, and a [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set) of the other 298. Plot the rule’s [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) on each of these two sets against $k$, for 13 values of $k$ from 1 to 600.
-
-> **NOTE:**
->
-> *Solution 10*.
+> **Exercise 10 (When every image votes)**  
 >
 > Show code
 >
@@ -444,56 +394,37 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 > )
 > ```
 >
+> Change the rule of [Exercise 9](#exr-nearest-image) so that the $k$ nearest images vote, and the digit with the most votes is the [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable). In [Figure 3](#fig-neighbor-count), 600 images of the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set) vote, and the other 298 are a [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set).
+>
+> Why is the rule so poor on both sets at $k = 600$?
+>
 > > **NOTE:**
 > >
 > > Show code
 > >
 > > ``` python
 > > fig, ax = plt.subplots(
-> >     figsize=(6, 3), layout="constrained", subplot_kw={"ylim": (0, 1.02)}
+> >     figsize=(6, 2.5), layout="constrained", subplot_kw={"ylim": (0, 1.02)}
 > > )
 > > ax.plot(ks, acc_voters, marker="o", label="images that vote")
 > > ax.plot(ks, acc_validation, marker="s", linestyle="--", label="validation set")
 > > ax.set_xscale("log")
-> > ax.set_xticks([1, 3, 10, 30, 100, 300], labels=["1", "3", "10", "30", "100", "300"])
+> > ax.set_xticks([1, 3, 10, 30, 100, 600], labels=["1", "3", "10", "30", "100", "600"])
 > > ax.set_xlabel("number of neighbors that vote, $k$")
 > > ax.set_ylabel("accuracy")
 > > ax.legend()
 > > plt.show()
 > > ```
 > >
-> > [![Two lines of accuracy against the number of neighbors, from 1 to 600 on a log scale. The line for the images that vote starts near 1 and falls all the way. The validation line starts below one half, rises to a peak at 30 neighbors, and falls to about one tenth at 600. The two lines are far apart at 1 neighbor and close together from 10 on.](ml-review_files/figure-html/unnamed-chunk-19-7.png)](ml-review_files/figure-html/unnamed-chunk-19-7.png "Figure 4: The accuracy of the voting rule on the 600 images that vote and on the validation set. ")
+> > [![Two lines of accuracy against the number of neighbors, from 1 to 600 on a log scale. The line for the images that vote starts near 1 and falls all the way. The validation line starts below one half, rises a little, stays nearly flat just above one half from 10 to 50 neighbors, and falls to about one tenth at 600. The two lines are far apart at 1 neighbor and close together from 10 on.](ml-review_files/figure-html/unnamed-chunk-16-5.png)](ml-review_files/figure-html/unnamed-chunk-16-5.png "Figure 3: The accuracy of the voting rule on the 600 images that vote and on the validation set, for 13 values of k from 1 to 600. ")
 > >
-> > Figure 4: The [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) of the voting rule on the 600 images that vote and on the [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set).
->
-> The two ends of [Figure 4](#fig-neighbor-count) fail in opposite ways:
->
-> - With $k = 1$, the rule recalls the images that vote, 97.7% of them, and gets only 44.0% of the [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set) right. This gap is the [overfitting](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-overfitting) that [Solution 9](#sol-nearest-image) found.
-> - With $k = 600$, every image gets the same [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable), the commonest digit among the 600, and the rule is right for 11.8% and 8.1%. It is too rigid to fit even the images that vote, which is [underfitting](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-underfitting).
+> > Figure 3: The [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) of the voting rule on the 600 images that vote and on the [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set), for 13 values of $k$ from 1 to 600.
 
 > **NOTE:**
 >
-> **Exercise 11 (Choosing the number of neighbors)** Which $k$ in [Figure 4](#fig-neighbor-count) would you use to [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable) new images?
-
-> **NOTE:**
+> *Solution 10*. All 600 images vote on every image, so every image gets the same [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable): 6, the commonest digit among the 600. That label is right for 11.8% of the images that vote and 8.1% of the [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set). The rule is too rigid to fit even the images that vote, which is [underfitting](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-underfitting).
 >
-> *Solution 11*.
->
-> Show code
->
-> ``` python
-> best_k = ks[acc_validation.argmax()]
-> acc_best_test = accuracy(vote(hand_features[test], best_k), labels[test])
-> print(best_k, round(acc_validation.max(), 3), round(acc_best_test, 3))
-> ```
->
->     30 0.544 0.513
->
-> $k = 30$, which has the highest [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) on the [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set). The images that vote cannot make this choice: their accuracy is highest at $k = 1$, the rule that memorizes them.
->
-> The [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set) took no part in choosing $k$, so it is the set to report. The rule with $k = 30$ gets 51.3% of the test set right, against 48.5% for the digit-average rule of [Solution 8](#sol-held-out-averages).
->
-> The number of neighbors is a [hyperparameter](https://morrison-lab.github.io/lds/chapters/model-selection.html#def-hyperparameter): it is set before the rule sees the images that vote, not computed from them. A [deep network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) has many, such as its number of [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) and its [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate), and they are chosen on a validation set too.
+> At $k = 1$ the rule fails in the opposite way. It gets 97.7% of the images that vote right, but only 44.0% of the validation set. This gap is [overfitting](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-overfitting), as in [Solution 9](#sol-nearest-image). The best values on the validation set lie between these two ends. The DATA 471 notes show the same pattern on another [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), in [error against the number of neighbors](https://morrison-lab.github.io/lds/chapters/non-parametric-models.html#fig-knn-error-vs-k).
 
 # 5 What carries over
 
@@ -507,7 +438,7 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 > | [Parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) | The cutoff $\param$ | The weights of every layer |
 > | Training loss | [Log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-log-loss) of the soft rule | [Cross-entropy](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-log-loss), the log loss of a [softmax](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#sec-multiclass) output |
 > | Fitting | A search over a grid of cutoffs | [Stochastic gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#sec-sgd) on minibatches of the loss |
-> | Choosing settings | The number of neighbors $k$, on a [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set) | The [widths](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) of the layers and the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate), on a [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set) |
+> | [Hyperparameters](https://morrison-lab.github.io/lds/chapters/model-selection.html#def-hyperparameter) | The number of neighbors $k$ | The number of [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) and the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) |
 > | Judging | [Accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) of the digit-average and nearest-neighbor rules on a held-out [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set) | Accuracy on held-out images |
 >
 > Table 2: Each piece of a learning problem on this page, and its counterpart in a deep network.
