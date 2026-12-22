@@ -19,7 +19,7 @@ assert (wrong_differences[:5, :5].diagonal() == 0).all()
 assert (wrong_differences[:5, :5] == 0).sum() == 5
 ```
 
-It is `r sprintf("%.1f", py$wrong_average)`, not 0.
+The average of the squared differences is `r sprintf("%.1f", py$wrong_average)`, not 0.
 By @def-broadcasting,
 the [shapes](#def-shape) line up as 1 with `r py$n_images`, <!-- check-term-links: allow: an ordinary use of the word, a line in the figure or the verb -->
 and `r py$n_images` with a missing dimension. <!-- check-term-links: allow: a dimension of a tensor, linked through @def-broadcasting -->

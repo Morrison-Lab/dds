@@ -54,7 +54,8 @@ plt.show()
 ```
 
 The cutoff during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) with and without `optimizer.zero_grad()`. <!-- check-term-links: allow: the soft rule's cutoff, introduced with the rule -->
-The dotted line is where the training that calls it ends, `r sprintf("%.4f", py$theta_module)`. <!-- check-term-links: allow: an ordinary use of the word, a line in the figure or the verb -->
+The dotted line marks `r sprintf("%.4f", py$theta_module)`, <!-- check-term-links: allow: an ordinary use of the word, a line in the figure or the verb -->
+the final cutoff of the run with the call. <!-- check-term-links: allow: an ordinary use of the word, a line in the figure or the verb -->
 
 :::
 

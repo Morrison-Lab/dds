@@ -29,8 +29,10 @@ assert torch.allclose((rows * w).sum(dim=1), ink)
   puts each weight at its own pixel's place among the 64.
 - The [shapes](#def-shape) (`r py$n_images`, 64) and (64,) give a result of shape (`r py$n_images`,),
   one number per image. <!-- check-term-links: allow: one of the digit images -->
-- `.float()` is needed because `@` refuses two different [data types](#def-dtype):
-  `rows` holds [integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers), and `torch.zeros` makes 32-bit floats.
+- `.float()` is needed
+  because `@` refuses two different [data types](#def-dtype):
+  `rows` holds [integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers),
+  and `torch.zeros` makes 32-bit floats.
 - The average of the center pixels taken directly, `ink_by_slice`, holds the same numbers,
   `r if (py$ink_gap == 0) "exactly" else paste("to within", format(py$ink_gap, digits = 2))`.
 - `rows * w` is not a [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult).

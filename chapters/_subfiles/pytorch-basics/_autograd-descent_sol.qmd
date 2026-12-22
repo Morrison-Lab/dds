@@ -54,7 +54,8 @@ plt.show()
 
 The path of [gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#the-algorithm) down the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) curve.
 The [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) is the same at every step,
-so the moves get shorter because the [slope](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) gets closer to 0.
+so the moves get shorter
+because the [slope](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) gets closer to 0.
 
 :::
 
