@@ -12,6 +12,6 @@ for digit_class, ax in enumerate(axes):
 plt.show()
 ```
 
-The first [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) image of each digit. <!-- check-term-links: allow: a picture, not the image of a function -->
+The first image of each digit in the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set). <!-- check-term-links: allow: a picture, not the image of a function -->
 
 :::

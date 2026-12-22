@@ -1,10 +1,11 @@
 ::: {#def-one-by-one-convolution}
 
-#### One-by-one convolution
+#### One-by-one convolution ($1 \times 1$ convolution, pointwise convolution)
 
-A **one-by-one convolution** is a [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) whose [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) are one pixel high and one pixel wide.
+A **one-by-one convolution**, also called a **$1 \times 1$ convolution** or **pointwise convolution**, <!-- check-term-links: allow: the names this div defines -->
+is a [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) whose [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) are one pixel high and one pixel wide.
 Each of its outputs is a [weighted sum](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum) of the [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) of one pixel,
-plus a [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset)
+plus a [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) if the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) has one
 [@lin2014network, section 3.1].
 
 :::

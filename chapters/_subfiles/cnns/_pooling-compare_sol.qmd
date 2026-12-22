@@ -12,6 +12,8 @@ max_pooled = nn.MaxPool2d(2)(one_digit)
 avg_pooled = nn.AvgPool2d(2)(one_digit)
 # The prose and the alt text say this; stop the render if it is false.
 assert (max_pooled >= avg_pooled).all()
+n_darker = (max_pooled > avg_pooled).sum().item()
+n_pooled = max_pooled.numel()
 
 panels = {
     "digit": one_digit,
@@ -25,8 +27,6 @@ for ax, (name, image) in zip(axes, panels.items()):
     ax.set_xticks([]);
     ax.set_yticks([]);
 plt.show()
-n_darker = (max_pooled > avg_pooled).sum().item()
-n_pooled = max_pooled.numel()
 ```
 
 One [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) digit before and after two kinds of [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling).
