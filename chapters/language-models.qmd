@@ -112,8 +112,6 @@ The exercises are new.
 
 {{< include _subfiles/language-models/_perplexity_exm.qmd >}}
 
-{{< include _subfiles/language-models/_perplexity_read.qmd >}}
-
 {{< slidebreak >}}
 
 {{< include _subfiles/language-models/_comparing-perplexities_rem.qmd >}}
@@ -135,6 +133,8 @@ The exercises are new.
 {{< slidebreak >}}
 
 {{< include _subfiles/language-models/_ngram-model_exm.qmd >}}
+
+{{< include _subfiles/language-models/_ngram-model_read.qmd >}}
 
 # A recurrent language model
 

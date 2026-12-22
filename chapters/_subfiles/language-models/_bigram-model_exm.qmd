@@ -20,13 +20,16 @@ print(repr(top_after_t), p_top_after_t, p_u_after_q)
 ::: {#fig-bigram-model}
 
 ```{python}
-#| fig-alt: "A 27 by 27 heat map of the probability of the next character, with the character before it down the side and the next character across, for the space and the letters a to z. Most cells are near 0. The row for q has one bright cell, at u."
+#| fig-alt: "A 27 by 27 heat map of the probability of the next character, with the character before it down the side and the next character across, for the space and the letters a to z. Most cells are near 0. The brightest cells are u after q and e after z, both close to 1."
 shown = " abcdefghijklmnopqrstuvwxyz"
 shown_ids = [index[ch] for ch in shown]
 shown_p = counted[shown_ids][:, shown_ids]
-# The alt text says most cells are near 0, and that q is always followed by u.
+# The alt text says most cells are near 0, and names the two brightest.
 assert (shown_p < 0.05).float().mean() > 0.5
-assert p_u_after_q > 0.99
+brightest = shown_p.flatten().topk(2)
+assert brightest.values.min() > 0.95
+bright_pairs = {shown[i // 27] + shown[i % 27] for i in brightest.indices.tolist()}
+assert bright_pairs == {"qu", "ze"}
 fig, ax = plt.subplots(figsize=(5.5, 5))
 image = ax.imshow(shown_p, cmap="viridis", vmin=0, vmax=1);
 labels = ["space"] + list(shown[1:])
