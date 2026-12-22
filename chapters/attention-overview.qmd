@@ -277,7 +277,7 @@ GeeksforGeeks explains [self-attention](https://www.geeksforgeeks.org/nlp/self-a
 <!-- {{</* include outtakes/_attention-overview-multi-head.qmd */>}} -->
 
 -   One [self-attention](attention-transformers.qmd#def-self-attention) computation learns one notion of relevance.
-    But `crane` relates to `lake` for a different reason than a verb relates to its subject, and a single attention distribution has to [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) those notions together <!-- check-term-links: allow: a probability distribution in the ordinary sense, which pds defines only through its CDF -->
+    But `crane` relates to `lake` for a different reason than a verb relates to its subject, and a single attention distribution, the weights $\attnweight_{i1}, \dots, \attnweight_{iT}$, has to [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) those notions together <!-- check-term-links: allow: a probability distribution in the ordinary sense, which pds defines only through its CDF -->
 
 -   So [multi-head attention](attention-transformers.qmd#def-multi-head-attention) runs several [heads](attention-transformers.qmd#def-attention-head) side by side,
     each with its own [query](attention-transformers.qmd#def-query), [key](attention-transformers.qmd#def-key) and [value](attention-transformers.qmd#def-value) [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix).
