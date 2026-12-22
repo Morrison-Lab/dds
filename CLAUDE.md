@@ -29,7 +29,7 @@ Pages execute Python (PyTorch) through R's `reticulate`, inside knitr.
 | `Morrison-Lab/dlg` | Homework, exams, solutions --- whoever wrote them |
 | `Morrison-Lab/mlr` | Copyrighted material, large files, past offerings' originals |
 
-This repository is meant to be public, like the lab's other notes sites;
+This repository is public, like the lab's other notes sites;
 `dlg` and `mlr` stay private (Ezra, 2026-10-22).
 This repository is what students read,
 so **nothing that reveals an answer to a graded item belongs in it**.
