@@ -112,16 +112,6 @@ The exercises are new.
 
 {{< include _subfiles/normalization/_running-average_exm.qmd >}}
 
-## The rest of the minibatch
-
-<!-- heading shares the slide; do not re-flag -->
-
-{{< include _subfiles/normalization/_minibatch-companions_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/normalization/_minibatch-companions_sol.qmd >}}
-
 ## Batch normalization in the deep network
 
 <!-- heading shares the slide; do not re-flag -->
@@ -136,19 +126,19 @@ The exercises are new.
 
 {{< include _subfiles/normalization/_why-batch-norm_rem.qmd >}}
 
+## The rest of the minibatch
+
+{{< include _subfiles/normalization/_minibatch-companions_exm.qmd >}}
+
 # Layer normalization
 
-## Averaging over units
+## Definition
 
 <!-- heading shares the slide; do not re-flag -->
 
-{{< include _subfiles/normalization/_one-image-average_exr.qmd >}}
+{{< include _subfiles/normalization/_one-image-average_sec.qmd >}}
 
 {{< slidebreak >}}
-
-{{< include _subfiles/normalization/_one-image-average_sol.qmd >}}
-
-## Definition
 
 {{< include _subfiles/normalization/_layer-norm_def.qmd >}}
 

@@ -4,7 +4,7 @@
 
 In @def-batch-norm,
 $j$ names a [unit](feedforward-networks.qmd#def-unit) and $i$ an example.
-Other sources write the same two quantities differently:
+Other sources write the mean $\smean{z}_j$ and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma_j\sq$ differently:
 
 - @ioffe2015batch drop the unit's index,
   and write $\mu_{\mathcal{B}}$ and $\sigma_{\mathcal{B}}\sq$ for a [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch) $\mathcal{B}$;

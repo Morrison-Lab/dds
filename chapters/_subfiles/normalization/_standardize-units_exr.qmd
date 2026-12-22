@@ -2,7 +2,7 @@
 
 #### Keeping the images apart
 
-In @sol-deep-plain, each [unit](feedforward-networks.qmd#def-unit)'s values differ less from image to image after every block. <!-- check-term-links: allow: a building block of the network, not a block matrix; a picture, not the image of a function -->
+In @sol-deep-plain, a [unit](feedforward-networks.qmd#def-unit)'s values differ less from image to image after every block, on average over the units. <!-- check-term-links: allow: a building block of the network, not a block matrix; a picture, not the image of a function -->
 What could a block do to the [pre-activation](feedforward-networks.qmd#def-pre-activation)s of one unit, <!-- check-term-links: allow: a building block of the network, not a block matrix -->
 using only the images in the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch), <!-- check-term-links: allow: pictures, not images of a function -->
 so that their [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) across those images is 1? <!-- check-term-links: allow: pictures, not images of a function -->

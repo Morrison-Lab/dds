@@ -12,6 +12,10 @@ largest_mean = normed.mean(dim=0).abs().max().item()
 std_min = normed.std(dim=0, correction=0).min().item()
 std_max = normed.std(dim=0, correction=0).max().item()
 print(largest_mean, std_min, std_max)
+```
+
+```{python}
+#| include: false
 # Stop the render if the figure's alt text stops being true.
 pre_means, pre_stds = pre.mean(dim=0), pre.std(dim=0, correction=0)
 assert pre_means.min() < -0.5 and pre_means.max() > 0.5
@@ -26,7 +30,7 @@ assert largest_mean < 0.01 and std_min > 0.99 and std_max < 1.01
 #| fig-alt: "Two panels, each with a dot and a vertical bar for each of 64 units, sorted by mean. Before batch normalization the dots climb from below -0.5 to above 0.5, and the bars, one standard deviation each way, are short and uneven. After it every dot sits at 0 and every bar runs from -1 to 1."
 import matplotlib.pyplot as plt
 
-by_mean = pre_means.argsort()
+by_mean = pre.mean(dim=0).argsort()
 fig, axes = plt.subplots(1, 2, figsize=(7.5, 3.2), sharey=True, layout="constrained")
 panels = [
     (pre, "before batch normalization"),

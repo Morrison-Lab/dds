@@ -27,9 +27,23 @@ z'_{ij} - \smean{z'}_j
 \end{aligned}
 $$
 
-The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) the squared deviations, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-so it is multiplied by $c\sq$,
-and its square root by $c$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+The new [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is
+
+$$
+\begin{aligned}
+(\sigma'_j)\sq
+&= \avgto{i}{B} \paren{z'_{ij} - \smean{z'}_j}\sq
+&& \text{(definition of the variance)} \\
+&= \avgto{i}{B} \paren{c \paren{z_{ij} - \smean{z}_j}}\sq
+&& \text{(substitute the deviation)} \\
+&= c\sq \, \avgto{i}{B} \paren{z_{ij} - \smean{z}_j}\sq
+&& \text{(linearity of the sum)} \\
+&= c\sq \, \sigma_j\sq
+&& \text{(definition of $\sigma_j\sq$)},
+\end{aligned}
+$$
+
+so $\sigma'_j = c \, \sigma_j$,
 since $c > 0$.
 In the normalized value the two factors of $c$ cancel:
 
@@ -39,7 +53,12 @@ $$
 = \frac{z_{ij} - \smean{z}_j}{\sigma_j}.
 $$
 
-So however much the earlier [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) shrink a [pre-activation](feedforward-networks.qmd#def-pre-activation),
-[batch normalization](#def-batch-norm) returns it at the same size. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+With $\smallconst = 0$,
+[batch normalization](#def-batch-norm) therefore returns a [pre-activation](feedforward-networks.qmd#def-pre-activation) at the same size <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+however much the earlier [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) shrink it.
+With $\smallconst > 0$, the size is the same only while $\sigma_j\sq$ stays much larger than $\smallconst$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+which PyTorch sets to $10^{-5}$ [@pytorch_batchnorm1d].
+Normalizing in every block keeps $\sigma_j\sq$ that large, <!-- check-term-links: allow: a building block of the network, not a block matrix -->
+because the shrinking starts over at each block instead of building up. <!-- check-term-links: allow: a building block of the network, not a block matrix -->
 
 :::

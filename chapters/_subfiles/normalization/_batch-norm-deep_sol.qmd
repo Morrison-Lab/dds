@@ -2,6 +2,8 @@
 
 ```{python}
 #| code-fold: show
+batch_net = make_deep(make_norm=nn.BatchNorm1d)
+batch_loss, batch_acc = train(batch_net)
 batch_grad = first_layer_grad(make_deep(make_norm=nn.BatchNorm1d))
 batch_spread = image_spread(make_deep(make_norm=nn.BatchNorm1d))
 print(batch_loss, batch_acc, batch_grad)
@@ -18,10 +20,11 @@ assert all(later < earlier for earlier, later in zip(plain_spread, plain_spread[
 `r if (py$batch_loss < 0.9 * py$chance_loss) "Yes" else "No"`.
 With [batch normalization](#def-batch-norm) in every block,
 the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) is `r sprintf("%.3f", py$batch_loss)`,
-from the run in @sol-minibatch-companions.
-The network classifies `r sprintf("%.1f", 100 * py$batch_acc)`% of the test images correctly.
+and the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) classifies `r sprintf("%.1f", 100 * py$batch_acc)`% of the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images correctly. <!-- check-term-links: allow: pictures, not images of a function -->
 The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at the first layer has size `r sprintf("%.1e", py$batch_grad)`,
 against `r sprintf("%.1e", py$plain_grad)` without it.
+The larger gradient lets the first layer learn,
+though larger is not always better.
 
 ::: {#fig-image-spread}
 

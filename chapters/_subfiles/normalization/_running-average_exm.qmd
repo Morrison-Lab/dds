@@ -17,6 +17,10 @@ n_updates = len(batch_means)
 epoch_mean = np.mean(batch_means)
 start_weight = (1 - tracker.momentum) ** n_updates
 print(tracker.momentum, n_updates, start_weight)
+```
+
+```{python}
+#| include: false
 # Stop the render if the figure's alt text or the prose stops being true.
 assert running_means[0] == 0
 assert abs(running_means[1] - 0.1 * batch_means[0]) < 1e-6
@@ -55,6 +59,6 @@ so after the `r py$n_updates` minibatches of one [epoch](https://morrison-lab.gi
 $`r 1 - py$tracker$momentum`^{`r py$n_updates`} \approx `r sprintf("%.3f", py$start_weight)`$.
 The [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) keeps a running average of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) too,
 which starts at 1
-and divides each minibatch's sum of squares by $B - 1$ instead of $B$ [@pytorch_batchnorm1d]. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and divides each minibatch's sum of squared deviations by $B - 1$ instead of $B$ [@pytorch_batchnorm1d]. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 :::

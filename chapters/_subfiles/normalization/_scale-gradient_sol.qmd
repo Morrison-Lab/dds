@@ -45,6 +45,11 @@ with torch.no_grad():
 grad_after = weight_grad(scaled_net)
 grad_ratio = (grad_before.norm() / grad_after.norm()).item()
 print(grad_ratio)
+```
+
+```{python}
+#| include: false
+# Stop the render if the gradients stop differing by the factor of 10.
 assert torch.allclose(grad_after, grad_before / 10, atol=1e-6)
 ```
 
