@@ -16,10 +16,6 @@ resources:
 library(reticulate)
 source("../tools/use-torch.R")
 use_torch(c("numpy", "pandas", "matplotlib"))
-# The first import of matplotlib's fonts on a computer can print a message
-# that it is building its font cache. Importing them here sends that message
-# to the render's log instead of the output of a chunk below (dds#73).
-py_run_string("import matplotlib.font_manager")
 ```
 
 ::: notes

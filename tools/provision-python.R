@@ -1,4 +1,5 @@
-# Have reticulate fetch uv and Python once, before any page runs.
+# Have reticulate fetch uv and Python once, before any page runs,
+# and have matplotlib build its font cache.
 #
 # Pages declare their Python packages with reticulate::py_require(), and
 # reticulate then builds the environment through uv, downloading uv itself on
@@ -9,8 +10,14 @@
 # Doing the download here, in a clean R process with no Julia loaded, makes
 # the result the same whichever pages the freeze cache lets run.
 #
-# Run as a Quarto `pre-render` script. A second run finds uv cached and returns
-# at once; a failure here stops the render, which is the point.
-reticulate::py_require("numpy")
+# The first import of matplotlib's fonts on a computer can print a message
+# that it is building its font cache, into the output of whichever chunk
+# runs first. Importing them here sends that message to the render's log,
+# and every page then finds the cache (dds#73, dds#143).
+#
+# Run as a Quarto `pre-render` script. A second run finds uv and the font cache
+# and returns at once; a failure here stops the render, which is the point.
+reticulate::py_require(c("numpy", "matplotlib"))
 config <- reticulate::py_config()
 cat("Python for the render:", config$python, "\n")
+invisible(reticulate::import("matplotlib.font_manager"))
