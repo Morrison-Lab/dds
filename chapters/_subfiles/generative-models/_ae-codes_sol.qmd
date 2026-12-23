@@ -40,10 +40,11 @@ assert min(same_share) < 0.7
 
 The codes have means `r sprintf("%.2f", py$ae_code_mean[[1]])` and `r sprintf("%.2f", py$ae_code_mean[[2]])`,
 and standard deviations `r sprintf("%.2f", py$ae_code_sd[[1]])` and `r sprintf("%.2f", py$ae_code_sd[[2]])`.
-Images of the same digit get nearby codes, but some digits overlap. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Images of the same digit get nearby codes,
+but some digits overlap.
 The nearest other code belongs to the same digit
-for `r sprintf("%.0f%%", 100 * max(unlist(py$same_share)))` of the images of a `r which.max(unlist(py$same_share)) - 1`, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-and for only `r sprintf("%.0f%%", 100 * min(unlist(py$same_share)))` of the images of a `r which.min(unlist(py$same_share)) - 1`. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+for `r sprintf("%.0f%%", 100 * max(unlist(py$same_share)))` of the images of a `r which.max(unlist(py$same_share)) - 1`,
+and for only `r sprintf("%.0f%%", 100 * min(unlist(py$same_share)))` of the images of a `r which.min(unlist(py$same_share)) - 1`.
 Nothing in `ae_loss()` says where the codes should lie,
 so these numbers come out of training,
 and a different seed would move them.

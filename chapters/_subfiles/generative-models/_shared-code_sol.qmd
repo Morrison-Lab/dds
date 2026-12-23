@@ -16,7 +16,6 @@ $$
 
 $f''(u) = \smean{x} / u^2 + (1 - \smean{x}) / (1 - u)^2 > 0$,
 so $u = \smean{x}$ is the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum).
-If $\smean{x}$ is 0 or 1, $f$ falls all the way to that value of $u$.
 
 So the best image for a shared code is the average of the images that share it. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 Strokes that do not line up average to grey, <!-- check-term-links: allow: an ordinary word here, not the defined term -->

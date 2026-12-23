@@ -142,6 +142,10 @@ The exercises are new.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/generative-models/_elbo_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/generative-models/_elbo_rem.qmd >}}
 
 ## Sampling

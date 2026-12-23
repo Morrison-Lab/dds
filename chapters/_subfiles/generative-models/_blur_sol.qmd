@@ -101,8 +101,10 @@ and new digits from a [variational autoencoder](#def-vae) with codes of 32 numbe
 
 Each code of a [variational autoencoder](#def-vae) is a random draw, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 and the KL term keeps the draws of different images overlapping. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-So images still share codes, whatever the code's length, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-and @sol-shared-code says that the decoder then [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) them.
+So images still share codes, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+whatever the code's length, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and @sol-shared-code says
+that the decoder then [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) them.
 A weaker KL term tests this explanation. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 With 8 numbers and the KL term multiplied by 0.3,
 the sharpness rises from `r sprintf("%.0f%%", 100 * py$made_sharpness[[2]])` to `r sprintf("%.0f%%", 100 * py$weak_sharpness)`.

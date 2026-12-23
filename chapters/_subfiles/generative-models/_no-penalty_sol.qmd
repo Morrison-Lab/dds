@@ -2,12 +2,13 @@
 
 Typical [standard deviations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) shrink toward 0.
 
-The noise in the code makes the decoder's task harder, <!-- check-term-links: allow: the random input of a generator, not the noise of a regression model -->
+The random draw of the code makes the decoder's task harder, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 because one image reaches the decoder as many different codes. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 The reconstruction [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) therefore rewards a smaller $\vecf{\sigma}(\vx)$,
 and nothing opposes it.
 The KL term does:
-by @thm-kl-normal, it holds $-\logf{\sigma^2}$, which grows without bound as $\sigma$ goes to 0. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+by @thm-kl-normal, it contains the term $-\logf{\sigma^2}$,
+which grows without bound as $\sigma$ goes to 0. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 ```{python}
 #| code-fold: show
