@@ -87,11 +87,11 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Exercise 1 (The probability of a word)** Let $X_1, X_2, X_3$ be the next three characters of a text. Use the [chain rule of probability](https://morrison-lab.github.io/lds/chapters/probability.html#thm-chain-rule) to write $\Prf{X_1 = \texttt{t}, X_2 = \texttt{h}, X_3 = \texttt{e}}$ as a product of three probabilities, each about one character.
+> **Exercise 1 (The probability of a word)** Let $X_1, X_2, X_3$ be the next three characters of a text. Use the [chain rule of probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events) to write $\Prf{X_1 = \texttt{t}, X_2 = \texttt{h}, X_3 = \texttt{e}}$ as a product of three probabilities, each about one character.
 
 > **NOTE:**
 >
-> *Solution 1*. The [chain rule of probability](https://morrison-lab.github.io/lds/chapters/probability.html#thm-chain-rule) conditions each character on the ones before it:
+> *Solution 1*. The [chain rule of probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events) conditions each character on the ones before it:
 >
 > $$\begin{aligned}
 > &\Prf{X_1 = \texttt{t}, X_2 = \texttt{h}, X_3 = \texttt{e}} \\
@@ -104,7 +104,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Definition 1 (Language model)** A **language model** gives, for each position $t$ in a sequence of symbols $x_1, \dots, x_n$, a probability distribution $\condPr{X_t = x}{x_1, \dots, x_{t-1}}$ over the symbol $x$ at that position, given the symbols before it [\[2, Sec. 12.4\]](#ref-goodfellow2016deep). By the [chain rule of probability](https://morrison-lab.github.io/lds/chapters/probability.html#thm-chain-rule), the product of these probabilities over $t = 1, \dots, n$ is the probability of the whole sequence. The symbols, often called tokens, can be characters or words; these notes use characters.
+> **Definition 1 (Language model)** A **language model** gives, for each position $t$ in a sequence of symbols $x_1, \dots, x_n$, a probability distribution $\condPr{X_t = x}{x_1, \dots, x_{t-1}}$ over the symbol $x$ at that position, given the symbols before it [\[2, Sec. 12.4\]](#ref-goodfellow2016deep). By the [chain rule of probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events), the product of these probabilities over $t = 1, \dots, n$ is the probability of the whole sequence. The symbols, often called tokens, can be characters or words; these notes use characters.
 
 > **NOTE:**
 >
@@ -284,7 +284,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 > assert bigram_nll < uniform_nll
 > ```
 >
-> The average is 2.38. The uniform model of [Example 1](#exm-language-model) gives every character probability $1 / 61$, so its average is $\log 61 = 4.11$. The lower average means the [bigram model](#def-bigram-model) gives the validation text higher probability. This average is the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-cross-entropy-loss) of the model’s predictions of the validation characters.
+> The average is 2.38. The uniform model of [Example 1](#exm-language-model) gives every character probability $1 / 61$, so its average is $\log 61 = 4.11$. The lower average means the [bigram model](#def-bigram-model) gives the validation text higher probability. This average is the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) of the model’s predictions of the validation characters.
 
 > **NOTE:**
 >
@@ -792,7 +792,7 @@ print(make_lm())
 > print(repr(chars[top[0].item()]), top_p)
 > ```
 >
->     'W' [0.1963595151901245, 0.12053811550140381, 0.07360262423753738]
+>     'W' [0.19636023044586182, 0.12053836137056351, 0.07360269874334335]
 >
 > Show code
 >

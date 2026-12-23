@@ -292,7 +292,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 >
 >     0.9229199290275574 0.10691015422344208
 >
-> With $d_k = 512$ and 64 keys drawn as in [Exercise 2](#exr-dot-variance), the unscaled [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) gives its largest weight an average of 0.92, so each query mostly copies one value. After dividing by $\sqrt{d_k}$, the largest weight averages 0.11. Vaswani et al. [\[2, Sec. 3.2.1\]](#ref-vaswani2017attention) suggest why the scaling helps: where one weight is near 1, the softmax’s [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is near 0, and training slows.
+> With $d_k = 512$ and 64 keys drawn as in [Exercise 2](#exr-dot-variance), the unscaled [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) gives its largest weight an average of 0.92, so each query mostly copies one value. After dividing by $\sqrt{d_k}$, the largest weight averages 0.11. Vaswani et al. [\[2, Sec. 3.2.1\]](#ref-vaswani2017attention) suggest why the scaling helps: where one weight is near 1, the softmax’s [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) is near 0, and training slows.
 
 ## 2.3 Attending to another sequence
 
@@ -345,7 +345,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> *Solution 4*. 63 times, once for each of characters 2 to 64. Whatever the network keeps about the first character has to survive all 63 updates, and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the loss with respect to that character has to pass back through all of them in training, where it can [vanish](../chapters/backpropagation.llms.md#def-vanishing-gradient). Attention can connect the last position to the first in one step, if the queries come from the same sequence as the keys.
+> *Solution 4*. 63 times, once for each of characters 2 to 64. Whatever the network keeps about the first character has to survive all 63 updates, and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of the loss with respect to that character has to pass back through all of them in training, where it can [vanish](../chapters/backpropagation.llms.md#def-vanishing-gradient). Attention can connect the last position to the first in one step, if the queries come from the same sequence as the keys.
 
 > **NOTE:**
 >
@@ -734,7 +734,7 @@ print(n_params(transformer), n_params(gru_lm))
 
     112061 64909
 
-`CharTransformer` adds a learned [positional encoding](#def-positional-encoding) to each character’s [embedding](../chapters/rnns.llms.md#def-embedding), applies two [Transformer blocks](#def-transformer-block) with 4 heads and a [causal mask](#def-causal-mask), and maps each position’s vector to [logits](../chapters/feedforward-networks.llms.md#def-logits) over the next character. `CharGRU` is the [GRU](../chapters/rnns.llms.md#def-gru) model of the [language models chapter](../chapters/language-models.llms.md). The two have 112,061 and 64,909 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter). `train_lm()` runs [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) on batches of 32 windows of 64 characters, with [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping) to 1. `val_perplexity()` reads the validation text in windows of 64 characters, the longest the positional encoding covers, and returns the [perplexity](../chapters/language-models.llms.md#def-perplexity).
+`CharTransformer` adds a learned [positional encoding](#def-positional-encoding) to each character’s [embedding](../chapters/rnns.llms.md#def-embedding), applies two [Transformer blocks](#def-transformer-block) with 4 heads and a [causal mask](#def-causal-mask), and maps each position’s vector to [logits](../chapters/feedforward-networks.llms.md#def-logits) over the next character. `CharGRU` is the [GRU](../chapters/rnns.llms.md#def-gru) model of the [language models chapter](../chapters/language-models.llms.md). The two have 112,061 and 64,909 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter). `train_lm()` runs [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) on batches of 32 windows of 64 characters, with [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping) to 1. `val_perplexity()` reads the validation text in windows of 64 characters, the longest the positional encoding covers, and returns the [perplexity](../chapters/language-models.llms.md#def-perplexity).
 
 ## 5.2 Training both
 
