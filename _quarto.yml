@@ -15,6 +15,11 @@ profile:
 # (version in its `_extension.yml`); it labels each highlighted code block with its language (R,
 # Python, Julia, ...) in the HTML and revealjs formats, and leaves PDF alone.
 filters:
+  # Turns @mcs:def-function, a label on another of the lab's notes sites, into
+  # a link to it. First, so later filters see links, not citations. Listed by
+  # path, since the qwx extension's other filters are not vendored. Fix it in
+  # Morrison-Lab/qwx, never here.
+  - _extensions/Morrison-Lab/qwx/cross-site-xrefs.lua
   - d-morrison/div-anchors
   - d-morrison/equation-anchors
   - d-morrison/code-language-labels
