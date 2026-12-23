@@ -16,6 +16,6 @@ and positions and entries both count from 0.
 Each $i$ gives one pair of entries,
 and a larger $i$ gives a pair that changes more slowly with $t$.
 None of the entries is learned.
-Vaswani et al. write $PE_{(pos, 2i)}$ for $p_{t, 2i}$, and $d_{\text{model}}$ for $d$.
+Vaswani et al. [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $p_{t, 2i}$ by $PE_{(pos, 2i)}$ and $d$ by $d_{\text{model}}$.
 
 :::

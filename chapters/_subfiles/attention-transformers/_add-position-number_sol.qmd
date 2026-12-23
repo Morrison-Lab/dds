@@ -11,7 +11,7 @@ print(typical_entry, times_larger)
 The entries of `embed` are `r sprintf("%.1f", py$typical_entry)` on average, ignoring their signs,
 and the last position adds `r format(py$largest_added, big.mark = ",")` to each entry.
 This added number is about `r format(signif(py$times_larger, 2), big.mark = ",", scientific = FALSE)` times as large as a typical entry.
-Far along the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence), the number for the position is far larger than anything that says which character is there.
+Far along the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence), the number for the position is far larger than the entries of the character's [embedding](rnns.qmd#def-embedding).
 We want numbers that stay small,
 however long the sequence is.
 

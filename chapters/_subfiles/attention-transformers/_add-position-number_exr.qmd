@@ -2,7 +2,7 @@
 
 #### Adding the position itself
 
-Suppose that we skip the learned [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector),
+Suppose that we skip the learned [positional encoding](#def-positional-encoding),
 and add the number $t$ to every entry of the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the character at position $t$.
 In a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of 10,000 characters,
 how many times larger is the largest number added than a typical entry of the vectors that `embed` makes in @exm-self-attention?
