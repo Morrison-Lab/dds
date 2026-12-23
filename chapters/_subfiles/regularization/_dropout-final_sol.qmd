@@ -17,14 +17,15 @@ print(final_runs.round(4))
 After 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) its validation loss is `r sprintf("%.3f", py$drop_final_val)`,
 against `r sprintf("%.3f", py$final_row[["val"]])` without [dropout](#def-dropout).
 Each of the [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed) 1 to 5
-sets both the starting weights and the dropped units.
-Over those seeds,
+sets both the starting [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter)
+and the dropped [units](feedforward-networks.qmd#def-unit).
+Over those five pairs of runs,
 the loss with dropout is the smaller one on `r py$n_drop_lower` of the 5.
 The mean loss is `r sprintf("%.3f", mean(unlist(py$final_runs[["dropout"]])))` with dropout
 and `r sprintf("%.3f", mean(unlist(py$final_runs[["plain"]])))` without it,
-and training results differ between computers,
+and [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) results differ between computers,
 so your numbers may differ from these.
-In the first run, the validation loss with dropout still `r if (py$drop_final_val > py$drop_best_val) "rises" else "does not rise"` after its lowest point,
+In the first run, the validation loss with dropout still `r if (py$drop_final_val > py$drop_best_val) "rises" else "does not rise"` after reaching its lowest value,
 so on these digits dropout `r if (py$drop_final_val > py$drop_best_val) "does not replace" else "can replace"` [early stopping](#def-early-stopping).
 
 :::

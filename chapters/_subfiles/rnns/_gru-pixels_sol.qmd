@@ -43,7 +43,7 @@ the GRU reader is ahead on `r py$n_gru_ahead` of the 3,
 with mean accuracy `r sprintf("%.1f%%", 100 * mean(unlist(py$gated_runs[["GRU"]])))`
 against `r sprintf("%.1f%%", 100 * mean(unlist(py$gated_runs[["LSTM"]])))` for the LSTM reader.
 Three runs are too few to settle which layer is better,
-and training results differ between computers.
+and [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) results differ between computers.
 In the table's runs, both gated readers beat the plain recurrent readers.
 On other tasks,
 @chung2014empirical found neither gated layer consistently better than the other.

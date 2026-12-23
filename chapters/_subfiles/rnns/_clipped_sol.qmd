@@ -34,8 +34,8 @@ the clipped reader is ahead on `r py$n_clip_ahead` of the 3,
 with mean [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) `r sprintf("%.1f%%", 100 * mean(unlist(py$clip_runs[["to 1"]])))`
 against `r sprintf("%.1f%%", 100 * mean(unlist(py$clip_runs[["none"]])))` without clipping.
 Without clipping, the accuracies run from `r sprintf("%.1f%%", 100 * min(unlist(py$clip_runs[["none"]])))` to `r sprintf("%.1f%%", 100 * max(unlist(py$clip_runs[["none"]])))`,
-so one run is not enough to rank them.
-Training results differ between computers,
+so one run cannot show which reader is better.
+[Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) results differ between computers,
 so your numbers may differ from these.
 Clipping caps the size of each [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient),
 so no gradient [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) sees can be as large as the spikes of @fig-grad-norms.
