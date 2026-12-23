@@ -1,0 +1,7 @@
+<!-- Cut from the "From blocks to large language models" section of chapters/attention-overview.qmd (2026-12-22, dds#69),
+because chapters/attention-transformers.qmd covers the same content. -->
+
+-   [Transformer blocks](attention-transformers.qmd#def-transformer-block) take a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of vectors and return a sequence of
+    vectors of the same [shape](pytorch-basics.qmd#def-shape), so they stack:
+
+$$\mX \;\rightarrow\; \text{block} \;\rightarrow\; \text{block} \;\rightarrow\; \cdots \;\rightarrow\; \text{block} \;\rightarrow\; \matr{H}$$

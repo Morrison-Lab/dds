@@ -1,0 +1,16 @@
+<!-- Cut from the "Attention and a feedforward network" section of chapters/attention-overview.qmd (2026-12-22, dds#69),
+because chapters/attention-transformers.qmd covers the same content. -->
+
+-   [Multi-head attention](attention-transformers.qmd#def-multi-head-attention) mixes information *across* positions.
+    It does no per-position processing at all, so we pair it with a [feedforward network](feedforward-networks.qmd#def-feedforward-network) (FFN)
+    that processes each position separately:
+
+$$\ffnf{\vz} = \reluf{\vz \matr{W}_1 + \vecf{b}_1} \matr{W}_2 + \vecf{b}_2$$ {#eq-ffn}
+
+-   We wrap both sublayers in a
+    [residual connection](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-residual-connection) and a
+    [layer normalization](normalization.qmd#def-layer-norm) --- the "Add & Norm" of the original diagram: <!-- check-term-links: allow: a label in a diagram, short for layer normalization -->
+
+$$\vz = \layernormf{\vx + \multiheadf{\vx}}$$ {#eq-add-norm-attention}
+
+$$\vy = \layernormf{\vz + \ffnf{\vz}}$$ {#eq-add-norm-ffn}

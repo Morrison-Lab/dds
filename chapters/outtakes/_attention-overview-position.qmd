@@ -1,0 +1,6 @@
+<!-- Cut from the "Position" section of chapters/attention-overview.qmd (2026-12-22, dds#69),
+because chapters/attention-transformers.qmd covers the same content. -->
+
+-   Attention is [permutation-equivariant](attention-transformers.qmd#def-permutation-equivariance): permute the [rows of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\mX$ and every
+    $\vecf{c}_i$ is permuted with them, unchanged.
+    The mechanism has no notion of order
