@@ -115,7 +115,7 @@ print(make_reader(nn.RNN, 8))
       (out): Linear(in_features=32, out_features=10, bias=True)
     )
 
-The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), split as in the [feedforward networks chapter](../chapters/feedforward-networks.llms.md), with 1,200 training images. `Reader` reads each image as a sequence, `step_size` pixels at a time, and classifies it with a linear layer on the last [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state). With `step_size=8`, each step reads one row of the image. `train()` runs [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.01 and batch size 32.
+The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), in [`data/optdigits-test.csv`](data/optdigits-test.csv), split as in the [feedforward networks chapter](../chapters/feedforward-networks.llms.md), with 1,200 training images. `Reader` reads each image as a sequence, `step_size` pixels at a time, and classifies it with a linear layer on the last [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state). With `step_size=8`, each step reads one row of the image. `train()` runs [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.01 and batch size 32.
 
 # 2 Recurrent layers in PyTorch
 

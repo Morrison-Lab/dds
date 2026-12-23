@@ -828,7 +828,7 @@ The two schemes set the scale of the [weights](https://morrison-lab.github.io/ld
 
 > **NOTE:**
 >
-> **Example 2 (Clipping a large gradient)** Fit `mpg` on [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) `horsepower` in the `Auto` data [\[8\]](#ref-james2021islr) by [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) from $\vcoef = \vzero$. At the start the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of the [sample mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse) ([sMSE](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse)) is large, because the [fitted](https://morrison-lab.github.io/lds/chapters/first-model.html#def-fitted-model) line is far from the data. Compute it, and clip it to [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) $\clipthresh = 5$:
+> **Example 2 (Clipping a large gradient)** Fit `mpg` on [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) `horsepower` in the `Auto` data [\[8\]](#ref-james2021islr) by [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) from $\vcoef = \vzero$. The code reads a local copy of the data, [`data/auto.csv`](data/auto.csv). At the start the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of the [sample mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse) ([sMSE](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse)) is large, because the [fitted](https://morrison-lab.github.io/lds/chapters/first-model.html#def-fitted-model) line is far from the data. Compute it, and clip it to [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) $\clipthresh = 5$:
 >
 > ``` python
 > import numpy as np
@@ -1186,7 +1186,7 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 > print(np.linalg.norm(x_rc), np.linalg.norm(h_plain_rc), np.linalg.norm(h_resid_rc))
 > ```
 >
->     2.3048861143232218 3.0444300019616166e-09 6.5117504592403
+>     2.3048861143232218 3.0444300019616162e-09 6.5117504592403
 >
 > The [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) has [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) 2.30. After 20 plain layers it has norm 3.0e-09: each layer shrank the signal, and little of the input survives. The residual stack still has norm 6.51, because every layer starts from its input and only adds a correction. The same holds for [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) going backward, since the identity path contributes a factor of $1$ at each layer.
 

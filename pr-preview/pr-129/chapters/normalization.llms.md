@@ -718,13 +718,15 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 > Show code
 >
 > ``` python
-> settings = {
->     "no normalization or residual connections": {},
->     "batch normalization": {"make_norm": nn.BatchNorm1d},
->     "residual connections": {"residual": True},
->     "batch normalization and residual connections": {"make_norm": nn.BatchNorm1d, "residual": True},
+> # batch_runs holds the ten runs with batch normalization from the layer normalization solution.
+> four_runs = {
+>     "no normalization or residual connections": train_seeds(),
+>     "batch normalization": batch_runs,
+>     "residual connections": train_seeds(residual=True),
+>     "batch normalization and residual connections": train_seeds(
+>         make_norm=nn.BatchNorm1d, residual=True
+>     ),
 > }
-> four_runs = {name: train_seeds(**options) for name, options in settings.items()}
 > four_losses = pd.DataFrame({name: runs["train_loss"] for name, runs in four_runs.items()})
 > four_accuracies = pd.DataFrame({name: runs["test_accuracy"] for name, runs in four_runs.items()})
 > four_table = pd.DataFrame({
