@@ -17,7 +17,7 @@ read it before editing that workflow.
 - **Checks on the source.**
   `check-list-markers.yml`, `check-examples-after-defs.yml`, `check-new-line-breaks.yml`,
   `check-term-links.yml`, `check-definite-antecedents.yml`, `check-ai-tells.yml`, `check-typos.yml`,
-  `check-bibliography-dois.yml` and `check-self-credits.yml` check the prose and its sources,
+  `check-bibliography-dois.yml`, `check-citation-locators.yml`, and `check-self-credits.yml` check the prose and its sources,
   and `check-dependency-graph.yml` checks the cross-references between pages;
   `check-junk-files.yml`, `check-secrets.yml`, `check-orphaned-submodules.yml` and `lint-workflows.yml`
   check the repository itself.
