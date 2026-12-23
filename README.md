@@ -1,11 +1,11 @@
 # dds: Deep Learning notes
 
-Lecture notes for CSCI 481, Deep Learning, at Western Washington University,
+Lecture notes for CSCI 481/581, Deep Learning, at Western Washington University,
 taught by Ezra Morrison in Spring 2027.
 The site is a Quarto website, published at <https://morrison-lab.github.io/dds/>.
 
 The course follows the module sequence of Brian Hutchinson's CSCI 481/581,
-and builds on the notes for its prerequisite, DATA 371/471,
+and builds on the notes for its prerequisites, DATA 371/471 and DATA 571,
 [*Machine Learning for Data Science* (lds)](https://morrison-lab.github.io/lds/).
 
 ## The three repositories
