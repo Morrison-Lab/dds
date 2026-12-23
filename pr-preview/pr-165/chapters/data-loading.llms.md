@@ -47,15 +47,14 @@ measured = ["cylinders", "displacement", "horsepower",
             "weight", "acceleration", "year"]
 x = torch.tensor(auto[measured].to_numpy(), dtype=torch.float32)
 mpg = torch.tensor(auto["mpg"].to_numpy(), dtype=torch.float32)
+print(x.shape, mpg.shape)
+```
 
-_ = torch.manual_seed(481)
-n_train = 300
-order = torch.randperm(len(x))
-x_train, mpg_train = x[order[:n_train]], mpg[order[:n_train]]
-x_valid, mpg_valid = x[order[n_train:]], mpg[order[n_train:]]
-center, spread = x_train.mean(dim=0), x_train.std(dim=0)
-x_train = (x_train - center) / spread
-x_valid = (x_valid - center) / spread
+    torch.Size([392, 6]) torch.Size([392])
+
+Show code
+
+``` python
 print(auto[["name", "mpg"] + measured].head(3).T)
 ```
 
@@ -69,7 +68,25 @@ print(auto[["name", "mpg"] + measured].head(3).T)
     acceleration                       12.0               11.5                11.0
     year                                 70                 70                  70
 
-The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto) hold 392 cars from the UCI Auto MPG [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[1\]](#ref-quinlan1993auto), from a local copy, [`data/auto.csv`](data/auto.csv). The [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) are 6 measurements of each car, and the [target](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable) is its fuel economy in miles per gallon. A [random](https://morrison-lab.github.io/pds/notation.html#def-random) 300 cars form the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set), and the other 92 form the [validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set). Each measurement is rescaled by its mean and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) over the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) cars.
+The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto) hold 392 cars from the UCI Auto MPG [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[1\]](#ref-quinlan1993auto), from a local copy, [`data/auto.csv`](data/auto.csv). The [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) are 6 measurements of each car, and the [target](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable) is its fuel economy in miles per gallon.
+
+Show code
+
+``` python
+_ = torch.manual_seed(481)
+n_train = 300
+order = torch.randperm(len(x))
+x_train, mpg_train = x[order[:n_train]], mpg[order[:n_train]]
+x_valid, mpg_valid = x[order[n_train:]], mpg[order[n_train:]]
+center, spread = x_train.mean(dim=0), x_train.std(dim=0)
+x_train = (x_train - center) / spread
+x_valid = (x_valid - center) / spread
+print(len(x_train), len(x_valid))
+```
+
+    300 92
+
+A [random](https://morrison-lab.github.io/pds/notation.html#def-random) 300 cars form the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set), and the other 92 form the [validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set). Each measurement is rescaled by its mean and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) over the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) cars.
 
 # 2 Examples on request
 
@@ -130,7 +147,7 @@ The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html
 
 > **NOTE:**
 >
-> **Exercise 2 (Every pair of cars)** The 392 cars make 153,664 [ordered pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair)s, counting each car paired with itself. Write a class `PairNames` whose objects are [map-style dataset](#def-map-style-dataset)s of all these [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair), but which never stores the pairs. Each example is a string such as `"buick skylark 320 or plymouth satellite?"`. Put the pairs that start with car 0 first, then the pairs that start with car 1, and so on.
+> **Exercise 2 (Every pair of cars)** The 392 cars make 153,664 [ordered pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair)s, counting each car paired with itself. Write a class `PairNames`, whose objects are [map-style dataset](#def-map-style-dataset)s of all these [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair). The class never stores the pairs. Each example is a string such as `"buick skylark 320 or plymouth satellite?"`. Put the pairs that start with car 0 first, then the pairs that start with car 1, and so on.
 >
 > > **TIP:**
 > >
@@ -153,22 +170,13 @@ The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html
 >
 >
 > pair_names = PairNames()
-> print(len(pair_names))
+> print(len(pair_names), pair_names[394], sep="\n")
 > ```
 >
 >     153664
->
-> Show code
->
-> ``` python
-> print(pair_names[394])
-> ```
->
 >     buick skylark 320 or plymouth satellite?
 >
-> Example 394 is car 1 with car 2, because 394 is 1 times 392 plus 2. Python makes the string when the code asks for example 394, and makes no other pair.
->
-> `PairNames` inherits from PyTorch’s class `Dataset`, the base class of PyTorch’s map-style datasets.
+> Example 394 is car 1 with car 2, because 394 is 1 times 392 plus 2. Python makes the string when the code asks for example 394, and makes no other pair. PyTorch’s `Dataset` is the base class of PyTorch’s map-style datasets.
 
 # 3 Minibatches of examples
 
@@ -253,9 +261,7 @@ The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html
 > ``` python
 > def make_net(n_inputs, seed=1):
 >     torch.manual_seed(seed)
->     return nn.Sequential(
->         nn.Linear(n_inputs, 32), nn.ReLU(), nn.Linear(32, 1)
->     )
+>     return nn.Sequential(nn.Linear(n_inputs, 32), nn.ReLU(), nn.Linear(32, 1))
 >
 >
 > mse = nn.MSELoss()
@@ -264,9 +270,8 @@ The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html
 > car_loader = DataLoader(cars, batch_size=16, shuffle=True)
 > fit(mpg_net, car_loader, mse, mpg_adam, n_epochs=50)
 > with torch.no_grad():
->     net_mse = mse(mpg_net(x_valid).squeeze(1), mpg_valid)
-> mean_mse = mse(mpg_train.mean().expand_as(mpg_valid), mpg_valid)
-> net_rmse, mean_rmse = net_mse.item() ** 0.5, mean_mse.item() ** 0.5
+>     net_rmse = mse(mpg_net(x_valid).squeeze(1), mpg_valid).sqrt().item()
+>     mean_rmse = mse(mpg_train.mean().expand(n_valid), mpg_valid).sqrt().item()
 > print(f"network {net_rmse:.2f}, mean {mean_rmse:.2f}")
 > ```
 >
@@ -325,7 +330,6 @@ The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html
 > pair_adam = torch.optim.Adam(pair_net.parameters(), lr=0.01)
 > pair_loader = DataLoader(pairs, batch_size=256, shuffle=True)
 > fit(pair_net, pair_loader, nn.BCEWithLogitsLoss(), pair_adam, n_epochs=1)
->
 > inputs, targets = make_pairs(x_valid, mpg_valid).tensors
 > with torch.no_grad():
 >     says_first = pair_net(inputs).squeeze(1) > 0
@@ -336,9 +340,7 @@ The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html
 >
 >     right 0.900, target 0 0.513
 >
-> After one pass over the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair), the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) is right for 90% of the pairs of validation cars. Always answering 0 would be right for 51%.
->
-> A [logit](../chapters/feedforward-networks.llms.md#def-logits) above 0 is a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) above one half, so `says_first` is true for the pairs in which the network picks the first car.
+> After one pass over the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair), the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) is right for 90% of the pairs of validation cars. Always answering 0 would be right for 51%. A [logit](../chapters/feedforward-networks.llms.md#def-logits) above 0 is a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) above one half, so `says_first` is true for the pairs in which the network picks the first car.
 
 ## 4.3 Handing over the loop
 
