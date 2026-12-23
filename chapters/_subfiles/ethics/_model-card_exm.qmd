@@ -16,7 +16,7 @@ A [model card](#def-model-card) for the network of @sol-few-eights trained on ev
 - **Intended use:** teaching.
   It is not meant for reading real handwriting, such as on forms or checks.
 - **Factors:** the digit, and the writer, which the data do not record.
-- **Metrics:** [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy), overall and for each digit.
+- **Metrics:** [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy), overall and for each digit.
 - **Evaluation data:** `r py$n_val` random images from [`data/optdigits-test.csv`](data/optdigits-test.csv) [@alpaydin1998optdigits].
 - **Training data:** <!-- check-term-links: allow -->
   the other `r format(py$n_train, big.mark = ",")` images of the same file,

@@ -1,0 +1,75 @@
+::: {#exr-neighbor-count}
+
+#### When every image votes
+
+```{python}
+#| code-fold: true
+voters, validation = train[:600], train[600:]
+
+def vote(points, k):
+    """The digit most common among the `k` voters nearest to each point."""
+    offsets = points[:, None, :] - hand_features[voters][None, :, :]
+    order_by_distance = (offsets**2).sum(axis=2).argsort(axis=1, kind="stable")
+    ballots = labels[voters][order_by_distance[:, :k]]
+    # A tie goes to the smaller digit.
+    return np.array([np.bincount(b, minlength=10).argmax() for b in ballots])
+
+ks = np.array([1, 3, 5, 10, 20, 30, 50, 75, 100, 150, 200, 300, 600])
+acc_voters = np.array(
+    [accuracy(vote(hand_features[voters], k), labels[voters]) for k in ks]
+)
+acc_validation = np.array(
+    [accuracy(vote(hand_features[validation], k), labels[validation]) for k in ks]
+)
+```
+
+Suppose that in the rule of @exr-nearest-image,
+the $k$ nearest images vote instead, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+and the digit with the most votes is the [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable).
+In @fig-neighbor-count, `r length(py$voters)` images of the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set) vote, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+and the other `r length(py$validation)` are a [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set).
+
+Why is the rule so poor on both sets at $k = `r max(py$ks)`$?
+
+::: {#fig-neighbor-count}
+
+```{python}
+#| code-fold: true
+#| fig-alt: >-
+#|   Two lines of accuracy against the number of neighbors, from 1 to 600 on a log scale.
+#|   The line for the images that vote starts near 1 and falls all the way.
+#|   The validation line starts below one half, rises a little,
+#|   stays nearly flat just above one half from 10 to 50 neighbors,
+#|   and falls to about one tenth at 600.
+#|   The two lines are far apart at 1 neighbor and close together from 10 on.
+fig, ax = plt.subplots(
+    figsize=(6, 2.5), layout="constrained", subplot_kw={"ylim": (0, 1.02)}
+)
+ax.plot(ks, acc_voters, marker="o", label="images that vote")
+ax.plot(ks, acc_validation, marker="s", linestyle="--", label="validation set")
+ax.set_xscale("log")
+ax.set_xticks([1, 3, 10, 30, 100, 600], labels=["1", "3", "10", "30", "100", "600"])
+ax.set_xlabel("number of neighbors that vote, $k$")
+ax.set_ylabel("accuracy")
+ax.legend()
+plt.show()
+```
+
+The [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) of the voting rule on the `r length(py$voters)` images that vote and on the [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set), for `r length(py$ks)` values of $k$ from `r min(py$ks)` to `r max(py$ks)`. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+
+:::
+
+```{python}
+#| include: false
+# Stops the render if the figure stops showing what the alt text says.
+assert np.all(np.diff(acc_voters) < 0) and acc_voters[0] > 0.95, "voters' line"
+assert 0.4 < acc_validation[0] < 0.5, "validation line at 1 neighbor"
+middle = acc_validation[(ks >= 10) & (ks <= 50)]
+assert np.ptp(middle) < 0.04, "validation line not flat from 10 to 50"
+assert np.all(middle > 0.5), "validation line below one half from 10 to 50"
+assert abs(acc_validation[-1] - 0.1) < 0.03, "validation line at the last k"
+gap = np.abs(acc_voters - acc_validation)
+assert gap[ks >= 10].max() < 0.07, "lines not close together from 10 on"
+```
+
+:::

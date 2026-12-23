@@ -1,6 +1,6 @@
 ::: {#sol-relu-fix-part3}
 
-The [ReLU](feedforward-networks.qmd#def-relu) measurement is the Python one with the [sigmoid](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function)'s two [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) swapped for ReLU's:
+The [ReLU](feedforward-networks.qmd#def-relu) measurement is the Python one with the [sigmoid](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function)'s two [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) swapped for ReLU's:
 
 ```{python}
 #| ref.label: relu-measure

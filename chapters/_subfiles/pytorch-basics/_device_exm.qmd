@@ -2,6 +2,8 @@
 
 #### Where the digits live
 
+<!-- no-figure: a device is a place, printed as one word -->
+
 ```{python}
 #| code-fold: show
 has_gpu = torch.cuda.is_available()

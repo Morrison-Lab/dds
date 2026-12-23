@@ -92,6 +92,8 @@ to keep students working rather than watching.
 - Give the solution the exercise's slug with `sol-` in place of `exr-`.
 - Put a hint in a `::: {.callout-tip}` div titled `#### Hint`, inside the exercise div,
   not as `*Hint:*` text.
+- **Put an exercise's question before its figure** (dds#145).
+  Below a figure, the question falls off the slide.
 
 ### Solutions here must not answer graded work
 
@@ -101,12 +103,15 @@ But this repository is what students read:
 
 - An exercise that also appears in a homework, quiz, exam or handout
   never has its solution here, in any wording or with any numbers.
-  Check `dlg`'s graded material before writing one;
-  pick a different example, or leave the solution in `dlg`.
+  Check all of `dlg` before writing one,
+  and again before the first push,
+  including what is not graded, such as unused items in its `exercises/` (dds#145).
+  Pick a different example, or leave the solution in `dlg`.
 - Do not copy a question from `dlg`'s question bank (`exercises/` there) into a lecture.
 - A worked general method that reduces a graded question to substitution counts as its answer.
   For example, the notes may say which logic gates one unit can compute, and why,
   but not give the weights or the recipe that a graded question asks for.
+- Cut a sentence that hints at a graded item, even when the hint is only part of the sentence (dds#17).
 
 ## Data and code
 
@@ -118,9 +123,16 @@ But this repository is what students read:
   since CI renders every page on a runner without a GPU:
   tiny networks, subsets of MNIST, short training runs with a fixed seed.
   Larger runs belong in the homework, not in the rendered notes.
+- **Choose settings on a validation set, never on the test set** (dds#17):
+  the epoch to stop at, the weight decay, the dropout rate, and any other setting a page compares.
+- **Use `torch.optim.AdamW` when a page means weight decay** (dds#17).
+  The `weight_decay` argument of `torch.optim.Adam` adds an L2 penalty to the gradient by default,
+  which is not the decoupled weight decay that AdamW applies.
 - **Never type or paste output** (Ezra, 2026-09-28).
   What the page shows under a chunk is what the chunk printed at render time,
   and a number in the prose comes from inline code.
+  A label can reach the prose the same way, from a Python dictionary or a table,
+  so write such a label as prose: "batch normalization", not "batch norm" (dds#17).
 - **Give students the real data wherever a dataset is named** (2026-09-25).
   Keep a copy in `chapters/data/`, list it under the page's `resources:` so students can download it,
   and put the loading and looking in exercises.
@@ -289,6 +301,10 @@ or in [psw](https://github.com/Morrison-Lab/psw):
   no "as we will see below".
 - [`citations`](https://github.com/Morrison-Lab/ai-config/blob/main/shared/writing/citations.md):
   BibTeX keys with a chapter or page locator, and a page number only once checked against the source.
+  A citation must support every claim in its sentence,
+  so split a sentence
+  whose source covers only part of it.
+  For example, the layer normalization paper (Ba et al., 2016) says nothing about Transformers (dds#17).
 - [`quarto-revealjs-div-styling`](https://github.com/Morrison-Lab/ai-config/blob/main/shared/writing/quarto-revealjs-div-styling.md):
   slides box and colour every div, as the web page does.
 - [Give each defined term its own div](https://morrison-lab.github.io/psw/chapters/teaching.html#give-each-defined-term-its-own-div),

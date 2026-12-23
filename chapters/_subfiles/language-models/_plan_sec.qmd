@@ -3,7 +3,7 @@ and ended by turning symbols into vectors with an [embedding layer](rnns.qmd#def
 This lecture predicts text one character at a time:
 
 1.  the probability of a string, built from the probability of each next character;
-2.  a model that counts pairs of characters;
+2.  [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) that count which character follows which;
 3.  a number that scores how well a model predicts held-out text;
 4.  a recurrent network that predicts each next character;
-5.  drawing new text from that network.
+5.  ways to write new text with that network.

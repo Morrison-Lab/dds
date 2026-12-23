@@ -1,0 +1,15 @@
+::: {#exr-shared-code}
+
+#### Images that share a code
+
+Suppose that $m$ [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images get the same code, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so the decoder must make one image for all of them. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+In those images, one pixel has the values $x_1, \dots, x_m$, each between 0 and 1, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and they are not all 0 or all 1.
+Which value $u$ of that pixel makes the average binary [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) $f(u)$ smallest?
+
+$$
+f(u) = -\frac{1}{m} \sumto{i}{m} \paren{x_i \logf{u} + (1 - x_i) \logf{1 - u}}.
+$$
+
+:::

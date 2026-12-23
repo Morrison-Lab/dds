@@ -4,7 +4,7 @@
 
 @yeom2018privacy [section 3.2] show that if an attack guesses "trained on" whenever a classifier is right,
 the share of training points it flags minus the share of other points it flags
-equals the classifier's [generalization gap](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-generalization-gap) in [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy).
+equals the classifier's [generalization gap](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-generalization-gap) in [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy).
 The network of @sol-membership is right on `r sprintf("%.0f%%", 100 * py$member_acc)` of its training digits
 and `r sprintf("%.0f%%", 100 * py$outsider_acc)` of the others,
 so that guess is right `r sprintf("%.0f%%", 50 * (1 + py$member_acc - py$outsider_acc))` of the time on a half-and-half set.

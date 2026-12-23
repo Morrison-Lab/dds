@@ -15,7 +15,7 @@ resources:
 # Attaching reticulate gives the inline R its `py` object.
 library(reticulate)
 source("../tools/use-torch.R")
-use_torch(c("numpy", "pandas"))
+use_torch(c("numpy", "pandas", "matplotlib"))
 ```
 
 ::: notes
@@ -35,7 +35,11 @@ The exercises are new.
 
 {{< include _subfiles/cnns/_digits-setup_sec.qmd >}}
 
-# Convolutional layers in PyTorch
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_digits-images_fig.qmd >}}
+
+# Convolution and pooling in PyTorch
 
 ## The shape of the output
 
@@ -46,6 +50,26 @@ The exercises are new.
 {{< slidebreak >}}
 
 {{< include _subfiles/cnns/_conv-shape_sol.qmd >}}
+
+## Two kinds of pooling
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/cnns/_pooling-compare_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_pooling-compare_sol.qmd >}}
+
+## Pooling with weights
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/cnns/_average-pool-conv_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_average-pool-conv_sol.qmd >}}
 
 # What one output can see
 
@@ -66,6 +90,10 @@ The exercises are new.
 {{< slidebreak >}}
 
 {{< include _subfiles/cnns/_receptive-field_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_receptive-field-stacks_fig.qmd >}}
 
 {{< slidebreak >}}
 
@@ -118,6 +146,52 @@ The exercises are new.
 <!-- heading shares the slide; do not re-flag -->
 
 {{< include _subfiles/cnns/_architectures_rem.qmd >}}
+
+## Counting parameters
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/cnns/_vgg-parameters_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_vgg-parameters_sol.qmd >}}
+
+## Images of another size
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/cnns/_image-size_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_image-size_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_global-average-pooling_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_global-average-pooling_exm.qmd >}}
+
+## Filters of one pixel
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/cnns/_one-by-one_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_one-by-one_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_one-by-one_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_one-by-one_exm.qmd >}}
 
 # Starting from another task
 

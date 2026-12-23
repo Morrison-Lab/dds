@@ -16,7 +16,7 @@ and builds on the notes for its prerequisite, DATA 371/471,
 | `Morrison-Lab/dlg` | Homework, exams, solutions and answer keys |
 | `Morrison-Lab/mlr` | Copyrighted material, large files, and past offerings' originals |
 
-This repository is meant to be public; the other two stay private.
+This repository is public; the other two stay private.
 Nothing that reveals an answer to a graded item belongs here.
 
 ## Building

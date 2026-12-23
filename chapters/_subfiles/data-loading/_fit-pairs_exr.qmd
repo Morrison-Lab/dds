@@ -1,0 +1,15 @@
+::: {#exr-fit-pairs}
+
+#### From cars to pairs
+
+Now [train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) to say which car of a pair goes further on a gallon,
+from the examples of `pairs`.
+Its output is the [logit](feedforward-networks.qmd#def-logits) of the [target](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable) being 1,
+and the [loss function](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) is `nn.BCEWithLogitsLoss()`, the mean [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss) computed from logits.
+
+Keep the [hidden layer](feedforward-networks.qmd#def-hidden-layer), the optimizer, and the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) of @exr-fit-cars,
+and make one pass over `pairs` in [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) of 256.
+
+Which lines of `fit` have to change? <!-- check-term-links: allow: lines of code -->
+
+:::

@@ -5,7 +5,7 @@ This lecture trains these layers in PyTorch:
 1.  the [shape](pytorch-basics.qmd#def-shape)s that `nn.RNN` takes and returns;
 2.  reading a digit one row at a time,
     then one pixel at a time;
-3.  capping the size of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient);
-4.  why [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can [vanish or explode](#thm-jacobian-bound) over long sequences<!-- check-term-links: allow: sequences of inputs, in the ordinary sense -->;
+3.  capping the size of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient);
+4.  why [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) can [vanish or explode](#thm-jacobian-bound) over long sequences<!-- check-term-links: allow: sequences of inputs, in the ordinary sense -->;
 5.  [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) layers and a lighter gated layer;
 6.  turning symbols such as letters into vectors that a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) can learn.

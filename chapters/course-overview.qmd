@@ -135,6 +135,18 @@ The handwritten-digit exercises, the history and the road ahead are new.
 
 {{< include _subfiles/course-overview/_representation-learning_exm.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/course-overview/_pixel-weights_fig.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/course-overview/_learned-features-count_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/course-overview/_learned-features-count_sol.qmd >}}
+
 ## Deep learning
 
 <!-- heading shares the slide; do not re-flag -->
@@ -159,7 +171,7 @@ The handwritten-digit exercises, the history and the road ahead are new.
 
 ::: {.videos}
 3Blue1Brown builds a network with two hidden layers for handwritten digits,
-and asks what [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) its layers might learn, in
+and asks what [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) its layers might learn, in
 [But what is a neural network?](https://www.youtube.com/watch?v=aircAruvnKk) [@sanderson2017neuralnetwork].
 :::
 

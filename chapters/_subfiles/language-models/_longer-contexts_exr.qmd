@@ -1,0 +1,10 @@
+::: {#exr-longer-contexts}
+
+#### Reading more than one earlier character
+
+A [bigram model](#def-bigram-model) looks at one earlier character.
+Count instead how often each character follows each run of $m$ characters in the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) text,
+adding 1 to every count.
+Which $m$ from 0 to 5 gives the lowest [perplexity](#def-perplexity) on the validation text?
+
+:::

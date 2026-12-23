@@ -1,0 +1,23 @@
+::: {#exr-make-pairs}
+
+#### Which car goes further?
+
+Suppose that a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) has to say which of two cars goes further on a gallon.
+Each of its examples is made from one [ordered pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) cars.
+The example's [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) are the `r py$n_measured` measurements of the first car,
+then the `r py$n_measured` measurements of the second.
+Its [target](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable) is 1 if the first car goes further on a gallon, and 0 otherwise.
+
+Write a function `make_pairs(x, mpg)` that returns a `TensorDataset` of the examples from all the [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of cars in `x`.
+
+::: {.callout-tip}
+
+#### Hint
+
+For `i = torch.arange(3)`,
+`i.repeat_interleave(3)` holds 0, 0, 0, 1, 1, 1, 2, 2, 2,
+and `i.repeat(3)` holds 0, 1, 2, 0, 1, 2, 0, 1, 2.
+
+:::
+
+:::

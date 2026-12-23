@@ -14,4 +14,40 @@ and indexing `images` with it keeps the images of digit `k`.
 and leaves one average for each row and column.
 `torch.stack` puts the ten 8 by 8 averages along a new first dimension.
 
+```{python}
+#| include: false
+# The alt text calls the average 0 a ring and the average 1 a vertical bar:
+# the 0 is light in the middle, and the 1 is dark there and light at its sides.
+middle = averages[:, 2:6, 3:5].mean(dim=(1, 2))
+left_side = averages[:, 2:6, :2].mean(dim=(1, 2))
+right_side = averages[:, 2:6, 6:].mean(dim=(1, 2))
+assert middle[0] < 3 < averages[0, 2:6, [2, 5]].mean()
+assert middle[1] > 10 > 3 > max(left_side[1], right_side[1])
+```
+
+::: {#fig-average-digit}
+
+```{python}
+#| code-fold: show
+#| fig-alt: >-
+#|   Ten small grayscale images in a row, the average image of each digit from 0 to 9.
+#|   The average 0 is a dark ring around a light middle,
+#|   and the average 1 is a dark vertical bar.
+def draw_digits(grids):
+    """Draw each 8 by 8 grid in `grids` side by side, titled by its index."""
+    fig, axes = plt.subplots(1, len(grids), figsize=(8, 1.2), layout="constrained")
+    for k, ax in enumerate(axes):
+        ax.imshow(grids[k], cmap="gray_r", vmin=0, vmax=16)
+        ax.set_title(str(k))
+        ax.set_axis_off()
+    plt.show()
+
+draw_digits(averages)
+```
+
+The average image of each digit among the `r py$n_images` images, <!-- check-term-links: allow: one of the digit images -->
+from 0 (white) to 16 (black).
+
+:::
+
 :::

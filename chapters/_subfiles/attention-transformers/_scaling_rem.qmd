@@ -20,7 +20,7 @@ After dividing by $\sqrt{d_k}$,
 the largest weight averages `r sprintf("%.2f", py$top_scaled)`.
 @vaswani2017attention [section 3.2.1] suggest why the scaling helps:
 where one weight is near 1,
-the softmax's [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is near 0,
+the softmax's [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) is near 0,
 and training slows.
 
 :::

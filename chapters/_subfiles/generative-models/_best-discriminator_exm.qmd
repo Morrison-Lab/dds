@@ -4,22 +4,34 @@
 
 ```{python}
 #| code-fold: show
-with torch.no_grad():
-    d_real = torch.sigmoid(discriminator(standardized)).mean().item()
-    made_up = generator_net(torch.randn(1000, 2, generator=draws))
-    d_fake = torch.sigmoid(discriminator(made_up)).mean().item()
-print(d_real, d_fake)
+def mean_real_probability(d_net, points):
+    with torch.no_grad():
+        return torch.sigmoid(d_net(points)).mean().item()
+
+
+d_real = [mean_real_probability(d_net, standardized) for _, d_net in gan_runs]
+d_fake = [
+    mean_real_probability(d_net, made)
+    for (_, d_net), made in zip(gan_runs, run_points)
+]
+averages = pd.DataFrame({"missed": missed, "D real": d_real, "D made up": d_fake})
+print(averages.round(2))
 ```
 
-If the generator of @exm-gan matched the data exactly,
+```{python}
+#| include: false
+# Hidden: stops the render if a discriminator does tell the two kinds apart on average.
+assert all(abs(value - 0.5) < 0.05 for value in d_real + d_fake)
+```
+
+If a generator matched the data exactly, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 @thm-best-discriminator says the best discriminator would give $\frac{1}{2}$ to every point.
-The trained discriminator gives the real eruptions an average probability of `r sprintf("%.2f", py$d_real)` of being real,
-and the made-up ones `r sprintf("%.2f", py$d_fake)`.
-The generator does not match the data,
-as @fig-gan shows,
-so this is not the best discriminator:
+In the four runs of @sol-missed-points,
+the trained discriminators give the real eruptions an average probability of being real between `r sprintf("%.2f", min(unlist(py$d_real)))` and `r sprintf("%.2f", max(unlist(py$d_real)))`, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and the made-up ones between `r sprintf("%.2f", min(unlist(py$d_fake)))` and `r sprintf("%.2f", max(unlist(py$d_fake)))`.
+Yet the generators miss up to `r sprintf("%.0f%%", 100 * max(unlist(py$missed)))` of the real eruptions. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+So averages near $\frac{1}{2}$ do not show that a generator matches the data: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 a small network, trained a step at a time against a moving generator,
-has stopped telling the two apart on average,
-though the theorem says a better one could.
+is not the best discriminator.
 
 :::

@@ -1,7 +1,7 @@
 Earlier chapters trained networks with settings picked for them:
 a [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate),
 a [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width),
-a number of [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch).
+a number of [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch).
 This lecture is about choosing such settings with experiments,
 and trusting what the experiments say:
 

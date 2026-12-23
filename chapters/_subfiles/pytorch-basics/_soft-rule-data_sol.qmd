@@ -12,8 +12,9 @@ print(ink_01[:5])
 print(is_one[:5])
 ```
 
+`center_ink` averages the same 8 pixels as `ink_by_slice` in @sol-weighted-ink: <!-- check-term-links: allow: the verb, for the mean of 8 pixels -->
 `images[:, 2:6, 3:5]` keeps rows 2 to 5 and columns 3 and 4 of every image,
-and `.mean(dim=(1, 2))` averages over those rows and columns, leaving one number per image.
+and `.mean(dim=(1, 2))` averages over them, leaving one number per image. <!-- check-term-links: allow: the verb, for the mean of 8 pixels -->
 `.double()` converts to 64-bit floats, `torch.float64`,
 so that later comparisons of derivatives are not limited by 32-bit rounding.
 There are $\nobs$ = `r py$n_01` images of 0s and 1s.

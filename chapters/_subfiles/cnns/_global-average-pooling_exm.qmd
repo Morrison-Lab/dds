@@ -1,0 +1,29 @@
+::: {#exm-global-average-pooling}
+
+#### One network for two image sizes
+
+```{python}
+#| code-fold: show
+gap_net = nn.Sequential(
+    *make_cnn()[:5],
+    nn.AdaptiveAvgPool2d(1),
+    nn.Flatten(),
+    nn.Linear(16, 10),
+)
+with torch.no_grad():
+    small_scores = gap_net(x_test[:1])
+    large_scores = gap_net(large_digit)
+print(small_scores.shape, large_scores.shape)
+print(n_params(make_cnn()), n_params(gap_net))
+```
+
+`gap_net` is `make_cnn()` with [global average pooling](#def-global-average-pooling) before its last [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer).
+PyTorch writes that [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) as `nn.AdaptiveAvgPool2d(1)`.
+It returns 10 scores for the $8 \times 8$ digit and for the $12 \times 12$ one.
+Its last layer reads 16 numbers,
+one for each [feature map](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map),
+so the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) has `r format(py$n_params(py$gap_net), big.mark = ",")` [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter)
+instead of `r format(py$n_params(py$make_cnn()), big.mark = ",")`.
+ResNets also put global average pooling before their one [fully connected layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected) [@he2016resnet, section 3.3].
+
+:::

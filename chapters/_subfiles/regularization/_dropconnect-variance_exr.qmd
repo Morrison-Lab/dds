@@ -4,7 +4,7 @@
 
 For the [unit](feedforward-networks.qmd#def-unit) of @exr-dropconnect-mean,
 whose [pre-activation](feedforward-networks.qmd#def-pre-activation) during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) is $u_k$ of @eq-dropconnect-unit,
-treat the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) as fixed again.
+treat the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) as fixed again.
 Find how much $u_k$ spreads around its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation): its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
 
 ::: {.callout-tip}

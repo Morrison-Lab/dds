@@ -9,10 +9,9 @@ nor that training finds its [parameters](https://morrison-lab.github.io/lds/chap
 nor that it predicts new data well
 [@goodfellow2016deep, section 6.4.1].
 
-[Depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) helps with the first of these.
-A [ReLU](#def-relu) network's graph is made of straight pieces,
-as @sol-relu-bends showed for one input.
-For networks with the same total number of [unit](#def-unit)s,
+[Depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) can cut the number of [unit](#def-unit)s,
+as it did in @sol-tent-units.
+In general, for [ReLU](#def-relu) networks with the same total number of [unit](#def-unit)s, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 the number of pieces a deep network can make grows exponentially with its number of layers,
 while a network with one hidden layer makes far fewer [@montufar2014linear].
 Some functions with many pieces therefore need far fewer [unit](#def-unit)s

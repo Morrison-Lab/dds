@@ -2,27 +2,51 @@
 
 ```{python}
 #| code-fold: show
+z = torch.linspace(-4, 4, 401, requires_grad=True)
+functions = {"logistic": torch.sigmoid, "tanh": torch.tanh, "ReLU": torch.relu}
+slopes = {}
+for name, g in functions.items():
+    (slopes[name],) = torch.autograd.grad(g(z).sum(), z)
+largest_logistic_slope = slopes["logistic"].max().item()
+logistic_slope_at_4 = slopes["logistic"][-1].item()
+print(largest_logistic_slope, logistic_slope_at_4)
+```
+
+```{python}
+#| include: false
+# The prose and the alt text say these. Point 200 of the grid is z = 0,
+# up to a rounding error.
+assert z[200].abs() < 1e-6
+assert slopes["logistic"][200] == slopes["logistic"].max()
+assert slopes["tanh"][200] == slopes["tanh"].max() == 1
+assert slopes["tanh"][-1] < 0.01
+assert (slopes["ReLU"][:200] == 0).all() and (slopes["ReLU"][201:] == 1).all()
+```
+
+::: {#fig-activation-slopes}
+
+```{python}
 #| fig-alt: >-
 #|   Derivatives of the logistic function, tanh and the ReLU for z from -4 to 4.
 #|   The logistic and tanh derivatives peak at z = 0 and fall toward 0 on both sides;
 #|   the ReLU derivative is 0 for negative z and 1 for positive z.
-z = torch.linspace(-4, 4, 401, requires_grad=True)
 fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
-slopes = {}
-for name, g in [("logistic", torch.sigmoid), ("tanh", torch.tanh), ("ReLU", torch.relu)]:
-    (slope,) = torch.autograd.grad(g(z).sum(), z)
-    slopes[name] = slope
-    ax.plot(z.detach(), slope, label=name);
+for name, slope in slopes.items():
+    # The ReLU's derivative jumps at 0, so its two sides are drawn apart.
+    height = slope.where(z.abs() > 1e-6, torch.nan) if name == "ReLU" else slope
+    ax.plot(z.detach(), height.detach(), label=name);
 ax.set_xlabel("z");
 ax.set_ylabel("g'(z)");
 ax.legend();
 plt.show()
-largest_logistic_slope = slopes["logistic"].max().item()
-logistic_slope_at_4 = slopes["logistic"][-1].item()
 ```
 
+The [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the three [activation functions](#def-activation-function) of @exr-three-activations.
+
+:::
+
 Each output of `g(z)` depends only on the matching entry of `z`,
-so the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of `g(z).sum()` holds the derivative $g'(z)$ at each point.
+so the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of `g(z).sum()` holds the derivative $g'(z)$ at each point.
 
 - **Logistic.**
   Its derivative peaks at `r sprintf("%.2f", py$largest_logistic_slope)` at $z = 0$,
@@ -41,7 +65,7 @@ A [unit](#def-unit) whose [pre-activation](#def-pre-activation) sits where the d
 is [saturated](training-deep-networks.qmd#def-saturation):
 a small change in its weights barely changes its output,
 so the gradient that training follows is small too.
-The [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) and $\tanh$ [saturate](training-deep-networks.qmd#def-saturation) on both sides,
+The [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) and $\tanh$ [saturate](training-deep-networks.qmd#def-saturation) on both sides,
 and ReLU only on its negative side.
 
 :::

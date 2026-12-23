@@ -1,0 +1,41 @@
+::: {#exr-vgg-parameters}
+
+#### Where VGG-16 keeps its parameters
+
+VGG-16 reads photos of $224 \times 224$ pixels with 3 [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) [@simonyan2015vgg, section 2].
+Its 13 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) have $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter),
+and come in groups of 2, 2, 3, 3 and 3 [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). <!-- check-term-links: allow: groups in the ordinary sense, layers that follow one another -->
+The layers of the five groups return 64, 128, 256, 512 and 512 channels. <!-- check-term-links: allow: groups in the ordinary sense -->
+A [max pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer follows each group, <!-- check-term-links: allow: groups in the ordinary sense -->
+and the last one returns 512 [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) of $7 \times 7$ pixels.
+Then come 3 [fully connected layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected),
+with 4,096, 4,096 and 1,000 outputs.
+Which have more [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), the convolutional layers or the fully connected ones? <!-- check-term-links: allow: linked as a whole phrase earlier in this div -->
+
+```{python}
+#| code-fold: show
+def make_vgg_convs():
+    layers, n_in = [], 3
+    for width, n_convs in [(64, 2), (128, 2), (256, 3), (512, 3), (512, 3)]:
+        for _ in range(n_convs):
+            layers += [nn.Conv2d(n_in, width, 3, padding=1), nn.ReLU()]
+            n_in = width
+        layers.append(nn.MaxPool2d(2))
+    return nn.Sequential(*layers)
+
+
+# The meta device records each tensor's shape without storing its values.
+with torch.device("meta"):
+    photo = torch.empty(1, 3, 224, 224)
+    vgg_convs = make_vgg_convs()
+    vgg_maps = vgg_convs(photo)
+    vgg_dense = nn.Sequential(
+        nn.Flatten(),
+        nn.Linear(vgg_maps[0].numel(), 4096), nn.ReLU(),
+        nn.Linear(4096, 4096), nn.ReLU(),
+        nn.Linear(4096, 1000),
+    )
+print(vgg_maps.shape)
+```
+
+:::

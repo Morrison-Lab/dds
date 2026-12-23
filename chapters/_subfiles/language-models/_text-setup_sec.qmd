@@ -2,7 +2,9 @@
 #| code-fold: show
 import math
 import re
+from collections import Counter
 
+import matplotlib.pyplot as plt
 import torch
 from torch import nn
 
@@ -34,4 +36,4 @@ The copy has `r py$n_chars` distinct characters,
 counting capitals, punctuation, the space and the line break separately.
 `ids` numbers each character by its place in the sorted list `chars`.
 The first `r format(py$n_train, big.mark = ",")` characters are for training,
-and the remaining `r format(nchar(py$text) - py$n_train, big.mark = ",")` for validation.
+and the remaining `r format(nchar(py$text) - py$n_train, big.mark = ",")` are the [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set).

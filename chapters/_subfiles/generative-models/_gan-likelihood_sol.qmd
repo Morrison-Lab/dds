@@ -1,0 +1,12 @@
+::: {#sol-gan-likelihood}
+
+Not directly.
+The generator turns noise into points, <!-- check-term-links: allow: the random input of a generator, not the noise of a regression model --> <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+but it never gives the density of those points at a given $\vx$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+To find that [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf),
+we would have to find every $\vz$ with $\genf{\vz} = \vx$,
+and the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) has no formula for them. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+@goodfellow2014generative [section 6] list the missing density as a main disadvantage of the [GAN](#def-gan).
+So we have to judge a GAN from the points it makes. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

@@ -1,0 +1,31 @@
+::: {#sol-make-pairs}
+
+```{python}
+#| code-fold: show
+def make_pairs(x, mpg):
+    first = torch.arange(len(x)).repeat_interleave(len(x))
+    second = torch.arange(len(x)).repeat(len(x))
+    inputs = torch.cat([x[first], x[second]], dim=1)
+    return TensorDataset(inputs, (mpg[first] > mpg[second]).float())
+
+
+pairs = make_pairs(x_train, mpg_train)
+print(len(pairs))
+```
+
+```{python}
+#| include: false
+# The hint's lists, and the order of the examples.
+i = torch.arange(3)
+assert i.repeat_interleave(3).tolist() == [0, 0, 0, 1, 1, 1, 2, 2, 2]
+assert i.repeat(3).tolist() == [0, 1, 2, 0, 1, 2, 0, 1, 2]
+assert torch.equal(pairs[2][0], torch.cat([x_train[0], x_train[2]]))
+assert pairs[2][1].item() == float(mpg_train[0] > mpg_train[2])
+```
+
+`first` and `second` hold the numbers of the two cars of each pair.
+Indexing `x` with them picks out the measurements of all the first cars and all the second cars,
+and `torch.cat` puts the two side by side.
+The `r format(py$n_train^2, big.mark = ",")` examples come from the `r py$n_train` [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) cars.
+
+:::

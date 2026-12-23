@@ -1,0 +1,69 @@
+::: {#sol-longer-contexts}
+
+```{python}
+#| code-fold: show
+def count_runs(m):
+    # Counts each run of `m` training characters,
+    # and each run with its next character.
+    run_counts, next_counts = Counter(), Counter()
+    for i in range(m, n_train):
+        run_counts[text[i - m:i]] += 1
+        next_counts[text[i - m:i + 1]] += 1
+    return run_counts, next_counts
+
+
+def score_runs(m):
+    # Perplexity on each validation character after the first,
+    # and the share of them that never follow their run in the training text.
+    run_counts, next_counts = count_runs(m)
+    positions = range(n_train + 1, len(text))
+    n_next = [next_counts[text[i - m:i + 1]] for i in positions]
+    n_run = [run_counts[text[i - m:i]] for i in positions]
+    log_p = [math.log((a + 1) / (b + n_chars)) for a, b in zip(n_next, n_run)]
+    unseen = [a == 0 for a in n_next]
+    return math.exp(-sum(log_p) / len(log_p)), sum(unseen) / len(unseen)
+
+
+run_lengths = list(range(6))
+run_ppls, unseen_shares = zip(*[score_runs(m) for m in run_lengths])
+best_m = run_ppls.index(min(run_ppls))
+print([round(ppl, 2) for ppl in run_ppls])
+print([round(share, 4) for share in unseen_shares])
+# With m = 1 this is the smoothed bigram model.
+assert abs(run_ppls[1] - bigram_ppl) < 0.001
+# The prose and the alt text below say the perplexity falls to m = 2, then rises.
+assert run_ppls[0] > run_ppls[1] > run_ppls[2]
+assert run_ppls[2] < run_ppls[3] < run_ppls[4] < run_ppls[5]
+```
+
+::: {#fig-longer-contexts}
+
+```{python}
+#| fig-alt: "A line graph of validation perplexity against the number of earlier characters used, from 0 to 5. The line falls from 0 to 2 characters, where it is lowest, and rises from there to 5."
+fig, ax = plt.subplots(figsize=(5, 3.2))
+ax.plot(run_lengths, run_ppls, marker="o");
+ax.set_xlabel("earlier characters used, m");
+ax.set_ylabel("validation perplexity");
+ax.set_ylim(bottom=0);
+fig.tight_layout();
+plt.show()
+```
+
+[Perplexity](#def-perplexity) on the validation text of six counting [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model), by the number of earlier characters each one uses.
+
+:::
+
+With [add-one smoothing](#def-add-one-smoothing),
+two earlier characters give the lowest [perplexity](#def-perplexity),
+`r sprintf("%.1f", py$run_ppls[[3]])`.
+A longer run says more about the next character,
+but the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) text shows most long runs only a few times,
+and the added ones then outweigh the counts.
+With $m = 5$,
+`r sprintf("%.0f%%", 100 * py$unseen_shares[[6]])` of the validation characters never follow their run in the training text,
+against `r sprintf("%.1f%%", 100 * py$unseen_shares[[3]])` with $m = 2$.
+Each of those characters has a count of 0,
+so its smoothed [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is at most $1 / `r py$n_chars`$,
+no more than the uniform [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) gives it.
+
+:::

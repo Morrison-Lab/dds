@@ -1,0 +1,27 @@
+::: {#sol-guess-error}
+
+$$
+\begin{aligned}
+\est{\vx}_0
+&= \frac{\vx_t - \sqrt{1 - \cumkeep_t} \, \paren{\vnoise + \vecf{d}}}{\sqrt{\cumkeep_t}} && \text{(substitute } \est{\vnoise} = \vnoise + \vecf{d} \text{)} \\
+&= \frac{\vx_t - \sqrt{1 - \cumkeep_t} \, \vnoise}{\sqrt{\cumkeep_t}} - \frac{\sqrt{1 - \cumkeep_t}}{\sqrt{\cumkeep_t}} \, \vecf{d} && \text{(split the fraction)} \\
+&= \vx_0 - \frac{\sqrt{1 - \cumkeep_t}}{\sqrt{\cumkeep_t}} \, \vecf{d}. && \text{(the first term is } \vx_0 \text{)}
+\end{aligned}
+$$
+
+The error of the guess is multiplied by $\sqrt{1 - \cumkeep_t} / \sqrt{\cumkeep_t}$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+```{python}
+#| code-fold: show
+error_factors = ((1 - alpha_bars) / alpha_bars).sqrt()
+factor_10, factor_50, factor_100 = error_factors[[9, 49, 99]].tolist()
+print(factor_10, factor_50, factor_100)
+```
+
+On the noise schedule of @exm-forward-process, <!-- check-term-links: allow: random draws that a diffusion process adds, not the noise of a regression model -->
+the factor is `r sprintf("%.2f", py$factor_10)` at step 10,
+`r sprintf("%.1f", py$factor_50)` at step 50,
+and `r sprintf("%.0f", py$factor_100)` at step 100.
+Going from pure noise to data in one jump therefore needs a nearly perfect guess. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

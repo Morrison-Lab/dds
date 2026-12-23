@@ -79,9 +79,10 @@ jobs:
     # it emits would dispatch a job holding `actions: write` + `issues: write`
     # + `pull-requests: read` with no association check in the path. That read
     # scope belongs in the list rather than being waved through as the small
-    # one: this repository is private, so it is read of every PR's metadata
-    # and full changed-file set, and this PR is what adds it. Drop the entry
-    # rather than leaving it undocumented if that day is not wanted.
+    # one. This repository is public, so the read exposes nothing, but
+    # `actions: write` lets a comment start a review that spends quota. (gha's
+    # callee skips a dispatched review of a fork's PR.) Drop the entry if
+    # Cursor is not meant to have that.
     #
     # claude[bot] is here because this is the ONLY review-request pathway such a
     # session has. Its pushes carry `sender.type == 'Bot'`, which skips the
@@ -154,12 +155,12 @@ jobs:
       issues: write         # acknowledge the /review comment
       # Declaring this block sets every scope not listed to `none`. The step
       # below reads `repos/.../pulls/N` and `.../pulls/N/files` to resolve the
-      # head branch and the changed-file set, and this repository is private,
-      # so both reads need a scope. Ported from gha's own caller, which grants
-      # neither -- a structure whose purpose did not transfer. Without this
-      # the `gh api repos/.../pulls/N` read fails, and the guard around that
-      # read posts a notice and exits 1, so no dispatch happens and the only
-      # review-request route an agent session has here is dead. Not a `set -e`
+      # head branch and the changed-file set. While this repository was private
+      # both reads needed a scope. It is public now; the grant stays, so the
+      # job names what it reads and keeps working if visibility changes back.
+      # gha's own caller grants neither. Without a needed scope the
+      # `gh api repos/.../pulls/N` read fails, and the guard around that read
+      # posts a notice and exits 1, so no dispatch happens. Not a `set -e`
       # death: that read is wrapped in `if ! PR_JSON=$(...)`, which suppresses
       # errexit, so the failure reaches the PR rather than the run log alone.
       # It is terminal either way, which is what this scope exists to prevent.
@@ -172,9 +173,8 @@ jobs:
       # either scope and the second takes only this one. Nothing else in the
       # job wants `contents`: it runs no checkout, and its one `uses:` resolves
       # `parse-workflow-ref` from the public `Morrison-Lab/gha`, which no scope
-      # on THIS repository governs. This job is reachable by `claude[bot]` and
-      # `cursor[bot]`, so a `contents` grant added for symmetry would hand a
-      # bot-triggered run read of the whole private source tree.
+      # on THIS repository governs. The source tree is public, so `contents:
+      # read` would expose nothing; it stays off because nothing uses it.
       pull-requests: read
     steps:
       - name: Parse this workflow's ref
@@ -220,12 +220,12 @@ jobs:
           # carries, so naming the default branch costs no API call and no
           # scope. Omitting `--ref` instead does NOT come free: `gh workflow
           # run` then resolves the default branch itself, through the GraphQL
-          # `repository.defaultBranchRef` field, which needs `contents: read`
-          # on a private repository. That scope is deliberately withheld here,
+          # `repository.defaultBranchRef` field, which needed `contents: read`
+          # while this repository was private. That scope is withheld here,
           # so the fallback paths below died with `unable to determine default
           # branch ... (repository.defaultBranchRef)` (run 36020112896,
           # 2026-09-24). Passing the same branch explicitly dispatches the
-          # identical run without asking for the scope.
+          # identical run without depending on the scope.
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
@@ -579,7 +579,7 @@ jobs:
         ## What this repository is, and the one thing that must not happen
 
         These are the student-facing lecture notes for CSCI 481, Deep Learning. The repository is
-        meant to be public, and its single governing invariant is:
+        public, and its single governing invariant is:
         **nothing revealing an answer to a graded item may
         enter it.** This is what students read. Assessment material and every solution
         live in `Morrison-Lab/dlg`; third-party reference material lives in

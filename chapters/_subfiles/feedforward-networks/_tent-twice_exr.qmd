@@ -1,0 +1,17 @@
+::: {#exr-tent-twice}
+
+#### A network applied to its own output
+
+Take the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)
+
+$$
+t(z) = \reluf{2 z} - \reluf{4 z - 2},
+$$ {#eq-tent}
+
+which is an [MLP](#def-feedforward-network) with one [hidden layer](#def-hidden-layer) of 2 [ReLU units](#def-relu).
+On $\sb{0, 1}$ the [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) of $t$ rises in a straight line from 0 to 1 at $z = \frac{1}{2}$, <!-- check-term-links: allow: a line in the drawing or a straight stretch of a graph -->
+then falls in a straight line back to 0. <!-- check-term-links: allow: a line in the drawing or a straight stretch of a graph -->
+
+What does the graph of $t(t(z))$ look like on $\sb{0, 1}$?
+
+:::

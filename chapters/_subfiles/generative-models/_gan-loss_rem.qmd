@@ -2,9 +2,9 @@
 
 #### The generator's loss in practice
 
-@exm-gan follows @goodfellow2014generative [section 3], who train $G$ to maximize $\logf{D(G(\vecf{Z}))}$
-instead of minimizing $V(D, G)$.
-This gives larger [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) early in training,
-when $D$ rejects the made-up points easily.
+@exm-gan follows @goodfellow2014generative [section 3], who [train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) $\gen$ to maximize $\logf{\discf{\genf{\vZ}}}$
+instead of minimizing $\ganvalf{\disc}{\gen}$.
+This gives larger [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) early in training,
+when $\disc$ rejects the made-up points easily. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 :::

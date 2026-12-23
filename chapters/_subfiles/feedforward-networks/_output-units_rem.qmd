@@ -2,14 +2,26 @@
 
 #### Output layers and their losses
 
-@sol-scores-to-probabilities, @sol-two-class-output and @sol-real-output pair each kind of target with an output layer and a loss,
-each the negative log-likelihood of a distribution for the target
-[@goodfellow2016deep, section 6.2.2]:
+This table gathers the answers of @sol-scores-to-probabilities, @sol-two-class-output and @sol-real-output:
 
 | Target | Output layer | Distribution | PyTorch loss |
-|:--|:--|:--|:--|
+|:---|:-----|:----|:------|
 | A real number | One number, no activation | Normal with fixed variance | `nn.MSELoss` |
-| One of 2 classes | One [logit](#def-logits), [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) | Bernoulli | `nn.BCEWithLogitsLoss` |
+| One of 2 classes | One [logit](#def-logits), [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) | Bernoulli | `nn.BCEWithLogitsLoss` |
 | One of $C$ classes | $C$ [logits](#def-logits), softmax | Categorical | `nn.CrossEntropyLoss` |
+
+Each [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer) goes with a [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function),
+the negative [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution)
+for the [target](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable) [@goodfellow2016deep, section 6.2.2].
+
+- **A real number.**
+  Minimizing the mean squared error is maximum likelihood
+  when the output is the mean of a normal distribution with a fixed variance
+  [@goodfellow2016deep, section 6.2.2.1].
+- **One of 2 classes.**
+  This loss is the [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss),
+  the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) for two classes.
+  PyTorch's version takes the [logit](#def-logits) itself,
+  for the reason of @rem-cross-entropy-takes-logits.
 
 :::

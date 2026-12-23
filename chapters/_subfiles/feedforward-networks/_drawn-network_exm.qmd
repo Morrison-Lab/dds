@@ -1,0 +1,52 @@
+::: {#exm-drawn-network}
+
+#### A network with two hidden layers, drawn
+
+@fig-drawn-network draws a small [feedforward network](#def-feedforward-network) with $K = 2$ [hidden layers](#def-hidden-layer).
+Each circle is one entry of a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector): <!-- check-term-links: allow: a circle in the drawing -->
+an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), a [unit](#def-unit) or an output.
+Each line is one weight, the entry of $\matr{W}^{(\layeridx)}$ that multiplies the circle on its left <!-- check-term-links: allow: a line in the drawing or a straight stretch of a graph -->
+in the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) for the circle on its right. <!-- check-term-links: allow: a circle in the drawing -->
+The [biases](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) and the [activation function](#def-activation-function) are not drawn.
+
+::: {#fig-drawn-network}
+
+```{python}
+#| fig-alt: >-
+#|   Four columns of circles, from left to right:
+#|   3 inputs, a hidden layer of 4 units, a hidden layer of 3 units, and 2 outputs.
+#|   A line joins every circle to every circle in the next column,
+#|   and no line skips a column or stays inside one.
+def draw_network(ax, sizes, labels):
+    # One column of circles per layer, and a line for each weight.
+    heights = [[(size - 1) / 2 - i for i in range(size)] for size in sizes]
+    for k in range(len(sizes) - 1):
+        for left in heights[k]:
+            for right in heights[k + 1]:
+                ax.plot([k, k + 1], [left, right], color="gray", lw=0.8, zorder=1);
+    for k, column in enumerate(heights):
+        ax.scatter([k] * len(column), column, s=350, color="white",
+                   edgecolor="black", zorder=2);
+        ax.text(k, -2.2, labels[k], ha="center", va="center");
+    for k in range(len(sizes) - 1):
+        weight_name = r"$\mathbf{W}^{(" + str(k + 1) + ")}$"
+        ax.text(k + 0.5, 1.9, weight_name, ha="center", va="center");
+    ax.set_ylim(-2.6, 2.2);
+    ax.axis("off");
+
+
+fig, ax = plt.subplots(figsize=(6, 3), layout="constrained")
+layer_names = ["input", "hidden layer 1", "hidden layer 2", "output"]
+draw_network(ax, [3, 4, 3, 2], layer_names)
+plt.show()
+```
+
+A [feedforward network](#def-feedforward-network) with 3 [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input), [hidden layers](#def-hidden-layer) of 4 and 3 [units](#def-unit), and 2 outputs.
+
+:::
+
+Each circle in one column is joined to every circle in the next, <!-- check-term-links: allow: a circle in the drawing -->
+which is what [fully connected](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected) means, <!-- check-term-links: allow: a verb here -->
+and every line runs from left to right. <!-- check-term-links: allow: a line in the drawing or a straight stretch of a graph -->
+
+:::
