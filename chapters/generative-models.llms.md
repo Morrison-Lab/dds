@@ -93,7 +93,7 @@ print(x_train.shape, x_test.shape)
 
     torch.Size([1200, 64]) torch.Size([597, 64])
 
-The digits are the handwritten digits of the [feedforward networks chapter](../chapters/feedforward-networks.llms.md) [\[1\]](#ref-alpaydin1998optdigits), 8 by 8 images with pixel values scaled to lie between 0 and 1. 1,200 images are for training and the other 597 for testing. `mlp()` builds an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) from a list of layer sizes, and `train_model()` runs [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) on minibatches of 64 training images.
+The digits are the handwritten digits of the [feedforward networks chapter](../chapters/feedforward-networks.llms.md) [\[1\]](#ref-alpaydin1998optdigits), in [`data/optdigits-test.csv`](data/optdigits-test.csv). They are 8 by 8 images with pixel values scaled to lie between 0 and 1. 1,200 images are for training and the other 597 for testing. `mlp()` builds an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) from a list of layer sizes, and `train_model()` runs [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) on minibatches of 64 training images.
 
 # 2 Autoencoders
 
@@ -166,7 +166,7 @@ print(autoencoder)
 > print(ae_mse, mean_mse, error_removed)
 > ```
 >
->     0.03565862774848938 0.07374946773052216 0.5164896934743354
+>     0.035664960741996765 0.07374946773052216 0.5164038217561757
 >
 > Show code
 >
@@ -213,7 +213,7 @@ print(autoencoder)
 > print(ae_code_mean, ae_code_sd)
 > ```
 >
->     [0.03216341510415077, 2.2617857456207275] [2.426807403564453, 2.1601953506469727]
+>     [0.03909687325358391, 2.2587661743164062] [2.4428534507751465, 2.1781535148620605]
 >
 > Show code
 >
@@ -224,9 +224,9 @@ print(autoencoder)
 > print([round(share, 2) for share in same_share])
 > ```
 >
->     [0.98, 0.73, 0.79, 0.8, 0.88, 0.65, 0.96, 0.79, 0.56, 0.67]
+>     [0.98, 0.71, 0.81, 0.78, 0.89, 0.65, 0.96, 0.8, 0.53, 0.67]
 >
-> The codes have means 0.03 and 2.26, and standard deviations 2.43 and 2.16. Images of the same digit get nearby codes, but the codes of some digits overlap. The nearest other code belongs to the same digit for 98% of the images of the digit 0, and for only 56% of the images of the digit 8. Nothing in `ae_loss()` says where the codes should lie, so these numbers come out of training, and a different seed would move them. To make a new image we would have to pick a code to decode, and the [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder) gives no distribution to draw that code from.
+> The codes have means 0.04 and 2.26, and standard deviations 2.44 and 2.18. Images of the same digit get nearby codes, but the codes of some digits overlap. The nearest other code belongs to the same digit for 98% of the images of the digit 0, and for only 53% of the images of the digit 8. Nothing in `ae_loss()` says where the codes should lie, so these numbers come out of training, and a different seed would move them. To make a new image we would have to pick a code to decode, and the [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder) gives no distribution to draw that code from.
 
 # 3 Drawing new codes
 
@@ -377,9 +377,9 @@ print(autoencoder)
 > print(vae_code_mean, vae_code_sd, vae_mse, sep="\n")
 > ```
 >
->     [0.02429949678480625, 0.03933579474687576]
->     [1.0026830434799194, 1.0165472030639648]
->     0.03734955936670303
+>     [0.02296566031873226, 0.042038314044475555]
+>     [1.0069485902786255, 1.023378610610962]
+>     0.03731491416692734
 >
 > Show code
 >
@@ -389,7 +389,7 @@ print(autoencoder)
 > assert all(abs(s - 1) < 0.2 for s in vae_code_sd)
 > ```
 >
-> `VAE` is a [variational autoencoder](#def-vae) with codes of 2 numbers, the same [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) as `Autoencoder` except that its encoder has twice as many outputs, and the KL term of [Theorem 1](#thm-kl-normal) added to `ae_loss()`. Its encoder outputs $\logf{\sigma^2}$ rather than $\sigma$, so that any real output gives a valid $\sigma$. After the same training, one draw of the code for each training image gives codes with means 0.02 and 0.04 and standard deviations 1.00 and 1.02, close to the means of 0 and standard deviations of 1 of the standard normal that new codes are drawn from. Decoding $\vecf{\mu}(\vx)$ gives a test mean squared error of 0.037, against 0.036 for the [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder) of [Solution 1](#sol-reconstruct).
+> `VAE` is a [variational autoencoder](#def-vae) with codes of 2 numbers, the same [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) as `Autoencoder` except that its encoder has twice as many outputs, and the KL term of [Theorem 1](#thm-kl-normal) added to `ae_loss()`. Its encoder outputs $\logf{\sigma^2}$ rather than $\sigma$, so that any real output gives a valid $\sigma$. After the same training, one draw of the code for each training image gives codes with means 0.02 and 0.04 and standard deviations 1.01 and 1.02, close to the means of 0 and standard deviations of 1 of the standard normal that new codes are drawn from. Decoding $\vecf{\mu}(\vx)$ gives a test mean squared error of 0.037, against 0.036 for the [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder) of [Solution 1](#sol-reconstruct).
 
 > **NOTE:**
 >
@@ -428,10 +428,10 @@ print(autoencoder)
 > ```
 >
 >                       one image  between images
->     with the KL term      0.287           0.971
->     without it            0.004           3.269
+>     with the KL term      0.288           0.976
+>     without it            0.004           3.247
 >
-> Without the KL term, the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of an image’s code falls from 0.29 to 0.004, and the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of different images spread 3.4 times as far apart. A typical image’s code is then almost a fixed point, so the [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) is almost the plain [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder) again, with codes that follow no distribution we know.
+> Without the KL term, the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of an image’s code falls from 0.29 to 0.004, and the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of different images spread 3.3 times as far apart. A typical image’s code is then almost a fixed point, so the [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) is almost the plain [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder) again, with codes that follow no distribution we know.
 
 > **NOTE:**
 >
@@ -615,7 +615,7 @@ print(autoencoder)
 > print(ae_inside, vae_inside)
 > ```
 >
->     0.3633333444595337 0.9758333563804626
+>     0.36916667222976685 0.9750000238418579
 >
 > The plain [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)’s. Of the ten digits, 4 come out of it less than 1% of the time, against 0 for the [variational autoencoder](#def-vae)’s.
 >
@@ -641,7 +641,7 @@ print(autoencoder)
 > >
 > > Figure 3: Codes of the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images. The [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) holds 95% of the draws from $\dNf{\vzero, \idmat}$.
 >
-> The [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) in [Figure 3](#fig-code-spread) holds 95% of new draws, and 98% of the [variational autoencoder](#def-vae)’s codes, but only 36% of the [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)’s, so new draws rarely reach its outer clusters.
+> The [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) in [Figure 3](#fig-code-spread) holds 95% of new draws, and 98% of the [variational autoencoder](#def-vae)’s codes, but only 37% of the [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)’s, so new draws rarely reach its outer clusters.
 
 ## 3.6 Why the new digits are blurry
 
@@ -747,7 +747,7 @@ print(autoencoder)
 > print(weak_sharpness, full_distance, weak_distance)
 > ```
 >
->     0.8473855435836658 1.1664294004440308 1.2433710098266602
+>     0.8479078089962305 1.1660500764846802 1.242791771888733
 >
 > A longer code sharpens the plain [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)’s copies of test images, from 81% of the real sharpness with 2 numbers to 98% with 32, which fits the explanation that images blur when they have to share a code. The [variational autoencoder](#def-vae)’s new digits stay between 75% and 78%.
 >
@@ -916,7 +916,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > print(gan_long_share, long_share)
 > ```
 >
->     0.6489999890327454 0.6433823704719543
+>     0.6589999794960022 0.6433823704719543
 >
 > > **NOTE:**
 > >
@@ -934,7 +934,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > >
 > > Figure 6: The real eruptions and 1,000 made by the [GAN](#def-gan)’s generator.
 >
-> Both networks are [MLPs](../chapters/feedforward-networks.llms.md#def-feedforward-network) with two [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 64 [units](../chapters/feedforward-networks.llms.md#def-unit), trained for 2,000 steps on the `standardized` eruptions. The discriminator returns a [logit](../chapters/feedforward-networks.llms.md#def-logits), so `binary_cross_entropy_with_logits`, with label 1 for the real points and 0 for the made-up ones, is the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) of [Equation 1](#eq-detective-loss), averaged over a [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch). Minimizing that loss maximizes $\ganvalf{\disc}{\gen}$. The generator’s loss is $-\logf{\discf{\genf{\vz}}}$, rather than $\ganvalf{\disc}{\gen}$. Of the made-up eruptions, 65% last longer than 3 minutes, against 64% of the real ones.
+> Both networks are [MLPs](../chapters/feedforward-networks.llms.md#def-feedforward-network) with two [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 64 [units](../chapters/feedforward-networks.llms.md#def-unit), trained for 2,000 steps on the `standardized` eruptions. The discriminator returns a [logit](../chapters/feedforward-networks.llms.md#def-logits), so `binary_cross_entropy_with_logits`, with label 1 for the real points and 0 for the made-up ones, is the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) of [Equation 1](#eq-detective-loss), averaged over a [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch). Minimizing that loss maximizes $\ganvalf{\disc}{\gen}$. The generator’s loss is $-\logf{\discf{\genf{\vz}}}$, rather than $\ganvalf{\disc}{\gen}$. Of the made-up eruptions, 66% last longer than 3 minutes, against 64% of the real ones.
 
 > **NOTE:**
 >
@@ -976,10 +976,10 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > ```
 >
 >        stray  missed
->     0  0.024   0.184
->     1  0.006   0.040
->     2  0.003   0.066
->     3  0.013   0.537
+>     0  0.027   0.048
+>     1  0.002   0.033
+>     2  0.000   0.287
+>     3  0.000   0.375
 >
 > > **NOTE:**
 > >
@@ -1008,7 +1008,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > >
 > > Figure 7: Four [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) runs of the [GAN](#def-gan) of [Example 5](#exm-gan) that differ only in the [random seed](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed). The made-up eruptions are blue, and the real ones are grey, or orange if no made-up point lies within a distance of 0.3. Both axes are standardized.
 >
-> `stray` is the share of made-up points far from every real eruption, and `missed` is the share of real eruptions far from every made-up point. Both use the `standardized` eruptions. At most 2.4% of the points are stray in any run, but the missed share runs from 4% to 54%. So one run of a [GAN](#def-gan) says little about the next. Kynkäänniemi et al. [\[8, Sec. 1\]](#ref-kynkaanniemi2019improved) separate the same two questions for made-up images, as the precision and the recall of a generator.
+> `stray` is the share of made-up points far from every real eruption, and `missed` is the share of real eruptions far from every made-up point. Both use the `standardized` eruptions. At most 2.7% of the points are stray in any run, but the missed share runs from 3% to 38%. So one run of a [GAN](#def-gan) says little about the next. Kynkäänniemi et al. [\[8, Sec. 1\]](#ref-kynkaanniemi2019improved) separate the same two questions for made-up images, as the precision and the recall of a generator.
 
 ## 4.4 When the forger gets ahead
 
@@ -1046,7 +1046,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > print(collapsed_missed)
 > ```
 >
->     [0.7389705777168274, 0.7977941036224365, 0.9485294222831726]
+>     [0.8308823704719543, 0.7573529481887817, 0.75]
 >
 > > **NOTE:**
 > >
@@ -1066,7 +1066,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > >
 > > Figure 8: A generator that takes 10 steps for each step of the discriminator, at three times in one [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) run. The colors are those of [Figure 7](#fig-missed-points).
 >
-> The 1,000 made-up points bunch together at each time, and miss at least 74% of the real eruptions. The bunch also moves during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training). As in [Solution 16](#sol-fixed-detective), the generator gathers its points where the discriminator accepts them, and the discriminator then learns to reject that place.
+> The 1,000 made-up points bunch together at each time, and miss at least 75% of the real eruptions. The bunch also moves during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training). As in [Solution 16](#sol-fixed-detective), the generator gathers its points where the discriminator accepts them, and the discriminator then learns to reject that place.
 
 ## 4.5 The best detective
 
@@ -1184,12 +1184,12 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > ```
 >
 >        missed  D real  D made up
->     0    0.18    0.51       0.51
->     1    0.04    0.48       0.48
->     2    0.07    0.50       0.50
->     3    0.54    0.51       0.52
+>     0    0.05    0.51       0.51
+>     1    0.03    0.48       0.48
+>     2    0.29    0.53       0.52
+>     3    0.38    0.51       0.51
 >
-> If a generator matched the data exactly, [Theorem 3](#thm-best-discriminator) says the best discriminator would give $\frac{1}{2}$ to every point. In the four runs of [Solution 15](#sol-missed-points), the trained discriminators give the real eruptions an average probability of being real between 0.48 and 0.51, and the made-up ones between 0.48 and 0.52. Yet the generators miss up to 54% of the real eruptions. So averages near $\frac{1}{2}$ do not show that a generator matches the data: a small network, trained a step at a time against a moving generator, is not the best discriminator.
+> If a generator matched the data exactly, [Theorem 3](#thm-best-discriminator) says the best discriminator would give $\frac{1}{2}$ to every point. In the four runs of [Solution 15](#sol-missed-points), the trained discriminators give the real eruptions an average probability of being real between 0.48 and 0.53, and the made-up ones between 0.48 and 0.52. Yet the generators miss up to 38% of the real eruptions. So averages near $\frac{1}{2}$ do not show that a generator matches the data: a small network, trained a step at a time against a moving generator, is not the best discriminator.
 
 > **NOTE:**
 >
@@ -1506,7 +1506,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > print(predictor_loss)
 > ```
 >
->     0.27842648106813433
+>     0.27847850653529166
 >
 > `NoisePredictor` is an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) that takes the noised point and $t / T$, trained for 4,000 updates on the [denoising diffusion model](#def-diffusion-model)’s loss, with the noise schedule of [Example 8](#exm-forward-process). Each update draws its data points, its values of $t$, and its noise at random, and makes $\vx_t$ at once by [Theorem 4](#thm-forward-marginal).
 
@@ -1548,7 +1548,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > print(diffusion_long_share, diffusion_long_sd)
 > ```
 >
->     0.5849999785423279 6.451003551483154
+>     0.5889999866485596 6.444549083709717
 >
 > > **NOTE:**
 > >
@@ -1566,7 +1566,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > >
 > > Figure 11: The real eruptions and 1,000 made by the [denoising diffusion model](#def-diffusion-model).
 >
-> Of the points it makes, 58% last longer than 3 minutes, against 64% of the real eruptions. They spread around each cluster: among the eruptions longer than 3 minutes, the waits have standard deviation 6.5 minutes, against 6.0 for the real ones.
+> Of the points it makes, 59% last longer than 3 minutes, against 64% of the real eruptions. They spread around each cluster: among the eruptions longer than 3 minutes, the waits have standard deviation 6.4 minutes, against 6.0 for the real ones.
 
 > **NOTE:**
 >
@@ -1588,9 +1588,9 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > ```
 >
 >     0.223
->     0.239
->     0.091
->     0.062
+>     0.24
+>     0.096
+>     0.064
 >     0.037
 >
 > > **NOTE:**
@@ -1612,7 +1612,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > >
 > > Figure 12: The 1,000 points of [Figure 11](#fig-diffusion-model) at four of the steps back.
 >
-> [Figure 12](#fig-sampling-path) runs [Figure 10](#fig-forward-process) in reverse. The share of the points that lie between the two clusters, at 2.6 to 3.4 minutes, is 22% at step 100, 24% at step 50, 9% at step 10, and 6% at the end, against 4% of the real eruptions. The clusters form in the second half of the steps.
+> [Figure 12](#fig-sampling-path) runs [Figure 10](#fig-forward-process) in reverse. The share of the points that lie between the two clusters, at 2.6 to 3.4 minutes, is 22% at step 100, 24% at step 50, 10% at step 10, and 6% at the end, against 4% of the real eruptions. The clusters form in the second half of the steps.
 
 > **NOTE:**
 >
@@ -1629,7 +1629,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > print(far_jump, far_steps)
 > ```
 >
->     0.5400000214576721 0.004000000189989805
+>     0.5099999904632568 0.004999999888241291
 >
 > > **NOTE:**
 > >
@@ -1651,7 +1651,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > >
 > > Figure 13: Eruptions made from the same 1,000 draws of noise by the same [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network), in one jump and in 100 steps. The real eruptions are in grey.
 >
-> The left panel of [Figure 13](#fig-one-jump) applies the formula of [Solution 22](#sol-undo-noise) once, at step 100. By [Solution 23](#sol-guess-error), that jump multiplies the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)’s error by 13. Of the points it makes, 54% lie at a distance of more than 0.3, in standardized units, from every real eruption, against 0.4% of the points made in 100 steps.
+> The left panel of [Figure 13](#fig-one-jump) applies the formula of [Solution 22](#sol-undo-noise) once, at step 100. By [Solution 23](#sol-guess-error), that jump multiplies the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)’s error by 13. Of the points it makes, 51% lie at a distance of more than 0.3, in standardized units, from every real eruption, against 0.5% of the points made in 100 steps.
 
 ## 5.5 Telling the network the step
 
@@ -1684,7 +1684,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > print(blind_loss, predictor_loss, gap_blind, gap_0)
 > ```
 >
->     0.36284047350287435 0.27842648106813433 0.1889999955892563 0.06199999898672104
+>     0.3627947538495064 0.27847850653529166 0.1899999976158142 0.06400000303983688
 >
 > Without $t$, the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) ends at 0.36 instead of 0.28, and 19% of the eruptions it makes fall between the two clusters, against 6% for `predictor`. The same point can be a real eruption with a trace of noise at step 1 or almost all noise at step 100, and the noise to remove differs. A [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) that sees only the point has to give one answer for both.
 
