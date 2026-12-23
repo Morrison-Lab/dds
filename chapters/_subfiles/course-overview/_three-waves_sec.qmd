@@ -14,6 +14,8 @@ under three names [@goodfellow2016deep, section 1.2.1]:
 
 :::
 
+{{< slidebreak >}}
+
 The first wave faded after @minsky1969perceptrons showed that a perceptron,
 which has no hidden layer,
 cannot compute some simple functions of its inputs,
@@ -21,3 +23,9 @@ such as the exclusive or of two binary inputs.
 Networks with hidden layers can,
 and backpropagation, one result of the second wave, trained them
 [@rumelhart1986learning; @goodfellow2016deep, section 1.2.1].
+
+The second wave faded in the mid-1990s.
+Companies built on neural networks had promised more than they could deliver,
+and other kinds of [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning), such as [kernel](https://morrison-lab.github.io/lds/chapters/svms-kernels.html#def-kernel-function) machines,
+were succeeding at many tasks
+[@goodfellow2016deep, section 1.2.1].
