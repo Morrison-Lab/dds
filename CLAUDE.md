@@ -33,7 +33,7 @@ This repository is public, like the lab's other notes sites;
 `dlg` and `mlr` stay private (Ezra, 2026-10-22).
 This repository is what students read,
 so **nothing that reveals an answer to a graded item belongs in it**.
-Before writing an exercise or solution, check it against the graded material in `dlg`.
+Before writing an exercise or solution, check it against all of `dlg`, not only the graded items.
 **Student records** (gradebooks, rosters, submissions) belong in none of these repositories.
 
 Brian Hutchinson's video lectures sit behind a login that his site asks not be shared,
