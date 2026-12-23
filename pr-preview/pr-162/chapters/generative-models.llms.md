@@ -505,13 +505,13 @@ print(autoencoder)
 >
 > > **NOTE:**
 > >
-> > **Exercise 8 (A bound we can check)** Let the code be one number with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\dNf{0, 1}$, and the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) one number with density $\dNf{z, 1}$ given the code $z$. This [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) is simple enough to know the other two densities exactly: the input has density $\dNf{0, 2}$, and the code has density $\dNf{x / 2, 1 / 2}$ given $x$. At $x = 1$, how far is the bound of [Theorem 2](#thm-elbo) below $\logf{\pf{x}}$ for $q = \dNf{0, 1 / 2}$ and for $q = \dNf{1 / 2, 1 / 2}$?
+> > **Exercise 8 (A bound we can check)** Let the code be one number with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\dNf{0, 1}$, and the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) one number with density $\dNf{z, 1}$ given the code $z$. This [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) is simple enough to know the other two densities exactly: the input has density $\dNf{0, 2}$, and the code has density $\dNf{x / 2, 1 / 2}$ given $x$. At $x = 1$, how much smaller than $\logf{\pf{x}}$ is the bound of [Theorem 2](#thm-elbo) for $q = \dNf{0, 1 / 2}$ and for $q = \dNf{1 / 2, 1 / 2}$?
 
 > **NOTE:**
 >
 > > **NOTE:**
 > >
-> > *Solution 8*. By [Theorem 2](#thm-elbo), the bound is too low by the [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the code given $x$, which is $\dNf{1 / 2, 1 / 2}$ at $x = 1$. So the second gap is 0, and we compute the first.
+> > *Solution 8*. By [Theorem 2](#thm-elbo), the bound is too low by the [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the code given $x$, which is $\dNf{1 / 2, 1 / 2}$ at $x = 1$. So the second gap is 0. We compute both gaps to check [Theorem 2](#thm-elbo).
 > >
 > > Show code
 > >
