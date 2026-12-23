@@ -24,7 +24,7 @@ the loss with dropout is the smaller one on `r py$n_drop_lower` of the 5.
 The mean loss is `r sprintf("%.3f", mean(unlist(py$final_runs[["dropout"]])))` with dropout
 and `r sprintf("%.3f", mean(unlist(py$final_runs[["plain"]])))` without it.
 [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) results differ between computers,
-so your numbers may differ from these.
+so your losses may differ from the ones above.
 In the first run, the validation loss with dropout still `r if (py$drop_final_val > py$drop_best_val) "rises" else "does not rise"` after reaching its lowest value,
 so on these digits dropout `r if (py$drop_final_val > py$drop_best_val) "does not replace" else "can replace"` [early stopping](#def-early-stopping).
 

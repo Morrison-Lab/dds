@@ -36,7 +36,7 @@ against `r sprintf("%.1f%%", 100 * mean(unlist(py$clip_runs[["none"]])))` withou
 Without clipping, the accuracies run from `r sprintf("%.1f%%", 100 * min(unlist(py$clip_runs[["none"]])))` to `r sprintf("%.1f%%", 100 * max(unlist(py$clip_runs[["none"]])))`,
 so one run cannot show which reader is better.
 [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) results differ between computers,
-so your numbers may differ from these.
+so your accuracies may differ from the ones above.
 Clipping caps the size of each [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient),
 so no gradient [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) sees can be as large as the spikes of @fig-grad-norms.
 The reader is still `r sprintf("%.1f", 100 * (py$row_acc - py$clipped_acc))` percentage points below the row reader of @sol-rows.
