@@ -11,8 +11,12 @@ gap_digits = round(abs(gru_acc - lstm_acc) * len(y_test))
 assert min(gru_acc, lstm_acc) > max(pixel_acc, clipped_acc)
 
 # One run can favor either reader, so compare them on several initializations.
-gated_rows = []
-for seed in range(1, 6):
+# The two runs above used seed 1, so train only seeds 2 and 3 here.
+gated_rows = [
+    {"seed": 1, "layer": "LSTM", "accuracy": lstm_acc},
+    {"seed": 1, "layer": "GRU", "accuracy": gru_acc},
+]
+for seed in [2, 3]:
     for layer in [nn.LSTM, nn.GRU]:
         net = make_reader(layer, 1, seed=seed)
         _ = train(net, n_epochs=20)
@@ -34,13 +38,13 @@ The [GRU](#def-gru) reader classifies `r sprintf("%.1f%%", 100 * py$gru_acc)` of
 with `r sprintf("%.0f%%", 100 * py$gru_count / py$lstm_count)` as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) in its [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer).
 `r if (py$gru_acc > py$lstm_acc) "So in this run, yes" else "So in this run, no"`:
 the two readers differ by `r py$gap_digits` of the `r length(py$y_test)` test digits.
-Over initialization [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed) 1 to 5,
-the GRU reader is ahead on `r py$n_gru_ahead` of the 5,
+Over initialization [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed) 1 to 3,
+the GRU reader is ahead on `r py$n_gru_ahead` of the 3,
 with mean accuracy `r sprintf("%.1f%%", 100 * mean(unlist(py$gated_runs[["GRU"]])))`
 against `r sprintf("%.1f%%", 100 * mean(unlist(py$gated_runs[["LSTM"]])))` for the LSTM reader.
-The winner can change from run to run and between computers,
-so your run may give the other answer.
-Both gated readers beat the plain recurrent readers.
+Three runs are too few to settle which layer is better,
+and training results differ between computers.
+In the table's runs, both gated readers beat the plain recurrent readers.
 On other tasks,
 @chung2014empirical found neither gated layer consistently better than the other.
 

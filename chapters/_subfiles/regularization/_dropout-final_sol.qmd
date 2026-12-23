@@ -2,7 +2,7 @@
 
 ```{python}
 #| code-fold: show
-# One run can favor either network, so compare them on several initializations.
+# One run can favor either network, so compare them on several random seeds.
 final_rows = []
 for seed in range(1, 6):
     for name, net in [("plain", make_net(seed)), ("dropout", make_dropout_net(seed=seed))]:
@@ -10,18 +10,21 @@ for seed in range(1, 6):
         final_rows.append({"seed": seed, "network": name, "val": history["val"].iloc[-1]})
 final_runs = pd.DataFrame(final_rows).pivot(index="seed", columns="network", values="val")
 n_drop_lower = int((final_runs["dropout"] < final_runs["plain"]).sum())
-print(final_runs.round(3))
+print(final_runs.round(4))
 ```
 
 `r if (py$drop_final_val < py$final_row[["val"]]) "In this run, yes" else "In this run, no"`.
 After 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) its validation loss is `r sprintf("%.3f", py$drop_final_val)`,
 against `r sprintf("%.3f", py$final_row[["val"]])` without [dropout](#def-dropout).
-Over initialization [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed) 1 to 5,
+Each of the [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed) 1 to 5
+sets both the starting weights and the dropped units.
+Over those seeds,
 the loss with dropout is the smaller one on `r py$n_drop_lower` of the 5.
 The mean loss is `r sprintf("%.3f", mean(unlist(py$final_runs[["dropout"]])))` with dropout
 and `r sprintf("%.3f", mean(unlist(py$final_runs[["plain"]])))` without it,
-so your run may give the other answer.
-With dropout the validation loss still `r if (py$drop_final_val > py$drop_best_val) "rises" else "does not rise"` after its lowest point,
+and training results differ between computers,
+so your numbers may differ from these.
+In the first run, the validation loss with dropout still `r if (py$drop_final_val > py$drop_best_val) "rises" else "does not rise"` after its lowest point,
 so on these digits dropout `r if (py$drop_final_val > py$drop_best_val) "does not replace" else "can replace"` [early stopping](#def-early-stopping).
 
 :::
