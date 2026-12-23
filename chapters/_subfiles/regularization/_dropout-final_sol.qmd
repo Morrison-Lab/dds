@@ -19,7 +19,7 @@ against `r sprintf("%.3f", py$final_row[["val"]])` without [dropout](#def-dropou
 Each of the [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed) 1 to 5
 sets both the starting [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter)
 and the dropped [units](feedforward-networks.qmd#def-unit).
-Over those five pairs of runs,
+Over those five pairs of runs, <!-- check-term-links: allow: "pairs" is the everyday word, not an ordered pair -->
 the loss with dropout is the smaller one on `r py$n_drop_lower` of the 5.
 The mean loss is `r sprintf("%.3f", mean(unlist(py$final_runs[["dropout"]])))` with dropout
 and `r sprintf("%.3f", mean(unlist(py$final_runs[["plain"]])))` without it,
