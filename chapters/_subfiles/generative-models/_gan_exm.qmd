@@ -4,7 +4,10 @@
 
 ```{python}
 #| code-fold: show
-def train_gan(seed, n_steps=2000, g_steps=1, save_at=()):
+n_gan_steps = 2000
+
+
+def train_gan(seed, n_steps=n_gan_steps, g_steps=1, save_at=()):
     # One discriminator step, then `g_steps` generator steps, `n_steps` times.
     # Returns both networks, and the points made from `show_noise` at the steps
     # in `save_at`.
@@ -69,7 +72,7 @@ The real eruptions and 1,000 made by the [GAN](#def-gan)'s generator.
 :::
 
 Both networks are [MLPs](feedforward-networks.qmd#def-feedforward-network) with two [hidden layers](feedforward-networks.qmd#def-hidden-layer) of 64 [units](feedforward-networks.qmd#def-unit),
-trained for 2,000 steps on the `standardized` eruptions.
+trained for `r format(py$n_gan_steps, big.mark = ",")` steps on the `standardized` eruptions.
 The discriminator returns a [logit](feedforward-networks.qmd#def-logits),
 so `binary_cross_entropy_with_logits`,
 with label 1 for the real points and 0 for the made-up ones,

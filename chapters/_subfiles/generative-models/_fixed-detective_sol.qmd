@@ -9,8 +9,8 @@ so the generator with the smallest average sends every $\vz$ to $\vx^*$.
 
 No term of the loss compares one made-up point with another, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 so the loss never asks for variety.
-Only the discriminator can:
-once it learns to reject the repeated point, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Only the discriminator can punish repetition.
+Once it learns to reject the repeated point, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 making that point no longer gives a small loss. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 :::

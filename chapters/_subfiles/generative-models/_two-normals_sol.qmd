@@ -8,8 +8,8 @@ so that only the ratio of the [densities](https://morrison-lab.github.io/pds/ran
 $$
 \begin{aligned}
 \frac{\gendensf{x}}{\pf{x}}
-&= \frac{\expf{-(x - 3)^2 / 2}}{\expf{-x^2 / 2}} && \text{(two normals)} \\
-&= \expf{\frac{x^2 - (x - 3)^2}{2}} && \text{(subtract exponents)} \\
+&= \frac{\expf{-\sqf{x - 3} / 2}}{\expf{-x^2 / 2}} && \text{(two normals)} \\
+&= \expf{\frac{x^2 - \sqf{x - 3}}{2}} && \text{(subtract exponents)} \\
 &= \expf{3 x - 4.5} && \text{(expand the square)} \\
 \optdiscf{x}
 &= \frac{1}{1 + \gendensf{x} / \pf{x}} && \text{(divide by } \pf{x} \text{)} \\

@@ -2,10 +2,16 @@
 
 #### A generator that gets ahead
 
+To look for [mode collapse](#def-mode-collapse),
+we let the generator of @exm-gan take several steps for each step of the discriminator.
+
 ```{python}
 #| code-fold: show
+fast_g_steps = 10
 save_at = (300, 400, 500)
-_, _, collapsed = train_gan(seed=0, n_steps=500, g_steps=10, save_at=save_at)
+_, _, collapsed = train_gan(
+    seed=0, n_steps=500, g_steps=fast_g_steps, save_at=save_at
+)
 collapsed_missed = [far_share(standardized, made) for made in collapsed]
 print(collapsed_missed)
 ```
@@ -30,7 +36,7 @@ fig.tight_layout();
 plt.show()
 ```
 
-A generator that takes 10 steps for each step of the discriminator,
+A generator that takes `r py$fast_g_steps` steps for each step of the discriminator,
 at three times in one [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) run.
 The colors are those of @fig-missed-points.
 
