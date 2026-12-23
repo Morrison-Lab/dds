@@ -8,12 +8,30 @@ clipped_acc = accuracy(clipped_rnn)
 print(clipped_acc)
 # The prose below says the reader is still below the row reader.
 assert clipped_acc < row_acc
+
+# One run can favor either reader, so compare them on several initializations.
+clip_rows = []
+for seed in range(1, 6):
+    for name, max_norm in [("none", math.inf), ("to 1", 1)]:
+        net = make_reader(nn.RNN, 1, seed=seed)
+        _ = train(net, n_epochs=20, max_norm=max_norm)
+        clip_rows.append({"seed": seed, "clipping": name, "accuracy": accuracy(net)})
+clip_runs = pd.DataFrame(clip_rows).pivot(index="seed", columns="clipping", values="accuracy")
+n_clip_ahead = int((clip_runs["to 1"] > clip_runs["none"]).sum())
+print(clip_runs.round(3))
 ```
 
 With [gradient clipping](training-deep-networks.qmd#def-gradient-clipping),
 the pixel reader classifies `r sprintf("%.1f%%", 100 * py$clipped_acc)` of the test digits correctly,
 against `r sprintf("%.1f%%", 100 * py$pixel_acc)` without it.
-`r if (py$clipped_acc > py$pixel_acc) "So clipping helps" else "So clipping does not help"`.
+`r if (py$clipped_acc > py$pixel_acc) "So in this run clipping helps" else "So in this run clipping does not help"`.
+Over initialization [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed) 1 to 5,
+the clipped reader is ahead on `r py$n_clip_ahead` of the 5,
+with mean [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) `r sprintf("%.1f%%", 100 * mean(unlist(py$clip_runs[["to 1"]])))`
+against `r sprintf("%.1f%%", 100 * mean(unlist(py$clip_runs[["none"]])))` without clipping.
+Without clipping, the accuracies run from `r sprintf("%.1f%%", 100 * min(unlist(py$clip_runs[["none"]])))` to `r sprintf("%.1f%%", 100 * max(unlist(py$clip_runs[["none"]])))`,
+so your numbers may differ from these,
+and one run can come out the other way.
 Clipping caps the size of each [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient),
 so no gradient [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) sees can be as large as the spikes of @fig-grad-norms.
 The reader is still `r sprintf("%.1f", 100 * (py$row_acc - py$clipped_acc))` percentage points below the row reader of @sol-rows.

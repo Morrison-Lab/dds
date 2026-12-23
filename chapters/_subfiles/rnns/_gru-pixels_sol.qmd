@@ -9,6 +9,17 @@ print(gru_acc)
 gap_digits = round(abs(gru_acc - lstm_acc) * len(y_test))
 # The prose below says both gated readers beat both plain ones; stop if not.
 assert min(gru_acc, lstm_acc) > max(pixel_acc, clipped_acc)
+
+# One run can favor either reader, so compare them on several initializations.
+gated_rows = []
+for seed in range(1, 6):
+    for layer in [nn.LSTM, nn.GRU]:
+        net = make_reader(layer, 1, seed=seed)
+        _ = train(net, n_epochs=20)
+        gated_rows.append({"seed": seed, "layer": layer.__name__, "accuracy": accuracy(net)})
+gated_runs = pd.DataFrame(gated_rows).pivot(index="seed", columns="layer", values="accuracy")
+n_gru_ahead = int((gated_runs["GRU"] > gated_runs["LSTM"]).sum())
+print(gated_runs.round(3))
 ```
 
 | [Layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) reading the pixels | [Gradient clipping](training-deep-networks.qmd#def-gradient-clipping) | [Test](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set) [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) |
@@ -21,8 +32,14 @@ assert min(gru_acc, lstm_acc) > max(pixel_acc, clipped_acc)
 The [GRU](#def-gru) reader classifies `r sprintf("%.1f%%", 100 * py$gru_acc)` of the test digits correctly,
 `r sprintf("%.1f", 100 * abs(py$gru_acc - py$lstm_acc))` percentage points `r if (py$gru_acc > py$lstm_acc) "above" else "below"` the [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) reader,
 with `r sprintf("%.0f%%", 100 * py$gru_count / py$lstm_count)` as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) in its [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer).
-`r if (py$gru_acc > py$lstm_acc) "So yes" else "So no"`:
+`r if (py$gru_acc > py$lstm_acc) "So in this run, yes" else "So in this run, no"`:
 the two readers differ by `r py$gap_digits` of the `r length(py$y_test)` test digits.
+Over initialization [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed) 1 to 5,
+the GRU reader is ahead on `r py$n_gru_ahead` of the 5,
+with mean accuracy `r sprintf("%.1f%%", 100 * mean(unlist(py$gated_runs[["GRU"]])))`
+against `r sprintf("%.1f%%", 100 * mean(unlist(py$gated_runs[["LSTM"]])))` for the LSTM reader.
+The winner can change from run to run and between computers,
+so your run may give the other answer.
 Both gated readers beat the plain recurrent readers.
 On other tasks,
 @chung2014empirical found neither gated layer consistently better than the other.
