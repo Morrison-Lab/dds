@@ -72,6 +72,7 @@ print(make_reader(nn.RNN, 8))
 ```
 
 The exercises use the UCI optical digits [@alpaydin1998optdigits],
+in [`data/optdigits-test.csv`](data/optdigits-test.csv),
 split as in the [feedforward networks chapter](feedforward-networks.qmd),
 with `r format(py$n_train, big.mark = ",")` training images.
 `Reader` reads each image as a sequence,

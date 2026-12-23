@@ -39,6 +39,7 @@ project:
     - chapters/training-deep-networks.qmd
     - chapters/module-optimization.qmd
     - chapters/optimization.qmd
+    - chapters/data-loading.qmd
     - chapters/regularization.qmd
     - chapters/normalization.qmd
     - chapters/module-cnns-rnns.qmd
@@ -103,6 +104,7 @@ website:
           - text: "---"
           - chapters/module-optimization.qmd
           - chapters/optimization.qmd
+          - chapters/data-loading.qmd
           - chapters/regularization.qmd
           - chapters/normalization.qmd
           - text: "---"
@@ -155,6 +157,7 @@ website:
             href: chapters/module-optimization.qmd
             contents:
               - chapters/optimization.qmd
+              - chapters/data-loading.qmd
               - chapters/regularization.qmd
               - chapters/normalization.qmd
           - section: "Module 4: Convolutional and Recurrent Networks"

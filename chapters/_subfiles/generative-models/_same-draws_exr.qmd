@@ -1,0 +1,9 @@
+::: {#exr-same-draws}
+
+#### The same draws, the other decoder
+
+Decode 1,000 draws from $\dNf{\vzero, \idmat}$ with the trained `vae`,
+and the same 1,000 draws with the trained `autoencoder`.
+Which decoder leaves out more of the ten digits?
+
+:::

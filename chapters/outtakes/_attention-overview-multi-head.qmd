@@ -1,0 +1,11 @@
+<!-- Cut from the "Multi-head attention" section of chapters/attention-overview.qmd (2026-12-22, dds#69),
+because chapters/attention-transformers.qmd covers the same content. -->
+
+-   So we run $h$ blocks in parallel, <!-- check-term-links: allow: attention blocks, not block matrices -->
+    each with its own $\matr{W}^Q_m, \matr{W}^K_m, \matr{W}^V_m$,
+    and concatenate their outputs:
+
+$$\multiheadf{\mX} = \begin{bmatrix} \attnhead_1 & \cdots & \attnhead_h \end{bmatrix} \matr{W}^O$$ {#eq-multihead}
+
+-   In practice we give each head $d/h$ [dimensions](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension) rather than $d$.
+    Then [multi-head attention](attention-transformers.qmd#def-multi-head-attention) costs about the same as single-head attention on the full [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width)

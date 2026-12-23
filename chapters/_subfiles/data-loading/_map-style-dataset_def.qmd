@@ -1,0 +1,13 @@
+::: {#def-map-style-dataset}
+
+#### Map-style dataset
+
+A **map-style dataset** in PyTorch is a Python object `dataset` that answers two requests:
+
+- `len(dataset)` gives the number of examples;
+- `dataset[i]` gives example number `i`, counting from 0.
+
+PyTorch also allows keys that are not numbers. <!-- check-term-links: allow: keys of a Python object -->
+PyTorch's documentation calls an example a "sample". <!-- check-term-links: allow: PyTorch's word for one example -->
+
+:::

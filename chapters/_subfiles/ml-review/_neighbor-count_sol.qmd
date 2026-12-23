@@ -1,0 +1,32 @@
+::: {#sol-neighbor-count}
+
+```{python}
+#| include: false
+labels_at_end = np.unique(vote(hand_features[validation], len(voters)))
+assert ks.max() == len(voters), "the last k is not every voter"
+assert len(labels_at_end) == 1, "more than one label when every image votes"
+only_label = int(labels_at_end[0])
+```
+
+All `r length(py$voters)` images vote on every image, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+so every image gets the same [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable): <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+`r py$only_label`, the commonest digit among the `r length(py$voters)`.
+That label is right for `r sprintf("%.1f", 100 * tail(py$acc_voters, 1))`% of the images that vote <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+and `r sprintf("%.1f", 100 * tail(py$acc_validation, 1))`% of the [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set).
+The rule is too rigid to fit even the images that vote, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+which is [underfitting](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-underfitting).
+
+At $k = 1$ the rule is the one in @exr-nearest-image.
+The best values on the validation set lie between these two ends.
+The DATA 471 notes show the same pattern on another [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), <!-- check-term-links: allow: DATA 471 is a course name -->
+in [error against the number of neighbors](https://morrison-lab.github.io/lds/chapters/non-parametric-models.html#fig-knn-error-vs-k).
+The number $k$ is a [hyperparameter](https://morrison-lab.github.io/lds/chapters/model-selection.html#def-hyperparameter):
+it is set before the rule is fit, not fit with it.
+
+```{python}
+#| include: false
+# Stops the render if an end of the figure becomes the best value.
+assert 0 < acc_validation.argmax() < len(ks) - 1, "best validation value is at an end"
+```
+
+:::

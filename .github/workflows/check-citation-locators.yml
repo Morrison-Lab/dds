@@ -1,0 +1,36 @@
+# Thin caller of Morrison-Lab/gha's citation locator check.
+#
+# It flags a citation locator that Pandoc does not read whole, on lines a PR
+# adds. The site cites by number, so the unread text prints outside the
+# brackets: `[@key, Appendix B]` gives "[2], Appendix B", and
+# `[@key, sections 2.3 and 3]` gives "[2, Sec. 2.3] and 3".
+# Put such a locator in braces, as in `[@key, {Appendix B}]`.
+# It is diff-scoped, so it never reflags older text. Blocking.
+# Mark a deliberate use with
+# `<!-- check-citation-locators: allow: <reason> -->`.
+#
+# Why it exists: dds#29. These locators render broken with no warning.
+# The whole-locator rule came in Morrison-Lab/gha#2684.
+# A manual run scans the whole tree.
+
+name: Check citation locators
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-citation-locators.yml@v3
+    with:
+      whole-locator: true
+      # Vendored and submodule files are not ours to edit.
+      paths-ignore: '_extensions/**,latex-macros/**'
+      # A manual run has no PR to diff against; make it report the whole tree.
+      whole-tree: ${{ github.event_name == 'workflow_dispatch' }}

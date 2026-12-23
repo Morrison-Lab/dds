@@ -1,0 +1,26 @@
+::: {#sol-no-overlap}
+
+<!-- no-figure: the discriminator is constant where the made-up points are, so there is no curve to draw -->
+
+Moving the point changes nothing. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+On $[0, 1]$ the real density is $\pf{x} = 0$ and the generator's is $\gendensf{x} = 1$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so by @thm-best-discriminator
+
+$$
+\optdiscf{x} = \frac{0}{0 + 1} = 0.
+$$ {#eq-no-overlap}
+
+The same value holds at every point of $[0, 1]$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so the term is $\logf{1} = 0$ before and after the move,
+and its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is 0.
+The made-up points should move right, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+but a discriminator that rejects all of them equally does not say so.
+@arjovsky2017towards [section 2] prove a more general version, under conditions on the smoothness of the two [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)s:
+when the real and made-up points lie in separate regions, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+the generator's [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of $\ganvalf{\disc}{\gen}$ goes to 0 as $\disc$ and its derivatives approach those of the best discriminator.
+
+So either [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) can get too far ahead.
+A generator that is ahead collapses, as in @exm-mode-collapse,
+and a discriminator that is ahead can leave the generator with nothing to learn from.
+
+:::

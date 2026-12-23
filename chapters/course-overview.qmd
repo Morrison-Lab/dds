@@ -135,6 +135,18 @@ The handwritten-digit exercises, the history and the road ahead are new.
 
 {{< include _subfiles/course-overview/_representation-learning_exm.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/course-overview/_pixel-weights_fig.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/course-overview/_learned-features-count_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/course-overview/_learned-features-count_sol.qmd >}}
+
 ## Deep learning
 
 <!-- heading shares the slide; do not re-flag -->

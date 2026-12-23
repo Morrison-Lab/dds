@@ -2,11 +2,66 @@
 
 #### Universal approximation for one input
 
-For one input, the [ReLU](#def-relu) and a closed interval $[a, b]$,
-@sol-any-curve builds the network that @thm-universal-approximation promises:
-it joins points on the graph of $f$ with straight pieces,
-and gives the network one [unit](#def-unit) for each piece.
-Making the pieces shorter brings the network closer to $f$,
+For one [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), the [ReLU](#def-relu) and a [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval) $\sb{a, b}$,
+@sol-any-curve builds the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) that @thm-universal-approximation promises.
+Here it follows $f(z) = \sinf{z}$ on $\sb{0, 2 \pi}$ with $n$ [unit](#def-unit)s,
+one for each straight piece.
+
+```{python}
+#| code-fold: show
+def follow(f, a, b, n):
+    # The network of n ReLU units that joins n + 1 points on the graph of f.
+    points = torch.linspace(a, b, n + 1)
+    slopes = f(points).diff() / points.diff()
+    v = torch.cat([slopes[:1], slopes.diff()])
+
+    def network(z):
+        units = torch.relu(z.unsqueeze(1) - points[:-1])
+        return f(points[0]) + (v * units).sum(dim=1)
+
+    return network
+
+
+z = torch.linspace(0, 2 * torch.pi, 1001)
+gaps = {}
+for n in [4, 8, 16]:
+    network = follow(torch.sin, 0, 2 * torch.pi, n)
+    gaps[n] = (network(z) - torch.sin(z)).abs().max().item()
+print(gaps)
+```
+
+```{python}
+#| include: false
+# The prose says that each doubling cuts the largest gap,
+# and the alt text that 8 units follow the curve more closely than 4.
+assert gaps[4] > 2.5 * gaps[8] and gaps[8] > 2.5 * gaps[16]
+```
+
+::: {#fig-universal-approximation}
+
+```{python}
+#| fig-alt: >-
+#|   One period of the sine curve, with two chains of straight pieces that join points on it.
+#|   The chain of 4 pieces cuts across the curve's peak and trough sides;
+#|   the chain of 8 pieces stays closer to the curve.
+fig, ax = plt.subplots(figsize=(6, 3), layout="constrained")
+ax.plot(z, torch.sin(z), color="black", lw=2, label="f(z) = sin z");
+for n, style in [(4, "--"), (8, "-")]:
+    ax.plot(z, follow(torch.sin, 0, 2 * torch.pi, n)(z), style, label=f"{n} units");
+ax.set_xlabel("z");
+ax.set_ylabel("height");
+ax.legend();
+plt.show()
+```
+
+The [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of @sol-any-curve with 4 and 8 [units](#def-unit), following $\sinf{z}$.
+
+:::
+
+The largest gap between the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) and $f$ is `r sprintf("%.2f", py$gaps[["4"]])` with 4 [unit](#def-unit)s,
+`r sprintf("%.2f", py$gaps[["8"]])` with 8
+and `r sprintf("%.2f", py$gaps[["16"]])` with 16.
+So any $\epsilon > 0$ can be met,
 at the cost of more [unit](#def-unit)s.
 
 :::

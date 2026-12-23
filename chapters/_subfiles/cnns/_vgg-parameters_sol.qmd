@@ -1,0 +1,21 @@
+::: {#sol-vgg-parameters}
+
+```{python}
+#| code-fold: show
+n_vgg_convs = n_params(vgg_convs)
+n_vgg_dense = n_params(vgg_dense)
+n_vgg = n_vgg_convs + n_vgg_dense
+n_vgg_first = n_params(vgg_dense[1])
+print(n_vgg_convs, n_vgg_dense, n_vgg_first)
+# The prose names the larger part; stop the render if it is the other one.
+assert n_vgg_dense > n_vgg_convs
+```
+
+The 3 [fully connected layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected) have more,
+with `r sprintf("%.1f", py$n_vgg_dense / 1e6)` million of the `r sprintf("%.1f", py$n_vgg / 1e6)` million [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter),
+or `r sprintf("%.0f%%", 100 * py$n_vgg_dense / py$n_vgg)`.
+The 13 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) share the other `r sprintf("%.1f", py$n_vgg_convs / 1e6)` million.
+The first [fully connected layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected) alone has `r sprintf("%.1f", py$n_vgg_first / 1e6)` million,
+because it has a separate weight for each pixel of each [feature map](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) and each of its 4,096 outputs.
+
+:::

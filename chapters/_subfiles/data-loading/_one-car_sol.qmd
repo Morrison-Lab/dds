@@ -1,0 +1,14 @@
+::: {#sol-one-car}
+
+```{python}
+#| code-fold: show
+cars = TensorDataset(x_train, mpg_train)
+print(cars[0])
+print(len(cars))
+```
+
+`cars[0]` is the first [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) car:
+its `r py$n_measured` rescaled measurements, and its miles per gallon.
+`len(cars)` is the number of training cars, `r py$n_train`.
+
+:::

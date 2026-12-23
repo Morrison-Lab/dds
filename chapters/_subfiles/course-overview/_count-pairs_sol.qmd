@@ -7,7 +7,7 @@ $$
 \begin{aligned}
 \text{number of pairs}
 &= \frac{10 \times 9}{2}
-&& \text{(first digit, second digit, divided by the 2 orders of a pair)} \\
+&& \text{(ordered pairs, divided by 2 orders)} \\
 &= \frac{90}{2}
 && \text{(multiply)} \\
 &= 45

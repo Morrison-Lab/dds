@@ -1,0 +1,20 @@
+::: {#rem-lightning}
+
+#### A library that supplies the training loop
+
+The calls to `fit` in @sol-fit-cars and @sol-fit-pairs differ in every argument: <!-- check-term-links: allow: arguments of a Python function -->
+the [data loader](#def-data-loader), the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network), the [loss function](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function), the optimizer, and the number of [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch)s.
+The loop is the same,
+so a library such as PyTorch Lightning [@lightning_docs] can supply it.
+In a Lightning program, the parts of this code go as follows:
+
+- `car_loader` or `pair_loader` goes to the `Trainer`, directly or in a `LightningDataModule`;
+- `net`, `loss_fn`, and `optimizer` go in a `LightningModule`;
+- the job of `fit`, and the choice of `n_epochs`, go to the `Trainer`.
+
+You write a `LightningModule` for each new problem,
+and Lightning provides the `Trainer`,
+which also does work that `fit` leaves out,
+such as saving the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network).
+
+:::

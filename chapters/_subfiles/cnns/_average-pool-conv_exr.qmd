@@ -1,0 +1,9 @@
+::: {#exr-average-pool-conv}
+
+#### Average pooling as a convolution
+
+`nn.Conv2d(1, 1, 2, stride=2, bias=False)` is a [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer)
+with one $2 \times 2$ [filter](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) that moves 2 pixels at a time.
+Which [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) make its output equal to that of `nn.AvgPool2d(2)`? <!-- check-term-links: allow: equal in the ordinary sense, two numbers that agree -->
+
+:::

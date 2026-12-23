@@ -21,5 +21,5 @@ images = pixels.reshape(-1, 8, 8)
 
 center_ink = images[:, 2:6, 3:5].mean(axis=(1, 2))
 left_ink = images[:, 2:6, 0:3].mean(axis=(1, 2))
-print(images.shape, center_ink[:5], left_ink[:5])
+print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 ```

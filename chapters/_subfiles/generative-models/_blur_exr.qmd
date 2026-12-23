@@ -1,0 +1,8 @@
+::: {#exr-blur}
+
+#### What blurs the new digits?
+
+The new digits in @fig-vae-samples have softer edges than real ones. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Would a code longer than 2 numbers sharpen them?
+
+:::

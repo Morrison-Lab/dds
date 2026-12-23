@@ -1,0 +1,42 @@
+:::: {.grad-only}
+
+::: {#thm-elbo}
+
+#### The variational lower bound
+
+For a code with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\pf{\vz}$,
+an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pf{\vx \given \vz}$ given the code (or a density, if the input is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv)),
+both positive for every $\vz$,
+and $\vZ \sim q$ for any density $q$ that is positive everywhere,
+
+$$
+\logf{\pf{\vx}} = \E{\logf{\pf{\vx \given \vZ}}} - \kldivf{q(\vz)}{\pf{\vz}} + \kldivf{q(\vz)}{\pf{\vz \given \vx}},
+$$
+
+whenever the terms on the right are finite, <!-- check-term-links: allow: a finite number, not a finite measure -->
+and the last term is at least 0.
+
+@kingma2014auto [section 2.2] state it for a $q$ that depends on $\vx$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::
+
+::: proof
+By the definition of [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-density),
+$\pf{\vx} = \pf{\vx \given \vZ} \pf{\vZ} / \pf{\vZ \given \vx}$.
+Multiply and divide by $q(\vZ)$, take [logs](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), and take the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+
+$$
+\begin{aligned}
+\logf{\pf{\vx}}
+&= \E{\logf{\pf{\vx \given \vZ}}} + \E{\logf{\frac{\pf{\vZ}}{q(\vZ)}}} \\
+&\quad + \E{\logf{\frac{q(\vZ)}{\pf{\vZ \given \vx}}}} && \text{(log of a product)} \\
+&= \E{\logf{\pf{\vx \given \vZ}}} - \kldivf{q(\vz)}{\pf{\vz}} \\
+&\quad + \kldivf{q(\vz)}{\pf{\vz \given \vx}}. && \text{(definition of KL)}
+\end{aligned}
+$$
+
+The last term is a [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence),
+and $-\logf{t} \ge 1 - t$ makes every KL divergence at least $1 - \int \pf{\vz \given \vx} \, d\vz = 0$.
+:::
+
+::::
