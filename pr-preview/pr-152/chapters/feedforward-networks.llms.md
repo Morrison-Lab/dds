@@ -621,7 +621,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > >
 > > Figure 6: The function $t$ of [Equation 1](#eq-tent) applied once, twice and three times.
 >
-> The bends printed are one fewer than the pieces.
+> The numbers printed are the bends for one, two and three applications of $t$, each one fewer than the number of pieces.
 >
 > $t(t(z))$ is an [MLP](#def-feedforward-network) too, with two [hidden layers](#def-hidden-layer) of 2 [unit](#def-unit)s: the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) to the second [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [ReLU](#def-relu)s, $2 t(z)$ and $4 t(z) - 2$, are [affine functions](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of the first layer’s [unit](#def-unit)s. The construction is Telgarsky’s [\[8, Sec. 3\]](#ref-telgarsky2016benefits).
 
@@ -631,7 +631,12 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> *Solution 8*. By [Solution 7](#sol-tent-twice) the [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) has $2^K$ straight pieces, so it has $2^K - 1$ bends. By [Solution 5](#sol-relu-bends) a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with one [hidden layer](#def-hidden-layer) has at most one bend for each of its [unit](#def-unit)s. So it needs at least $2^K - 1$ [unit](#def-unit)s.
+> *Solution 8*. The minimum is $2^K$ [unit](#def-unit)s.
+>
+> By [Solution 7](#sol-tent-twice) the [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) has $2^K$ straight pieces, and by [Solution 6](#sol-any-curve) one [unit](#def-unit) per piece is enough. Fewer are not enough:
+>
+> - **Each bend needs a [unit](#def-unit) of its own.** The [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) has $2^K - 1$ bends, and by [Solution 5](#sol-relu-bends) each [unit](#def-unit) makes at most one.
+> - **One [unit](#def-unit) per bend cannot give the first piece its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope).** Each piece covers a height of 1 over a length of $2^{-K}$, so the slopes alternate between $2^K$ and $-2^K$, and each bend changes the slope by $2^{K + 1}$, up or down. A [ReLU unit](#def-relu) is flat on one side of its bend, so on the other side its slope is $2^{K + 1}$ or $-2^{K + 1}$. On the first piece the slopes of the [unit](#def-unit)s then add up to a multiple of $2^{K + 1}$, never to $2^K$.
 >
 > Here are both counts for several numbers of [hidden layers](#def-hidden-layer):
 >
@@ -639,15 +644,15 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 > ``` python
 > for K in [2, 3, 5, 10]:
->     print(f"{K} layers: {2 * K} units; one layer: at least {2 ** K - 1}")
+>     print(f"{K} layers: {2 * K} units; one layer: {2 ** K} units")
 > ```
 >
->     2 layers: 4 units; one layer: at least 3
->     3 layers: 6 units; one layer: at least 7
->     5 layers: 10 units; one layer: at least 31
->     10 layers: 20 units; one layer: at least 1023
+>     2 layers: 4 units; one layer: 4 units
+>     3 layers: 6 units; one layer: 8 units
+>     5 layers: 10 units; one layer: 32 units
+>     10 layers: 20 units; one layer: 1024 units
 >
-> From $K = 3$ on, the deeper network needs fewer [unit](#def-unit)s. Its count grows in proportion to $K$, while the count for one [hidden layer](#def-hidden-layer) about doubles with each step of $K$.
+> From $K = 3$ on, the deeper [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) needs fewer [unit](#def-unit)s. Its count grows in proportion to $K$, while the count for one [hidden layer](#def-hidden-layer) doubles with each step of $K$.
 
 > **NOTE:**
 >
