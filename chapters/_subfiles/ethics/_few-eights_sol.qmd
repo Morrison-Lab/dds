@@ -25,7 +25,7 @@ the network classifies `r sprintf("%.1f%%", 100 * py$full_acc)` of the validatio
 trained on 10 of them,
 `r sprintf("%.1f%%", 100 * py$few_acc)`.
 On the `r py$n_eights_val` eights of the [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set) alone,
-its [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) falls from `r sprintf("%.0f%%", 100 * py$full_eights)` to `r sprintf("%.0f%%", 100 * py$few_eights)`.
+its [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) falls from `r sprintf("%.0f%%", 100 * py$full_eights)` to `r sprintf("%.0f%%", 100 * py$few_eights)`.
 Eights are only `r sprintf("%.0f%%", 100 * py$n_eights_val / py$n_val)` of the validation set,
 so a large drop on them is a small drop overall.
 

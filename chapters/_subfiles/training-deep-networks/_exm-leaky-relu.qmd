@@ -4,7 +4,7 @@
 
 Let one hidden [unit](feedforward-networks.qmd#def-unit) read [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) `horsepower` in the `Auto` data [@james2021islr], with [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $w = -1$ and [bias](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $0$,
 so its [pre-activation](feedforward-networks.qmd#def-pre-activation) is $a = -z$.
-Count the cars that give the unit a zero [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) under [ReLU](feedforward-networks.qmd#def-relu),
+Count the cars that give the unit a zero [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) under [ReLU](feedforward-networks.qmd#def-relu),
 and the gradient each car passes under a [leaky ReLU](#def-leaky-relu) with $\leak = 0.01$:
 
 ```{python}

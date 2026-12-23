@@ -2,7 +2,7 @@
 
 #### Two learned features for the digits
 
-[Principal component analysis](https://morrison-lab.github.io/lds/chapters/unsupervised-learning.html#sec-pca) (PCA) learns [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) from data with no labels:
+[Principal component analysis](https://morrison-lab.github.io/lds/chapters/dimensionality-reduction.html#sec-pca) (PCA) learns [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) from data with no labels:
 it finds the directions in the 64-dimensional space of pixel vectors
 along which the images vary most,
 and an image's features are its coordinates along those directions

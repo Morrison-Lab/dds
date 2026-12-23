@@ -2,7 +2,7 @@
 
 #### Spending a fixed budget
 
-The sweep in @sol-rate-sweep trained `r nrow(py$sweep)` networks for 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) each,
+The sweep in @sol-rate-sweep trained `r nrow(py$sweep)` networks for 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) each,
 `r nrow(py$sweep) * 20` epochs in all.
 One 100-epoch run of one network takes as many epochs as 5 of those trials.
 Here, where training is not [compute-bound](#def-compute-bound),

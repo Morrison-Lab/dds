@@ -5,7 +5,7 @@
 <!-- local-definition-ok: dds defines deep learning as representation learning with many composed layers of learned features; lds defines it as fitting deep neural networks to data -->
 
 **[Deep learning](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-deep-learning)** is [representation learning](#def-representation-learning)
-with models that compose many layers of learned [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature),
+with models that compose many layers of learned [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature),
 each layer computed from the one before it
 [@goodfellow2016deep, Ch. 1].
 

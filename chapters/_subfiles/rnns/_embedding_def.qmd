@@ -9,7 +9,7 @@ Symbol $k$ maps to row $k$ of a $K \times d$ matrix $\matr{E}$ of [parameters](h
 learned with the rest of the network
 [@goodfellow2016deep, section 12.4.2].
 Row $k$ is the vector that represents symbol $k$.
-The layer equals a linear layer with no bias applied to the [one-hot encoding](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-one-hot-encoding) of the symbol,
+The layer equals a linear layer with no bias applied to the [one-hot encoding](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-one-hot-encoding) of the symbol,
 computed by looking up the row.
 
 :::

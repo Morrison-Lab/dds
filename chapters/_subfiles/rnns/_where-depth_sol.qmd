@@ -1,6 +1,6 @@
 ::: {#sol-where-depth}
 
-One time step passes through three [maps](https://morrison-lab.github.io/mcs/functions.html#def-function),
+One time step passes through three [maps](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function),
 and each can be given [hidden layers](feedforward-networks.qmd#def-hidden-layer)
 [@pascanu2014construct, section 3.2].
 

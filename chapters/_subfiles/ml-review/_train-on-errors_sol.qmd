@@ -12,7 +12,7 @@ print(len(np.unique(ink_01)))
 
 No.
 The curve in @fig-error-rate-curve is a staircase.
-The [error rate](https://morrison-lab.github.io/lds/chapters/metrics.html#def-error-rate) changes only where $\param$ crosses one of the
+The [error rate](https://morrison-lab.github.io/lds/chapters/first-model.html#def-error-rate) changes only where $\param$ crosses one of the
 `r length(unique(py$ink_01))` values that the center ink takes,
 and it is flat everywhere in between,
 so its slope is 0 wherever the slope exists.

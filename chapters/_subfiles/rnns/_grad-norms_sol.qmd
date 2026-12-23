@@ -29,16 +29,16 @@ assert len(spikes) >= 2, f"spikes above 50 at steps {spikes}"
 assert 1 < late_median < 10, f"late median {late_median:.2f}"
 ```
 
-The [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) before each [training step](pytorch-basics.qmd#def-training-step) of the pixel reader.
+The [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) before each [training step](pytorch-basics.qmd#def-training-step) of the pixel reader.
 
 :::
 
-The median [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) is `r sprintf("%.1f", py$median_norm)`,
+The median [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) is `r sprintf("%.1f", py$median_norm)`,
 but the largest is `r sprintf("%.0f", py$max_norm_seen)`,
 `r sprintf("%.0f", py$max_norm_seen / py$median_norm)` times the median.
 `r sprintf("%.0f%%", 100 * py$share_above_10)` of the steps have a norm above 10.
 Over the last `r py$last_steps` steps the median norm is `r sprintf("%.1f", py$late_median)`,
-and the reader ends at `r sprintf("%.1f%%", 100 * py$pixel_acc)` test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy),
+and the reader ends at `r sprintf("%.1f%%", 100 * py$pixel_acc)` test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy),
 `r sprintf("%.1f", 100 * (py$row_acc - py$pixel_acc))` percentage points below the row reader of @sol-rows. <!-- check-term-links: allow: "percentage points" is a unit and "row reader" names the model of sol-rows, as in the clipped solution -->
 
 :::

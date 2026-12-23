@@ -1,7 +1,7 @@
 ::: {#sol-exploding-gradient-part3b}
 
 The $s = 1$ figure of @sol-exploding-gradient-part3 falls less than [predicted](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) because @sol-exploding-gradient left out the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias).
-Every [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [input](https://morrison-lab.github.io/pds/expectation.html#def-input) is $[1;\, \vhidval]$,
+Every [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) is $[1;\, \vhidval]$,
 so every [pre-activation](feedforward-networks.qmd#def-pre-activation) keeps a term with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $s^2/(L+1)$ however small $\vhidval$ gets.
 With it, the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) square $m_k = \Ep\norm{\vhidval^{(k)}}^2$ obeys <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
