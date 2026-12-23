@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://morrison-lab.github.io/dds/chapters/generative-models.html</loc>
-    <lastmod>2026-10-31T15:40:36.000Z</lastmod>
+    <lastmod>2026-12-23T05:27:43.000Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/dds/chapters/generative-models-slides.html</loc>
-    <lastmod>2026-10-31T15:40:36.000Z</lastmod>
+    <lastmod>2026-12-23T05:27:43.000Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/dds/chapters/ethics.html</loc>
@@ -34,11 +34,11 @@
   </url>
   <url>
     <loc>https://morrison-lab.github.io/dds/chapters/language-models.html</loc>
-    <lastmod>2026-10-30T10:20:16.000Z</lastmod>
+    <lastmod>2026-12-22T23:41:49.000Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/dds/chapters/language-models-slides.html</loc>
-    <lastmod>2026-10-30T10:20:16.000Z</lastmod>
+    <lastmod>2026-12-22T23:41:49.000Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/dds/chapters/cnns.html</loc>
@@ -57,92 +57,100 @@
     <lastmod>2026-12-22T21:20:04.000Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/optimization.html</loc>
-    <lastmod>2026-10-29T09:27:21.000Z</lastmod>
+    <loc>https://morrison-lab.github.io/dds/chapters/data-loading.html</loc>
+    <lastmod>2026-12-23T14:44:26.000Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/optimization-slides.html</loc>
-    <lastmod>2026-10-29T09:27:21.000Z</lastmod>
+    <loc>https://morrison-lab.github.io/dds/chapters/data-loading-slides.html</loc>
+    <lastmod>2026-12-23T14:44:26.000Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/training-deep-networks.html</loc>
-    <lastmod>2026-12-21T05:21:57.000Z</lastmod>
+    <loc>https://morrison-lab.github.io/dds/chapters/module-optimization.html</loc>
+    <lastmod>2026-12-23T14:44:26.000Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/training-deep-networks-slides.html</loc>
-    <lastmod>2026-12-21T05:21:57.000Z</lastmod>
+    <loc>https://morrison-lab.github.io/dds/chapters/module-optimization-slides.html</loc>
+    <lastmod>2026-12-23T14:44:26.000Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/feedforward-networks.html</loc>
-    <lastmod>2026-10-29T08:30:07.000Z</lastmod>
+    <loc>https://morrison-lab.github.io/dds/chapters/backpropagation.html</loc>
+    <lastmod>2026-12-22T23:58:15.000Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/feedforward-networks-slides.html</loc>
-    <lastmod>2026-10-29T08:30:07.000Z</lastmod>
+    <loc>https://morrison-lab.github.io/dds/chapters/backpropagation-slides.html</loc>
+    <lastmod>2026-12-22T23:58:15.000Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/pytorch-basics.html</loc>
-    <lastmod>2026-10-28T23:42:56.000Z</lastmod>
+    <loc>https://morrison-lab.github.io/dds/chapters/module-feedforward.html</loc>
+    <lastmod>2026-12-22T23:58:15.000Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/pytorch-basics-slides.html</loc>
-    <lastmod>2026-10-28T23:42:56.000Z</lastmod>
+    <loc>https://morrison-lab.github.io/dds/chapters/module-feedforward-slides.html</loc>
+    <lastmod>2026-12-22T23:58:15.000Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/course-overview.html</loc>
-    <lastmod>2026-10-25T02:19:01.000Z</lastmod>
+    <loc>https://morrison-lab.github.io/dds/chapters/ml-review.html</loc>
+    <lastmod>2026-12-23T01:28:48.000Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/course-overview-slides.html</loc>
-    <lastmod>2026-10-25T02:19:01.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/index.html</loc>
-    <lastmod>2026-12-20T00:43:59.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/index-slides.html</loc>
-    <lastmod>2026-12-20T00:43:59.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/module-basics-slides.html</loc>
-    <lastmod>2026-12-09T08:02:03.000Z</lastmod>
+    <loc>https://morrison-lab.github.io/dds/chapters/ml-review-slides.html</loc>
+    <lastmod>2026-12-23T01:28:48.000Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/dds/chapters/module-basics.html</loc>
     <lastmod>2026-12-09T08:02:03.000Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/ml-review-slides.html</loc>
-    <lastmod>2026-10-25T03:56:48.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/ml-review.html</loc>
-    <lastmod>2026-10-25T03:56:48.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/module-feedforward-slides.html</loc>
+    <loc>https://morrison-lab.github.io/dds/chapters/module-basics-slides.html</loc>
     <lastmod>2026-12-09T08:02:03.000Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/module-feedforward.html</loc>
-    <lastmod>2026-12-09T08:02:03.000Z</lastmod>
+    <loc>https://morrison-lab.github.io/dds/chapters/index-slides.html</loc>
+    <lastmod>2026-12-20T00:43:59.000Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/backpropagation-slides.html</loc>
-    <lastmod>2026-10-29T08:49:16.000Z</lastmod>
+    <loc>https://morrison-lab.github.io/dds/chapters/index.html</loc>
+    <lastmod>2026-12-20T00:43:59.000Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/backpropagation.html</loc>
-    <lastmod>2026-10-29T08:49:16.000Z</lastmod>
+    <loc>https://morrison-lab.github.io/dds/chapters/course-overview-slides.html</loc>
+    <lastmod>2026-12-23T05:28:34.000Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/module-optimization-slides.html</loc>
-    <lastmod>2026-12-09T08:02:03.000Z</lastmod>
+    <loc>https://morrison-lab.github.io/dds/chapters/course-overview.html</loc>
+    <lastmod>2026-12-23T05:28:34.000Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/dds/chapters/module-optimization.html</loc>
-    <lastmod>2026-12-09T08:02:03.000Z</lastmod>
+    <loc>https://morrison-lab.github.io/dds/chapters/pytorch-basics-slides.html</loc>
+    <lastmod>2026-12-23T05:27:30.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/dds/chapters/pytorch-basics.html</loc>
+    <lastmod>2026-12-23T05:27:30.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/dds/chapters/feedforward-networks-slides.html</loc>
+    <lastmod>2026-12-23T05:28:03.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/dds/chapters/feedforward-networks.html</loc>
+    <lastmod>2026-12-23T05:28:03.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/dds/chapters/training-deep-networks-slides.html</loc>
+    <lastmod>2026-12-22T23:58:15.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/dds/chapters/training-deep-networks.html</loc>
+    <lastmod>2026-12-22T23:58:15.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/dds/chapters/optimization-slides.html</loc>
+    <lastmod>2026-10-29T09:27:21.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/dds/chapters/optimization.html</loc>
+    <lastmod>2026-10-29T09:27:21.000Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/dds/chapters/regularization-slides.html</loc>
@@ -154,19 +162,19 @@
   </url>
   <url>
     <loc>https://morrison-lab.github.io/dds/chapters/module-cnns-rnns-slides.html</loc>
-    <lastmod>2026-12-09T08:02:03.000Z</lastmod>
+    <lastmod>2026-12-22T23:58:15.000Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/dds/chapters/module-cnns-rnns.html</loc>
-    <lastmod>2026-12-09T08:02:03.000Z</lastmod>
+    <lastmod>2026-12-22T23:58:15.000Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/dds/chapters/rnns-slides.html</loc>
-    <lastmod>2026-12-16T21:21:17.000Z</lastmod>
+    <lastmod>2026-12-22T23:58:15.000Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/dds/chapters/rnns.html</loc>
-    <lastmod>2026-12-16T21:21:17.000Z</lastmod>
+    <lastmod>2026-12-22T23:58:15.000Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/dds/chapters/module-practice-slides.html</loc>

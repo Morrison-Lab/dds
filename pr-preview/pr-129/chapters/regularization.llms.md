@@ -105,7 +105,7 @@ print(len(x_train), len(x_val), len(x_test), n_params)
 
     150 400 1247 19210
 
-The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-test.csv) [\[2\]](#ref-alpaydin1998optdigits). To make a network fit its training images too well, the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) here is small, 150 random images. Another 400 form a [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set), and the other 1,247 a [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set). `make_net()` builds an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 256 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit), which has 19,210 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter). `fit()` trains it by full-batch AdamW, PyTorch’s variant of [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) with weight decay, with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.01 and no weight decay unless asked. It records the training and validation losses after every [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch).
+The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-test.csv) [\[2\]](#ref-alpaydin1998optdigits). To make a network fit its training images too well, the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) here is small, 150 random images. Another 400 form a [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set), and the other 1,247 a [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set). `make_net()` builds an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 256 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit), which has 19,210 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter). `fit()` trains it by full-batch AdamW, PyTorch’s variant of [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) with weight decay, with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.01 and no weight decay unless asked. It records the training and validation losses after every [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch).
 
 # 2 Stopping early
 
@@ -113,7 +113,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 1 (Watching the validation loss)** How do the training loss and the validation loss of `make_net()` change over 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) of `fit()`?
+> **Exercise 1 (Watching the validation loss)** How do the training loss and the validation loss of `make_net()` change over 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of `fit()`?
 
 > **NOTE:**
 >
@@ -149,13 +149,13 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 >
 >     28 0.27951210737228394 0.0001482013612985611 0.36295410990715027
 >
-> The training loss falls the whole time, to 1.5e-04 after 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch). The validation loss falls to its lowest value, 0.280, at [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) 28, marked by the dotted line, and then rises to 0.363. After epoch 28 the network goes on fitting the training images in ways that do not carry over to new images: it [overfits](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-overfitting).
+> The training loss falls the whole time, to 1.5e-04 after 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). The validation loss falls to its lowest value, 0.280, at [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) 28, marked by the dotted line, and then rises to 0.363. After epoch 28 the network goes on fitting the training images in ways that do not carry over to new images: it [overfits](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-overfitting).
 
 ## 2.2 Stopping at the best epoch
 
 > **NOTE:**
 >
-> **Definition 1 (Early stopping)** **[Early stopping](https://morrison-lab.github.io/lds/chapters/ml-experimentation.html#def-early-stopping)** records the validation loss after every [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) of training, and returns the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) from the epoch with the lowest validation loss [\[1, Sec. 7.8\]](#ref-goodfellow2016deep).
+> **Definition 1 (Early stopping)** **[Early stopping](https://morrison-lab.github.io/lds/chapters/ml-experimentation.html#def-early-stopping)** records the validation loss after every [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of training, and returns the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) from the epoch with the lowest validation loss [\[1, Sec. 7.8\]](#ref-goodfellow2016deep).
 
 > **NOTE:**
 >
@@ -176,7 +176,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 >
 >     0.30516546964645386 0.3837578296661377 0.9238171577453613 0.9230152368545532
 >
-> `fit()` already does [early stopping](#def-early-stopping): it keeps the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) of [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) 28 of [Solution 1](#sol-overfit-curves). On the 1247 test images, those parameters have loss 0.305, against 0.384 after all 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch). The test accuracies are 92.4% and 92.3%. The [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) moves much less than the loss, because the loss also measures how much probability the network gives the true digit, not only whether that digit gets the most. `fit()` runs all 300 epochs; an early-stopping loop can instead end training once the validation loss has not improved for a set number of epochs.
+> `fit()` already does [early stopping](#def-early-stopping): it keeps the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) of [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) 28 of [Solution 1](#sol-overfit-curves). On the 1247 test images, those parameters have loss 0.305, against 0.384 after all 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). The test accuracies are 92.4% and 92.3%. The [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) moves much less than the loss, because the loss also measures how much probability the network gives the true digit, not only whether that digit gets the most. `fit()` runs all 300 epochs; an early-stopping loop can instead end training once the validation loss has not improved for a set number of epochs.
 
 # 3 Weight decay
 
@@ -184,13 +184,13 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> *Remark 1* (Weight decay in PyTorch). [lds defines weight decay](https://morrison-lab.github.io/lds/chapters/regularization.html#def-weight-decay) for gradient descent, with decay coefficient $\lambda_{\text{wd}}$. PyTorch’s optimizers take an argument `weight_decay`, and its meaning depends on the optimizer. `torch.optim.SGD` and `torch.optim.Adam` add $\lambda_{\text{wd}} \theta$ to the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of each [parameter](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) $\theta$ before they take their step, an L2 penalty [\[3\]](#ref-pytorch_sgd), [\[4\]](#ref-pytorch_adam). For plain gradient descent, adding $\lambda_{\text{wd}} \theta$ shrinks every parameter by the same factor at each step, so the penalty is weight decay. [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) divides the added $\lambda_{\text{wd}} \theta$ by its running scale of past [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient), so the penalty shrinks [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) with small past gradients more than parameters with large ones [\[5\]](#ref-loshchilov2019decoupled). `torch.optim.AdamW` instead multiplies each parameter by $1 - \learnrate \lambda_{\text{wd}}$ before Adam’s step [\[6\]](#ref-pytorch_adamw), PyTorch’s form of the decoupled weight decay of Loshchilov and Hutter [\[5\]](#ref-loshchilov2019decoupled). `fit()` uses AdamW. `weight_decay` applies to the biases too, unless the optimizer is given them as a separate group with `weight_decay=0`.
+> *Remark 1* (Weight decay in PyTorch). [lds defines weight decay](https://morrison-lab.github.io/lds/chapters/regularization.html#def-weight-decay) for gradient descent, with decay coefficient $\lambda_{\text{wd}}$. PyTorch’s optimizers take an argument `weight_decay`, and its meaning depends on the optimizer. `torch.optim.SGD` and `torch.optim.Adam` add $\lambda_{\text{wd}} \theta$ to the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of each [parameter](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) $\theta$ before they take their step, an L2 penalty [\[3\]](#ref-pytorch_sgd), [\[4\]](#ref-pytorch_adam). For plain gradient descent, adding $\lambda_{\text{wd}} \theta$ shrinks every parameter by the same factor at each step, so the penalty is weight decay. [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) divides the added $\lambda_{\text{wd}} \theta$ by its running scale of past [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient), so the penalty shrinks [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) with small past gradients more than parameters with large ones [\[5\]](#ref-loshchilov2019decoupled). `torch.optim.AdamW` instead multiplies each parameter by $1 - \learnrate \lambda_{\text{wd}}$ before Adam’s step [\[6\]](#ref-pytorch_adamw), PyTorch’s form of the decoupled weight decay of Loshchilov and Hutter [\[5\]](#ref-loshchilov2019decoupled). `fit()` uses AdamW. `weight_decay` applies to the biases too, unless the optimizer is given them as a separate group with `weight_decay=0`.
 
 ## 3.2 Choosing the weight decay
 
 > **NOTE:**
 >
-> **Exercise 2 (Choosing the weight decay)** Which `weight_decay` among 0, 0.1, 1 and 10, passed to the AdamW of `fit()`, gives `make_net()` the lowest validation loss after 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch)?
+> **Exercise 2 (Choosing the weight decay)** Which `weight_decay` among 0, 0.1, 1 and 10, passed to the AdamW of `fit()`, gives `make_net()` the lowest validation loss after 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch)?
 
 > **NOTE:**
 >
@@ -226,7 +226,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 >     2           1.0      0.0038    0.2757      15.5803
 >     3          10.0      0.2164    0.4595       9.4235
 >
-> `weight_decay` $= 1$ ends with the lowest validation loss, 0.276, against 0.363 with no weight decay. Weight decay keeps the weights smaller: their norm after 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) falls from 22.9 with no weight decay to 9.4 with `weight_decay` $= 10$. At 10 its training loss is 0.216, against 1.5e-04 with no weight decay, so it fits its training images less closely.
+> `weight_decay` $= 1$ ends with the lowest validation loss, 0.276, against 0.363 with no weight decay. Weight decay keeps the weights smaller: their norm after 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) falls from 22.9 with no weight decay to 9.4 with `weight_decay` $= 10$. At 10 its training loss is 0.216, against 1.5e-04 with no weight decay, so it fits its training images less closely.
 
 # 4 Penalizing the hidden units
 
@@ -238,7 +238,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 >
 > > **TIP:**
 > >
-> > The [lasso](https://morrison-lab.github.io/lds/chapters/regularization.html#def-lasso) penalizes the [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of a [linear model](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-linear-model)’s [slopes](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-slope), and drives many of them to exactly zero.
+> > The [lasso](https://morrison-lab.github.io/lds/chapters/lasso.html#def-lasso) penalizes the [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of a [linear model](https://morrison-lab.github.io/lds/chapters/linear-functions.html#def-linear-model)’s [slopes](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-slope-affine-map), and drives many of them to exactly zero.
 
 > **NOTE:**
 >
@@ -247,13 +247,13 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > $$\objfnf{\param} + \regpar \avgin \sum_{j} \abs{\hidvalof{ij}} .
 > \tag{1}$$
 >
-> The $\lpnorm{1}$ norm charges for every entry of $\vhidval_i$ that is not zero. As with the [lasso](https://morrison-lab.github.io/lds/chapters/regularization.html#def-lasso), [units](../chapters/feedforward-networks.llms.md#def-unit) that can give exactly zero, such as [ReLU](../chapters/feedforward-networks.llms.md#def-relu) units, which give $\maxf{0, z}$, are pushed to exactly zero at many images. Units whose values are always positive, such as logistic units, can only be pushed toward zero. The hidden values depend on the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), so the [penalty](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization) on them is still a penalty on the parameters, but an indirect and complicated one [\[1, Sec. 7.10\]](#ref-goodfellow2016deep).
+> The $\lpnorm{1}$ norm charges for every entry of $\vhidval_i$ that is not zero. As with the [lasso](https://morrison-lab.github.io/lds/chapters/lasso.html#def-lasso), [units](../chapters/feedforward-networks.llms.md#def-unit) that can give exactly zero, such as [ReLU](../chapters/feedforward-networks.llms.md#def-relu) units, which give $\maxf{0, z}$, are pushed to exactly zero at many images. Units whose values are always positive, such as logistic units, can only be pushed toward zero. The hidden values depend on the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), so the [penalty](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization) on them is still a penalty on the parameters, but an indirect and complicated one [\[1, Sec. 7.10\]](#ref-goodfellow2016deep).
 
 ## 4.2 Sparse representations
 
 > **NOTE:**
 >
-> **Definition 2 (Sparse representation)** A [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) gives a **sparse representation** of an [input](https://morrison-lab.github.io/pds/expectation.html#def-input) $\vx$ when many of its [units](../chapters/feedforward-networks.llms.md#def-unit) are zero or close to zero at $\vx$ [\[1, Sec. 7.10\]](#ref-goodfellow2016deep). *Deep Learning* contrasts it with a sparse parametrization, such as the [lasso](https://morrison-lab.github.io/lds/chapters/regularization.html#def-lasso) gives, in which many of the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) are zero or close to zero.
+> **Definition 2 (Sparse representation)** A [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) gives a **sparse representation** of an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vx$ when many of its [units](../chapters/feedforward-networks.llms.md#def-unit) are zero or close to zero at $\vx$ [\[1, Sec. 7.10\]](#ref-goodfellow2016deep). *Deep Learning* contrasts it with a sparse parametrization, such as the [lasso](https://morrison-lab.github.io/lds/chapters/lasso.html#def-lasso) gives, in which many of the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) are zero or close to zero.
 
 > **NOTE:**
 >
@@ -279,7 +279,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 4 (Penalizing the digits network’s hidden units)** [Train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) `make_net()` for 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) on the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) of [Equation 1](#eq-activation-penalty), with the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-cross-entropy-loss) as $\objfnf{\param}$ and [penalty weights](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) $\regpar = 0$, $0.001$, $0.01$ and $0.1$. For each one, what share of the [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer)’s values on the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images is exactly zero, and what is the final validation loss?
+> **Exercise 4 (Penalizing the digits network’s hidden units)** [Train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) `make_net()` for 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) on the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) of [Equation 1](#eq-activation-penalty), with the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) as $\objfnf{\param}$ and [penalty weights](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) $\regpar = 0$, $0.001$, $0.01$ and $0.1$. For each one, what share of the [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer)’s values on the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images is exactly zero, and what is the final validation loss?
 
 > **NOTE:**
 >
@@ -332,7 +332,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > The fits at the four [penalty weights](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) compare as follows.
 >
 > - **No [penalty](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization):** 26% of the hidden values are zero. The [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) image leaves 192 of the 256 [units](../chapters/feedforward-networks.llms.md#def-unit) nonzero. Some test image leaves 206 of them nonzero.
-> - **Penalty weight** $0.001$: 89% of the hidden values are zero. The median image leaves 27 units nonzero. No test image leaves more than 55 nonzero. The final validation [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) is 0.289, against 0.363 without the penalty. Test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) is 0.912, against 0.923 without the penalty.
+> - **Penalty weight** $0.001$: 89% of the hidden values are zero. The median image leaves 27 units nonzero. No test image leaves more than 55 nonzero. The final validation [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) is 0.289, against 0.363 without the penalty. Test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) is 0.912, against 0.923 without the penalty.
 > - **Penalty weight** $0.01$: The median image uses 6 units. Of the 256 units, 142 are zero on every test image. The validation loss is 0.366.
 > - **Penalty weight** $0.1$: 99.99% of the hidden values are zero. Test accuracy falls to 0.095. At this [weight](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) the penalty outweighs the fit.
 >
@@ -465,11 +465,11 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 8 (Dropout after 300 epochs)** Is the validation loss of the network of [Exercise 7](#exr-dropout-best) after all 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) lower than without [dropout](#def-dropout)?
+> **Exercise 8 (Dropout after 300 epochs)** Is the validation loss of the network of [Exercise 7](#exr-dropout-best) after all 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) lower than without [dropout](#def-dropout)?
 
 > **NOTE:**
 >
-> *Solution 8*. No. After 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) its validation loss is 0.398, against 0.363 without [dropout](#def-dropout). With dropout the validation loss still rises after its lowest point, so on these digits dropout does not replace [early stopping](#def-early-stopping).
+> *Solution 8*. No. After 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) its validation loss is 0.398, against 0.363 without [dropout](#def-dropout). With dropout the validation loss still rises after its lowest point, so on these digits dropout does not replace [early stopping](#def-early-stopping).
 
 # 6 Dropping connections at random
 
@@ -477,7 +477,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 9 (Find the mean pre-activation when connections are dropped)** [Dropout](#def-dropout) zeroes a [unit](../chapters/feedforward-networks.llms.md#def-unit)’s value, so it drops every connection out of that unit at once. Suppose instead that each connection into a unit is kept or dropped on its own. Take unit $k$ of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with [input](https://morrison-lab.github.io/pds/expectation.html#def-input) $\vx = (x_1, \ldots, x_L)$, [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) $W_{k1}, \ldots, W_{kL}$ and [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) $b_k$, so its [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation) is $a_k = \sum_{j=1}^{L} W_{kj} x_j + b_k$. At each [training step](../chapters/pytorch-basics.llms.md#def-training-step), keep each weight and the bias with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - p$, [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of one another, and zero the rest. The keep [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) $m_{k1}, \ldots, m_{kL}$ and $m_{k0}$, each 1 for a kept term and 0 for a dropped one, then give the pre-activation
+> **Exercise 9 (Find the mean pre-activation when connections are dropped)** [Dropout](#def-dropout) zeroes a [unit](../chapters/feedforward-networks.llms.md#def-unit)’s value, so it drops every connection out of that unit at once. Suppose instead that each connection into a unit is kept or dropped on its own. Take unit $k$ of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vx = (x_1, \ldots, x_L)$, [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) $W_{k1}, \ldots, W_{kL}$ and [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) $b_k$, so its [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation) is $a_k = \sum_{j=1}^{L} W_{kj} x_j + b_k$. At each [training step](../chapters/pytorch-basics.llms.md#def-training-step), keep each weight and the bias with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - p$, [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of one another, and zero the rest. The keep [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) $m_{k1}, \ldots, m_{kL}$ and $m_{k0}$, each 1 for a kept term and 0 for a dropped one, then give the pre-activation
 >
 > $$u_k = \sum_{j=1}^{L} m_{kj} W_{kj} x_j + m_{k0} b_k .
 > \tag{2}$$
@@ -514,7 +514,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 10 (Find how much a dropped-connection pre-activation varies)** For the [unit](../chapters/feedforward-networks.llms.md#def-unit) of [Exercise 9](#exr-dropconnect-mean), whose [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation) during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) is $u_k$ of [Equation 2](#eq-dropconnect-unit), treat the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) as fixed again. Find how much $u_k$ spreads around its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation): its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
+> **Exercise 10 (Find how much a dropped-connection pre-activation varies)** For the [unit](../chapters/feedforward-networks.llms.md#def-unit) of [Exercise 9](#exr-dropconnect-mean), whose [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation) during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) is $u_k$ of [Equation 2](#eq-dropconnect-unit), treat the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) as fixed again. Find how much $u_k$ spreads around its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation): its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
 >
 > > **TIP:**
 > >
@@ -546,7 +546,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Definition 4 (DropConnect)** **DropConnect** with [rate](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p \in [0, 1)$ on a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) sets each [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) and each [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) of the layer to 0 independently with probability $p$ at each [training step](../chapters/pytorch-basics.llms.md#def-training-step), when it computes the layer’s [pre-activations](../chapters/feedforward-networks.llms.md#def-pre-activation) [\[9, Sec. 2.2\]](#ref-wan2013regularization), [\[9, Sec. 3.1\]](#ref-wan2013regularization). With weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{W}$, bias $\vecf{b}$ and [input](https://morrison-lab.github.io/pds/expectation.html#def-input) $\vx$, the pre-activations during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) are
+> **Definition 4 (DropConnect)** **DropConnect** with [rate](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p \in [0, 1)$ on a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) sets each [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) and each [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) of the layer to 0 independently with probability $p$ at each [training step](../chapters/pytorch-basics.llms.md#def-training-step), when it computes the layer’s [pre-activations](../chapters/feedforward-networks.llms.md#def-pre-activation) [\[9, Sec. 2.2\]](#ref-wan2013regularization), [\[9, Sec. 3.1\]](#ref-wan2013regularization). With weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{W}$, bias $\vecf{b}$ and [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vx$, the pre-activations during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) are
 >
 > $$(\matr{M} \odot \matr{W}) \vx + \vecf{m} \odot \vecf{b},
 > \tag{5}$$
@@ -665,7 +665,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Definition 5 (Data augmentation)** **[Data augmentation](https://morrison-lab.github.io/lds/chapters/regularization.html#def-data-augmentation)** trains on transformed copies of the training inputs, made by transformations that should not change the target [\[1, Sec. 7.4\]](#ref-goodfellow2016deep). Usually a new random transformation is drawn for each input at each [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch).
+> **Definition 5 (Data augmentation)** **[Data augmentation](https://morrison-lab.github.io/lds/chapters/regularization.html#def-data-augmentation)** trains on transformed copies of the training inputs, made by transformations that should not change the target [\[1, Sec. 7.4\]](#ref-goodfellow2016deep). Usually a new random transformation is drawn for each input at each [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch).
 
 > **NOTE:**
 >
@@ -713,7 +713,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 12 (Training on noisy digits)** Suppose `fit()` is given `transform=add_noise`, so that it trains on new noisy copies of the training images at every [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch). Is the lowest validation loss of `make_net()` then lower than without noise?
+> **Exercise 12 (Training on noisy digits)** Suppose `fit()` is given `transform=add_noise`, so that it trains on new noisy copies of the training images at every [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). Is the lowest validation loss of `make_net()` then lower than without noise?
 
 > **NOTE:**
 >
@@ -736,7 +736,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 13 (Training on shifted digits)** Suppose instead each training image is moved at random by $-1$, 0 or 1 pixels in each direction at every [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch). Is the lowest validation loss of `make_net()` then lower than without shifts?
+> **Exercise 13 (Training on shifted digits)** Suppose instead each training image is moved at random by $-1$, 0 or 1 pixels in each direction at every [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). Is the lowest validation loss of `make_net()` then lower than without shifts?
 
 > **NOTE:**
 >

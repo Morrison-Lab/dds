@@ -187,7 +187,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 >             [0, 0, 1, 1, 1, 1, 1, 0],
 >             [0, 0, 0, 0, 0, 0, 0, 0]], dtype=torch.int32)
 >
-> At $(4, 4)$, the second layer’s output reads a $3 \times 3$ block of the first layer’s output, rows and columns 3 to 5. Each of those 9 outputs of the first layer reads its own $3 \times 3$ block of the input, so together they read rows and columns 2 to 6. The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of that one output with respect to the input, printed as 1 where it is not 0, is not 0 on a block of 5 rows by 5 columns. Every other pixel leaves the output unchanged.
+> At $(4, 4)$, the second layer’s output reads a $3 \times 3$ block of the first layer’s output, rows and columns 3 to 5. Each of those 9 outputs of the first layer reads its own $3 \times 3$ block of the input, so together they read rows and columns 2 to 6. The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of that one output with respect to the input, printed as 1 where it is not 0, is not 0 on a block of 5 rows by 5 columns. Every other pixel leaves the output unchanged.
 
 > **NOTE:**
 >
@@ -329,7 +329,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> **Exercise 5 (Shifted test digits)** Train `make_cnn()` and `make_mlp()` with `train()`. Which network loses more test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) when every test digit is shifted one pixel right?
+> **Exercise 5 (Shifted test digits)** Train `make_cnn()` and `make_mlp()` with `train()`. Which network loses more test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) when every test digit is shifted one pixel right?
 >
 > Show code
 >
@@ -378,7 +378,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 > assert mlp_acc - mlp_shift_acc > cnn_acc - cnn_shift_acc
 > ```
 >
-> | Network | Test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) | Shifted test accuracy |
+> | Network | Test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) | Shifted test accuracy |
 > |:---|---:|---:|
 > | Convolutional | 99.0% | 80.7% |
 > | [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) | 96.1% | 44.4% |
@@ -404,7 +404,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> **Exercise 6 (Twenty labelled images)** Suppose we must classify the digits 5 to 9 but have labels for only 20 images of them. `draw_few()` draws 20 such training images at random, and relabels the digits 5 to 9 as classes 0 to 4. Train `make_cnn(n_classes=5)` from its random starting weights on each draw, for 30 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch). How accurate is it on the test images of the digits 5 to 9, averaged over 10 draws of the 20 images?
+> **Exercise 6 (Twenty labelled images)** Suppose we must classify the digits 5 to 9 but have labels for only 20 images of them. `draw_few()` draws 20 such training images at random, and relabels the digits 5 to 9 as classes 0 to 4. Train `make_cnn(n_classes=5)` from its random starting weights on each draw, for 30 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). How accurate is it on the test images of the digits 5 to 9, averaged over 10 draws of the 20 images?
 >
 > Show code
 >
@@ -447,7 +447,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 >
 >     [0.908 0.82  0.861 0.827 0.728 0.823 0.806 0.837 0.605 0.874]
 >
-> Averaged over the 10 draws, the network classifies 80.9% of the 294 test images correctly. Its [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) ranges from 60.5% to 90.8%, depending on which 20 images it was given.
+> Averaged over the 10 draws, the network classifies 80.9% of the 294 test images correctly. Its [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) ranges from 60.5% to 90.8%, depending on which 20 images it was given.
 
 ## 6.2 Reusing layers
 
@@ -532,7 +532,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 >
 >     1285 2533
 >
-> [Solution 7](#sol-reuse-features) is [transfer learning](#def-transfer-learning) from the digits 0 to 4 to the digits 5 to 9. It kept the [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) fixed by handing the optimizer only the new layer’s [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter). Another common way marks the reused parameters with `requires_grad_(False)`. Then [backpropagation](../chapters/backpropagation.llms.md#def-backpropagation) computes no [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) for them. Of the 2,533 parameters of the copy, 1,285 still require gradients.
+> [Solution 7](#sol-reuse-features) is [transfer learning](#def-transfer-learning) from the digits 0 to 4 to the digits 5 to 9. It kept the [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) fixed by handing the optimizer only the new layer’s [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter). Another common way marks the reused parameters with `requires_grad_(False)`. Then [backpropagation](../chapters/backpropagation.llms.md#def-backpropagation) computes no [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) for them. Of the 2,533 parameters of the copy, 1,285 still require gradients.
 
 ## 6.3 Training every layer
 
@@ -566,7 +566,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 > assert tuned_acc > scratch_acc
 > ```
 >
-> | Starting weights of the [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) | Layers trained | Mean test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) |
+> | Starting weights of the [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) | Layers trained | Mean test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) |
 > |:---|:---|---:|
 > | Random | All | 80.9% |
 > | Learned on the digits 0 to 4 | Last only | 84.6% |

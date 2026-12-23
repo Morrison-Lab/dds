@@ -79,7 +79,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 1 (Ten passes over the data)** Suppose one fresh [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) from `make_mlp()` is trained for 10 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) of full-batch [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.5. Another is trained for 10 epochs of [minibatch gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-minibatch) with batch size 32 and learning rate 0.1. The minibatches of each pass come from a fresh shuffle of the training images, rather than being drawn with replacement. Which has the lower training loss after 10 epochs?
+> **Exercise 1 (Ten passes over the data)** Suppose one fresh [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) from `make_mlp()` is trained for 10 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of full-batch [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.5. Another is trained for 10 epochs of [minibatch gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) with batch size 32 and learning rate 0.1. The minibatches of each pass come from a fresh shuffle of the training images, rather than being drawn with replacement. Which has the lower training loss after 10 epochs?
 
 > **NOTE:**
 >
@@ -128,7 +128,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 2 (How noisy is a minibatch gradient?)** [lds’s exercise on minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#exr-minibatch) shows that, for minibatches drawn with replacement, the minibatch [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient)’s variance is $1/b$ times that of one image’s gradient, for batch size $b$. For a fresh [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) at its starting [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), and 200 minibatches each of sizes 8, 32 and 128, does $b$ times the mean squared distance between the minibatch gradient and the full-batch gradient stay about the same?
+> **Exercise 2 (How noisy is a minibatch gradient?)** [lds’s exercise on minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#exr-minibatch) shows that, for minibatches drawn with replacement, the minibatch [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient)’s variance is $1/b$ times that of one image’s gradient, for batch size $b$. For a fresh [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) at its starting [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), and 200 minibatches each of sizes 8, 32 and 128, does $b$ times the mean squared distance between the minibatch gradient and the full-batch gradient stay about the same?
 
 > **NOTE:**
 >
@@ -161,7 +161,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 >
 >     {8: 4.55, 32: 4.6, 128: 4.44}
 >
-> Yes. The mean squared distance falls from 0.569 at $b = 8$ to 0.035 at $b = 128$, and $b$ times it stays between 4.4 and 4.6. The mean squared distance is the sum of the variances of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient)’s entries, so it falls as $1/b$, as each variance does. Quadrupling the batch size only halves the typical distance, which is one reason small batches are a good use of each gradient computation.
+> Yes. The mean squared distance falls from 0.569 at $b = 8$ to 0.035 at $b = 128$, and $b$ times it stays between 4.4 and 4.6. The mean squared distance is the sum of the variances of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient)’s entries, so it falls as $1/b$, as each variance does. Quadrupling the batch size only halves the typical distance, which is one reason small batches are a good use of each gradient computation.
 
 # 3 Momentum and Adam
 
@@ -432,7 +432,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 9 (Starting every weight at the same value)** Suppose every weight and bias of a fresh [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) is set to 0.1. It is then trained for 5 [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch)s on minibatches of 32, with `torch.optim.SGD` at [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.1. What happens to the 32 [units](../chapters/feedforward-networks.llms.md#def-unit) of its [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer)?
+> **Exercise 9 (Starting every weight at the same value)** Suppose every weight and bias of a fresh [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) is set to 0.1. It is then trained for 5 [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch)s on minibatches of 32, with `torch.optim.SGD` at [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.1. What happens to the 32 [units](../chapters/feedforward-networks.llms.md#def-unit) of its [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer)?
 
 > **NOTE:**
 >
@@ -455,11 +455,11 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 >
 >     0.0 0.09380234777927399
 >
-> They stay identical: after training, the largest difference between any row of the first layer’s weight matrix and the first row is 0, so all 32 [unit](../chapters/feedforward-networks.llms.md#def-unit)s compute the same function of the pixels, and the network classifies only 9.4% of the test images correctly. [Unit](../chapters/feedforward-networks.llms.md#def-unit)s that start equal receive equal [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient), since each enters the output in the same way, so every step changes them equally. The network has, in effect, one hidden [unit](../chapters/feedforward-networks.llms.md#def-unit).
+> They stay identical: after training, the largest difference between any row of the first layer’s weight matrix and the first row is 0, so all 32 [unit](../chapters/feedforward-networks.llms.md#def-unit)s compute the same function of the pixels, and the network classifies only 9.4% of the test images correctly. [Unit](../chapters/feedforward-networks.llms.md#def-unit)s that start equal receive equal [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient), since each enters the output in the same way, so every step changes them equally. The network has, in effect, one hidden [unit](../chapters/feedforward-networks.llms.md#def-unit).
 
 > **NOTE:**
 >
-> *Remark 3* (Random starting weights break the symmetry). Drawing the starting weights at random makes each [unit](../chapters/feedforward-networks.llms.md#def-unit) start as a different function, so the [unit](../chapters/feedforward-networks.llms.md#def-unit)s receive different [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) and can come to compute different functions [\[1, Sec. 8.4\]](#ref-goodfellow2016deep). The biases can start at 0, since the random weights already tell the [unit](../chapters/feedforward-networks.llms.md#def-unit)s apart. [Solution 7](#sol-init-scale) and [Solution 8](#sol-default-init) show how to choose the scale of the random weights.
+> *Remark 3* (Random starting weights break the symmetry). Drawing the starting weights at random makes each [unit](../chapters/feedforward-networks.llms.md#def-unit) start as a different function, so the [unit](../chapters/feedforward-networks.llms.md#def-unit)s receive different [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) and can come to compute different functions [\[1, Sec. 8.4\]](#ref-goodfellow2016deep). The biases can start at 0, since the random weights already tell the [unit](../chapters/feedforward-networks.llms.md#def-unit)s apart. [Solution 7](#sol-init-scale) and [Solution 8](#sol-default-init) show how to choose the scale of the random weights.
 
 ## 5.4 Further reading
 

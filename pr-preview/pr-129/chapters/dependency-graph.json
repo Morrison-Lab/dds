@@ -282,6 +282,24 @@
    "external": false
   },
   {
+   "id": "dds/data-loading#def-data-loader",
+   "site": "dds",
+   "page": "data-loading",
+   "div": "def-data-loader",
+   "kind": "def",
+   "title": "Data loader",
+   "external": false
+  },
+  {
+   "id": "dds/data-loading#def-map-style-dataset",
+   "site": "dds",
+   "page": "data-loading",
+   "div": "def-map-style-dataset",
+   "kind": "def",
+   "title": "Map-style dataset",
+   "external": false
+  },
+  {
    "id": "dds/dl-experiments#def-compute-bound",
    "site": "dds",
    "page": "dl-experiments",
@@ -489,6 +507,15 @@
    "external": false
   },
   {
+   "id": "dds/generative-models#def-mode-collapse",
+   "site": "dds",
+   "page": "generative-models",
+   "div": "def-mode-collapse",
+   "kind": "def",
+   "title": "Mode collapse",
+   "external": false
+  },
+  {
    "id": "dds/generative-models#def-reparameterization",
    "site": "dds",
    "page": "generative-models",
@@ -513,6 +540,15 @@
    "div": "thm-best-discriminator",
    "kind": "thm",
    "title": "The optimal discriminator",
+   "external": false
+  },
+  {
+   "id": "dds/generative-models#thm-elbo",
+   "site": "dds",
+   "page": "generative-models",
+   "div": "thm-elbo",
+   "kind": "thm",
+   "title": "The variational lower bound",
    "external": false
   },
   {
@@ -552,12 +588,30 @@
    "external": false
   },
   {
+   "id": "dds/language-models#def-greedy-decoding",
+   "site": "dds",
+   "page": "language-models",
+   "div": "def-greedy-decoding",
+   "kind": "def",
+   "title": "Greedy decoding",
+   "external": false
+  },
+  {
    "id": "dds/language-models#def-language-model",
    "site": "dds",
    "page": "language-models",
    "div": "def-language-model",
    "kind": "def",
    "title": "Language model",
+   "external": false
+  },
+  {
+   "id": "dds/language-models#def-ngram-model",
+   "site": "dds",
+   "page": "language-models",
+   "div": "def-ngram-model",
+   "kind": "def",
+   "title": "$n$-gram model",
    "external": false
   },
   {
@@ -657,6 +711,15 @@
    "div": "def-dtype",
    "kind": "def",
    "title": "Data type",
+   "external": false
+  },
+  {
+   "id": "dds/pytorch-basics#def-module",
+   "site": "dds",
+   "page": "pytorch-basics",
+   "div": "def-module",
+   "kind": "def",
+   "title": "PyTorch module",
    "external": false
   },
   {
@@ -942,6 +1005,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm"
   },
   {
+   "id": "lads/linear-algebra-linear-maps#def-affine-map",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-affine-map",
+   "kind": "def",
+   "title": "affine map",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map"
+  },
+  {
    "id": "lads/linear-algebra-linear-maps#def-affine-offset",
    "site": "lads",
    "page": "linear-algebra-linear-maps",
@@ -1062,46 +1135,6 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average"
   },
   {
-   "id": "mcs/functions#def-function",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-function",
-   "kind": "def",
-   "title": "function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-function"
-  },
-  {
-   "id": "mcs/functions#def-logistic-function",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-logistic-function",
-   "kind": "def",
-   "title": "logistic function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-logistic-function"
-  },
-  {
-   "id": "mcs/functions#def-sequence",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-sequence",
-   "kind": "def",
-   "title": "sequence",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-sequence"
-  },
-  {
-   "id": "mcs/number-systems#def-real-numbers",
-   "site": "mcs",
-   "page": "number-systems",
-   "div": "def-real-numbers",
-   "kind": "def",
-   "title": "real numbers",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers"
-  },
-  {
    "id": "mds/algebra-basics#def-square",
    "site": "mds",
    "page": "algebra-basics",
@@ -1110,6 +1143,16 @@
    "title": "square",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square"
+  },
+  {
+   "id": "mds/algebra-exponentials#def-logarithm",
+   "site": "mds",
+   "page": "algebra-exponentials",
+   "div": "def-logarithm",
+   "kind": "def",
+   "title": "logarithm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm"
   },
   {
    "id": "mds/algebra-polynomials#def-intercept-term",
@@ -1150,6 +1193,26 @@
    "title": "chain rule",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule"
+  },
+  {
+   "id": "pds/entropy#def-kl-divergence",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-kl-divergence",
+   "kind": "def",
+   "title": "kl divergence",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence"
+  },
+  {
+   "id": "pds/expectation#def-expectation",
+   "site": "pds",
+   "page": "expectation",
+   "div": "def-expectation",
+   "kind": "def",
+   "title": "expectation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/expectation.html#def-expectation"
   },
   {
    "id": "pds/expectation#def-input",
@@ -1202,6 +1265,46 @@
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-probability"
   },
   {
+   "id": "pds/probability-basics#thm-chain-rule-events",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "thm-chain-rule-events",
+   "kind": "thm",
+   "title": "chain rule events",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events"
+  },
+  {
+   "id": "pds/random-variables#def-cond-density",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-cond-density",
+   "kind": "def",
+   "title": "cond density",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-cond-density"
+  },
+  {
+   "id": "pds/random-variables#def-continuous-rv",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-continuous-rv",
+   "kind": "def",
+   "title": "continuous rv",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv"
+  },
+  {
+   "id": "pds/random-variables#def-distribution",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-distribution",
+   "kind": "def",
+   "title": "distribution",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-distribution"
+  },
+  {
    "id": "pds/random-variables#def-normal",
    "site": "pds",
    "page": "random-variables",
@@ -1210,6 +1313,26 @@
    "title": "normal",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-normal"
+  },
+  {
+   "id": "pds/random-variables#def-pdf",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-pdf",
+   "kind": "def",
+   "title": "pdf",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-pdf"
+  },
+  {
+   "id": "pds/variance-covariance#def-cov-vec-x",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "def-cov-vec-x",
+   "kind": "def",
+   "title": "cov vec x",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x"
   },
   {
    "id": "pds/variance-covariance#def-sd",
@@ -1290,10 +1413,6 @@
   [
    "dds/attention-overview#def-contextualized-embedding",
    "lads/linear-algebra-vectors#def-column-vector"
-  ],
-  [
-   "dds/attention-overview#def-contextualized-embedding",
-   "mcs/functions#def-sequence"
   ],
   [
    "dds/attention-overview#def-token",
@@ -1500,6 +1619,10 @@
    "dds/course-overview#def-representation-learning"
   ],
   [
+   "dds/data-loading#def-data-loader",
+   "dds/data-loading#def-map-style-dataset"
+  ],
+  [
    "dds/dl-experiments#def-nuisance-hyperparameter",
    "dds/dl-experiments#def-scientific-hyperparameter"
   ],
@@ -1510,6 +1633,10 @@
   [
    "dds/feedforward-networks#def-activation-function",
    "dds/feedforward-networks#def-hidden-layer"
+  ],
+  [
+   "dds/feedforward-networks#def-activation-function",
+   "lads/linear-algebra-linear-maps#def-affine-map"
   ],
   [
    "dds/feedforward-networks#def-feedforward-network",
@@ -1556,10 +1683,6 @@
    "dds/feedforward-networks#def-relu"
   ],
   [
-   "dds/feedforward-networks#thm-universal-approximation",
-   "mcs/functions#def-logistic-function"
-  ],
-  [
    "dds/generative-models#def-diffusion-model",
    "dds/generative-models#def-forward-process"
   ],
@@ -1568,8 +1691,56 @@
    "dds/generative-models#def-reparameterization"
   ],
   [
+   "dds/generative-models#def-vae",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "dds/generative-models#def-vae",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "dds/generative-models#thm-best-discriminator",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/random-variables#def-cond-density"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/random-variables#def-pdf"
+  ],
+  [
    "dds/generative-models#thm-forward-marginal",
    "dds/generative-models#def-forward-process"
+  ],
+  [
+   "dds/generative-models#thm-forward-marginal",
+   "pds/variance-covariance#def-cov-vec-x"
   ],
   [
    "dds/language-models#def-add-one-smoothing",
@@ -1578,6 +1749,30 @@
   [
    "dds/language-models#def-bigram-model",
    "dds/language-models#def-language-model"
+  ],
+  [
+   "dds/language-models#def-greedy-decoding",
+   "dds/language-models#def-language-model"
+  ],
+  [
+   "dds/language-models#def-greedy-decoding",
+   "pds/notation#def-random"
+  ],
+  [
+   "dds/language-models#def-language-model",
+   "pds/probability-basics#thm-chain-rule-events"
+  ],
+  [
+   "dds/language-models#def-ngram-model",
+   "dds/language-models#def-bigram-model"
+  ],
+  [
+   "dds/language-models#def-ngram-model",
+   "dds/language-models#def-language-model"
+  ],
+  [
+   "dds/language-models#def-ngram-model",
+   "pds/random-variables#def-distribution"
   ],
   [
    "dds/language-models#def-perplexity",
@@ -1594,6 +1789,10 @@
   [
    "dds/language-models#def-temperature",
    "dds/feedforward-networks#def-logits"
+  ],
+  [
+   "dds/language-models#def-temperature",
+   "dds/language-models#def-greedy-decoding"
   ],
   [
    "dds/normalization#def-batch-norm",
@@ -1640,6 +1839,10 @@
    "dds/pytorch-basics#def-tensor"
   ],
   [
+   "dds/pytorch-basics#def-module",
+   "pds/loss-risk#def-input"
+  ],
+  [
    "dds/pytorch-basics#def-shape",
    "dds/pytorch-basics#def-tensor"
   ],
@@ -1677,7 +1880,7 @@
   ],
   [
    "dds/regularization#def-dropconnect",
-   "pds/expectation#def-input"
+   "pds/loss-risk#def-input"
   ],
   [
    "dds/regularization#def-dropconnect",
@@ -1701,7 +1904,7 @@
   ],
   [
    "dds/regularization#def-sparse-representation",
-   "pds/expectation#def-input"
+   "pds/loss-risk#def-input"
   ],
   [
    "dds/rnns#def-bptt",
@@ -1714,14 +1917,6 @@
   [
    "dds/rnns#def-deep-input",
    "dds/feedforward-networks#def-hidden-layer"
-  ],
-  [
-   "dds/rnns#def-deep-input",
-   "mcs/functions#def-function"
-  ],
-  [
-   "dds/rnns#def-deep-input",
-   "mcs/functions#def-sequence"
   ],
   [
    "dds/rnns#def-deep-output-rnn",
@@ -1761,7 +1956,7 @@
   ],
   [
    "dds/rnns#thm-jacobian-bound",
-   "pds/expectation#def-input"
+   "pds/loss-risk#def-input"
   ],
   [
    "dds/training-deep-networks#def-glorot-initialization",
@@ -1773,7 +1968,7 @@
   ],
   [
    "dds/training-deep-networks#def-glorot-initialization",
-   "pds/expectation#def-input"
+   "pds/loss-risk#def-input"
   ],
   [
    "dds/training-deep-networks#def-glorot-initialization",
@@ -1801,7 +1996,7 @@
   ],
   [
    "dds/training-deep-networks#def-he-initialization",
-   "pds/expectation#def-input"
+   "pds/loss-risk#def-input"
   ],
   [
    "dds/training-deep-networks#def-leaky-relu",
@@ -1817,11 +2012,11 @@
   ],
   [
    "dds/training-deep-networks#def-residual-connection",
-   "pds/expectation#def-input"
+   "pds/loss-risk#def-input"
   ],
   [
    "dds/training-deep-networks#def-saliency-map",
-   "pds/expectation#def-input"
+   "pds/loss-risk#def-input"
   ],
   [
    "dds/training-deep-networks#def-saliency-map",
@@ -1838,10 +2033,6 @@
   [
    "dds/training-deep-networks#def-saturation",
    "mds/calculus-derivatives#def-derivative"
-  ],
-  [
-   "dds/training-deep-networks#prp-tanh-derivative",
-   "mcs/number-systems#def-real-numbers"
   ],
   [
    "dds/training-deep-networks#prp-tanh-derivative",

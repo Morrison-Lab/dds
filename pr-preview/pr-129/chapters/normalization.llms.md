@@ -130,7 +130,7 @@ print(make_deep()[:3])
       )
     )
 
-The exercises use the digits split of the [feedforward networks chapter](../chapters/feedforward-networks.llms.md), with 1,200 training images. `make_deep()` builds an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with 21 [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 64 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit): a first layer from the pixels, then 20 copies of `Block`. `train()` runs 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of minibatch stochastic [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent), with batch size 32 and [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.01. `first_layer_grad()` measures the size of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) that reaches the first layer. `image_spread()` measures how much the images differ after each block: the [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of each [unit](../chapters/feedforward-networks.llms.md#def-unit)’s output across 256 images, averaged over the units. Standard deviations on this page divide by the number of values $n$, not by $n - 1$. The exercises count a network as having learned something when its training [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) after `train()` is below 90% of $\logf{10} \approx 2.303$, the loss of predicting $\frac{1}{10}$ for every digit.
+The exercises use the digits split of the [feedforward networks chapter](../chapters/feedforward-networks.llms.md), with 1,200 [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images, read from [`data/optdigits-test.csv`](data/optdigits-test.csv) [\[1\]](#ref-alpaydin1998optdigits). `make_deep()` builds an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with 21 [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 64 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit): a first layer from the pixels, then 20 copies of `Block`. `train()` runs 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of minibatch stochastic [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent), with batch size 32 and [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.01. `first_layer_grad()` measures the size of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) that reaches the first layer. `image_spread()` measures how much the images differ after each block: the [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of each [unit](../chapters/feedforward-networks.llms.md#def-unit)’s output across 256 images, averaged over the units. Standard deviations on this page divide by the number of values $n$, not by $n - 1$. The exercises count a network as having learned something when its training [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) after `train()` is below 90% of $\logf{10} \approx 2.303$, the loss of predicting $\frac{1}{10}$ for every digit.
 
 # 2 A deep network
 
@@ -193,7 +193,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 >
 > $$\gamma_j \frac{z_{ij} - \smean{z}_j}{\sqrt{\sigma_j\sq + \smallconst}} + \beta_j,$$
 >
-> where $\gamma_j$ and $\beta_j$ are [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) learned with the rest and $\smallconst$ is a small constant that keeps the division finite [\[1\]](#ref-ioffe2015batch), [\[2, Sec. 8.7.1\]](#ref-goodfellow2016deep). When the network makes predictions, [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $\smean{z}_j$ and $\sigma_j\sq$ stored during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) take the place of the minibatch’s.
+> where $\gamma_j$ and $\beta_j$ are [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) learned with the rest and $\smallconst$ is a small constant that keeps the division finite [\[2\]](#ref-ioffe2015batch), [\[3, Sec. 8.7.1\]](#ref-goodfellow2016deep). When the network makes predictions, [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $\smean{z}_j$ and $\sigma_j\sq$ stored during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) take the place of the minibatch’s.
 
 > **NOTE:**
 >
@@ -243,14 +243,14 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 > >
 > > Figure 1: Mean and [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of 64 [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation)s over a [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) of 32 [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images, before and after `nn.BatchNorm1d(64)`.
 >
-> `nn.BatchNorm1d(64)` applies [batch normalization](#def-batch-norm) to 64 [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation)s. It starts with every $\gamma_j = 1$ and every $\beta_j = 0$ [\[3\]](#ref-pytorch_batchnorm1d). The pre-activations come from a random [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). After batch normalization, no [unit](../chapters/feedforward-networks.llms.md#def-unit)’s mean is farther from 0 than 3.3e-07, and the standard deviations run from 0.999 to 1.000.
+> `nn.BatchNorm1d(64)` applies [batch normalization](#def-batch-norm) to 64 [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation)s. It starts with every $\gamma_j = 1$ and every $\beta_j = 0$ [\[4\]](#ref-pytorch_batchnorm1d). The pre-activations come from a random [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). After batch normalization, no [unit](../chapters/feedforward-networks.llms.md#def-unit)’s mean is farther from 0 than 3.3e-07, and the standard deviations run from 0.999 to 1.000.
 
 > **NOTE:**
 >
 > *Remark 1* (Other notation for batch normalization). In [Definition 1](#def-batch-norm), $j$ names a [unit](../chapters/feedforward-networks.llms.md#def-unit) and $i$ an example. Other sources [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the mean $\smean{z}_j$ and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma_j\sq$ differently:
 >
-> - Ioffe and Szegedy [\[1\]](#ref-ioffe2015batch) drop the unit’s index, and denote the two by $\mu_{\mathcal{B}}$ and $\sigma_{\mathcal{B}}\sq$ for a [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) $\mathcal{B}$;
-> - PyTorch’s documentation denotes them by $\mathrm{E}[x]$ and $\mathrm{Var}[x]$, with $x$ for the [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation) [\[3\]](#ref-pytorch_batchnorm1d).
+> - Ioffe and Szegedy [\[2\]](#ref-ioffe2015batch) drop the unit’s index, and denote the two by $\mu_{\mathcal{B}}$ and $\sigma_{\mathcal{B}}\sq$ for a [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) $\mathcal{B}$;
+> - PyTorch’s documentation denotes them by $\mathrm{E}[x]$ and $\mathrm{Var}[x]$, with $x$ for the [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation) [\[4\]](#ref-pytorch_batchnorm1d).
 
 ## 3.3 Shifting and scaling
 
@@ -304,11 +304,11 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 > = \frac{c \paren{z_{ij} - \smean{z}_j}}{c \, \sigma_j}
 > = \frac{z_{ij} - \smean{z}_j}{\sigma_j}.$$
 >
-> With $\smallconst = 0$, [batch normalization](#def-batch-norm) therefore returns a [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation) at the same size however much the earlier [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) shrink it. With $\smallconst > 0$, the size is the same only while $\sigma_j\sq$ stays much larger than $\smallconst$, which PyTorch sets to $10^{-5}$ [\[3\]](#ref-pytorch_batchnorm1d). Normalizing in every block keeps $\sigma_j\sq$ that large, because the shrinking starts over at each block instead of building up.
+> With $\smallconst = 0$, [batch normalization](#def-batch-norm) therefore returns a [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation) at the same size however much the earlier [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) shrink it. With $\smallconst > 0$, the size is the same only while $\sigma_j\sq$ stays much larger than $\smallconst$, which PyTorch sets to $10^{-5}$ [\[4\]](#ref-pytorch_batchnorm1d). Normalizing in every block keeps $\sigma_j\sq$ that large, because the shrinking starts over at each block instead of building up.
 
 > **NOTE:**
 >
-> *Remark 2* (The bias before batch normalization). A linear [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) adds the same $d$ to a [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation) for every example. In [Solution 3](#sol-batch-norm-shift-scale), $d$ cancels when the mean is subtracted, so [batch normalization](#def-batch-norm) removes it whatever $\smallconst$ is, and $\beta_j$ does its job instead [\[1, Sec. 3.2\]](#ref-ioffe2015batch). So a linear layer that feeds batch normalization can be built with `nn.Linear(..., bias=False)`. `Block` keeps its bias, because the same class also runs without batch normalization.
+> *Remark 2* (The bias before batch normalization). A linear [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) adds the same $d$ to a [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation) for every example. In [Solution 3](#sol-batch-norm-shift-scale), $d$ cancels when the mean is subtracted, so [batch normalization](#def-batch-norm) removes it whatever $\smallconst$ is, and $\beta_j$ does its job instead [\[2, Sec. 3.2\]](#ref-ioffe2015batch). So a linear layer that feeds batch normalization can be built with `nn.Linear(..., bias=False)`. `Block` keeps its bias, because the same class also runs without batch normalization.
 
 > **NOTE:**
 >
@@ -361,7 +361,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 > >
 > >     10.0
 > >
-> > With the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) of a small [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) multiplied by 10, PyTorch’s [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) is 10.00 times smaller. So larger weights take smaller [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) steps [\[1, Sec. 3.3\]](#ref-ioffe2015batch).
+> > With the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) of a small [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) multiplied by 10, PyTorch’s [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) is 10.00 times smaller. So larger weights take smaller [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) steps [\[2, Sec. 3.3\]](#ref-ioffe2015batch).
 
 ## 3.4 A batch of one
 
@@ -411,7 +411,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 >
 > Elsewhere, “running average” can also mean the plain average of all the values so far, which weights them equally.
 >
-> PyTorch’s [batch normalization](#def-batch-norm) [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) call $m$ the `momentum`, and its documentation notes that it is not the [momentum](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-momentum) of an optimizer [\[3\]](#ref-pytorch_batchnorm1d).
+> PyTorch’s [batch normalization](#def-batch-norm) [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) call $m$ the `momentum`, and its documentation notes that it is not the [momentum](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-momentum) of an optimizer [\[4\]](#ref-pytorch_batchnorm1d).
 
 > **NOTE:**
 >
@@ -458,7 +458,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 > >
 > > Figure 2: The running mean that `nn.BatchNorm1d` stores for one [unit](../chapters/feedforward-networks.llms.md#def-unit), over one [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) of 32 images.
 >
-> For each [unit](../chapters/feedforward-networks.llms.md#def-unit), `nn.BatchNorm1d` stores a [running average](#def-running-average) of the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean), with $m = 0.1$ and $r_0 = 0$. Every update multiplies the weight of the starting value by $1 - m$, so after the 38 minibatches of one [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) that weight is $0.9^{38} \approx 0.018$. The [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) keeps a running average of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) too, which starts at 1 and divides each minibatch’s sum of squared deviations by $B - 1$ instead of $B$ [\[3\]](#ref-pytorch_batchnorm1d).
+> For each [unit](../chapters/feedforward-networks.llms.md#def-unit), `nn.BatchNorm1d` stores a [running average](#def-running-average) of the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean), with $m = 0.1$ and $r_0 = 0$. Every update multiplies the weight of the starting value by $1 - m$, so after the 38 minibatches of one [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) that weight is $0.9^{38} \approx 0.018$. The [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) keeps a running average of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) too, which starts at 1 and divides each minibatch’s sum of squared deviations by $B - 1$ instead of $B$ [\[4\]](#ref-pytorch_batchnorm1d).
 
 ## 3.5 Batch normalization in the deep network
 
@@ -508,7 +508,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 
 > **NOTE:**
 >
-> *Remark 3* (Why batch normalization helps). Ioffe and Szegedy [\[1\]](#ref-ioffe2015batch) proposed [batch normalization](#def-batch-norm) to reduce *internal covariate shift*, their name for the change in the distribution of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) as the earlier layers [train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training). Santurkar et al. [\[4\]](#ref-santurkar2018batch) tested that explanation, and found that the stability of those distributions has little to do with the method’s success. They argue that batch normalization makes the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) surface smoother, so the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) changes less from one step to the next. [Solution 6](#sol-batch-norm-deep) shows a third effect, present before any [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training): without normalization, the images have almost the same values by the last block.
+> *Remark 3* (Why batch normalization helps). Ioffe and Szegedy [\[2\]](#ref-ioffe2015batch) proposed [batch normalization](#def-batch-norm) to reduce *internal covariate shift*, their name for the change in the distribution of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) as the earlier layers [train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training). Santurkar et al. [\[5\]](#ref-santurkar2018batch) tested that explanation, and found that the stability of those distributions has little to do with the method’s success. They argue that batch normalization makes the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) surface smoother, so the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) changes less from one step to the next. [Solution 6](#sol-batch-norm-deep) shows a third effect, present before any [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training): without normalization, the images have almost the same values by the last block.
 
 ## 3.6 The rest of the minibatch
 
@@ -581,7 +581,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 >
 >     -2.0489096641540527e-08 0.9999433159828186
 >
-> `nn.LayerNorm(64)` applies [layer normalization](#def-layer-norm) to each row of its input [\[5\]](#ref-pytorch_layernorm). For the first training image alone, its 64 outputs have mean -2.0e-08 and standard deviation 1.000.
+> `nn.LayerNorm(64)` applies [layer normalization](#def-layer-norm) to each row of its input [\[6\]](#ref-pytorch_layernorm). For the first training image alone, its 64 outputs have mean -2.0e-08 and standard deviation 1.000.
 >
 > > **NOTE:**
 > >
@@ -649,8 +649,8 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 >
 > *Remark 4* (Which normalization to use).
 >
-> - **[Batch normalization](#def-batch-norm)** suits [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) trained on large [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) of [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of one size. The image networks of He et al. [\[6\]](#ref-he2016resnet) use it.
-> - **[Layer normalization](#def-layer-norm)** never uses other examples, so it also works for a minibatch of one and for [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of different lengths [\[7\]](#ref-ba2016layer). The Transformer of Vaswani et al. [\[8\]](#ref-vaswani2017attention) uses it.
+> - **[Batch normalization](#def-batch-norm)** suits [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) trained on large [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) of [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of one size. The image networks of He et al. [\[7\]](#ref-he2016resnet) use it.
+> - **[Layer normalization](#def-layer-norm)** never uses other examples, so it also works for a minibatch of one and for [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of different lengths [\[8\]](#ref-ba2016layer). The Transformer of Vaswani et al. [\[9\]](#ref-vaswani2017attention) uses it.
 
 # 5 Residual connections
 
@@ -658,7 +658,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 
 > **NOTE:**
 >
-> *Remark 5* (Residual connections in `Block`). `Block(width, residual=True)` returns $\vhidval + \reluf{\matr{W} \vhidval + \vecf{b}}$ for its [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vhidval$, a [residual connection](../chapters/training-deep-networks.llms.md#def-residual-connection) around one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer). This block is simpler than those of He et al. [\[6\]](#ref-he2016resnet), which go around two or three convolutional layers and apply the [ReLU](../chapters/feedforward-networks.llms.md#def-relu) after the sum. The input and output have the same [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width), 64, so the sum is defined.
+> *Remark 5* (Residual connections in `Block`). `Block(width, residual=True)` returns $\vhidval + \reluf{\matr{W} \vhidval + \vecf{b}}$ for its [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vhidval$, a [residual connection](../chapters/training-deep-networks.llms.md#def-residual-connection) around one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer). This block is simpler than those of He et al. [\[7\]](#ref-he2016resnet), which go around two or three convolutional layers and apply the [ReLU](../chapters/feedforward-networks.llms.md#def-relu) after the sum. The input and output have the same [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width), 64, so the sum is defined.
 
 ## 5.2 Gradients with residual connections
 
@@ -716,45 +716,49 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 >     2                          residual connections       1.434          0.561
 >     3  batch normalization and residual connections       0.029          0.961
 >
-> The network with batch normalization and residual connections reaches the lowest training loss, 0.029, and classifies 96.1% of the test images correctly. The residual network without [batch normalization](#def-batch-norm) reaches 1.434. The residual networks of He et al. [\[6\]](#ref-he2016resnet) also put batch normalization inside each block.
+> The network with batch normalization and residual connections reaches the lowest training loss, 0.029, and classifies 96.1% of the test images correctly. The residual network without [batch normalization](#def-batch-norm) reaches 1.434. The residual networks of He et al. [\[7\]](#ref-he2016resnet) also put batch normalization inside each block.
 
 ## 5.4 Further reading
 
 > **NOTE:**
 >
-> *Deep Learning*’s [section 8.7.1](https://www.deeplearningbook.org/contents/optimization.html) covers batch normalization [\[2\]](#ref-goodfellow2016deep). Ioffe and Szegedy [\[1\]](#ref-ioffe2015batch) introduced batch normalization, Ba et al. [\[7\]](#ref-ba2016layer) [layer normalization](#def-layer-norm), and He et al. [\[6\]](#ref-he2016resnet) residual networks.
+> *Deep Learning*’s [section 8.7.1](https://www.deeplearningbook.org/contents/optimization.html) covers batch normalization [\[3\]](#ref-goodfellow2016deep). Ioffe and Szegedy [\[2\]](#ref-ioffe2015batch) introduced batch normalization, Ba et al. [\[8\]](#ref-ba2016layer) [layer normalization](#def-layer-norm), and He et al. [\[7\]](#ref-he2016resnet) residual networks.
 
 # 6 References
 
 \[1\]
 
-S. Ioffe and C. Szegedy, “Batch normalization: Accelerating deep network training by reducing internal covariate shift,” in *Proceedings of the 32nd international conference on machine learning*, in Proceedings of machine learning research, vol. 37. 2015, pp. 448–456. Available: <https://proceedings.mlr.press/v37/ioffe15.html>
+E. Alpaydin and C. Kaynak, “Optical recognition of handwritten digits.” UCI Machine Learning Repository, 1998. doi: [10.24432/C50P49](https://doi.org/10.24432/C50P49).
 
 \[2\]
 
-I. Goodfellow, Y. Bengio, and A. Courville, *Deep learning*. MIT Press, 2016. Available: <https://www.deeplearningbook.org/>
+S. Ioffe and C. Szegedy, “Batch normalization: Accelerating deep network training by reducing internal covariate shift,” in *Proceedings of the 32nd international conference on machine learning*, in Proceedings of machine learning research, vol. 37. 2015, pp. 448–456. Available: <https://proceedings.mlr.press/v37/ioffe15.html>
 
 \[3\]
 
-PyTorch Contributors, “Torch.nn.BatchNorm1d.” PyTorch documentation, 2026. Available: <https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html>
+I. Goodfellow, Y. Bengio, and A. Courville, *Deep learning*. MIT Press, 2016. Available: <https://www.deeplearningbook.org/>
 
 \[4\]
 
-S. Santurkar, D. Tsipras, A. Ilyas, and A. Madry, “How does batch normalization help optimization?” in *Advances in neural information processing systems*, 2018. Available: <https://proceedings.neurips.cc/paper_files/paper/2018/hash/905056c1ac1dad141560467e0a99e1cf-Abstract.html>
+PyTorch Contributors, “Torch.nn.BatchNorm1d.” PyTorch documentation, 2026. Available: <https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html>
 
 \[5\]
 
-PyTorch Contributors, “Torch.nn.LayerNorm.” PyTorch documentation, 2026. Available: <https://docs.pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html>
+S. Santurkar, D. Tsipras, A. Ilyas, and A. Madry, “How does batch normalization help optimization?” in *Advances in neural information processing systems*, 2018. Available: <https://proceedings.neurips.cc/paper_files/paper/2018/hash/905056c1ac1dad141560467e0a99e1cf-Abstract.html>
 
 \[6\]
 
-K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image recognition,” in *Proceedings of the IEEE conference on computer vision and pattern recognition*, 2016, pp. 770–778. doi: [10.1109/CVPR.2016.90](https://doi.org/10.1109/CVPR.2016.90).
+PyTorch Contributors, “Torch.nn.LayerNorm.” PyTorch documentation, 2026. Available: <https://docs.pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html>
 
 \[7\]
 
-J. L. Ba, J. R. Kiros, and G. E. Hinton, “Layer normalization.” 2016. Available: <https://arxiv.org/abs/1607.06450>
+K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image recognition,” in *Proceedings of the IEEE conference on computer vision and pattern recognition*, 2016, pp. 770–778. doi: [10.1109/CVPR.2016.90](https://doi.org/10.1109/CVPR.2016.90).
 
 \[8\]
+
+J. L. Ba, J. R. Kiros, and G. E. Hinton, “Layer normalization.” 2016. Available: <https://arxiv.org/abs/1607.06450>
+
+\[9\]
 
 A. Vaswani *et al.*, “Attention is all you need,” in *Advances in neural information processing systems*, 2017. Available: <https://arxiv.org/abs/1706.03762>
 
