@@ -167,6 +167,22 @@ The exercises are new.
 
 {{< include _subfiles/attention-transformers/_positional-encoding_exm.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/attention-transformers/_add-position-number_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/attention-transformers/_add-position-number_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/attention-transformers/_sinusoidal-encoding_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/attention-transformers/_sinusoidal-encoding_exm.qmd >}}
+
 ## Not looking ahead
 
 <!-- heading shares the slide; do not re-flag -->

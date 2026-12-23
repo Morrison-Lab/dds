@@ -1,0 +1,21 @@
+::: {#def-sinusoidal-encoding}
+
+#### Sinusoidal positional encoding
+
+A **sinusoidal positional encoding** is a [positional encoding](#def-positional-encoding) $\vp_t \in \reals^d$, for an even $d$.
+For $i = 0, 1, \dots, d / 2 - 1$, it has the entries [@vaswani2017attention, section 3.5]
+
+$$
+p_{t, 2i} = \sinf{\frac{t}{10000^{2i / d}}},
+\qquad
+p_{t, 2i + 1} = \cosf{\frac{t}{10000^{2i / d}}}.
+$$
+
+The [angles](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) are in [radians](https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-radian),
+and positions and entries both count from 0.
+Each $i$ gives one pair of entries,
+and a larger $i$ gives a pair that changes more slowly with $t$.
+None of the entries is learned.
+Vaswani et al. write $PE_{(pos, 2i)}$ for $p_{t, 2i}$, and $d_{\text{model}}$ for $d$.
+
+:::

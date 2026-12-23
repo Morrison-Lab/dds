@@ -1,0 +1,18 @@
+::: {#sol-add-position-number}
+
+```{python}
+#| code-fold: show
+typical_entry = embed.weight.abs().mean().item()
+largest_added = 10_000 - 1    # positions count from 0
+times_larger = largest_added / typical_entry
+print(typical_entry, times_larger)
+```
+
+The entries of `embed` are `r sprintf("%.1f", py$typical_entry)` on average, ignoring their signs,
+and the last position adds `r format(py$largest_added, big.mark = ",")` to each entry.
+That is about `r format(signif(py$times_larger, 2), big.mark = ",", scientific = FALSE)` times as large.
+Far along the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence), the number for the position is far larger than anything that says which character is there.
+We want numbers that stay small,
+however long the sequence is.
+
+:::

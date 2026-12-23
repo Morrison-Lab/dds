@@ -1,0 +1,48 @@
+::: {#exm-sinusoidal-encoding}
+
+#### Fast entries and slow entries
+
+```{python}
+#| code-fold: show
+width = 32
+where_100 = torch.arange(100).unsqueeze(1)
+pair = torch.arange(width // 2)
+angle = where_100 / 10_000 ** (2 * pair / width)
+encoding = torch.zeros(100, width)
+encoding[:, 0::2] = angle.sin()
+encoding[:, 1::2] = angle.cos()
+last_pair_change = (encoding[-1, -2:] - encoding[0, -2:]).abs().max().item()
+print(encoding.shape, last_pair_change)
+```
+
+```{python}
+#| include: false
+# The prose below states these facts; stop the render if one fails.
+assert encoding.abs().max() <= 1
+assert last_pair_change < 0.05
+```
+
+::: {#fig-sinusoidal-encoding}
+
+```{python}
+#| fig-alt: "A heat map with 100 positions across and 32 entries down. The top rows alternate between -1 and 1 every few positions. The stripes get wider further down, and each of the bottom rows has almost one color from left to right, alternating between about 0 and about 1."
+fig, ax = plt.subplots(figsize=(8, 2.4))
+image = ax.imshow(encoding.T, cmap="viridis", vmin=-1, vmax=1, aspect="auto");
+ax.set_xlabel("position t");
+ax.set_ylabel("entry");
+fig.colorbar(image, label="value");
+fig.tight_layout();
+plt.show()
+```
+
+The [sinusoidal positional encoding](#def-sinusoidal-encoding) of the first 100 positions, with $d = 32$.
+Read $\vp_t$ from top to bottom, above position $t$.
+
+:::
+
+Every entry lies between $-1$ and $1$,
+however large $t$ is.
+Entries 0 and 1 repeat about every 6 positions, since $2 \pi \approx 6.3$,
+and the last two entries change by less than `r sprintf("%.2f", ceiling(100 * py$last_pair_change) / 100)` over all 100 positions.
+
+:::
