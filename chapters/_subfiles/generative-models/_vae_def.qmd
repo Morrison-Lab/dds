@@ -2,7 +2,8 @@
 
 #### Variational autoencoder
 
-A **variational autoencoder** has an encoder that maps an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vx$ to a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vecf{\mu}(\vx) \in \reals^k$ <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+A **variational autoencoder** is a [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) made of two [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)s:
+an encoder that maps an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vx$ to a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vecf{\mu}(\vx) \in \reals^k$ <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 and a vector $\vecf{\sigma}(\vx) \in \reals^k$ with positive entries,
 and a decoder that maps a code $\vz \in \reals^k$ back to the space of inputs.
 In training,
