@@ -25,7 +25,8 @@
       if (!title || title.querySelector("a.div-anchor")) return;
       var a = document.createElement("a");
       a.href = "#" + wrap.id;
-      a.className = "div-anchor";
+      // "no-external" keeps Quarto's link script from adding its icon.
+      a.className = "div-anchor no-external";
       a.setAttribute("aria-label", "Link to this box");
       var icon = document.createElement("span");
       icon.setAttribute("aria-hidden", "true");
@@ -43,7 +44,9 @@
       e.stopPropagation();
     }
   }, true);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add);
-  else add();
+  // This script sits after the page's content, so the boxes exist already.
+  // Add the links now, not on DOMContentLoaded: qwx's a11y.js runs then, and
+  // it makes the whole title bar a button only when the bar holds no link.
+  add();
 })();
 </script>

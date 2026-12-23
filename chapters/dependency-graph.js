@@ -38,7 +38,8 @@
     var cols = Math.max.apply(null, rows.map(function (r) { return r.length; }));
     var w = cols * (W + GX) - GX, h = rows.length * (H + GY) - GY;
     var uid = "dg-arrow-" + (draw.n = (draw.n || 0) + 1);
-    var svg = el("svg", { viewBox: "0 0 " + w + " " + h, width: w, role: "img",
+    /* A group, not an image: role="img" hides the links inside from a screen reader. */
+    var svg = el("svg", { viewBox: "0 0 " + w + " " + h, width: w, role: "group",
       "aria-label": "Prerequisites above, postrequisites below" }), pos = {};
     var defs = el("defs", {}, svg);
     var mk = el("marker", { id: uid, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6,
@@ -59,12 +60,13 @@
       r.forEach(function (n) {
         var p = pos[n.id];
         var a = el("a", { href: href(n, g) }, svg);
+        /* The link's full name: the tooltip, and what a screen reader says when the text below is cut short. */
+        el("title", {}, a).textContent = (NAME[n.kind] || n.kind) + ": " + n.title +
+          (n.external ? " (another site)" : "");
         var attrs = { x: p.x, y: p.y, width: W, height: H, rx: 6, fill: COLOR[n.kind] || "#555",
           stroke: n.id === focus ? "#000" : "#fff", "stroke-width": n.id === focus ? 3 : 1 };
         if (n.external) attrs["stroke-dasharray"] = "4 2";
-        var rect = el("rect", attrs, a);
-        el("title", {}, rect).textContent = (NAME[n.kind] || n.kind) + ": " + n.title +
-          (n.external ? " (another site)" : "");
+        el("rect", attrs, a);
         var t = el("text", { x: p.x + 8, y: p.y + H / 2 + 4, "font-size": 12, fill: "#fff" }, a);
         t.textContent = clip(n.title);
       });
