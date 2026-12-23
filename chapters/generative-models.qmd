@@ -122,6 +122,30 @@ The exercises are new.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/generative-models/_no-penalty_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_no-penalty_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_elbo_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_elbo_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_elbo_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_elbo_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/generative-models/_elbo_rem.qmd >}}
 
 ## Sampling
@@ -133,6 +157,32 @@ The exercises are new.
 {{< slidebreak >}}
 
 {{< include _subfiles/generative-models/_vae-samples_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_same-draws_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_same-draws_sol.qmd >}}
+
+## Why the new digits are blurry
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/generative-models/_shared-code_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_shared-code_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_blur_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_blur_sol.qmd >}}
 
 # Two networks against each other
 

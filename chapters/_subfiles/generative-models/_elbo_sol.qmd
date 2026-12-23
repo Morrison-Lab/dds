@@ -1,0 +1,39 @@
+:::: {.grad-only}
+
+::: {#sol-elbo}
+
+Since $\logf{\pf{\vx}}$ does not depend on $\vZ$,
+it equals its own [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation): <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+$$
+\begin{aligned}
+\logf{\pf{\vx}}
+&= \E{\logf{\pf{\vx}}} && \text{(a constant)} \\
+&= \E{\logf{\frac{\pf{\vx \given \vZ} \pf{\vZ}}{\pf{\vZ \given \vx}}}} && \text{(by the hint)} \\
+&= \E{\logf{\pf{\vx \given \vZ} \cdot \frac{\pf{\vZ}}{q(\vZ)} \cdot \frac{q(\vZ)}{\pf{\vZ \given \vx}}}} && \text{(multiply by } q / q \text{)} \\
+&= \E{\logf{\pf{\vx \given \vZ}}} + \E{\logf{\frac{\pf{\vZ}}{q(\vZ)}}} \\
+&\quad + \E{\logf{\frac{q(\vZ)}{\pf{\vZ \given \vx}}}} && \text{(log of a product)} \\
+&= \E{\logf{\pf{\vx \given \vZ}}} - \kldivf{q(\vz)}{\pf{\vz}} \\
+&\quad + \kldivf{q(\vz)}{\pf{\vz \given \vx}}. && \text{(definition of KL)}
+\end{aligned}
+$$
+
+A [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is never negative.
+For any [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $r$, $-\logf{t} \ge 1 - t$ with $t = r(\vZ) / q(\vZ)$ gives
+
+$$
+\begin{aligned}
+\kldivf{q}{r}
+&= \E{-\logf{\frac{r(\vZ)}{q(\vZ)}}} && \text{(definition of KL)} \\
+&\ge \E{1 - \frac{r(\vZ)}{q(\vZ)}} && \text{(} -\logf{t} \ge 1 - t \text{)} \\
+&= 1 - \int q(\vz) \frac{r(\vz)}{q(\vz)} \, d\vz && \text{(write as an integral)} \\
+&= 1 - \int r(\vz) \, d\vz && \text{(cancel } q(\vz) \text{)} \\
+&= 0. && \text{(} r \text{ integrates to 1)}
+\end{aligned}
+$$
+
+So dropping $\kldivf{q(\vz)}{\pf{\vz \given \vx}}$ leaves a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound).
+
+:::
+
+::::

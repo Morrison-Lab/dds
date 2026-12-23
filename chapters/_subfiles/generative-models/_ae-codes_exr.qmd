@@ -2,6 +2,8 @@
 
 #### Where the codes lie
 
-Do the trained [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)'s codes of the training images follow a distribution we could draw new codes from?
+Does the [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)'s [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function), `ae_loss()`,
+make its codes of the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images follow a distribution we know, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so that we could draw new codes from it?
 
 :::

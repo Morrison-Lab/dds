@@ -1,0 +1,115 @@
+::: {#sol-blur}
+
+Only a little.
+We measure sharpness by the average difference between neighbouring pixels, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+as a share of its value for the real [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+```{python}
+#| code-fold: show
+def edge_strength(images):
+    # Average absolute difference between neighbouring pixels.
+    grid = images.reshape(-1, 8, 8)
+    down = grid.diff(dim=1).abs().mean()
+    across = grid.diff(dim=2).abs().mean()
+    return ((down + across) / 2).item()
+
+
+def sharpness(images):
+    return edge_strength(images) / edge_strength(x_train)
+
+
+def fit_autoencoder(code_size):
+    # Returns reconstructions of the test images.
+    torch.manual_seed(1)
+    model = Autoencoder(code_size)
+    train_model(model, ae_loss)
+    with torch.no_grad():
+        return model(x_test)
+
+
+def fit_vae(code_size, kl_weight=1.0):
+    # Returns 1,000 new digits.
+    def loss_fn(model, batch):
+        fit, kl = vae_terms(model, batch)
+        return fit + kl_weight * kl
+
+    torch.manual_seed(1)
+    model = VAE(code_size)
+    train_model(model, loss_fn)
+    generator = torch.Generator().manual_seed(4)
+    draws = torch.randn(1000, code_size, generator=generator)
+    with torch.no_grad():
+        return model.decoder(draws)
+
+
+code_sizes = [2, 8, 32]
+copies = [fit_autoencoder(size) for size in code_sizes]
+made = [fit_vae(size) for size in code_sizes]
+copy_sharpness = [sharpness(images) for images in copies]
+made_sharpness = [sharpness(images) for images in made]
+print(pd.DataFrame({
+    "code size": code_sizes,
+    "autoencoder's copies": copy_sharpness,
+    "VAE's new digits": made_sharpness,
+}).round(2).to_string(index=False))
+```
+
+```{python}
+#| code-fold: show
+def distance_to_real(images):
+    # Average distance from each image to the nearest training image.
+    return torch.cdist(images, x_train).min(dim=1).values.mean().item()
+
+
+weak_made = fit_vae(8, kl_weight=0.3)
+weak_sharpness = sharpness(weak_made)
+full_distance = distance_to_real(made[1])
+weak_distance = distance_to_real(weak_made)
+print(weak_sharpness, full_distance, weak_distance)
+```
+
+```{python}
+#| include: false
+# Hidden: stops the render if the runs do not show what the prose says.
+assert copy_sharpness[0] < copy_sharpness[1] < copy_sharpness[2]
+assert copy_sharpness[2] - copy_sharpness[0] > 0.1
+assert max(made_sharpness) < copy_sharpness[0]
+assert max(made_sharpness) - min(made_sharpness) < 0.07
+assert weak_sharpness > made_sharpness[1] + 0.03
+assert weak_distance > full_distance + 0.03
+```
+
+A longer code sharpens the plain [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)'s copies of test images, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+from `r sprintf("%.0f%%", 100 * py$copy_sharpness[[1]])` of the real sharpness with 2 numbers to `r sprintf("%.0f%%", 100 * py$copy_sharpness[[3]])` with 32, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+which fits the explanation that images blur <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+when they have to share a code.
+The [variational autoencoder](#def-vae)'s new digits stay between
+`r sprintf("%.0f%%", 100 * min(unlist(py$made_sharpness)))` and `r sprintf("%.0f%%", 100 * max(unlist(py$made_sharpness)))`.
+
+::: {#fig-blur}
+
+```{python}
+#| fig-alt: "Four rows of eight small grayscale digits. The first row holds real test images. The second row, copies made from 2-number codes, has softer edges, and some copies look like a different digit. The third row, copies made from 32-number codes, looks almost the same as the first. The fourth row, new digits from a variational autoencoder with 32-number codes, has soft edges."
+show_digits(torch.cat([x_test[:8], copies[0][:8], copies[2][:8], made[2][:8]]))
+```
+
+From top to bottom:
+real test images, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+the [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)'s copies of them from 2 numbers and from 32,
+and new digits from a [variational autoencoder](#def-vae) with codes of 32 numbers.
+
+:::
+
+Each code of a [variational autoencoder](#def-vae) is a random draw, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and the KL term keeps the draws of different images overlapping. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+So one code can still come from several images, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and the decoder does best with a weighted version of the answer in @sol-shared-code:
+it [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) those images, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+with more weight on the ones more likely to give that code.
+A weaker KL term tests this explanation. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+With 8 numbers and the KL term multiplied by 0.3,
+the sharpness rises from `r sprintf("%.0f%%", 100 * py$made_sharpness[[2]])` to `r sprintf("%.0f%%", 100 * py$weak_sharpness)`.
+But the new digits lie farther from real ones: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+the average distance to the nearest [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) image rises from `r sprintf("%.2f", py$full_distance)` to `r sprintf("%.2f", py$weak_distance)`. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::
