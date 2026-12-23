@@ -4,6 +4,7 @@
 
 [Train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) the [variational autoencoder](#def-vae) of @exm-vae again,
 on the reconstruction [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) alone.
-What happens to the [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd)s that its encoder outputs?
+What happens to the [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd)s
+that its encoder outputs?
 
 :::

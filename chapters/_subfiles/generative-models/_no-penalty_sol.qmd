@@ -8,7 +8,8 @@ The reconstruction [loss](https://morrison-lab.github.io/lds/chapters/first-mode
 and nothing opposes it.
 The KL term does:
 by @thm-kl-normal, it contains the term $-\logf{\sigma^2}$,
-which grows without bound as $\sigma$ goes to 0. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+which grows without bound <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+as $\sigma$ goes to 0.
 
 ```{python}
 #| code-fold: show

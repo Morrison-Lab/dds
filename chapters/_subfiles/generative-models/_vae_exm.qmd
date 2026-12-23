@@ -48,7 +48,8 @@ assert all(abs(s - 1) < 0.2 for s in vae_code_sd)
 ```
 
 `VAE` is a [variational autoencoder](#def-vae) with codes of 2 numbers,
-the same [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) as `Autoencoder` except that its encoder has twice as many outputs,
+the same [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) as `Autoencoder`
+except that its encoder has twice as many outputs,
 and the KL term of @thm-kl-normal added to `ae_loss()`.
 Its encoder outputs $\logf{\sigma^2}$ rather than $\sigma$,
 so that any real output gives a valid $\sigma$.

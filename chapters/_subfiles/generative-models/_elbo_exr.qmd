@@ -7,7 +7,8 @@
 A [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) draws a code from the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\pf{\vz}$,
 and then an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vx$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pf{\vx \given \vz}$.
 Both are positive for every $\vz$.
-Let $q$ be any density for the code that is positive everywhere,
+Let $q$ be any density for the code
+that is positive everywhere,
 and let $\vZ \sim q$,
 such that the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and the [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) below are finite. <!-- check-term-links: allow: a finite number, not a finite measure -->
 Show that

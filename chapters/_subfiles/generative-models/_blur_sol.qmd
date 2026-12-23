@@ -81,7 +81,8 @@ assert weak_distance > full_distance + 0.03
 
 A longer code sharpens the plain [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)'s copies of test images, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 from `r sprintf("%.0f%%", 100 * py$copy_sharpness[[1]])` of the real sharpness with 2 numbers to `r sprintf("%.0f%%", 100 * py$copy_sharpness[[3]])` with 32, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-which fits the explanation that images blur when they have to share a code. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+which fits the explanation that images blur <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+when they have to share a code.
 The [variational autoencoder](#def-vae)'s new digits stay between
 `r sprintf("%.0f%%", 100 * min(unlist(py$made_sharpness)))` and `r sprintf("%.0f%%", 100 * max(unlist(py$made_sharpness)))`.
 
