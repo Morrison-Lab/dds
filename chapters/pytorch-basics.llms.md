@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22
+Last modified: 2026-12-23
 
 Show code
 
@@ -17,10 +17,6 @@ Show code
 library(reticulate)
 source("../tools/use-torch.R")
 use_torch(c("numpy", "pandas", "matplotlib"))
-# The first import of matplotlib's fonts on a computer can print a message
-# that it is building its font cache. Importing them here sends that message
-# to the render's log instead of the output of a chunk below (dds#73).
-py_run_string("import matplotlib.font_manager")
 ```
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; his module on the course’s tools is the starting point for this page. The exercises are new, except that the three exercises of the section on training a model adapt questions L.4 to L.8 of his Lab 2 (Winter 2025).

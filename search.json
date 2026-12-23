@@ -1694,7 +1694,7 @@
     "href": "chapters/pytorch-basics.html",
     "title": "Tensors, Automatic Differentiation and Training",
     "section": "",
-    "text": "Show code# The Python chunks on this page import these; reticulate provisions them.\n# Attaching reticulate gives the inline R its `py` object.\nlibrary(reticulate)\nsource(\"../tools/use-torch.R\")\nuse_torch(c(\"numpy\", \"pandas\", \"matplotlib\"))\n# The first import of matplotlib's fonts on a computer can print a message\n# that it is building its font cache. Importing them here sends that message\n# to the render's log instead of the output of a chunk below (dds#73).\npy_run_string(\"import matplotlib.font_manager\")",
+    "text": "Show code# The Python chunks on this page import these; reticulate provisions them.\n# Attaching reticulate gives the inline R its `py` object.\nlibrary(reticulate)\nsource(\"../tools/use-torch.R\")\nuse_torch(c(\"numpy\", \"pandas\", \"matplotlib\"))",
     "crumbs": [
       "Home",
       "Notes",
