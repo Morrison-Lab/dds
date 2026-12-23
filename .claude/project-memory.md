@@ -9,10 +9,12 @@ Learned while writing the dl-experiments, applications and ethics chapters.
 
 - Inline R cannot call `py$len(...)` or read a tensor's shape.
   Compute the value or the formatted string in Python, and read it with `py$name`.
-- Pandoc parses only CSL terms as citation locators (section, chapter, figure, page).
-  "table 4" is not one, so name a table in the prose instead.
+- Pandoc parses only some labels as citation locators, such as section, chapter, figure, and page.
+  Any other text prints outside the citation's brackets, so put it in braces:
+  `[@key, {Table 4}]` (dds#29).
 - `AUTHORING.md` makes a calculation shown in an example an exercise,
   so an example should rest on published figures.
+  When a review asks for a worked example with a calculation, pose the calculation as an exercise (dds#145).
 - Caption a table with the div form (`::: {#tbl-x}` around the chunk, caption last), not `tbl-cap`.
 - In dds prose, lds is "the DATA 471 notes".
 - gha `check-term-links` treats each blank-line paragraph as a passage,
@@ -36,6 +38,18 @@ Learned while writing the dl-experiments, applications and ethics chapters.
   **Don't:** answer a "link this term" finding from memory;
   mds defines `def-rank` and lds `def-reinforcement` (on anatomy.html).
   Mechanism: https://github.com/Morrison-Lab/ai-config/issues/4949
+
+## Rendering and review pitfalls (2026-10-29 to 2026-12-22, dds#17 and dds#145)
+
+- A matplotlib call that ends a chunk prints its return value, as `[<matplotlib...>]`, on the page and the slides.
+  Draw inside a function, and set axis limits through `subplot_kw`.
+  Assigning the value away, as in `_ = ax.plot(...)`, made later chunks print too.
+- The web page ignores a pipe table's column widths,
+  so a long one-word row label breaks in the middle of the word.
+  Use a shorter label.
+- When rebutting a review finding, quote the lines from a fresh read of the file, never from memory.
+  On dds#21 the reviewer withdrew a misread finding once the rebuttal quoted both lines,
+  and another rebuttal, written from memory, named the wrong div for a symbol and had to be edited.
 
 ## Torch crashes only inside R (2026-11-28, dds#66)
 
