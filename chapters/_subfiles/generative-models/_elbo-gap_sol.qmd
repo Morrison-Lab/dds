@@ -4,8 +4,8 @@
 
 By @thm-elbo, the bound is too low by the [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the code given $x$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 which is $\dNf{1 / 2, 1 / 2}$ at $x = 1$.
-So the second gap is 0,
-and we compute the first.
+So the second gap is 0.
+We compute both gaps to check @thm-elbo.
 
 ```{python}
 #| code-fold: show
