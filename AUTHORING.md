@@ -103,7 +103,8 @@ But this repository is what students read:
 
 - An exercise that also appears in a homework, quiz, exam or handout
   never has its solution here, in any wording or with any numbers.
-  Check all of `dlg` before writing one, and again before the first push,
+  Check all of `dlg` before writing one,
+  and again before the first push,
   including what is not graded, such as unused items in its `exercises/` (dds#145).
   Pick a different example, or leave the solution in `dlg`.
 - Do not copy a question from `dlg`'s question bank (`exercises/` there) into a lecture.
@@ -301,7 +302,8 @@ or in [psw](https://github.com/Morrison-Lab/psw):
 - [`citations`](https://github.com/Morrison-Lab/ai-config/blob/main/shared/writing/citations.md):
   BibTeX keys with a chapter or page locator, and a page number only once checked against the source.
   A citation must support every claim in its sentence,
-  so split a sentence whose source covers only part of it.
+  so split a sentence
+  whose source covers only part of it.
   For example, the layer normalization paper (Ba et al., 2016) says nothing about Transformers (dds#17).
 - [`quarto-revealjs-div-styling`](https://github.com/Morrison-Lab/ai-config/blob/main/shared/writing/quarto-revealjs-div-styling.md):
   slides box and colour every div, as the web page does.

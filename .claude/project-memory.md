@@ -10,11 +10,13 @@ Learned while writing the dl-experiments, applications and ethics chapters.
 - Inline R cannot call `py$len(...)` or read a tensor's shape.
   Compute the value or the formatted string in Python, and read it with `py$name`.
 - Pandoc parses only some labels as citation locators, such as section, chapter, figure, and page.
-  Any other text prints outside the citation's brackets, so put it in braces:
+  Any other text prints outside the citation's brackets,
+  so put it in braces:
   `[@key, {Table 4}]` (dds#29).
 - `AUTHORING.md` makes a calculation shown in an example an exercise,
   so an example should rest on published figures.
-  When a review asks for a worked example with a calculation, pose the calculation as an exercise (dds#145).
+  When a review asks for a worked example with a calculation,
+  pose the calculation as an exercise (dds#145).
 - Caption a table with the div form (`::: {#tbl-x}` around the chunk, caption last), not `tbl-cap`.
 - In dds prose, lds is "the DATA 471 notes".
 - gha `check-term-links` treats each blank-line paragraph as a passage,
