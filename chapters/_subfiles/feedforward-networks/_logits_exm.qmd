@@ -6,7 +6,8 @@
 #| code-fold: show
 logits = mlp(x_test[:1])
 shifted = logits + 5
-softmax_gap = (torch.softmax(shifted, dim=1) - torch.softmax(logits, dim=1)).abs().max().item()
+gaps = torch.softmax(shifted, dim=1) - torch.softmax(logits, dim=1)
+softmax_gap = gaps.abs().max().item()
 print(logits.detach().numpy().round(3))
 print(softmax_gap)
 ```

@@ -125,6 +125,10 @@ The output units and universal approximation follow *Deep Learning*, Chapter 6 [
 
 {{< slidebreak >}}
 
+{{< include _subfiles/feedforward-networks/_drawn-network_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/feedforward-networks/_feedforward-network_exm.qmd >}}
 
 {{< slidebreak >}}
@@ -132,6 +136,56 @@ The output units and universal approximation follow *Deep Learning*, Chapter 6 [
 {{< include _subfiles/feedforward-networks/_layer-notation_rem.qmd >}}
 
 {{< include _subfiles/feedforward-networks/_mlp_read.qmd >}}
+
+# Representational power
+
+## Bends in a ReLU network
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/feedforward-networks/_relu-bends_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/feedforward-networks/_relu-bends_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/feedforward-networks/_any-curve_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/feedforward-networks/_any-curve_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/feedforward-networks/_universal-approximation_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/feedforward-networks/_universal-approximation_exm.qmd >}}
+
+## What more layers add
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/feedforward-networks/_tent-twice_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/feedforward-networks/_tent-twice_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/feedforward-networks/_tent-units_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/feedforward-networks/_tent-units_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/feedforward-networks/_approximation-limits_rem.qmd >}}
 
 # Output units and losses
 
@@ -235,14 +289,6 @@ The output units and universal approximation follow *Deep Learning*, Chapter 6 [
 
 {{< slidebreak >}}
 
-{{< include _subfiles/feedforward-networks/_two-class-loss_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/feedforward-networks/_two-class-loss_sol.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include _subfiles/feedforward-networks/_real-output_exr.qmd >}}
 
 {{< slidebreak >}}
@@ -251,17 +297,9 @@ The output units and universal approximation follow *Deep Learning*, Chapter 6 [
 
 {{< slidebreak >}}
 
-{{< include _subfiles/feedforward-networks/_real-loss_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/feedforward-networks/_real-loss_sol.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include _subfiles/feedforward-networks/_output-units_rem.qmd >}}
 
-# Representational power
+# Training a network
 
 ## Training the MLP
 
@@ -273,43 +311,15 @@ The output units and universal approximation follow *Deep Learning*, Chapter 6 [
 
 {{< include _subfiles/feedforward-networks/_train-mlp_sol.qmd >}}
 
-## Bends in a ReLU network
+## Wider networks
 
 <!-- heading shares the slide; do not re-flag -->
-
-{{< include _subfiles/feedforward-networks/_relu-bends_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/feedforward-networks/_relu-bends_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/feedforward-networks/_any-curve_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/feedforward-networks/_any-curve_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/feedforward-networks/_universal-approximation_thm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/feedforward-networks/_universal-approximation_exm.qmd >}}
-
-{{< slidebreak >}}
 
 {{< include _subfiles/feedforward-networks/_auto-widths_exr.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/feedforward-networks/_auto-widths_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/feedforward-networks/_approximation-limits_rem.qmd >}}
 
 # References {#references .unnumbered}
 

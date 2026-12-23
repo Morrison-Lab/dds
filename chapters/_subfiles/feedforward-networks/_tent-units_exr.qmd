@@ -1,0 +1,9 @@
+::: {#exr-tent-units}
+
+#### Depth against width
+
+Applying the function $t$ of @eq-tent $K$ times in a row is a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with $K$ [hidden layers](#def-hidden-layer) of 2 [unit](#def-unit)s, <!-- check-term-links: allow: part of the phrase in a row, not a row of a matrix -->
+so it has $2 K$ [unit](#def-unit)s in all.
+At least how many [unit](#def-unit)s does a [ReLU](#def-relu) network with one [hidden layer](#def-hidden-layer) need to draw the same [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) on $\sb{0, 1}$?
+
+:::
