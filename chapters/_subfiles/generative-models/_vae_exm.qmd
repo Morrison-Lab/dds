@@ -42,6 +42,10 @@ with torch.no_grad():
 vae_code_mean = vae_codes.mean(dim=0).tolist()
 vae_code_sd = vae_codes.std(dim=0).tolist()
 print(vae_code_mean, vae_code_sd, vae_mse, sep="\n")
+```
+
+```{python}
+#| include: false
 # Stop the render if the means and standard deviations are not close to 0 and 1.
 assert all(abs(m) < 0.2 for m in vae_code_mean)
 assert all(abs(s - 1) < 0.2 for s in vae_code_sd)

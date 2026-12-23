@@ -75,6 +75,10 @@ always test it yourself.
   it adds `torch` and patches reticulate's output capture,
   which otherwise fails on every chunk after `import torch`
   (`tools/reticulate_logging_patch.py` says why).
+  Give the setup chunk `#| include: false`, since a reader of the Python code does not need it.
+- A check that stops the render when the prose or alt text no longer matches the numbers
+  goes in its own chunk with `#| include: false`, right after the chunk it checks,
+  never at the end of code that readers see.
 - Code examples are Python, with PyTorch (`AUTHORING.md`).
 - Every code example on the site is an executed chunk as of 2026-09-28.
   `tools/check_code_examples.py` runs any plain fence a page adds,

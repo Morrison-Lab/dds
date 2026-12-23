@@ -7,6 +7,10 @@ _ = train(pixel_gru, n_epochs=20)
 gru_acc = accuracy(pixel_gru)
 print(gru_acc)
 gap_digits = round(abs(gru_acc - lstm_acc) * len(y_test))
+```
+
+```{python}
+#| include: false
 # The prose below says both gated readers beat both plain ones; stop if not.
 assert min(gru_acc, lstm_acc) > max(pixel_acc, clipped_acc)
 

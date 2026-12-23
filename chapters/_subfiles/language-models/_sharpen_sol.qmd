@@ -9,6 +9,10 @@ softened = [torch.softmax(z / d, dim=0) for d in divisors]
 top = z.argsort(descending=True)[:10]
 top_p = [p[top[0]].item() for p in softened]
 print(repr(chars[top[0].item()]), top_p)
+```
+
+```{python}
+#| include: false
 # The prose and the alt text below say dividing by 0.5 gives the most likely
 # character the most probability, and dividing by 2 gives it the least.
 assert top_p[0] > top_p[1] > top_p[2]
@@ -19,9 +23,6 @@ assert top_p[0] > top_p[1] > top_p[2]
 ```{python}
 #| fig-alt: "Three bar charts of the probabilities of the ten most likely next characters, for the logits divided by 0.5, by 1 and by 2. The bars fall from left to right in each chart. The first bar is tallest for the division by 0.5 and shortest for the division by 2, where the bars are closest to level."
 top_labels = [repr(chars[i])[1:-1] for i in top.tolist()]
-spreads = [(p[top[0]] - p[top[-1]]).item() for p in softened]
-# The alt text says the bars are closest to level for the division by 2.
-assert spreads[2] < min(spreads[:2])
 fig, axes = plt.subplots(1, 3, figsize=(9, 3), sharey=True)
 for ax, p, d in zip(axes, softened, divisors):
     ax.bar(range(10), p[top].numpy());
@@ -31,6 +32,13 @@ for ax, p, d in zip(axes, softened, divisors):
 axes[0].set_ylabel("probability");
 fig.tight_layout();
 plt.show()
+```
+
+```{python}
+#| include: false
+# The alt text says the bars are closest to level for the division by 2.
+spreads = [(p[top[0]] - p[top[-1]]).item() for p in softened]
+assert spreads[2] < min(spreads[:2])
 ```
 
 The [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)'s ten most likely characters after `"MENENIUS:\n"`, with its [logits](feedforward-networks.qmd#def-logits) divided by three numbers.

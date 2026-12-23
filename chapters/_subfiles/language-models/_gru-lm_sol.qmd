@@ -7,6 +7,10 @@ untrained_ppl = math.exp(-lm_log_probs(lm).mean().item())
 train_lm(lm, 400)
 gru_ppl = math.exp(-lm_log_probs(lm).mean().item())
 print(untrained_ppl, gru_ppl)
+```
+
+```{python}
+#| include: false
 # The prose below says the GRU beats every counting model; stop the render if not.
 assert gru_ppl < min(run_ppls) < bigram_ppl
 ```

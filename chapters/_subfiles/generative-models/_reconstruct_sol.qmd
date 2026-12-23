@@ -9,6 +9,10 @@ with torch.no_grad():
 mean_mse = F.mse_loss(x_train.mean(dim=0).expand_as(x_test), x_test).item()
 error_removed = 1 - ae_mse / mean_mse
 print(ae_mse, mean_mse, error_removed)
+```
+
+```{python}
+#| include: false
 # The prose below answers "yes"; stop the render if the autoencoder loses.
 assert ae_mse < mean_mse
 ```

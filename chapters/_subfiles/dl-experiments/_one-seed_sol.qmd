@@ -6,6 +6,10 @@ narrow_scores = torch.tensor([train_and_score(32, 0.1, seed)[-1] for seed in ran
 mean_gap = (wide_scores.mean() - narrow_scores.mean()).item()
 gap_se = ((wide_scores.var() + narrow_scores.var()) / 10).sqrt().item()
 print(narrow_scores.mean().item(), wide_scores.mean().item(), mean_gap, gap_se)
+```
+
+```{python}
+#| include: false
 # Stop the render if the prose below stops being true.
 assert abs(wide_seed0 - narrow_seed0) < seed_high - seed_low
 assert abs(mean_gap) < 2 * gap_se

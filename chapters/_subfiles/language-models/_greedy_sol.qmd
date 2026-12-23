@@ -27,6 +27,10 @@ n_tail = 400
 loop = loop_length(likeliest[-n_tail:])
 print(likeliest[:300])
 print(loop)
+```
+
+```{python}
+#| include: false
 # The prose below says the end of the text repeats one short passage.
 assert loop <= n_tail / 3
 ```

@@ -6,6 +6,10 @@ clipped_rnn = make_reader(nn.RNN, 1)
 _ = train(clipped_rnn, n_epochs=20, max_norm=1)
 clipped_acc = accuracy(clipped_rnn)
 print(clipped_acc)
+```
+
+```{python}
+#| include: false
 # The prose below says the reader is still below the row reader.
 assert clipped_acc < row_acc
 

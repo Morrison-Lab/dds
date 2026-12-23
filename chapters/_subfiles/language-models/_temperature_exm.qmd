@@ -8,12 +8,16 @@ temperatures = [0.5, 1.0, 1.5]
 draws = [sample(lm, prompt, 1000, temperature=t) for t in temperatures]
 shares = [real_word_share(d) for d in draws]
 print(shares)
+print(draws[0][:200])
+print(draws[2][:200])
+```
+
+```{python}
+#| include: false
 # The prose below says the share falls as the temperature rises,
 # from most of the words at the lowest to under half at the highest.
 assert shares[0] > shares[1] > shares[2]
 assert shares[0] > 0.5 > shares[2]
-print(draws[0][:200])
-print(draws[2][:200])
 ```
 
 | [Temperature](#def-temperature) | Share of drawn words found in the training text |

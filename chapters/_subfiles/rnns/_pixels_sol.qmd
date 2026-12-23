@@ -6,6 +6,10 @@ pixel_rnn = make_reader(nn.RNN, 1)
 rnn_norms = train(pixel_rnn, n_epochs=20)
 pixel_acc = accuracy(pixel_rnn)
 print(pixel_acc)
+```
+
+```{python}
+#| include: false
 # The prose below says this reader does worse; stop the render if it does not.
 assert pixel_acc < row_acc
 ```

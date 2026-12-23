@@ -14,10 +14,14 @@ def real_word_share(s):
 
 drawn = sample(lm, prompt, 1000)
 drawn_share = real_word_share(drawn)
-# The prose below says the draw has speaker names on lines of their own.
-assert re.search(r"^[A-Z]+:$", drawn[len(prompt):], re.MULTILINE)
 print(drawn[:300])
 print(drawn_share)
+```
+
+```{python}
+#| include: false
+# The prose below says the draw has speaker names on lines of their own.
+assert re.search(r"^[A-Z]+:$", drawn[len(prompt):], re.MULTILINE)
 ```
 
 Counting a word as a run of letters,

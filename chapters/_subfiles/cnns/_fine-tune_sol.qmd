@@ -10,6 +10,10 @@ for draw in range(n_draws):
     tuned_accs.append(accuracy(net, x_high_test, y_high_test))
 tuned_acc = np.mean(tuned_accs)
 print(np.round(tuned_accs, 3))
+```
+
+```{python}
+#| include: false
 # The prose below says this beats random starting weights; stop the render if not.
 assert tuned_acc > scratch_acc
 ```

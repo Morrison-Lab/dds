@@ -9,6 +9,10 @@ long_rates = [0.1, 0.3, 1]
 long_scores = [train_and_score(512, lr, 0, n_epochs=100)[-1] for lr in long_rates]
 best_long_tuned = max(long_scores)
 print(slow_run[19], slow_run[-1], long_scores)
+```
+
+```{python}
+#| include: false
 # Stop the render if the prose below stops being true.
 assert slow_run[-1] - slow_run[19] > seed_high - seed_low
 assert slow_run[-1] < at_20

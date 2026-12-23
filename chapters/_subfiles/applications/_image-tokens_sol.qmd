@@ -7,6 +7,10 @@ n_tokens, token_length = patches.shape[1], patches.shape[2]
 print(patches.shape)
 square = x[0].reshape(8, 8)[2:4, 2:4].flatten()
 print(square, patches[0, 5])
+```
+
+```{python}
+#| include: false
 # Stop the render if the prose below stops being true.
 assert torch.equal(square, patches[0, 5])
 ```
