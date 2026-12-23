@@ -12,6 +12,7 @@ The [calendar](https://morrison-lab.github.io/csci481/chapters/calendar.html) sa
     and [training deep networks](training-deep-networks.qmd)
 3.  [Optimization and regularization](module-optimization.qmd):
     [optimization](optimization.qmd),
+    [loading data in minibatches](data-loading.qmd),
     [regularization](regularization.qmd),
     and [normalization](normalization.qmd)
 4.  [Convolutional and recurrent networks](module-cnns-rnns.qmd):

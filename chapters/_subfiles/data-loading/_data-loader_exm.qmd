@@ -1,0 +1,9 @@
+::: {#exm-data-loader}
+
+#### Two objects to loop over
+
+`DataLoader(pair_names, batch_size=3)` in @exr-first-names is a [data loader](#def-data-loader).
+The list `names` is not one,
+since a `for` loop over it gives single names, not [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch).
+
+:::

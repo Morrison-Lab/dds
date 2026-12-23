@@ -1,0 +1,5 @@
+::: {.reading}
+[Lightning in 15 minutes](https://lightning.ai/docs/pytorch/stable/starter/introduction.html) walks through a first PyTorch Lightning program,
+and shows the methods that its classes need. <!-- check-term-links: allow: Python classes -->
+Raschka, Liu, and Mirjalili end their chapter on the mechanics of PyTorch with a short introduction to Lightning [@raschka2022mlpytorch, chapter 13].
+:::

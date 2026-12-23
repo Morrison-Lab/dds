@@ -1,0 +1,9 @@
+The [optimization chapter](optimization.qmd) cut its [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) out of two [tensors](pytorch-basics.qmd#def-tensor) that held the whole [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set).
+This lecture hands that job to PyTorch,
+so that one [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) function works for more than one [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and more than one [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network):
+
+1.  how PyTorch asks for one example at a time;
+2.  how to compute examples only when PyTorch asks for them;
+3.  how PyTorch gathers examples into [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch);
+4.  which parts of a training program change from one problem to the next,
+    and which part a library can supply.
