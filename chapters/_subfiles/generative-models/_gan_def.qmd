@@ -4,7 +4,8 @@
 
 A **generative adversarial network**,
 or **GAN**,
-has a generator $\gen$,
+is a pair of [neural networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network):
+a generator $\gen$,
 which maps a draw $\vz$ of noise to a data point $\genf{\vz}$, <!-- check-term-links: allow: an ordinary word here, not the defined term --> <!-- check-term-links: allow: the random input of a generator, not the noise of a regression model -->
 and a discriminator $\disc$,
 which gives the probability $\discf{\vx}$ that a data point $\vx$ is real. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
