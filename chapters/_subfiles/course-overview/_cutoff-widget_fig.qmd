@@ -30,7 +30,13 @@ padding:0.5rem;
 border-radius:6px"}
 
 ```{ojs}
-viewof cutoff = Inputs.range([0, 16], {step: 0.5, value: 8, label: "Cutoff"})
+// Observable ties the label to the number box only, so the slider beside it
+// needs a name of its own for a screen reader.
+viewof cutoff = {
+  const input = Inputs.range([0, 16], {step: 0.5, value: 8, label: "Cutoff"});
+  input.querySelector("input[type=range]").setAttribute("aria-label", "Cutoff");
+  return input;
+}
 
 mistakes = zerosOnes.filter(d => (d.ink > cutoff) !== (d.digit === "1")).length
 
