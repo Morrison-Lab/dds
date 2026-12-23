@@ -1,0 +1,70 @@
+::: {#sol-missed-points}
+
+We should also measure the share of real eruptions that have no made-up point near them. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+A generator that copies one real eruption 1,000 times makes only realistic points, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and misses almost every other eruption.
+
+```{python}
+#| code-fold: show
+def far_share(points, others):
+    # Share of `points` at a distance above 0.3 from every one of `others`.
+    nearest = torch.cdist(points, others).min(dim=1).values
+    return (nearest > 0.3).float().mean().item()
+
+
+gan_runs = [(generator_net, discriminator)]  # seed 0, from the example above
+gan_runs += [train_gan(seed)[:2] for seed in range(1, 4)]
+run_points = [make_points(g_net) for g_net, _ in gan_runs]
+stray = [far_share(made, standardized) for made in run_points]
+missed = [far_share(standardized, made) for made in run_points]
+print(pd.DataFrame({"stray": stray, "missed": missed}).round(3))
+```
+
+```{python}
+#| include: false
+# Hidden: stops the render if the runs do not show what the prose says.
+assert max(stray) < 0.05
+assert max(missed) > 0.1
+assert max(missed) > 2 * min(missed)
+```
+
+::: {#fig-missed-points}
+
+```{python}
+#| fig-alt: "Four scatter plots, one per training run, of 1,000 made-up eruptions in blue on top of the real ones, which are grey. Real eruptions with no made-up point near them are orange. The made-up points lie in the two real clusters in every run, and the number of orange points differs from run to run."
+def plot_missed(axes, runs, titles):
+    for ax, made, title in zip(axes, runs, titles):
+        gap = torch.cdist(standardized, made).min(dim=1).values
+        ax.scatter(*standardized[gap <= 0.3].T, s=14, color="lightgrey");
+        ax.scatter(*standardized[gap > 0.3].T, s=14, color="tab:orange");
+        ax.scatter(made[:, 0], made[:, 1], s=2, color="tab:blue");
+        ax.set_xlabel("eruption");
+        ax.set_title(title);
+    axes[0].set_ylabel("wait");
+
+
+fig, axes = plt.subplots(1, 4, figsize=(9, 2.9), sharex=True, sharey=True)
+titles = [f"seed {seed}, missed {m:.0%}" for seed, m in enumerate(missed)]
+plot_missed(axes, run_points, titles);
+fig.tight_layout();
+plt.show()
+```
+
+Four [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) runs of the [GAN](#def-gan) of @exm-gan that differ only in the [random seed](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed).
+The made-up eruptions are blue,
+and the real ones are grey, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+or orange if no made-up point lies within a distance of 0.3. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Both axes are standardized. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::
+
+`stray` is the share of made-up points far from every real eruption, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and `missed` is the share of real eruptions far from every made-up point. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Both use the `standardized` eruptions.
+At most `r sprintf("%.1f%%", 100 * max(unlist(py$stray)))` of the points are stray in any run, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+but the missed share runs from `r sprintf("%.0f%%", 100 * min(unlist(py$missed)))` to `r sprintf("%.0f%%", 100 * max(unlist(py$missed)))`.
+So one run of a [GAN](#def-gan) says little about the next.
+@kynkaanniemi2019improved [section 1] separate the same two questions for made-up images, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+as the precision and the recall of a generator. <!-- check-term-links: allow: precision and recall of a generator, not of a classifier -->
+
+:::

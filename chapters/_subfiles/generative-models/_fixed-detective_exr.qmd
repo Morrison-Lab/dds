@@ -1,0 +1,11 @@
+::: {#exr-fixed-detective}
+
+#### A detective that stops learning
+
+Hold the discriminator $\disc$ fixed,
+and suppose that $\discf{\vx}$ is largest at exactly one point $\vx^*$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Of all possible generators,
+take the one with the smallest average of $-\logf{\discf{\genf{\vz}}}$ over the noise $\vz$. <!-- check-term-links: allow: the random input of a generator, not the noise of a regression model -->
+Which points does that generator make? <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

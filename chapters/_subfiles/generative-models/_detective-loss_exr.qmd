@@ -1,0 +1,10 @@
+::: {#exr-detective-loss}
+
+#### The detective's loss
+
+The discriminator $\disc$ is a binary [classifier](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification):
+$\discf{\vx}$ is the probability it gives that a point $\vx$ is real. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Label a real point 1 and a made-up point 0. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+What is the sum of its cross-entropy losses on a real point $\vx$ and a made-up point $\genf{\vz}$? <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

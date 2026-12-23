@@ -1,0 +1,8 @@
+::: {#exr-missed-points}
+
+#### Close to real is not enough
+
+Suppose that every point a generator makes lies close to a real eruption. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+What else should we measure before calling the generator good? <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

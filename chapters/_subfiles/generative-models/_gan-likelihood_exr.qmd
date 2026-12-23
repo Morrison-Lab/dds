@@ -1,0 +1,8 @@
+::: {#exr-gan-likelihood}
+
+#### Scoring a generator
+
+One way to score a model of data is to ask how much probability density it gives to real points it has not seen. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Can we score the generator of @exm-gan this way?
+
+:::
