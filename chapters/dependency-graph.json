@@ -489,6 +489,15 @@
    "external": false
   },
   {
+   "id": "dds/generative-models#def-mode-collapse",
+   "site": "dds",
+   "page": "generative-models",
+   "div": "def-mode-collapse",
+   "kind": "def",
+   "title": "Mode collapse",
+   "external": false
+  },
+  {
    "id": "dds/generative-models#def-reparameterization",
    "site": "dds",
    "page": "generative-models",
@@ -1220,6 +1229,16 @@
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-normal"
   },
   {
+   "id": "pds/random-variables#def-pdf",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-pdf",
+   "kind": "def",
+   "title": "pdf",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-pdf"
+  },
+  {
    "id": "pds/variance-covariance#def-cov-vec-x",
    "site": "pds",
    "page": "variance-covariance",
@@ -1570,6 +1589,10 @@
   [
    "dds/generative-models#def-vae",
    "dds/generative-models#def-reparameterization"
+  ],
+  [
+   "dds/generative-models#thm-best-discriminator",
+   "pds/random-variables#def-pdf"
   ],
   [
    "dds/generative-models#thm-forward-marginal",

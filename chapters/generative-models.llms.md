@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22
+Last modified: 2026-12-23
 
 Show code
 
@@ -477,11 +477,23 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> **Definition 3 (Generative adversarial network (GAN))** A **generative adversarial network**, or **GAN**, has a generator $G$, which maps a draw $\vz$ of noise to a data point $G(\vz)$, and a discriminator $D$, which gives the probability $D(\vx)$ that a data point $\vx$ is real. They are trained in turn, $D$ to maximize and $G$ to minimize
+> **Exercise 8 (The detective’s loss)** The discriminator $\disc$ is a binary [classifier](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification): $\discf{\vx}$ is the probability it gives that a point $\vx$ is real. Label a real point 1 and a made-up point 0. What is the sum of its cross-entropy losses on a real point $\vx$ and a made-up point $\genf{\vz}$?
+
+> **NOTE:**
 >
-> $$V(D, G) = \E{\logf{D(\vecf{X})}} + \E{\logf{1 - D(G(\vecf{Z}))}},$$
+> *Solution 8*. For a label $y$ and a predicted probability $u$ of label 1, the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) is $-y \logf{u} - (1 - y) \logf{1 - u}$. The real point has $y = 1$ and $u = \discf{\vx}$, so its [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) is $-\logf{\discf{\vx}}$. The made-up point has $y = 0$ and $u = \discf{\genf{\vz}}$, so its loss is $-\logf{1 - \discf{\genf{\vz}}}$. The sum is
 >
-> where $\vecf{X}$ is a real data point and $\vecf{Z}$ is the noise [\[7, Sec. 3\]](#ref-goodfellow2014generative).
+> $$-\logf{\discf{\vx}} - \logf{1 - \discf{\genf{\vz}}}.
+> \tag{1}$$
+
+> **NOTE:**
+>
+> **Definition 3 (Generative adversarial network (GAN))** A **generative adversarial network**, or **GAN**, is a pair of [neural networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network): a generator $\gen$, which maps a draw $\vz$ of noise to a data point $\genf{\vz}$, and a discriminator $\disc$, which gives the probability $\discf{\vx}$ that a data point $\vx$ is real. They are trained in turn, $\disc$ to maximize and $\gen$ to minimize
+>
+> $$\ganvalf{\disc}{\gen} = \E{\logf{\discf{\vX}}} + \E{\logf{1 - \discf{\genf{\vZ}}}},
+> \tag{2}$$
+>
+> where $\vX$ is a real data point and $\vZ$ is the noise [\[7, Sec. 3\]](#ref-goodfellow2014generative).
 
 > **NOTE:**
 >
@@ -490,46 +502,59 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > Show code
 >
 > ``` python
-> _ = torch.manual_seed(0)
-> generator_net = mlp(2, 64, 64, 2)
-> discriminator = mlp(2, 64, 64, 1)
-> adam = dict(lr=1e-3, betas=(0.5, 0.999))
-> g_optimizer = torch.optim.Adam(generator_net.parameters(), **adam)
-> d_optimizer = torch.optim.Adam(discriminator.parameters(), **adam)
-> draws = torch.Generator().manual_seed(0)
-> real_label, fake_label = torch.ones(64, 1), torch.zeros(64, 1)
-> for step in range(3000):
->     real = standardized[torch.randint(0, len(standardized), (64,), generator=draws)]
->     fake = generator_net(torch.randn(64, 2, generator=draws))
->     # The discriminator's step: logits, so the loss is cross-entropy on D.
->     d_loss = (
->         F.binary_cross_entropy_with_logits(discriminator(real), real_label)
->         + F.binary_cross_entropy_with_logits(discriminator(fake.detach()), fake_label)
->     )
->     d_optimizer.zero_grad()
->     d_loss.backward()
->     d_optimizer.step()
->     # The generator's step: make D call the fakes real.
->     g_loss = F.binary_cross_entropy_with_logits(discriminator(fake), real_label)
->     g_optimizer.zero_grad()
->     g_loss.backward()
->     g_optimizer.step()
-> with torch.no_grad():
->     gan_points = generator_net(torch.randn(1000, 2, generator=draws)) * scale + center
-> gan_long_share = (gan_points[:, 0] > 3).float().mean().item()
-> gan_long_sd = long_wait_sd(gan_points)
-> print(gan_long_share, gan_long_sd, real_long_sd)
+> n_gan_steps = 2000
+>
+>
+> def train_gan(seed, n_steps=n_gan_steps, g_steps=1, save_at=()):
+>     # One discriminator step, then `g_steps` generator steps, `n_steps` times.
+>     # Returns both networks, and the points made from `show_noise` at the steps
+>     # in `save_at`.
+>     _ = torch.manual_seed(seed)
+>     generator_net, discriminator = mlp(2, 64, 64, 2), mlp(2, 64, 64, 1)
+>     adam = dict(lr=1e-3, betas=(0.5, 0.999))
+>     g_optimizer = torch.optim.Adam(generator_net.parameters(), **adam)
+>     d_optimizer = torch.optim.Adam(discriminator.parameters(), **adam)
+>     draws = torch.Generator().manual_seed(seed)
+>     real_label, fake_label = torch.ones(64, 1), torch.zeros(64, 1)
+>     saved = []
+>     for step in range(1, n_steps + 1):
+>         rows = torch.randint(0, len(standardized), (64,), generator=draws)
+>         fake = generator_net(torch.randn(64, 2, generator=draws)).detach()
+>         d_loss = (
+>             F.binary_cross_entropy_with_logits(
+>                 discriminator(standardized[rows]), real_label)
+>             + F.binary_cross_entropy_with_logits(discriminator(fake), fake_label)
+>         )
+>         d_optimizer.zero_grad()
+>         d_loss.backward()
+>         d_optimizer.step()
+>         for _ in range(g_steps):
+>             # Make the discriminator call the made-up points real.
+>             fake = generator_net(torch.randn(64, 2, generator=draws))
+>             g_loss = F.binary_cross_entropy_with_logits(
+>                 discriminator(fake), real_label)
+>             g_optimizer.zero_grad()
+>             g_loss.backward()
+>             g_optimizer.step()
+>         if step in save_at:
+>             saved.append(make_points(generator_net))
+>     return generator_net, discriminator, saved
+>
+>
+> def make_points(generator_net):
+>     with torch.no_grad():
+>         return generator_net(show_noise)
+>
+>
+> show_noise = torch.randn(1000, 2, generator=torch.Generator().manual_seed(1))
+> generator_net, discriminator, _ = train_gan(seed=0)
+> gan_points = make_points(generator_net)
+> gan_minutes = gan_points * scale + center
+> gan_long_share = (gan_minutes[:, 0] > 3).float().mean().item()
+> print(gan_long_share, long_share)
 > ```
 >
->     0.6420000195503235 3.61053729057312 5.994239330291748
->
-> Show code
->
-> ``` python
-> # Stop the render if the generator's waits spread as much as the real ones,
-> # since the prose says they spread less.
-> assert gan_long_sd < real_long_sd
-> ```
+>     0.6489999890327454 0.6433823704719543
 >
 > > **NOTE:**
 > >
@@ -538,34 +563,162 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > > ``` python
 > > fig, axes = plt.subplots(1, 2, figsize=(8, 3.5), sharex=True, sharey=True)
 > > plot_eruptions(axes[0], eruptions, "real");
-> > plot_eruptions(axes[1], gan_points, "GAN");
+> > plot_eruptions(axes[1], gan_minutes, "GAN");
 > > fig.tight_layout();
 > > plt.show()
 > > ```
 > >
-> > [![Two scatter plots side by side, the 272 real eruptions on the left and 1,000 made-up ones on the right, eruption length across and wait up. The real points form two round clusters. The made-up points lie along one thin curve that runs from short eruptions with short waits to long eruptions with long waits, bunched at its two ends.](generative-models_files/figure-html/unnamed-chunk-14-7.png)](generative-models_files/figure-html/unnamed-chunk-14-7.png "Figure 4: The real eruptions and 1,000 made by the GAN’s generator.")
+> > [![Two scatter plots side by side, the 272 real eruptions on the left and 1,000 made-up ones on the right, eruption length across and wait up. Both show one cluster of short eruptions with short waits and one of long eruptions with long waits. The made-up clusters have different shapes from the real ones, with sharper edges and dense streaks.](generative-models_files/figure-html/unnamed-chunk-14-7.png)](generative-models_files/figure-html/unnamed-chunk-14-7.png "Figure 4: The real eruptions and 1,000 made by the GAN’s generator.")
 > >
 > > Figure 4: The real eruptions and 1,000 made by the [GAN](#def-gan)’s generator.
 >
-> Both networks are [MLPs](../chapters/feedforward-networks.llms.md#def-feedforward-network) with two [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 64 [units](../chapters/feedforward-networks.llms.md#def-unit), trained for 3,000 steps on the `standardized` eruptions. The discriminator returns a [logit](../chapters/feedforward-networks.llms.md#def-logits), so `binary_cross_entropy_with_logits`, with label 1 for the real points and 0 for the made-up ones, is $-V(D, G)$ for a minibatch. The generator’s loss is $-\logf{D(G(\vz))}$, rather than $V(D, G)$. Of the made-up eruptions, 64% last longer than 3 minutes, against 64% of the real ones. But the made-up points lie along one thin curve. Along the long end of that curve, the generator gives each eruption length nearly one wait; along the short end, it gives nearly one length for a range of waits. Among the eruptions longer than 3 minutes, the waits have standard deviation 3.6 minutes, against 6.0 for the real ones. The generator matches where the data lie better than how they spread.
+> Both networks are [MLPs](../chapters/feedforward-networks.llms.md#def-feedforward-network) with two [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 64 [units](../chapters/feedforward-networks.llms.md#def-unit), trained for 2,000 steps on the `standardized` eruptions. The discriminator returns a [logit](../chapters/feedforward-networks.llms.md#def-logits), so `binary_cross_entropy_with_logits`, with label 1 for the real points and 0 for the made-up ones, is the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) of [Equation 1](#eq-detective-loss), averaged over a [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch). Minimizing that loss maximizes $\ganvalf{\disc}{\gen}$. The generator’s loss is $-\logf{\discf{\genf{\vz}}}$, rather than $\ganvalf{\disc}{\gen}$. Of the made-up eruptions, 65% last longer than 3 minutes, against 64% of the real ones.
 
 > **NOTE:**
 >
-> *Remark 2* (The generator’s loss in practice). [Example 4](#exm-gan) follows Goodfellow et al. [\[7, Sec. 3\]](#ref-goodfellow2014generative), who train $G$ to maximize $\logf{D(G(\vecf{Z}))}$ instead of minimizing $V(D, G)$. This gives larger [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) early in training, when $D$ rejects the made-up points easily.
+> *Remark 2* (The generator’s loss in practice). [Example 4](#exm-gan) follows Goodfellow et al. [\[7, Sec. 3\]](#ref-goodfellow2014generative), who [train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) $\gen$ to maximize $\logf{\discf{\genf{\vZ}}}$ instead of minimizing $\ganvalf{\disc}{\gen}$. This gives larger [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) early in training, when $\disc$ rejects the made-up points easily.
 
-## 4.3 The best detective
-
-> **NOTE:**
->
-> **Exercise 8 (The best discriminator)** Fix the generator, and let $p_g$ be the density of its made-up points and $p$ that of the real ones. Which $D(\vx)$ maximizes $V(D, G)$ of [Definition 3](#def-gan)?
+## 4.3 What the forger misses
 
 > **NOTE:**
 >
-> *Solution 8*. A point $G(\vecf{Z})$ made up by the generator has density $p_g$, so $\E{\logf{1 - D(G(\vecf{Z}))}} = \int p_g(\vx) \logf{1 - D(\vx)} \, d\vx$. Writing the first expectation the same way puts $V$ in one integral over $\vx$:
+> **Exercise 9 (Scoring a generator)** One way to score a model of data is to ask how much probability density it gives to real points it has not seen. Can we score the generator of [Example 4](#exm-gan) this way?
+
+> **NOTE:**
 >
-> $$V(D, G) = \int \paren{p(\vx) \logf{D(\vx)} + p_g(\vx) \logf{1 - D(\vx)}} \, d\vx.$$
+> *Solution 9*. Not directly. The generator turns noise into points, but it never gives the density of those points at a given $\vx$. To find that [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), we would have to find every $\vz$ with $\genf{\vz} = \vx$, and the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) has no formula for them. Goodfellow et al. [\[7, Sec. 6\]](#ref-goodfellow2014generative) list the missing density as a main disadvantage of the [GAN](#def-gan). So we have to judge a GAN from the points it makes.
+
+> **NOTE:**
 >
-> The integral is largest when $D(\vx)$ maximizes the integrand at each $\vx$ separately. With $a = p(\vx)$, $b = p_g(\vx)$ and $u = D(\vx)$, the integrand is $f(u) = a \logf{u} + b \logf{1 - u}$ on $0 < u < 1$. For $a, b > 0$,
+> **Exercise 10 (Close to real is not enough)** Suppose that every point a generator makes lies close to a real eruption. What else should we measure before calling the generator good?
+
+> **NOTE:**
+>
+> *Solution 10*. We should also measure the share of real eruptions that have no made-up point near them. A generator that copies one real eruption 1,000 times makes only realistic points, and misses almost every other eruption.
+>
+> Show code
+>
+> ``` python
+> def far_share(points, others):
+>     # Share of `points` at a distance above 0.3 from every one of `others`.
+>     nearest = torch.cdist(points, others).min(dim=1).values
+>     return (nearest > 0.3).float().mean().item()
+>
+>
+> gan_runs = [(generator_net, discriminator)]  # seed 0, from the example above
+> gan_runs += [train_gan(seed)[:2] for seed in range(1, 4)]
+> run_points = [make_points(g_net) for g_net, _ in gan_runs]
+> stray = [far_share(made, standardized) for made in run_points]
+> missed = [far_share(standardized, made) for made in run_points]
+> print(pd.DataFrame({"stray": stray, "missed": missed}).round(3))
+> ```
+>
+>        stray  missed
+>     0  0.024   0.184
+>     1  0.006   0.040
+>     2  0.003   0.066
+>     3  0.013   0.537
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > def plot_missed(axes, runs, titles):
+> >     for ax, made, title in zip(axes, runs, titles):
+> >         gap = torch.cdist(standardized, made).min(dim=1).values
+> >         ax.scatter(*standardized[gap <= 0.3].T, s=14, color="lightgrey");
+> >         ax.scatter(*standardized[gap > 0.3].T, s=14, color="tab:orange");
+> >         ax.scatter(made[:, 0], made[:, 1], s=2, color="tab:blue");
+> >         ax.set_xlabel("eruption");
+> >         ax.set_title(title);
+> >     axes[0].set_ylabel("wait");
+> >
+> >
+> > fig, axes = plt.subplots(1, 4, figsize=(9, 2.9), sharex=True, sharey=True)
+> > titles = [f"seed {seed}, missed {m:.0%}" for seed, m in enumerate(missed)]
+> > plot_missed(axes, run_points, titles);
+> > fig.tight_layout();
+> > plt.show()
+> > ```
+> >
+> > [![Four scatter plots, one per training run, of 1,000 made-up eruptions in blue on top of the real ones, which are grey. Real eruptions with no made-up point near them are orange. The made-up points lie in the two real clusters in every run, and the number of orange points differs from run to run.](generative-models_files/figure-html/unnamed-chunk-17-9.png)](generative-models_files/figure-html/unnamed-chunk-17-9.png "Figure 5: Four training runs of the GAN of Example 4 that differ only in the random seed. The made-up eruptions are blue, and the real ones are grey,  or orange if no made-up point lies within a distance of 0.3.  Both axes are standardized. ")
+> >
+> > Figure 5: Four [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) runs of the [GAN](#def-gan) of [Example 4](#exm-gan) that differ only in the [random seed](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed). The made-up eruptions are blue, and the real ones are grey, or orange if no made-up point lies within a distance of 0.3. Both axes are standardized.
+>
+> `stray` is the share of made-up points far from every real eruption, and `missed` is the share of real eruptions far from every made-up point. Both use the `standardized` eruptions. At most 2.4% of the points are stray in any run, but the missed share runs from 4% to 54%. So one run of a [GAN](#def-gan) says little about the next. Kynkäänniemi et al. [\[8, Sec. 1\]](#ref-kynkaanniemi2019improved) separate the same two questions for made-up images, as the precision and the recall of a generator.
+
+## 4.4 When the forger gets ahead
+
+> **NOTE:**
+>
+> **Exercise 11 (A detective that stops learning)** Hold the discriminator $\disc$ fixed, and suppose that $\discf{\vx}$ is largest at exactly one point $\vx^*$. Of all possible generators, take the one with the smallest average of $-\logf{\discf{\genf{\vz}}}$ over the noise $\vz$. Which points does that generator make?
+
+> **NOTE:**
+>
+> *Solution 11*. Only copies of $\vx^*$.
+>
+> The [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) is an average over $\vz$, and the term for each $\vz$ depends only on its own point $\genf{\vz}$. Each term is smallest when $\genf{\vz} = \vx^*$, so the generator with the smallest average sends every $\vz$ to $\vx^*$.
+>
+> No term of the loss compares one made-up point with another, so the loss never asks for variety. Only the discriminator can punish repetition. Once it learns to reject the repeated point, making that point no longer gives a small loss.
+
+> **NOTE:**
+>
+> **Definition 4 (Mode collapse)** **Mode collapse** is a failure of a generator in which it sends many different draws of noise to nearly the same point, so that its points miss much of the variety in the real data.
+>
+> Goodfellow et al. [\[7, Sec. 6\]](#ref-goodfellow2014generative) call this “the Helvetica scenario”, and warn that it happens when the generator is trained too much between the discriminator’s steps.
+
+> **NOTE:**
+>
+> **Example 5 (A generator that gets ahead)** To look for [mode collapse](#def-mode-collapse), we let the generator of [Example 4](#exm-gan) take several steps for each step of the discriminator.
+>
+> Show code
+>
+> ``` python
+> fast_g_steps = 10
+> save_at = (300, 400, 500)
+> _, _, collapsed = train_gan(
+>     seed=0, n_steps=500, g_steps=fast_g_steps, save_at=save_at
+> )
+> collapsed_missed = [far_share(standardized, made) for made in collapsed]
+> print(collapsed_missed)
+> ```
+>
+>     [0.7389705777168274, 0.7977941036224365, 0.9485294222831726]
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > fig, axes = plt.subplots(1, 3, figsize=(8, 3), sharex=True, sharey=True)
+> > titles = [
+> >     f"step {step}, missed {m:.0%}" for step, m in zip(save_at, collapsed_missed)
+> > ]
+> > plot_missed(axes, collapsed, titles);
+> > fig.tight_layout();
+> > plt.show()
+> > ```
+> >
+> > [![Three scatter plots of the same generator after 300, 400 and 500 discriminator steps, drawn in blue on top of the real eruptions. In each, the 1,000 made-up points are bunched in a small part of the plot, in a different place each time, and most real eruptions are orange because no made-up point is near them.](generative-models_files/figure-html/unnamed-chunk-20-11.png)](generative-models_files/figure-html/unnamed-chunk-20-11.png "Figure 6: A generator that takes 10 steps for each step of the discriminator, at three times in one training run. The colors are those of Figure 5.")
+> >
+> > Figure 6: A generator that takes 10 steps for each step of the discriminator, at three times in one [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) run. The colors are those of [Figure 5](#fig-missed-points).
+>
+> The 1,000 made-up points bunch together at each time, and miss at least 74% of the real eruptions. The bunch also moves during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training). As in [Solution 11](#sol-fixed-detective), the generator gathers its points where the discriminator accepts them, and the discriminator then learns to reject that place.
+
+## 4.5 The best detective
+
+> **NOTE:**
+>
+> **Exercise 12 (The best discriminator)** Fix the generator, and let $\gendens$ be the density of its made-up points and $\p$ that of the real ones. Which $\discf{\vx}$ maximizes $\ganvalf{\disc}{\gen}$ of [Definition 3](#def-gan)?
+
+> **NOTE:**
+>
+> *Solution 12*. A point $\genf{\vZ}$ made up by the generator has density $\gendens$, so $\E{\logf{1 - \discf{\genf{\vZ}}}} = \int \gendensf{\vx} \logf{1 - \discf{\vx}} \, d\vx$. Writing the first [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) the same way puts $\ganval$ in one [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over $\vx$:
+>
+> $$\ganvalf{\disc}{\gen} = \int \paren{\pf{\vx} \logf{\discf{\vx}} + \gendensf{\vx} \logf{1 - \discf{\vx}}} \, d\vx.$$
+>
+> The integral is largest when $\discf{\vx}$ maximizes the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) at each $\vx$ separately. With $a = \pf{\vx}$, $b = \gendensf{\vx}$ and $u = \discf{\vx}$, the integrand is $f(u) = a \logf{u} + b \logf{1 - u}$ on $0 < u < 1$. For $a, b > 0$,
 >
 > $$\begin{aligned}
 > f'(u) &= \frac{a}{u} - \frac{b}{1 - u} && \text{(differentiate)} \\
@@ -575,37 +728,121 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > u &= \frac{a}{a + b}. && \text{(solve for } u \text{)}
 > \end{aligned}$$
 >
-> $f''(u) = -a / u^2 - b / (1 - u)^2 < 0$, so that $u$ is the maximum. Where $b = 0$ the integrand increases toward $u = 1$, and where $a = 0$ it increases toward $u = 0$; $a / (a + b)$ gives those values too. The best discriminator is $D(\vx) = p(\vx) / \paren{p(\vx) + p_g(\vx)}$. Where the generator’s density equals the data’s, the best discriminator is $\frac{1}{2}$.
+> $f''(u) = -a / u^2 - b / (1 - u)^2 < 0$, so that $u$ is the maximum. Where only $b$ is 0, the integrand increases toward $u = 1$, and where only $a$ is 0, it increases toward $u = 0$; $a / (a + b)$ gives those values too. Where $a = b = 0$, the integrand is 0 for every $u$, so any $u$ is as good as any other. The best discriminator is $\discf{\vx} = \pf{\vx} / \paren{\pf{\vx} + \gendensf{\vx}}$. Where the generator’s density equals the data’s, the best discriminator is $\frac{1}{2}$.
 
 > **NOTE:**
 >
-> **Theorem 2 (The optimal discriminator)** For a fixed generator whose points have density $p_g$, and data with density $p$, the discriminator that maximizes $V(D, G)$ is
+> **Theorem 2 (The optimal discriminator)** For a fixed generator whose points have density $\gendens$, and data with density $\p$, the discriminator that maximizes $\ganvalf{\disc}{\gen}$, among all [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with values from 0 to 1, is
 >
-> $$D^*(\vx) = \frac{p(\vx)}{p(\vx) + p_g(\vx)}$$
+> $$\optdiscf{\vx} = \frac{\pf{\vx}}{\pf{\vx} + \gendensf{\vx}}$$
+>
+> wherever at least one of the two [densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is not 0.
 >
 > Goodfellow et al. [\[7, Sec. 4.1\]](#ref-goodfellow2014generative) prove it as their proposition 1.
 
 > **NOTE:**
 >
-> *Proof*. By [Solution 8](#sol-best-discriminator).
+> *Proof*. By [Solution 12](#sol-best-discriminator).
 
 > **NOTE:**
 >
-> **Example 5 (Where the GAN’s discriminator ended up)**  
+> **Exercise 13 (The best discriminator between two normals)** Suppose that the data have one coordinate, with distribution $\dNf{0, 1}$, and that the generator’s points have distribution $\dNf{3, 1}$. Where does the best discriminator call a point more likely real than made up?
+
+> **NOTE:**
+>
+> *Solution 13*. To the left of $x = 1.5$, halfway between the two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+>
+> Divide the top and bottom of [Theorem 2](#thm-best-discriminator) by $\pf{x}$, so that only the ratio of the [densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) matters:
+>
+> $$\begin{aligned}
+> \frac{\gendensf{x}}{\pf{x}}
+> &= \frac{\expf{-\sqf{x - 3} / 2}}{\expf{-x^2 / 2}} && \text{(two normals)} \\
+> &= \expf{\frac{x^2 - \sqf{x - 3}}{2}} && \text{(subtract exponents)} \\
+> &= \expf{3 x - 4.5} && \text{(expand the square)} \\
+> \optdiscf{x}
+> &= \frac{1}{1 + \gendensf{x} / \pf{x}} && \text{(divide by } \pf{x} \text{)} \\
+> &= \frac{1}{1 + \expf{3 x - 4.5}} && \text{(substitute)} \\
+> &= \sigmoidf{4.5 - 3 x}. && \text{(sigmoid)}
+> \end{aligned}
+> \tag{3}$$
+>
+> The best discriminator is more than $\frac{1}{2}$ where $4.5 - 3 x > 0$, which is $x < 1.5$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > def plot_best_discriminator(real_mean, made_mean):
+> >     x = torch.linspace(-4, 7, 400)
+> >     p = torch.exp(-(x - real_mean) ** 2 / 2) / math.sqrt(2 * math.pi)
+> >     p_g = torch.exp(-(x - made_mean) ** 2 / 2) / math.sqrt(2 * math.pi)
+> >     fig, axes = plt.subplots(2, 1, figsize=(6, 3.6), sharex=True)
+> >     axes[0].plot(x, p, label="real");
+> >     axes[0].plot(x, p_g, "--", label="generator");
+> >     axes[0].set_ylabel("density");
+> >     axes[0].legend();
+> >     axes[1].plot(x, p / (p + p_g), color="black");
+> >     axes[1].set_ylabel("best D(x)");
+> >     axes[1].set_xlabel("x");
+> >     for ax in axes:
+> >         ax.axvline((real_mean + made_mean) / 2, color="grey", linewidth=0.8);
+> >     fig.tight_layout();
+> >
+> >
+> > plot_best_discriminator(0, 3)
+> > plt.show()
+> > ```
+> >
+> > [![Two plots, one above the other, with the same horizontal axis from -4 to 7. The upper one has two bell curves of equal height, the real density centered at 0 and the generator's centered at 3, which cross at 1.5. The lower one is the best discriminator, which falls from 1 on the left to 0 on the right in an S shape and passes one half at 1.5.](generative-models_files/figure-html/unnamed-chunk-21-13.png)](generative-models_files/figure-html/unnamed-chunk-21-13.png "Figure 7: The densities of the real and made-up points,  and the best discriminator between them. The vertical line is at x = 1.5. ")
+> >
+> > Figure 7: The densities of the real and made-up points, and the best discriminator between them. The vertical line is at $x = 1.5$.
+>
+> The best discriminator is a [logistic regression](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-logistic-regression) here. At the generator’s points it slopes up toward the real ones, and that [slope](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) tells the generator which way to move them.
+
+> **NOTE:**
+>
+> **Example 6 (Where the GAN’s discriminator ended up)**  
 >
 > Show code
 >
 > ``` python
-> with torch.no_grad():
->     d_real = torch.sigmoid(discriminator(standardized)).mean().item()
->     made_up = generator_net(torch.randn(1000, 2, generator=draws))
->     d_fake = torch.sigmoid(discriminator(made_up)).mean().item()
-> print(d_real, d_fake)
+> def mean_real_probability(d_net, points):
+>     with torch.no_grad():
+>         return torch.sigmoid(d_net(points)).mean().item()
+>
+>
+> d_real = [mean_real_probability(d_net, standardized) for _, d_net in gan_runs]
+> d_fake = [
+>     mean_real_probability(d_net, made)
+>     for (_, d_net), made in zip(gan_runs, run_points)
+> ]
+> averages = pd.DataFrame({"missed": missed, "D real": d_real, "D made up": d_fake})
+> print(averages.round(2))
 > ```
 >
->     0.49532362818717957 0.4965352714061737
+>        missed  D real  D made up
+>     0    0.18    0.51       0.51
+>     1    0.04    0.48       0.48
+>     2    0.07    0.50       0.50
+>     3    0.54    0.51       0.52
 >
-> If the generator of [Example 4](#exm-gan) matched the data exactly, [Theorem 2](#thm-best-discriminator) says the best discriminator would give $\frac{1}{2}$ to every point. The trained discriminator gives the real eruptions an average probability of 0.50 of being real, and the made-up ones 0.50. The generator does not match the data, as [Figure 4](#fig-gan) shows, so this is not the best discriminator: a small network, trained a step at a time against a moving generator, has stopped telling the two apart on average, though the theorem says a better one could.
+> If a generator matched the data exactly, [Theorem 2](#thm-best-discriminator) says the best discriminator would give $\frac{1}{2}$ to every point. In the four runs of [Solution 10](#sol-missed-points), the trained discriminators give the real eruptions an average probability of being real between 0.48 and 0.51, and the made-up ones between 0.48 and 0.52. Yet the generators miss up to 54% of the real eruptions. So averages near $\frac{1}{2}$ do not show that a generator matches the data: a small network, trained a step at a time against a moving generator, is not the best discriminator.
+
+> **NOTE:**
+>
+> **Exercise 14 (A perfect detective)** Suppose that the real points are uniform on $[2, 3]$, that the made-up points are uniform on $[0, 1]$, and that the discriminator is the best one, $\optdisc$. The generator moves one made-up point $x$, with $0 < x < 1$, slightly to the right. How does $\logf{1 - \optdiscf{x}}$, its term of [Equation 2](#eq-gan-value), change?
+
+> **NOTE:**
+>
+> *Solution 14*. Moving the point changes nothing. On $[0, 1]$ the real density is $\pf{x} = 0$ and the generator’s is $\gendensf{x} = 1$, so by [Theorem 2](#thm-best-discriminator)
+>
+> $$\optdiscf{x} = \frac{0}{0 + 1} = 0.
+> \tag{4}$$
+>
+> The same value holds at every point of $[0, 1]$, so the term is $\logf{1} = 0$ before and after the move, and its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is 0. The made-up points should move right, but a discriminator that rejects all of them equally does not say so. Arjovsky and Bottou [\[9, Sec. 2\]](#ref-arjovsky2017towards) prove a more general version, under conditions on the smoothness of the two [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)s: when the real and made-up points lie in separate regions, the generator’s [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of $\ganvalf{\disc}{\gen}$ goes to 0 as $\disc$ and its derivatives approach those of the best discriminator.
+>
+> So either [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) can get too far ahead. A generator that is ahead collapses, as in [Example 5](#exm-mode-collapse), and a discriminator that is ahead can leave the generator with nothing to learn from.
 
 # 5 Adding and removing noise
 
@@ -613,7 +850,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> **Exercise 9 (Adding noise without spreading the data)** Let $x_0$ be one coordinate of a data point, [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) to have mean 0 and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1. One step of noising multiplies it by a constant $c > 0$ and adds noise of variance $\gb_1$,
+> **Exercise 15 (Adding noise without spreading the data)** Let $x_0$ be one coordinate of a data point, [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) to have mean 0 and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1. One step of noising multiplies it by a constant $c > 0$ and adds noise of variance $\gb_1$,
 >
 > $$x_1 = c \, x_0 + \sqrt{\gb_1} \, \noise_1,$$
 >
@@ -621,7 +858,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> *Solution 9*. $$\begin{aligned}
+> *Solution 15*. $$\begin{aligned}
 > \Var{x_1}
 > &= \Var{c \, x_0 + \sqrt{\gb_1} \, \noise_1} && \text{(definition of } x_1 \text{)} \\
 > &= \Var{c \, x_0} + \Var{\sqrt{\gb_1} \, \noise_1} && \text{(} x_0 \text{ and } \noise_1 \text{ are independent)} \\
@@ -633,7 +870,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> **Exercise 10 (Adding noise twice)** Start from a data point $\vx_0$, and take two steps with the factor of [Solution 9](#sol-keep-spread):
+> **Exercise 16 (Adding noise twice)** Start from a data point $\vx_0$, and take two steps with the factor of [Solution 15](#sol-keep-spread):
 >
 > $$\vx_1 = \sqrt{1 - \gb_1} \, \vx_0 + \sqrt{\gb_1} \, \vnoise_1,
 > \qquad
@@ -643,7 +880,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> *Solution 10*. Substitute $\vx_1$ into $\vx_2$:
+> *Solution 16*. Substitute $\vx_1$ into $\vx_2$:
 >
 > $$\begin{aligned}
 > \vx_2
@@ -664,16 +901,16 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> **Definition 4 (Forward diffusion process)** A **forward diffusion process** with noise levels $\gb_1, \dots, \gb_T$ between 0 and 1 turns a data point $\vx_0$ into $\vx_1, \dots, \vx_T$ by
+> **Definition 5 (Forward diffusion process)** A **forward diffusion process** with noise levels $\gb_1, \dots, \gb_T$ between 0 and 1 turns a data point $\vx_0$ into $\vx_1, \dots, \vx_T$ by
 >
 > $$\vx_t = \sqrt{1 - \gb_t} \, \vx_{t - 1} + \sqrt{\gb_t} \, \vnoise_t,
 > \qquad t = 1, \dots, T,$$
 >
-> with independent $\vnoise_t \sim \dNf{\vzero, \idmat}$ [\[8, Sec. 2\]](#ref-ho2020denoising). We write $\cumkeep_t \eqdef \prodto{s}{t} (1 - \gb_s)$; Ho et al. [\[8, Sec. 2\]](#ref-ho2020denoising) also write $\alpha_t$ for $1 - \gb_t$, which these notes do not use.
+> with independent $\vnoise_t \sim \dNf{\vzero, \idmat}$ [\[10, Sec. 2\]](#ref-ho2020denoising). We write $\cumkeep_t \eqdef \prodto{s}{t} (1 - \gb_s)$; Ho et al. [\[10, Sec. 2\]](#ref-ho2020denoising) also write $\alpha_t$ for $1 - \gb_t$, which these notes do not use.
 
 > **NOTE:**
 >
-> **Example 6 (A noise schedule)**  
+> **Example 7 (A noise schedule)**  
 >
 > Show code
 >
@@ -686,19 +923,19 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 >
 >     tensor([0.9545, 0.2830, 0.0056])
 >
-> With $T = 100$ steps and $\gb_t$ rising evenly from 0.0001 to 0.1, $\cumkeep_t$ is 0.95 after 10 steps, 0.283 after 50 and 0.0056 after 100. Ho et al. [\[8, Sec. 4\]](#ref-ho2020denoising) use $T = 1000$ steps, with $\gb_t$ from 0.0001 to 0.02.
+> With $T = 100$ steps and $\gb_t$ rising evenly from 0.0001 to 0.1, $\cumkeep_t$ is 0.95 after 10 steps, 0.283 after 50 and 0.0056 after 100. Ho et al. [\[10, Sec. 4\]](#ref-ho2020denoising) use $T = 1000$ steps, with $\gb_t$ from 0.0001 to 0.02.
 
 > **NOTE:**
 >
-> **Theorem 3 (Noise added in one step)** In a [forward diffusion process](#def-forward-process), $\vx_t$ given $\vx_0$ is $\dNf{\sqrt{\cumkeep_t} \, \vx_0, (1 - \cumkeep_t) \idmat}$, so $\vx_t = \sqrt{\cumkeep_t} \, \vx_0 + \sqrt{1 - \cumkeep_t} \, \vnoise$ with $\vnoise \sim \dNf{\vzero, \idmat}$ [\[8, Sec. 2\]](#ref-ho2020denoising).
+> **Theorem 3 (Noise added in one step)** In a [forward diffusion process](#def-forward-process), $\vx_t$ given $\vx_0$ is $\dNf{\sqrt{\cumkeep_t} \, \vx_0, (1 - \cumkeep_t) \idmat}$, so $\vx_t = \sqrt{\cumkeep_t} \, \vx_0 + \sqrt{1 - \cumkeep_t} \, \vnoise$ with $\vnoise \sim \dNf{\vzero, \idmat}$ [\[10, Sec. 2\]](#ref-ho2020denoising).
 
 > **NOTE:**
 >
-> *Proof*. By induction on $t$. For $t = 1$, $\cumkeep_1 = 1 - \gb_1$ and the statement is the definition. If it holds for $t - 1$, then $\vx_t = \sqrt{1 - \gb_t} \paren{\sqrt{\cumkeep_{t - 1}} \, \vx_0 + \sqrt{1 - \cumkeep_{t - 1}} \, \vnoise'} + \sqrt{\gb_t} \, \vnoise_t$, where $\vnoise' \sim \dNf{\vzero, \idmat}$ depends only on $\vnoise_1, \dots, \vnoise_{t - 1}$ and so is independent of $\vnoise_t$. The steps of [Solution 10](#sol-noise-twice), with $\cumkeep_{t - 1}$ in place of $1 - \gb_1$ and $\gb_t$ in place of $\gb_2$, give mean $\sqrt{\cumkeep_t} \, \vx_0$ and [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) $(1 - \cumkeep_t) \idmat$.
+> *Proof*. By induction on $t$. For $t = 1$, $\cumkeep_1 = 1 - \gb_1$ and the statement is the definition. If it holds for $t - 1$, then $\vx_t = \sqrt{1 - \gb_t} \paren{\sqrt{\cumkeep_{t - 1}} \, \vx_0 + \sqrt{1 - \cumkeep_{t - 1}} \, \vnoise'} + \sqrt{\gb_t} \, \vnoise_t$, where $\vnoise' \sim \dNf{\vzero, \idmat}$ depends only on $\vnoise_1, \dots, \vnoise_{t - 1}$ and so is independent of $\vnoise_t$. The steps of [Solution 16](#sol-noise-twice), with $\cumkeep_{t - 1}$ in place of $1 - \gb_1$ and $\gb_t$ in place of $\gb_2$, give mean $\sqrt{\cumkeep_t} \, \vx_0$ and [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) $(1 - \cumkeep_t) \idmat$.
 
 > **NOTE:**
 >
-> **Example 7 (Noising the eruptions)**  
+> **Example 8 (Noising the eruptions)**  
 >
 > > **NOTE:**
 > >
@@ -718,21 +955,21 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > > plt.show()
 > > ```
 > >
-> > [![Four scatter plots of the standardized eruptions after 0, 10, 50 and 100 steps of added noise. The two clusters are clear at step 0, slightly spread at step 10, and mostly merged at step 50; at step 100 the points form one round cloud centred at 0.](generative-models_files/figure-html/unnamed-chunk-17-9.png)](generative-models_files/figure-html/unnamed-chunk-17-9.png "Figure 5: The standardized eruptions after t steps of a forward diffusion process, with the noise schedule of Example 6.")
+> > [![Four scatter plots of the standardized eruptions after 0, 10, 50 and 100 steps of added noise. The two clusters are clear at step 0, slightly spread at step 10, and mostly merged at step 50; at step 100 the points form one round cloud centred at 0.](generative-models_files/figure-html/unnamed-chunk-25-15.png)](generative-models_files/figure-html/unnamed-chunk-25-15.png "Figure 8: The standardized eruptions after t steps of a forward diffusion process, with the noise schedule of Example 7.")
 > >
-> > Figure 5: The standardized eruptions after $t$ steps of a [forward diffusion process](#def-forward-process), with the noise schedule of [Example 6](#exm-forward-process).
+> > Figure 8: The standardized eruptions after $t$ steps of a [forward diffusion process](#def-forward-process), with the noise schedule of [Example 7](#exm-forward-process).
 >
-> [Figure 5](#fig-forward-process) draws each step at once from [Theorem 3](#thm-forward-marginal), without computing the steps before it. By step 100, $\vx_T$ is close to a draw from $\dNf{\vzero, \idmat}$.
+> [Figure 8](#fig-forward-process) draws each step at once from [Theorem 3](#thm-forward-marginal), without computing the steps before it. By step 100, $\vx_T$ is close to a draw from $\dNf{\vzero, \idmat}$.
 
 ## 5.2 Removing noise in one jump
 
 > **NOTE:**
 >
-> **Exercise 11 (Undoing the noise)** A network looks at $\vx_t$ and guesses the noise $\est{\vnoise}$ that [Theorem 3](#thm-forward-marginal) added to $\vx_0$. What estimate of $\vx_0$ follows from its guess?
+> **Exercise 17 (Undoing the noise)** A network looks at $\vx_t$ and guesses the noise $\est{\vnoise}$ that [Theorem 3](#thm-forward-marginal) added to $\vx_0$. What estimate of $\vx_0$ follows from its guess?
 
 > **NOTE:**
 >
-> *Solution 11*. Solve $\vx_t = \sqrt{\cumkeep_t} \, \vx_0 + \sqrt{1 - \cumkeep_t} \, \est{\vnoise}$ for $\vx_0$:
+> *Solution 17*. Solve $\vx_t = \sqrt{\cumkeep_t} \, \vx_0 + \sqrt{1 - \cumkeep_t} \, \est{\vnoise}$ for $\vx_0$:
 >
 > $$\est{\vx}_0 = \frac{\vx_t - \sqrt{1 - \cumkeep_t} \, \est{\vnoise}}{\sqrt{\cumkeep_t}}.$$
 >
@@ -740,11 +977,11 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> **Exercise 12 (When the guess is slightly wrong)** Suppose the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)’s guess of the noise is off by a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vecf{d}$, so that $\est{\vnoise} = \vnoise + \vecf{d}$. How far is the estimate $\est{\vx}_0$ of [Solution 11](#sol-undo-noise) from $\vx_0$?
+> **Exercise 18 (When the guess is slightly wrong)** Suppose the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)’s guess of the noise is off by a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vecf{d}$, so that $\est{\vnoise} = \vnoise + \vecf{d}$. How far is the estimate $\est{\vx}_0$ of [Solution 17](#sol-undo-noise) from $\vx_0$?
 
 > **NOTE:**
 >
-> *Solution 12*. $$\begin{aligned}
+> *Solution 18*. $$\begin{aligned}
 > \est{\vx}_0
 > &= \frac{\vx_t - \sqrt{1 - \cumkeep_t} \, \paren{\vnoise + \vecf{d}}}{\sqrt{\cumkeep_t}} && \text{(substitute } \est{\vnoise} = \vnoise + \vecf{d} \text{)} \\
 > &= \frac{\vx_t - \sqrt{1 - \cumkeep_t} \, \vnoise}{\sqrt{\cumkeep_t}} - \frac{\sqrt{1 - \cumkeep_t}}{\sqrt{\cumkeep_t}} \, \vecf{d} && \text{(split the fraction)} \\
@@ -763,13 +1000,13 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 >
 >     0.21831265091896057 1.5917941331863403 13.303202629089355
 >
-> On the noise schedule of [Example 6](#exm-forward-process), the factor is 0.22 at step 10, 1.6 at step 50, and 13 at step 100. Going from pure noise to data in one jump therefore needs a nearly perfect guess.
+> On the noise schedule of [Example 7](#exm-forward-process), the factor is 0.22 at step 10, 1.6 at step 50, and 13 at step 100. Going from pure noise to data in one jump therefore needs a nearly perfect guess.
 
 ## 5.3 Removing noise a step at a time
 
 > **NOTE:**
 >
-> **Exercise 13 (The last step’s share of the noise)** Take one coordinate of a [forward diffusion process](#def-forward-process) and a step $t > 1$. A [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) can estimate $\noise$, all the noise in $x_t$, but a step back has to remove $\noise_t$, the noise from step $t$. What is the [mean of](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) $\noise_t$ given $\noise$?
+> **Exercise 19 (The last step’s share of the noise)** Take one coordinate of a [forward diffusion process](#def-forward-process) and a step $t > 1$. A [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) can estimate $\noise$, all the noise in $x_t$, but a step back has to remove $\noise_t$, the noise from step $t$. What is the [mean of](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) $\noise_t$ given $\noise$?
 >
 > By the proof of [Theorem 3](#thm-forward-marginal),
 >
@@ -783,7 +1020,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> *Solution 13*. $\noise$ and $\noise_t$ are both sums of multiples of the [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) variables $\noise'$ and $\noise_t$, so their [joint distribution](https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution) is normal. Let $a = \sqrt{(1 - \gb_t)(1 - \cumkeep_{t - 1})}$, and find their [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov):
+> *Solution 19*. $\noise$ and $\noise_t$ are both sums of multiples of the [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) variables $\noise'$ and $\noise_t$, so their [joint distribution](https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution) is normal. Let $a = \sqrt{(1 - \gb_t)(1 - \cumkeep_{t - 1})}$, and find their [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov):
 >
 > $$\begin{aligned}
 > \Covs{\noise_t}{\noise}
@@ -799,11 +1036,11 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> **Exercise 14 (One step back)** A [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) guesses that the noise in $\vx_t$ is $\est{\vnoise}$. Use the definition of a [forward diffusion process](#def-forward-process) and [Solution 13](#sol-last-noise) to estimate $\vx_{t - 1}$ from $\vx_t$ and $\est{\vnoise}$.
+> **Exercise 20 (One step back)** A [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) guesses that the noise in $\vx_t$ is $\est{\vnoise}$. Use the definition of a [forward diffusion process](#def-forward-process) and [Solution 19](#sol-last-noise) to estimate $\vx_{t - 1}$ from $\vx_t$ and $\est{\vnoise}$.
 
 > **NOTE:**
 >
-> *Solution 14*. Solve $\vx_t = \sqrt{1 - \gb_t} \, \vx_{t - 1} + \sqrt{\gb_t} \, \vnoise_t$ for $\vx_{t - 1}$, then put the mean of [Solution 13](#sol-last-noise), with the guess $\est{\vnoise}$ for all the noise, in place of the unknown $\vnoise_t$:
+> *Solution 20*. Solve $\vx_t = \sqrt{1 - \gb_t} \, \vx_{t - 1} + \sqrt{\gb_t} \, \vnoise_t$ for $\vx_{t - 1}$, then put the mean of [Solution 19](#sol-last-noise), with the guess $\est{\vnoise}$ for all the noise, in place of the unknown $\vnoise_t$:
 >
 > $$\begin{aligned}
 > \vx_{t - 1}
@@ -823,7 +1060,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 >
 >     0.10570664703845978
 >
-> An error $\vecf{d}$ in the guess is multiplied by $\gb_t / \paren{\sqrt{1 - \gb_t} \sqrt{1 - \cumkeep_t}}$ here, which is at most 0.11 on the noise schedule of [Example 6](#exm-forward-process). One step back is far less sensitive to the guess than the jump of [Solution 12](#sol-guess-error).
+> An error $\vecf{d}$ in the guess is multiplied by $\gb_t / \paren{\sqrt{1 - \gb_t} \sqrt{1 - \cumkeep_t}}$ here, which is at most 0.11 on the noise schedule of [Example 7](#exm-forward-process). One step back is far less sensitive to the guess than the jump of [Solution 18](#sol-guess-error).
 >
 > The real $\vx_{t - 1}$ varies around the estimate $\est{\vx}_{t - 1}$, because $\vnoise_t$ varies around its mean.
 
@@ -831,17 +1068,17 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 >
 > > **NOTE:**
 > >
-> > **Exercise 15 (How far the real step varies)** Take one coordinate and a step $t > 1$. What is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) of $x_{t - 1}$ given $x_t$ and all the noise $\noise$ in it?
+> > **Exercise 21 (How far the real step varies)** Take one coordinate and a step $t > 1$. What is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) of $x_{t - 1}$ given $x_t$ and all the noise $\noise$ in it?
 > >
 > > > **TIP:**
 > > >
-> > > In the hint of [Exercise 13](#exr-last-noise), the [variance of](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\noise_t$ given $\noise$ is $1 - \rho^2$.
+> > > In the hint of [Exercise 19](#exr-last-noise), the [variance of](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\noise_t$ given $\noise$ is $1 - \rho^2$.
 
 > **NOTE:**
 >
 > > **NOTE:**
 > >
-> > *Solution 15*. The first line of [Solution 14](#sol-step-back) gives $x_{t - 1} = \paren{x_t - \sqrt{\gb_t} \, \noise_t} / \sqrt{1 - \gb_t}$, where only $\noise_t$ is unknown. Its distribution given $\noise$ does not change when $x_t$ is known too, because the data point $x_0$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of all the noise. By [Solution 13](#sol-last-noise), $\rho^2 = \gb_t / (1 - \cumkeep_t)$.
+> > *Solution 21*. The first line of [Solution 20](#sol-step-back) gives $x_{t - 1} = \paren{x_t - \sqrt{\gb_t} \, \noise_t} / \sqrt{1 - \gb_t}$, where only $\noise_t$ is unknown. Its distribution given $\noise$ does not change when $x_t$ is known too, because the data point $x_0$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of all the noise. By [Solution 19](#sol-last-noise), $\rho^2 = \gb_t / (1 - \cumkeep_t)$.
 > >
 > > $$\begin{aligned}
 > > \Var{x_{t - 1} \given x_t, \noise}
@@ -853,19 +1090,19 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > > &= \frac{1 - \cumkeep_{t - 1}}{1 - \cumkeep_t} \, \gb_t. && \text{(cancel } 1 - \gb_t \text{)}
 > > \end{aligned}$$
 > >
-> > This [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is smaller than $\gb_t$. Ho et al. [\[8, Sec. 3.2\]](#ref-ho2020denoising) compare sampling with this variance to sampling with a larger one, and report similar results.
+> > This [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is smaller than $\gb_t$. Ho et al. [\[10, Sec. 3.2\]](#ref-ho2020denoising) compare sampling with this variance to sampling with a larger one, and report similar results.
 
 > **NOTE:**
 >
-> **Definition 5 (Denoising diffusion model (denoising diffusion probabilistic model, DDPM))** A **denoising diffusion model**, which Ho et al. [\[8\]](#ref-ho2020denoising) call a **denoising diffusion probabilistic model** (**DDPM**), is defined for a [forward diffusion process](#def-forward-process). It [trains](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network), denoted by $\noisepredf{\vx_t}{t}$, to predict the noise in $\vx_t$, by minimizing $\normsq{\vnoise - \noisepredf{\sqrt{\cumkeep_t} \, \vx_0 + \sqrt{1 - \cumkeep_t} \, \vnoise}{t}}$ over data points $\vx_0$, steps $t$ drawn uniformly from $1, \dots, T$, and $\vnoise \sim \dNf{\vzero, \idmat}$. To make a new point, it draws $\vx_T \sim \dNf{\vzero, \idmat}$ and steps back, for $t = T, \dots, 1$:
+> **Definition 6 (Denoising diffusion model (denoising diffusion probabilistic model, DDPM))** A **denoising diffusion model**, which Ho et al. [\[10\]](#ref-ho2020denoising) call a **denoising diffusion probabilistic model** (**DDPM**), is defined for a [forward diffusion process](#def-forward-process). It [trains](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network), denoted by $\noisepredf{\vx_t}{t}$, to predict the noise in $\vx_t$, by minimizing $\normsq{\vnoise - \noisepredf{\sqrt{\cumkeep_t} \, \vx_0 + \sqrt{1 - \cumkeep_t} \, \vnoise}{t}}$ over data points $\vx_0$, steps $t$ drawn uniformly from $1, \dots, T$, and $\vnoise \sim \dNf{\vzero, \idmat}$. To make a new point, it draws $\vx_T \sim \dNf{\vzero, \idmat}$ and steps back, for $t = T, \dots, 1$:
 >
 > $$\vx_{t - 1} = \frac{1}{\sqrt{1 - \gb_t}} \paren{\vx_t - \frac{\gb_t}{\sqrt{1 - \cumkeep_t}} \, \noisepredf{\vx_t}{t}} + \sqrt{\gb_t} \, \vz_t,$$
 >
-> with $\vz_t \sim \dNf{\vzero, \idmat}$ for $t > 1$ and $\vz_1 = \vzero$ [\[8, Secs. 3.2, 3.4\]](#ref-ho2020denoising). Each step back uses the estimate of [Solution 14](#sol-step-back).
+> with $\vz_t \sim \dNf{\vzero, \idmat}$ for $t > 1$ and $\vz_1 = \vzero$ [\[10, Secs. 3.2, 3.4\]](#ref-ho2020denoising). Each step back uses the estimate of [Solution 20](#sol-step-back).
 
 > **NOTE:**
 >
-> **Example 8 (A noise predictor for Old Faithful)**  
+> **Example 9 (A noise predictor for Old Faithful)**  
 >
 > Show code
 >
@@ -909,17 +1146,17 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 >
 >     0.27842648106813433
 >
-> `NoisePredictor` is an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) that takes the noised point and $t / T$, trained for 4,000 updates on the [denoising diffusion model](#def-diffusion-model)’s loss, with the noise schedule of [Example 6](#exm-forward-process). Each update draws its data points, its values of $t$, and its noise at random, and makes $\vx_t$ at once by [Theorem 3](#thm-forward-marginal).
+> `NoisePredictor` is an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) that takes the noised point and $t / T$, trained for 4,000 updates on the [denoising diffusion model](#def-diffusion-model)’s loss, with the noise schedule of [Example 7](#exm-forward-process). Each update draws its data points, its values of $t$, and its noise at random, and makes $\vx_t$ at once by [Theorem 3](#thm-forward-marginal).
 
 ## 5.4 Sampling from the model
 
 > **NOTE:**
 >
-> **Exercise 16 (New eruptions from noise)** Write a function that starts from draws of $\dNf{\vzero, \idmat}$ and takes the $T$ steps back of [Definition 5](#def-diffusion-model) with `predictor`. Use it to make 1,000 eruptions.
+> **Exercise 22 (New eruptions from noise)** Write a function that starts from draws of $\dNf{\vzero, \idmat}$ and takes the $T$ steps back of [Definition 6](#def-diffusion-model) with `predictor`. Use it to make 1,000 eruptions.
 
 > **NOTE:**
 >
-> *Solution 16*.
+> *Solution 22*.
 >
 > Show code
 >
@@ -963,15 +1200,15 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > > plt.show()
 > > ```
 > >
-> > [![Two scatter plots side by side, the 272 real eruptions on the left and 1,000 made by the diffusion model on the right. Both show a cluster of short eruptions and a cluster of long ones.](generative-models_files/figure-html/unnamed-chunk-22-11.png)](generative-models_files/figure-html/unnamed-chunk-22-11.png "Figure 6: The real eruptions and 1,000 made by the denoising diffusion model.")
+> > [![Two scatter plots side by side, the 272 real eruptions on the left and 1,000 made by the diffusion model on the right. Both show a cluster of short eruptions and a cluster of long ones.](generative-models_files/figure-html/unnamed-chunk-30-17.png)](generative-models_files/figure-html/unnamed-chunk-30-17.png "Figure 9: The real eruptions and 1,000 made by the denoising diffusion model.")
 > >
-> > Figure 6: The real eruptions and 1,000 made by the [denoising diffusion model](#def-diffusion-model).
+> > Figure 9: The real eruptions and 1,000 made by the [denoising diffusion model](#def-diffusion-model).
 >
 > Of the points it makes, 58% last longer than 3 minutes, against 64% of the real eruptions. They spread around each cluster: among the eruptions longer than 3 minutes, the waits have standard deviation 6.5 minutes, against 6.0 for the real ones.
 
 > **NOTE:**
 >
-> **Example 9 (The way back from noise)**  
+> **Example 10 (The way back from noise)**  
 >
 > Show code
 >
@@ -1009,30 +1246,24 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > > plt.show()
 > > ```
 > >
-> > [![Four scatter plots of the same 1,000 points on the way back from noise, at steps 100, 50, 10 and 0. At steps 100 and 50 the points form one cloud. At step 10 they are pulling apart into two groups, with fewer points between them. At step 0 they form two separate clusters.](generative-models_files/figure-html/unnamed-chunk-25-13.png)](generative-models_files/figure-html/unnamed-chunk-25-13.png "Figure 7: The 1,000 points of Figure 6 at four of the steps back. ")
+> > [![Four scatter plots of the same 1,000 points on the way back from noise, at steps 100, 50, 10 and 0. At steps 100 and 50 the points form one cloud. At step 10 they are pulling apart into two groups, with fewer points between them. At step 0 they form two separate clusters.](generative-models_files/figure-html/unnamed-chunk-33-19.png)](generative-models_files/figure-html/unnamed-chunk-33-19.png "Figure 10: The 1,000 points of Figure 9 at four of the steps back. ")
 > >
-> > Figure 7: The 1,000 points of [Figure 6](#fig-diffusion-model) at four of the steps back.
+> > Figure 10: The 1,000 points of [Figure 9](#fig-diffusion-model) at four of the steps back.
 >
-> [Figure 7](#fig-sampling-path) runs [Figure 5](#fig-forward-process) in reverse. The share of the points that lie between the two clusters, at 2.6 to 3.4 minutes, is 22% at step 100, 24% at step 50, 9% at step 10, and 6% at the end, against 4% of the real eruptions. The clusters form in the second half of the steps.
+> [Figure 10](#fig-sampling-path) runs [Figure 8](#fig-forward-process) in reverse. The share of the points that lie between the two clusters, at 2.6 to 3.4 minutes, is 22% at step 100, 24% at step 50, 9% at step 10, and 6% at the end, against 4% of the real eruptions. The clusters form in the second half of the steps.
 
 > **NOTE:**
 >
-> **Example 10 (One jump from noise)**  
+> **Example 11 (One jump from noise)**  
 >
 > Show code
 >
 > ``` python
-> def far_share(points):
->     # Share of standardized points more than 0.3 from every real eruption.
->     nearest = torch.cdist(points, standardized).min(dim=1).values
->     return (nearest > 0.3).float().mean().item()
->
->
 > with torch.no_grad():
 >     guess = predictor(path[n_steps], torch.full((1000,), float(n_steps)))
 > last_bar = alpha_bars[-1]
 > jumped = (path[n_steps] - (1 - last_bar).sqrt() * guess) / last_bar.sqrt()
-> far_jump, far_steps = far_share(jumped), far_share(path[0])
+> far_jump, far_steps = far_share(jumped, standardized), far_share(path[0], standardized)
 > print(far_jump, far_steps)
 > ```
 >
@@ -1054,21 +1285,21 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > > plt.show()
 > > ```
 > >
-> > [![Two scatter plots side by side, each of 1,000 points made from the same noise, with the real eruptions in grey behind them. On the left, many of the points made in one jump lie where there are no real eruptions. On the right, the points made in 100 steps cover the two real clusters.](generative-models_files/figure-html/unnamed-chunk-28-15.png)](generative-models_files/figure-html/unnamed-chunk-28-15.png "Figure 8: Eruptions made from the same 1,000 draws of noise by the same network,  in one jump and in 100 steps. The real eruptions are in grey. ")
+> > [![Two scatter plots side by side, each of 1,000 points made from the same noise, with the real eruptions in grey behind them. On the left, many of the points made in one jump lie where there are no real eruptions. On the right, the points made in 100 steps cover the two real clusters.](generative-models_files/figure-html/unnamed-chunk-36-21.png)](generative-models_files/figure-html/unnamed-chunk-36-21.png "Figure 11: Eruptions made from the same 1,000 draws of noise by the same network,  in one jump and in 100 steps. The real eruptions are in grey. ")
 > >
-> > Figure 8: Eruptions made from the same 1,000 draws of noise by the same [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network), in one jump and in 100 steps. The real eruptions are in grey.
+> > Figure 11: Eruptions made from the same 1,000 draws of noise by the same [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network), in one jump and in 100 steps. The real eruptions are in grey.
 >
-> The left panel of [Figure 8](#fig-one-jump) applies the formula of [Solution 11](#sol-undo-noise) once, at step 100. By [Solution 12](#sol-guess-error), that jump multiplies the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)’s error by 13. Of the points it makes, 54% lie more than 0.3 [standard deviations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) from every real eruption, against 0.4% of the points made in 100 steps.
+> The left panel of [Figure 11](#fig-one-jump) applies the formula of [Solution 17](#sol-undo-noise) once, at step 100. By [Solution 18](#sol-guess-error), that jump multiplies the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)’s error by 13. Of the points it makes, 54% lie at a distance of more than 0.3, in standardized units, from every real eruption, against 0.4% of the points made in 100 steps.
 
 ## 5.5 Telling the network the step
 
 > **NOTE:**
 >
-> **Exercise 17 (A network that is not told the step)** `NoisePredictor` takes $t$ as well as $\vx_t$. [Train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of the same hidden sizes that sees only $\vx_t$. Does it make eruptions as good as those of `predictor`?
+> **Exercise 23 (A network that is not told the step)** `NoisePredictor` takes $t$ as well as $\vx_t$. [Train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of the same hidden sizes that sees only $\vx_t$. Does it make eruptions as good as those of `predictor`?
 
 > **NOTE:**
 >
-> *Solution 17*. No.
+> *Solution 23*. No.
 >
 > Show code
 >
@@ -1099,7 +1330,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> *Deep Learning*’s [chapter 20](https://www.deeplearningbook.org/contents/generative_models.html) covers variational autoencoders and GANs [\[9, Secs. 20.10.3, 20.10.4\]](#ref-goodfellow2016deep). Kingma and Welling [\[2\]](#ref-kingma2014auto) introduced the variational autoencoder, Goodfellow et al. [\[7\]](#ref-goodfellow2014generative) the GAN, and Ho et al. [\[8\]](#ref-ho2020denoising) the denoising diffusion model.
+> *Deep Learning*’s [chapter 20](https://www.deeplearningbook.org/contents/generative_models.html) covers variational autoencoders and GANs [\[11, Secs. 20.10.3, 20.10.4\]](#ref-goodfellow2016deep). Kingma and Welling [\[2\]](#ref-kingma2014auto) introduced the variational autoencoder, Goodfellow et al. [\[7\]](#ref-goodfellow2014generative) the GAN, and Ho et al. [\[10\]](#ref-ho2020denoising) the denoising diffusion model.
 
 # 6 References
 
@@ -1133,9 +1364,17 @@ I. Goodfellow *et al.*, “Generative adversarial nets,” in *Advances in neura
 
 \[8\]
 
-J. Ho, A. Jain, and P. Abbeel, “Denoising diffusion probabilistic models,” in *Advances in neural information processing systems*, 2020, pp. 6840–6851. Available: <https://arxiv.org/abs/2006.11239>
+T. Kynkäänniemi, T. Karras, S. Laine, J. Lehtinen, and T. Aila, “Improved precision and recall metric for assessing generative models,” in *Advances in neural information processing systems*, 2019. doi: [10.48550/arXiv.1904.06991](https://doi.org/10.48550/arXiv.1904.06991).
 
 \[9\]
+
+M. Arjovsky and L. Bottou, “Towards principled methods for training generative adversarial networks,” in *5th international conference on learning representations*, 2017. doi: [10.48550/arXiv.1701.04862](https://doi.org/10.48550/arXiv.1701.04862).
+
+\[10\]
+
+J. Ho, A. Jain, and P. Abbeel, “Denoising diffusion probabilistic models,” in *Advances in neural information processing systems*, 2020, pp. 6840–6851. Available: <https://arxiv.org/abs/2006.11239>
+
+\[11\]
 
 I. Goodfellow, Y. Bengio, and A. Courville, *Deep learning*. MIT Press, 2016. Available: <https://www.deeplearningbook.org/>
 
