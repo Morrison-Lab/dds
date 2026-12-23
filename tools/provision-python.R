@@ -14,6 +14,9 @@
 # that it is building its font cache, into the output of whichever chunk
 # runs first. Importing them here sends that message to the render's log,
 # and every page then finds the cache (dds#73, dds#143).
+# This assumes pages resolve a matplotlib with the same font list version
+# as this script does: the cache file is named by that version,
+# so a page pinned to another one would build its own cache.
 #
 # Run as a Quarto `pre-render` script. A second run finds uv and the font cache
 # and returns at once; a failure here stops the render, which is the point.
