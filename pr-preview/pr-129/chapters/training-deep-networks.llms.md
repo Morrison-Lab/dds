@@ -1186,7 +1186,7 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 > print(np.linalg.norm(x_rc), np.linalg.norm(h_plain_rc), np.linalg.norm(h_resid_rc))
 > ```
 >
->     2.3048861143232218 3.0444300019616162e-09 6.5117504592403
+>     2.3048861143232218 3.0444300019616166e-09 6.5117504592403
 >
 > The [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) has [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) 2.30. After 20 plain layers it has norm 3.0e-09: each layer shrank the signal, and little of the input survives. The residual stack still has norm 6.51, because every layer starts from its input and only adds a correction. The same holds for [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) going backward, since the identity path contributes a factor of $1$ at each layer.
 

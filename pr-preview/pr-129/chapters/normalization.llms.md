@@ -95,6 +95,13 @@ def train(net, n_epochs=5, lr=0.01, batch_size=32, seed=0):
     return train_loss, test_acc
 
 
+def train_seeds(n_seeds=10, **options):
+    # Runs train() once for each seed from 1 to n_seeds; one row per run.
+    # The seed sets the starting weights and the order of the minibatches.
+    runs = [train(make_deep(seed=seed, **options), seed=seed) for seed in range(1, n_seeds + 1)]
+    return pd.DataFrame(runs, columns=["train_loss", "test_accuracy"])
+
+
 def first_layer_grad(net):
     # Size of the loss gradient for the first layer's weights, on 256 training images.
     net.train()
@@ -130,7 +137,7 @@ print(make_deep()[:3])
       )
     )
 
-The exercises use the digits split of the [feedforward networks chapter](../chapters/feedforward-networks.llms.md), with 1,200 [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images, read from [`data/optdigits-test.csv`](data/optdigits-test.csv) [\[1\]](#ref-alpaydin1998optdigits). `make_deep()` builds an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with 21 [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 64 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit): a first layer from the pixels, then 20 copies of `Block`. `train()` runs 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of minibatch stochastic [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent), with batch size 32 and [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.01. `first_layer_grad()` measures the size of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) that reaches the first layer. `image_spread()` measures how much the images differ after each block: the [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of each [unit](../chapters/feedforward-networks.llms.md#def-unit)’s output across 256 images, averaged over the units. Standard deviations on this page divide by the number of values $n$, not by $n - 1$. The exercises count a network as having learned something when its training [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) after `train()` is below 90% of $\logf{10} \approx 2.303$, the loss of predicting $\frac{1}{10}$ for every digit.
+The exercises use the digits split of the [feedforward networks chapter](../chapters/feedforward-networks.llms.md), with 1,200 [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images, read from [`data/optdigits-test.csv`](data/optdigits-test.csv) [\[1\]](#ref-alpaydin1998optdigits). `make_deep()` builds an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with 21 [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 64 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit): a first layer from the pixels, then 20 copies of `Block`. `train()` runs 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of minibatch stochastic [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent), with batch size 32 and [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.01. `train_seeds()` repeats `train()` for 10 values of the [seed](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed), which sets the starting [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) and the order of the minibatches. `first_layer_grad()` measures the size of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) that reaches the first layer. `image_spread()` measures how much the images differ after each block: the [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of each [unit](../chapters/feedforward-networks.llms.md#def-unit)’s output across 256 images, averaged over the units. Standard deviations on this page divide by the number of values $n$, not by $n - 1$. The exercises count a network as having learned something when its training [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) after `train()` is below 90% of $\logf{10} \approx 2.303$, the loss of predicting $\frac{1}{10}$ for every digit.
 
 # 2 A deep network
 
@@ -616,7 +623,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 
 > **NOTE:**
 >
-> **Exercise 7 (Layer normalization in the 20-block network)** Does `make_deep(make_norm=nn.LayerNorm)` learn in the 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of `train()`?
+> **Exercise 7 (Layer normalization in the 20-block network)** Does `make_deep(make_norm=nn.LayerNorm)` learn as much as `make_deep(make_norm=nn.BatchNorm1d)` in the 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of `train()`, on average over 10 [random seed](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed)s?
 
 > **NOTE:**
 >
@@ -626,22 +633,39 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 >
 > ``` python
 > layer_grad = first_layer_grad(make_deep(make_norm=nn.LayerNorm))
-> layer_loss, layer_acc = train(make_deep(make_norm=nn.LayerNorm))
+> layer_runs = train_seeds(make_norm=nn.LayerNorm)
+> batch_runs = train_seeds(make_norm=nn.BatchNorm1d)
 > layer_spread = image_spread(make_deep(make_norm=nn.LayerNorm))
-> print(layer_grad, layer_loss, layer_acc)
+> print("layer normalization", layer_runs.agg(["mean", "min", "max"]).round(3), sep="\n")
 > ```
 >
->     0.39439770579338074 1.4712132215499878 0.383584588766098
+>     layer normalization
+>           train_loss  test_accuracy
+>     mean       2.000          0.269
+>     min        1.639          0.099
+>     max        2.845          0.432
 >
 > Show code
 >
 > ``` python
-> print(layer_spread[0], layer_spread[-1])
+> print("batch normalization", batch_runs.agg(["mean", "min", "max"]).round(3), sep="\n")
 > ```
 >
->     0.21284210681915283 0.08201524615287781
+>     batch normalization
+>           train_loss  test_accuracy
+>     mean       1.306          0.659
+>     min        1.175          0.590
+>     max        1.531          0.729
 >
-> Yes. With [layer normalization](#def-layer-norm), the training loss after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) is 1.471, and the test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) is 38.4%, against 1.118 and 73.9% with [batch normalization](#def-batch-norm). The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at the first layer has size 3.9e-01. Here layer normalization learns less than batch normalization in the same 5 epochs.
+> Show code
+>
+> ``` python
+> print(layer_grad, layer_spread[0], layer_spread[-1])
+> ```
+>
+>     0.39439770579338074 0.21284210681915283 0.08201524615287781
+>
+> No. With [layer normalization](#def-layer-norm), the mean [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) is 2.000, and the mean [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) is 26.9%, against 1.306 and 65.9% with [batch normalization](#def-batch-norm). One run would say little about layer normalization here: its training loss goes from 1.639 to 2.845, depending on the [seed](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed). The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at the first layer has size 3.9e-01.
 >
 > Layer normalization fixes the spread over the [unit](../chapters/feedforward-networks.llms.md#def-unit)s of each image, not the spread across images. Before training, the spread across images falls from 0.21 at the first block to 0.08 at the last, where batch normalization holds it at 0.60.
 
@@ -685,7 +709,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 
 > **NOTE:**
 >
-> **Exercise 9 (Four 20-block networks)** Which of `make_deep()`, `make_deep(make_norm=nn.BatchNorm1d)`, `make_deep(residual=True)` and `make_deep(make_norm=nn.BatchNorm1d, residual=True)` reaches the lowest training loss in the 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of `train()`?
+> **Exercise 9 (Four 20-block networks)** Which of `make_deep()`, `make_deep(make_norm=nn.BatchNorm1d)`, `make_deep(residual=True)` and `make_deep(make_norm=nn.BatchNorm1d, residual=True)` reaches the lowest [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) in the 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of `train()`, on average over 10 [random seed](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed)s?
 
 > **NOTE:**
 >
@@ -700,23 +724,38 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 >     "residual connections": {"residual": True},
 >     "batch normalization and residual connections": {"make_norm": nn.BatchNorm1d, "residual": True},
 > }
-> four_rows = []
-> for name, options in settings.items():
->     loss, acc = train(make_deep(**options))
->     four_rows.append({"network": name, "train_loss": loss, "test_accuracy": acc})
-> four_table = pd.DataFrame(four_rows)
-> best_network = four_table.loc[four_table["train_loss"].idxmin()]
-> residual_only_loss = four_table.set_index("network").loc["residual connections", "train_loss"]
+> four_runs = {name: train_seeds(**options) for name, options in settings.items()}
+> four_losses = pd.DataFrame({name: runs["train_loss"] for name, runs in four_runs.items()})
+> four_accuracies = pd.DataFrame({name: runs["test_accuracy"] for name, runs in four_runs.items()})
+> four_table = pd.DataFrame({
+>     "mean_loss": four_losses.mean(),
+>     "mean_accuracy": four_accuracies.mean(),
+> })
+> best_name = four_table["mean_loss"].idxmin()
+> best_wins = int((four_losses.idxmin(axis=1) == best_name).sum())
+> batch_wins = int(
+>     (four_losses["batch normalization"] < four_losses["residual connections"]).sum()
+> )
 > print(four_table.round(3))
 > ```
 >
->                                             network  train_loss  test_accuracy
->     0      no normalization or residual connections       2.303          0.107
->     1                           batch normalization       1.118          0.739
->     2                          residual connections       1.434          0.561
->     3  batch normalization and residual connections       0.029          0.961
+>                                                   mean_loss  mean_accuracy
+>     no normalization or residual connections          2.304          0.100
+>     batch normalization                               1.306          0.659
+>     residual connections                              1.227          0.605
+>     batch normalization and residual connections      0.129          0.931
 >
-> The network with batch normalization and residual connections reaches the lowest training loss, 0.029, and classifies 96.1% of the test images correctly. The residual network without [batch normalization](#def-batch-norm) reaches 1.434. The residual networks of He et al. [\[7\]](#ref-he2016resnet) also put batch normalization inside each block.
+> Show code
+>
+> ``` python
+> print(best_wins, batch_wins)
+> ```
+>
+>     10 4
+>
+> The [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with batch normalization and residual connections reaches the lowest mean [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function), 0.129. It has the lowest loss of the four in 10 of the 10 runs, and classifies 93.1% of the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images correctly on average.
+>
+> These runs do not settle whether [batch normalization](#def-batch-norm) alone or [residual connections](../chapters/training-deep-networks.llms.md#def-residual-connection) alone works better. Batch normalization reaches the smaller loss in 4 of the 10 runs, and residual connections in the other 6. The residual networks of He et al. [\[7\]](#ref-he2016resnet) also put batch normalization inside each block.
 
 ## 5.4 Further reading
 
