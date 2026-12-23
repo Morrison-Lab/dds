@@ -36,8 +36,10 @@ so CSCI 481 students can skip it.
 
 {{< slidebreak >}}
 
-CSCI 481 builds on DATA 371/471, and CSCI 581 on DATA 571,
-all of them courses in Machine Learning.
+CSCI 481 builds on [DATA 371](https://morrison-lab.github.io/swc/course/DATA-371.html)
+or [DATA 471](https://morrison-lab.github.io/swc/course/DATA-471.html),
+and CSCI 581 on [DATA 571](https://morrison-lab.github.io/swc/course/DATA-571.html),
+all courses in [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning).
 Where these notes use an idea those courses cover,
 such as generalization, gradient descent, or logistic regression,
 they link to its definition in
