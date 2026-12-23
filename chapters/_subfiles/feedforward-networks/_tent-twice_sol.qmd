@@ -1,0 +1,65 @@
+::: {#sol-tent-twice}
+
+As $z$ goes from 0 to $\frac{1}{2}$,
+$t(z)$ goes from 0 all the way to 1,
+so $t(t(z))$ runs through the whole [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) of $t$,
+up to 1 and back to 0,
+in half the space. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+As $z$ goes from $\frac{1}{2}$ to 1,
+$t(z)$ comes back from 1 to 0,
+so $t(t(z))$ runs through the same graph again, from right to left.
+The graph therefore has 2 peaks and 4 straight pieces.
+Each further application of $t$ doubles both numbers.
+
+```{python}
+#| code-fold: show
+def tent(z):
+    return torch.relu(2 * z) - torch.relu(4 * z - 2)
+
+
+z = torch.linspace(0, 1, 1025)
+heights = [z]
+for k in range(3):
+    heights.append(tent(heights[-1]))
+# Between two bends the height changes at a constant rate, so a bend is
+# a grid point where the difference between neighbours changes.
+n_bends = [(h.diff().diff() != 0).sum().item() for h in heights[1:]]
+print(n_bends)
+```
+
+```{python}
+#| include: false
+# The prose and the alt text give the peaks and the pieces of each graph.
+assert n_bends == [1, 3, 7]
+assert [(h == 1).sum().item() for h in heights[1:]] == [1, 2, 4]
+assert all(h.min() == 0 and h.max() == 1 for h in heights)
+```
+
+::: {#fig-tent}
+
+```{python}
+#| fig-alt: >-
+#|   Three graphs over the interval from 0 to 1, each made of straight pieces between 0 and 1.
+#|   The first has one peak, the second two, and the third four.
+fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.4), sharey=True, layout="constrained")
+titles = ["t(z)", "t(t(z))", "t(t(t(z)))"]
+for ax, height, title in zip(axes, heights[1:], titles):
+    ax.plot(z, height);
+    ax.set_title(title, fontsize=10);
+    ax.set_xlabel("z");
+axes[0].set_ylabel("height");
+plt.show()
+```
+
+The function $t$ of @eq-tent applied once, twice and three times.
+
+:::
+
+The bends printed are one fewer than the pieces.
+
+$t(t(z))$ is an [MLP](#def-feedforward-network) too, with two [hidden layers](#def-hidden-layer) of 2 [unit](#def-unit)s:
+the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) to the second [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [ReLU](#def-relu)s, $2 t(z)$ and $4 t(z) - 2$,
+are [affine functions](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of the first layer's [unit](#def-unit)s.
+The construction is Telgarsky's [@telgarsky2016benefits, section 3].
+
+:::

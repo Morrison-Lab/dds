@@ -2,16 +2,23 @@
 
 ```{python}
 #| code-fold: show
-#| fig-alt: >-
-#|   Graphs of the logistic function, tanh and max(0, z) for z from -4 to 4.
-#|   The logistic and tanh curves are S-shaped and level off on both sides;
-#|   max(0, z) is 0 for negative z and rises along the line z for positive z.
 z = torch.linspace(-4, 4, 401)
 activations = {
     "logistic": torch.sigmoid(z),
     "tanh": torch.tanh(z),
     "max(0, z)": torch.relu(z),
 }
+for name, value in activations.items():
+    print(name, value[[0, -1]].numpy().round(3))
+```
+
+::: {#fig-three-activations}
+
+```{python}
+#| fig-alt: >-
+#|   Graphs of the logistic function, tanh and max(0, z) for z from -4 to 4.
+#|   The logistic and tanh curves are S-shaped and level off on both sides;
+#|   max(0, z) is 0 for negative z and rises along the line z for positive z.
 fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
 for name, value in activations.items():
     ax.plot(z, value, label=name);
@@ -21,6 +28,12 @@ ax.set_ylabel("g(z)");
 ax.legend();
 plt.show()
 ```
+
+The [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), $\tanh$ and $\maxf{0, z}$.
+
+:::
+
+The printed pairs are each function's values at $z = -4$ and $z = 4$, the ends of @fig-three-activations. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 - **Large positive $z$.**
   $\sigmoidf{z}$ levels off at 1,

@@ -1,0 +1,20 @@
+::: {#sol-tent-units}
+
+By @sol-tent-twice the [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) has $2^K$ straight pieces,
+so it has $2^K - 1$ bends.
+By @sol-relu-bends a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with one [hidden layer](#def-hidden-layer) has at most one bend for each of its [unit](#def-unit)s.
+So it needs at least $2^K - 1$ [unit](#def-unit)s.
+
+Here are both counts for several numbers of [hidden layers](#def-hidden-layer):
+
+```{python}
+#| code-fold: show
+for K in [2, 3, 5, 10]:
+    print(f"{K} layers: {2 * K} units; one layer: at least {2 ** K - 1}")
+```
+
+From $K = 3$ on, the deeper network needs fewer [unit](#def-unit)s.
+Its count grows in proportion to $K$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+while the count for one [hidden layer](#def-hidden-layer) about doubles with each step of $K$.
+
+:::

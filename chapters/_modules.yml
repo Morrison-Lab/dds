@@ -158,8 +158,9 @@ modules:
     pages:
       feedforward-networks:
         "Layers": ["6.1", "6.3"]
-        "Output units and losses": ["6.2"]
         "Representational power": ["6.4"]
+        "Output units and losses": ["6.2"]
+        "Training a network": ["6.2"]
       backpropagation:
         "Recording a computation": ["6.5"]
         "The backward pass": ["6.5"]
