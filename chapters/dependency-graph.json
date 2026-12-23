@@ -282,6 +282,24 @@
    "external": false
   },
   {
+   "id": "dds/data-loading#def-data-loader",
+   "site": "dds",
+   "page": "data-loading",
+   "div": "def-data-loader",
+   "kind": "def",
+   "title": "Data loader",
+   "external": false
+  },
+  {
+   "id": "dds/data-loading#def-map-style-dataset",
+   "site": "dds",
+   "page": "data-loading",
+   "div": "def-map-style-dataset",
+   "kind": "def",
+   "title": "Map-style dataset",
+   "external": false
+  },
+  {
    "id": "dds/dl-experiments#def-compute-bound",
    "site": "dds",
    "page": "dl-experiments",
@@ -1580,6 +1598,10 @@
   [
    "dds/course-overview#def-deep-learning",
    "dds/course-overview#def-representation-learning"
+  ],
+  [
+   "dds/data-loading#def-data-loader",
+   "dds/data-loading#def-map-style-dataset"
   ],
   [
    "dds/dl-experiments#def-nuisance-hyperparameter",
