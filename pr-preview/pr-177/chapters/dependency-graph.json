@@ -1,0 +1,2054 @@
+{
+ "site": "dds",
+ "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
+ "nodes": [
+  {
+   "id": "dds/applications#def-in-context-learning",
+   "site": "dds",
+   "page": "applications",
+   "div": "def-in-context-learning",
+   "kind": "def",
+   "title": "In-context learning",
+   "external": false
+  },
+  {
+   "id": "dds/applications#def-large-language-model",
+   "site": "dds",
+   "page": "applications",
+   "div": "def-large-language-model",
+   "kind": "def",
+   "title": "Large language model (LLM)",
+   "external": false
+  },
+  {
+   "id": "dds/applications#def-lora",
+   "site": "dds",
+   "page": "applications",
+   "div": "def-lora",
+   "kind": "def",
+   "title": "Low-rank adaptation (LoRA)",
+   "external": false
+  },
+  {
+   "id": "dds/applications#def-spectrogram",
+   "site": "dds",
+   "page": "applications",
+   "div": "def-spectrogram",
+   "kind": "def",
+   "title": "Spectrogram",
+   "external": false
+  },
+  {
+   "id": "dds/applications#def-vision-transformer",
+   "site": "dds",
+   "page": "applications",
+   "div": "def-vision-transformer",
+   "kind": "def",
+   "title": "Vision Transformer (ViT)",
+   "external": false
+  },
+  {
+   "id": "dds/attention-overview#def-contextualized-embedding",
+   "site": "dds",
+   "page": "attention-overview",
+   "div": "def-contextualized-embedding",
+   "kind": "def",
+   "title": "Contextualized embedding",
+   "external": false
+  },
+  {
+   "id": "dds/attention-overview#def-token",
+   "site": "dds",
+   "page": "attention-overview",
+   "div": "def-token",
+   "kind": "def",
+   "title": "Token",
+   "external": false
+  },
+  {
+   "id": "dds/attention-transformers#def-attention",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-attention",
+   "kind": "def",
+   "title": "Scaled dot-product attention",
+   "external": false
+  },
+  {
+   "id": "dds/attention-transformers#def-attention-head",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-attention-head",
+   "kind": "def",
+   "title": "Attention head",
+   "external": false
+  },
+  {
+   "id": "dds/attention-transformers#def-causal-mask",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-causal-mask",
+   "kind": "def",
+   "title": "Causal mask",
+   "external": false
+  },
+  {
+   "id": "dds/attention-transformers#def-cross-attention",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-cross-attention",
+   "kind": "def",
+   "title": "Cross-attention (encoder-decoder attention)",
+   "external": false
+  },
+  {
+   "id": "dds/attention-transformers#def-key",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-key",
+   "kind": "def",
+   "title": "Key",
+   "external": false
+  },
+  {
+   "id": "dds/attention-transformers#def-multi-head-attention",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-multi-head-attention",
+   "kind": "def",
+   "title": "Multi-head attention",
+   "external": false
+  },
+  {
+   "id": "dds/attention-transformers#def-permutation-equivariance",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-permutation-equivariance",
+   "kind": "def",
+   "title": "Permutation equivariance",
+   "external": false
+  },
+  {
+   "id": "dds/attention-transformers#def-positional-encoding",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-positional-encoding",
+   "kind": "def",
+   "title": "Positional encoding",
+   "external": false
+  },
+  {
+   "id": "dds/attention-transformers#def-pretraining",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-pretraining",
+   "kind": "def",
+   "title": "Pretraining",
+   "external": false
+  },
+  {
+   "id": "dds/attention-transformers#def-query",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-query",
+   "kind": "def",
+   "title": "Query",
+   "external": false
+  },
+  {
+   "id": "dds/attention-transformers#def-self-attention",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-self-attention",
+   "kind": "def",
+   "title": "Self-attention",
+   "external": false
+  },
+  {
+   "id": "dds/attention-transformers#def-sinusoidal-encoding",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-sinusoidal-encoding",
+   "kind": "def",
+   "title": "Sinusoidal positional encoding",
+   "external": false
+  },
+  {
+   "id": "dds/attention-transformers#def-transformer-block",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-transformer-block",
+   "kind": "def",
+   "title": "Transformer block",
+   "external": false
+  },
+  {
+   "id": "dds/attention-transformers#def-value",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-value",
+   "kind": "def",
+   "title": "Value",
+   "external": false
+  },
+  {
+   "id": "dds/backpropagation#def-backpropagation",
+   "site": "dds",
+   "page": "backpropagation",
+   "div": "def-backpropagation",
+   "kind": "def",
+   "title": "Backpropagation (backprop)",
+   "external": false
+  },
+  {
+   "id": "dds/backpropagation#def-computational-graph",
+   "site": "dds",
+   "page": "backpropagation",
+   "div": "def-computational-graph",
+   "kind": "def",
+   "title": "Computational graph",
+   "external": false
+  },
+  {
+   "id": "dds/backpropagation#def-vanishing-gradient",
+   "site": "dds",
+   "page": "backpropagation",
+   "div": "def-vanishing-gradient",
+   "kind": "def",
+   "title": "Vanishing gradient",
+   "external": false
+  },
+  {
+   "id": "dds/backpropagation#thm-ce-logit-grad",
+   "site": "dds",
+   "page": "backpropagation",
+   "div": "thm-ce-logit-grad",
+   "kind": "thm",
+   "title": "Gradient of the cross-entropy loss at the logits",
+   "external": false
+  },
+  {
+   "id": "dds/cnns#def-equivariance",
+   "site": "dds",
+   "page": "cnns",
+   "div": "def-equivariance",
+   "kind": "def",
+   "title": "Translation equivariance",
+   "external": false
+  },
+  {
+   "id": "dds/cnns#def-fine-tuning",
+   "site": "dds",
+   "page": "cnns",
+   "div": "def-fine-tuning",
+   "kind": "def",
+   "title": "Fine-tuning",
+   "external": false
+  },
+  {
+   "id": "dds/cnns#def-receptive-field",
+   "site": "dds",
+   "page": "cnns",
+   "div": "def-receptive-field",
+   "kind": "def",
+   "title": "Receptive field",
+   "external": false
+  },
+  {
+   "id": "dds/cnns#def-transfer-learning",
+   "site": "dds",
+   "page": "cnns",
+   "div": "def-transfer-learning",
+   "kind": "def",
+   "title": "Transfer learning",
+   "external": false
+  },
+  {
+   "id": "dds/course-overview#def-deep-learning",
+   "site": "dds",
+   "page": "course-overview",
+   "div": "def-deep-learning",
+   "kind": "def",
+   "title": "Deep learning",
+   "external": false
+  },
+  {
+   "id": "dds/course-overview#def-feature-engineering",
+   "site": "dds",
+   "page": "course-overview",
+   "div": "def-feature-engineering",
+   "kind": "def",
+   "title": "Feature engineering",
+   "external": false
+  },
+  {
+   "id": "dds/course-overview#def-representation-learning",
+   "site": "dds",
+   "page": "course-overview",
+   "div": "def-representation-learning",
+   "kind": "def",
+   "title": "Representation learning (feature learning)",
+   "external": false
+  },
+  {
+   "id": "dds/data-loading#def-data-loader",
+   "site": "dds",
+   "page": "data-loading",
+   "div": "def-data-loader",
+   "kind": "def",
+   "title": "Data loader",
+   "external": false
+  },
+  {
+   "id": "dds/data-loading#def-map-style-dataset",
+   "site": "dds",
+   "page": "data-loading",
+   "div": "def-map-style-dataset",
+   "kind": "def",
+   "title": "Map-style dataset",
+   "external": false
+  },
+  {
+   "id": "dds/dl-experiments#def-compute-bound",
+   "site": "dds",
+   "page": "dl-experiments",
+   "div": "def-compute-bound",
+   "kind": "def",
+   "title": "Compute-bound",
+   "external": false
+  },
+  {
+   "id": "dds/dl-experiments#def-fixed-hyperparameter",
+   "site": "dds",
+   "page": "dl-experiments",
+   "div": "def-fixed-hyperparameter",
+   "kind": "def",
+   "title": "Fixed hyperparameter",
+   "external": false
+  },
+  {
+   "id": "dds/dl-experiments#def-nuisance-hyperparameter",
+   "site": "dds",
+   "page": "dl-experiments",
+   "div": "def-nuisance-hyperparameter",
+   "kind": "def",
+   "title": "Nuisance hyperparameter",
+   "external": false
+  },
+  {
+   "id": "dds/dl-experiments#def-scientific-hyperparameter",
+   "site": "dds",
+   "page": "dl-experiments",
+   "div": "def-scientific-hyperparameter",
+   "kind": "def",
+   "title": "Scientific hyperparameter",
+   "external": false
+  },
+  {
+   "id": "dds/ethics#def-datasheet",
+   "site": "dds",
+   "page": "ethics",
+   "div": "def-datasheet",
+   "kind": "def",
+   "title": "Datasheet",
+   "external": false
+  },
+  {
+   "id": "dds/ethics#def-disaggregated-evaluation",
+   "site": "dds",
+   "page": "ethics",
+   "div": "def-disaggregated-evaluation",
+   "kind": "def",
+   "title": "Disaggregated evaluation",
+   "external": false
+  },
+  {
+   "id": "dds/ethics#def-membership-inference",
+   "site": "dds",
+   "page": "ethics",
+   "div": "def-membership-inference",
+   "kind": "def",
+   "title": "Membership inference attack",
+   "external": false
+  },
+  {
+   "id": "dds/ethics#def-model-card",
+   "site": "dds",
+   "page": "ethics",
+   "div": "def-model-card",
+   "kind": "def",
+   "title": "Model card",
+   "external": false
+  },
+  {
+   "id": "dds/ethics#def-pue",
+   "site": "dds",
+   "page": "ethics",
+   "div": "def-pue",
+   "kind": "def",
+   "title": "Power usage effectiveness (PUE)",
+   "external": false
+  },
+  {
+   "id": "dds/feedforward-networks#def-activation-function",
+   "site": "dds",
+   "page": "feedforward-networks",
+   "div": "def-activation-function",
+   "kind": "def",
+   "title": "Activation function (nonlinearity)",
+   "external": false
+  },
+  {
+   "id": "dds/feedforward-networks#def-feedforward-network",
+   "site": "dds",
+   "page": "feedforward-networks",
+   "div": "def-feedforward-network",
+   "kind": "def",
+   "title": "Feedforward network (multilayer perceptron, MLP)",
+   "external": false
+  },
+  {
+   "id": "dds/feedforward-networks#def-hidden-layer",
+   "site": "dds",
+   "page": "feedforward-networks",
+   "div": "def-hidden-layer",
+   "kind": "def",
+   "title": "Hidden layer",
+   "external": false
+  },
+  {
+   "id": "dds/feedforward-networks#def-log-sum-exp",
+   "site": "dds",
+   "page": "feedforward-networks",
+   "div": "def-log-sum-exp",
+   "kind": "def",
+   "title": "Log-sum-exp",
+   "external": false
+  },
+  {
+   "id": "dds/feedforward-networks#def-logits",
+   "site": "dds",
+   "page": "feedforward-networks",
+   "div": "def-logits",
+   "kind": "def",
+   "title": "Logits",
+   "external": false
+  },
+  {
+   "id": "dds/feedforward-networks#def-pre-activation",
+   "site": "dds",
+   "page": "feedforward-networks",
+   "div": "def-pre-activation",
+   "kind": "def",
+   "title": "Pre-activation",
+   "external": false
+  },
+  {
+   "id": "dds/feedforward-networks#def-relu",
+   "site": "dds",
+   "page": "feedforward-networks",
+   "div": "def-relu",
+   "kind": "def",
+   "title": "Rectified linear unit (ReLU)",
+   "external": false
+  },
+  {
+   "id": "dds/feedforward-networks#def-unit",
+   "site": "dds",
+   "page": "feedforward-networks",
+   "div": "def-unit",
+   "kind": "def",
+   "title": "Unit (neuron)",
+   "external": false
+  },
+  {
+   "id": "dds/feedforward-networks#thm-log-softmax",
+   "site": "dds",
+   "page": "feedforward-networks",
+   "div": "thm-log-softmax",
+   "kind": "thm",
+   "title": "Log softmax",
+   "external": false
+  },
+  {
+   "id": "dds/feedforward-networks#thm-shift-lse",
+   "site": "dds",
+   "page": "feedforward-networks",
+   "div": "thm-shift-lse",
+   "kind": "thm",
+   "title": "Shifting log-sum-exp",
+   "external": false
+  },
+  {
+   "id": "dds/feedforward-networks#thm-universal-approximation",
+   "site": "dds",
+   "page": "feedforward-networks",
+   "div": "thm-universal-approximation",
+   "kind": "thm",
+   "title": "Universal approximation",
+   "external": false
+  },
+  {
+   "id": "dds/generative-models#def-diffusion-model",
+   "site": "dds",
+   "page": "generative-models",
+   "div": "def-diffusion-model",
+   "kind": "def",
+   "title": "Denoising diffusion model (denoising diffusion probabilistic model, DDPM)",
+   "external": false
+  },
+  {
+   "id": "dds/generative-models#def-forward-process",
+   "site": "dds",
+   "page": "generative-models",
+   "div": "def-forward-process",
+   "kind": "def",
+   "title": "Forward diffusion process",
+   "external": false
+  },
+  {
+   "id": "dds/generative-models#def-gan",
+   "site": "dds",
+   "page": "generative-models",
+   "div": "def-gan",
+   "kind": "def",
+   "title": "Generative adversarial network (GAN)",
+   "external": false
+  },
+  {
+   "id": "dds/generative-models#def-mode-collapse",
+   "site": "dds",
+   "page": "generative-models",
+   "div": "def-mode-collapse",
+   "kind": "def",
+   "title": "Mode collapse",
+   "external": false
+  },
+  {
+   "id": "dds/generative-models#def-reparameterization",
+   "site": "dds",
+   "page": "generative-models",
+   "div": "def-reparameterization",
+   "kind": "def",
+   "title": "Reparameterization trick",
+   "external": false
+  },
+  {
+   "id": "dds/generative-models#def-vae",
+   "site": "dds",
+   "page": "generative-models",
+   "div": "def-vae",
+   "kind": "def",
+   "title": "Variational autoencoder",
+   "external": false
+  },
+  {
+   "id": "dds/generative-models#thm-best-discriminator",
+   "site": "dds",
+   "page": "generative-models",
+   "div": "thm-best-discriminator",
+   "kind": "thm",
+   "title": "The optimal discriminator",
+   "external": false
+  },
+  {
+   "id": "dds/generative-models#thm-elbo",
+   "site": "dds",
+   "page": "generative-models",
+   "div": "thm-elbo",
+   "kind": "thm",
+   "title": "The variational lower bound",
+   "external": false
+  },
+  {
+   "id": "dds/generative-models#thm-forward-marginal",
+   "site": "dds",
+   "page": "generative-models",
+   "div": "thm-forward-marginal",
+   "kind": "thm",
+   "title": "Noise added in one step",
+   "external": false
+  },
+  {
+   "id": "dds/generative-models#thm-kl-normal",
+   "site": "dds",
+   "page": "generative-models",
+   "div": "thm-kl-normal",
+   "kind": "thm",
+   "title": "KL divergence from the standard normal",
+   "external": false
+  },
+  {
+   "id": "dds/language-models#def-add-one-smoothing",
+   "site": "dds",
+   "page": "language-models",
+   "div": "def-add-one-smoothing",
+   "kind": "def",
+   "title": "Add-one smoothing (Laplace smoothing)",
+   "external": false
+  },
+  {
+   "id": "dds/language-models#def-bigram-model",
+   "site": "dds",
+   "page": "language-models",
+   "div": "def-bigram-model",
+   "kind": "def",
+   "title": "Bigram model",
+   "external": false
+  },
+  {
+   "id": "dds/language-models#def-greedy-decoding",
+   "site": "dds",
+   "page": "language-models",
+   "div": "def-greedy-decoding",
+   "kind": "def",
+   "title": "Greedy decoding",
+   "external": false
+  },
+  {
+   "id": "dds/language-models#def-language-model",
+   "site": "dds",
+   "page": "language-models",
+   "div": "def-language-model",
+   "kind": "def",
+   "title": "Language model",
+   "external": false
+  },
+  {
+   "id": "dds/language-models#def-ngram-model",
+   "site": "dds",
+   "page": "language-models",
+   "div": "def-ngram-model",
+   "kind": "def",
+   "title": "$n$-gram model",
+   "external": false
+  },
+  {
+   "id": "dds/language-models#def-perplexity",
+   "site": "dds",
+   "page": "language-models",
+   "div": "def-perplexity",
+   "kind": "def",
+   "title": "Perplexity",
+   "external": false
+  },
+  {
+   "id": "dds/language-models#def-teacher-forcing",
+   "site": "dds",
+   "page": "language-models",
+   "div": "def-teacher-forcing",
+   "kind": "def",
+   "title": "Teacher forcing",
+   "external": false
+  },
+  {
+   "id": "dds/language-models#def-temperature",
+   "site": "dds",
+   "page": "language-models",
+   "div": "def-temperature",
+   "kind": "def",
+   "title": "Temperature",
+   "external": false
+  },
+  {
+   "id": "dds/normalization#def-batch-norm",
+   "site": "dds",
+   "page": "normalization",
+   "div": "def-batch-norm",
+   "kind": "def",
+   "title": "Batch normalization",
+   "external": false
+  },
+  {
+   "id": "dds/normalization#def-layer-norm",
+   "site": "dds",
+   "page": "normalization",
+   "div": "def-layer-norm",
+   "kind": "def",
+   "title": "Layer normalization",
+   "external": false
+  },
+  {
+   "id": "dds/optimization#def-warmup",
+   "site": "dds",
+   "page": "optimization",
+   "div": "def-warmup",
+   "kind": "def",
+   "title": "Learning-rate warmup",
+   "external": false
+  },
+  {
+   "id": "dds/pytorch-basics#def-automatic-differentiation",
+   "site": "dds",
+   "page": "pytorch-basics",
+   "div": "def-automatic-differentiation",
+   "kind": "def",
+   "title": "Automatic differentiation (autodiff)",
+   "external": false
+  },
+  {
+   "id": "dds/pytorch-basics#def-broadcasting",
+   "site": "dds",
+   "page": "pytorch-basics",
+   "div": "def-broadcasting",
+   "kind": "def",
+   "title": "Broadcasting",
+   "external": false
+  },
+  {
+   "id": "dds/pytorch-basics#def-device",
+   "site": "dds",
+   "page": "pytorch-basics",
+   "div": "def-device",
+   "kind": "def",
+   "title": "Device",
+   "external": false
+  },
+  {
+   "id": "dds/pytorch-basics#def-dtype",
+   "site": "dds",
+   "page": "pytorch-basics",
+   "div": "def-dtype",
+   "kind": "def",
+   "title": "Data type",
+   "external": false
+  },
+  {
+   "id": "dds/pytorch-basics#def-module",
+   "site": "dds",
+   "page": "pytorch-basics",
+   "div": "def-module",
+   "kind": "def",
+   "title": "PyTorch module",
+   "external": false
+  },
+  {
+   "id": "dds/pytorch-basics#def-shape",
+   "site": "dds",
+   "page": "pytorch-basics",
+   "div": "def-shape",
+   "kind": "def",
+   "title": "Shape",
+   "external": false
+  },
+  {
+   "id": "dds/pytorch-basics#def-tensor",
+   "site": "dds",
+   "page": "pytorch-basics",
+   "div": "def-tensor",
+   "kind": "def",
+   "title": "Tensor",
+   "external": false
+  },
+  {
+   "id": "dds/pytorch-basics#def-training-step",
+   "site": "dds",
+   "page": "pytorch-basics",
+   "div": "def-training-step",
+   "kind": "def",
+   "title": "Training step",
+   "external": false
+  },
+  {
+   "id": "dds/pytorch-basics#thm-log-loss-slope",
+   "site": "dds",
+   "page": "pytorch-basics",
+   "div": "thm-log-loss-slope",
+   "kind": "thm",
+   "title": "The slope of the soft rule's log loss",
+   "external": false
+  },
+  {
+   "id": "dds/regularization#def-data-augmentation",
+   "site": "dds",
+   "page": "regularization",
+   "div": "def-data-augmentation",
+   "kind": "def",
+   "title": "Data augmentation",
+   "external": false
+  },
+  {
+   "id": "dds/regularization#def-dropconnect",
+   "site": "dds",
+   "page": "regularization",
+   "div": "def-dropconnect",
+   "kind": "def",
+   "title": "DropConnect",
+   "external": false
+  },
+  {
+   "id": "dds/regularization#def-dropout",
+   "site": "dds",
+   "page": "regularization",
+   "div": "def-dropout",
+   "kind": "def",
+   "title": "Dropout",
+   "external": false
+  },
+  {
+   "id": "dds/regularization#def-early-stopping",
+   "site": "dds",
+   "page": "regularization",
+   "div": "def-early-stopping",
+   "kind": "def",
+   "title": "Early stopping",
+   "external": false
+  },
+  {
+   "id": "dds/regularization#def-sparse-representation",
+   "site": "dds",
+   "page": "regularization",
+   "div": "def-sparse-representation",
+   "kind": "def",
+   "title": "Sparse representation",
+   "external": false
+  },
+  {
+   "id": "dds/rnns#def-bptt",
+   "site": "dds",
+   "page": "rnns",
+   "div": "def-bptt",
+   "kind": "def",
+   "title": "Backpropagation through time",
+   "external": false
+  },
+  {
+   "id": "dds/rnns#def-deep-input",
+   "site": "dds",
+   "page": "rnns",
+   "div": "def-deep-input",
+   "kind": "def",
+   "title": "Deep input-to-hidden function (deep input)",
+   "external": false
+  },
+  {
+   "id": "dds/rnns#def-deep-output-rnn",
+   "site": "dds",
+   "page": "rnns",
+   "div": "def-deep-output-rnn",
+   "kind": "def",
+   "title": "Deep-output recurrent network (DO-RNN)",
+   "external": false
+  },
+  {
+   "id": "dds/rnns#def-deep-transition-rnn",
+   "site": "dds",
+   "page": "rnns",
+   "div": "def-deep-transition-rnn",
+   "kind": "def",
+   "title": "Deep-transition recurrent network (DT-RNN)",
+   "external": false
+  },
+  {
+   "id": "dds/rnns#def-embedding",
+   "site": "dds",
+   "page": "rnns",
+   "div": "def-embedding",
+   "kind": "def",
+   "title": "Embedding layer",
+   "external": false
+  },
+  {
+   "id": "dds/rnns#def-gru",
+   "site": "dds",
+   "page": "rnns",
+   "div": "def-gru",
+   "kind": "def",
+   "title": "Gated recurrent unit (GRU)",
+   "external": false
+  },
+  {
+   "id": "dds/rnns#def-truncated-bptt",
+   "site": "dds",
+   "page": "rnns",
+   "div": "def-truncated-bptt",
+   "kind": "def",
+   "title": "Truncated backpropagation through time",
+   "external": false
+  },
+  {
+   "id": "dds/rnns#lem-state-jacobian",
+   "site": "dds",
+   "page": "rnns",
+   "div": "lem-state-jacobian",
+   "kind": "lem",
+   "title": "The Jacobian of a tanh recurrent layer's state is a product of one factor $\\matr{D}_t \\matr{W}_h$ per step",
+   "external": false
+  },
+  {
+   "id": "dds/rnns#thm-bptt",
+   "site": "dds",
+   "page": "rnns",
+   "div": "thm-bptt",
+   "kind": "thm",
+   "title": "Backpropagation through time: the gradient for the shared weight matrix is a sum of one outer product per step",
+   "external": false
+  },
+  {
+   "id": "dds/rnns#thm-jacobian-bound",
+   "site": "dds",
+   "page": "rnns",
+   "div": "thm-jacobian-bound",
+   "kind": "thm",
+   "title": "The Jacobian of a tanh recurrent layer across $T - k$ steps has norm at most $\\norm{\\matr{W}_h}^{T-k}$",
+   "external": false
+  },
+  {
+   "id": "dds/training-deep-networks#def-exploding-gradient",
+   "site": "dds",
+   "page": "training-deep-networks",
+   "div": "def-exploding-gradient",
+   "kind": "def",
+   "title": "Exploding gradient",
+   "external": false
+  },
+  {
+   "id": "dds/training-deep-networks#def-glorot-initialization",
+   "site": "dds",
+   "page": "training-deep-networks",
+   "div": "def-glorot-initialization",
+   "kind": "def",
+   "title": "Glorot initialization",
+   "external": false
+  },
+  {
+   "id": "dds/training-deep-networks#def-gradient-clipping",
+   "site": "dds",
+   "page": "training-deep-networks",
+   "div": "def-gradient-clipping",
+   "kind": "def",
+   "title": "Gradient clipping",
+   "external": false
+  },
+  {
+   "id": "dds/training-deep-networks#def-he-initialization",
+   "site": "dds",
+   "page": "training-deep-networks",
+   "div": "def-he-initialization",
+   "kind": "def",
+   "title": "He initialization",
+   "external": false
+  },
+  {
+   "id": "dds/training-deep-networks#def-leaky-relu",
+   "site": "dds",
+   "page": "training-deep-networks",
+   "div": "def-leaky-relu",
+   "kind": "def",
+   "title": "Leaky ReLU (leaky rectifier)",
+   "external": false
+  },
+  {
+   "id": "dds/training-deep-networks#def-residual-connection",
+   "site": "dds",
+   "page": "training-deep-networks",
+   "div": "def-residual-connection",
+   "kind": "def",
+   "title": "Residual connection (skip connection, shortcut connection)",
+   "external": false
+  },
+  {
+   "id": "dds/training-deep-networks#def-saliency-map",
+   "site": "dds",
+   "page": "training-deep-networks",
+   "div": "def-saliency-map",
+   "kind": "def",
+   "title": "Saliency map",
+   "external": false
+  },
+  {
+   "id": "dds/training-deep-networks#def-saturation",
+   "site": "dds",
+   "page": "training-deep-networks",
+   "div": "def-saturation",
+   "kind": "def",
+   "title": "Saturated unit",
+   "external": false
+  },
+  {
+   "id": "dds/training-deep-networks#prp-tanh-derivative",
+   "site": "dds",
+   "page": "training-deep-networks",
+   "div": "prp-tanh-derivative",
+   "kind": "prp",
+   "title": "The derivative of the hyperbolic tangent is one minus its square",
+   "external": false
+  },
+  {
+   "id": "itds/entropy#def-perplexity",
+   "site": "itds",
+   "page": "entropy",
+   "div": "def-perplexity",
+   "kind": "def",
+   "title": "perplexity",
+   "external": true,
+   "url": "https://morrison-lab.github.io/itds/entropy.html#def-perplexity"
+  },
+  {
+   "id": "lads/linear-algebra-angles#def-angle",
+   "site": "lads",
+   "page": "linear-algebra-angles",
+   "div": "def-angle",
+   "kind": "def",
+   "title": "angle",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle"
+  },
+  {
+   "id": "lads/linear-algebra-bases#def-dimension",
+   "site": "lads",
+   "page": "linear-algebra-bases",
+   "div": "def-dimension",
+   "kind": "def",
+   "title": "dimension",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension"
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#def-norm",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "def-norm",
+   "kind": "def",
+   "title": "norm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm"
+  },
+  {
+   "id": "lads/linear-algebra-linear-maps#def-affine-map",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-affine-map",
+   "kind": "def",
+   "title": "affine map",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map"
+  },
+  {
+   "id": "lads/linear-algebra-linear-maps#def-affine-offset",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-affine-offset",
+   "kind": "def",
+   "title": "affine offset",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix",
+   "kind": "def",
+   "title": "matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix-column",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-column",
+   "kind": "def",
+   "title": "matrix column",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix-row",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-row",
+   "kind": "def",
+   "title": "matrix row",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-tensor",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-tensor",
+   "kind": "def",
+   "title": "tensor",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-tensor"
+  },
+  {
+   "id": "lads/linear-algebra-matrix-multiplication#def-matrix-mult",
+   "site": "lads",
+   "page": "linear-algebra-matrix-multiplication",
+   "div": "def-matrix-mult",
+   "kind": "def",
+   "title": "matrix mult",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult"
+  },
+  {
+   "id": "lads/linear-algebra-subspaces#def-rank",
+   "site": "lads",
+   "page": "linear-algebra-subspaces",
+   "div": "def-rank",
+   "kind": "def",
+   "title": "rank",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-column-vector",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-column-vector",
+   "kind": "def",
+   "title": "column vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-dot-product",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-dot-product",
+   "kind": "def",
+   "title": "dot product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-mean",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-mean",
+   "kind": "def",
+   "title": "mean",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-weight",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-weight",
+   "kind": "def",
+   "title": "weight",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-weighted-average",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-weighted-average",
+   "kind": "def",
+   "title": "weighted average",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average"
+  },
+  {
+   "id": "mds/algebra-basics#def-square",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-square",
+   "kind": "def",
+   "title": "square",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square"
+  },
+  {
+   "id": "mds/algebra-exponentials#def-logarithm",
+   "site": "mds",
+   "page": "algebra-exponentials",
+   "div": "def-logarithm",
+   "kind": "def",
+   "title": "logarithm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm"
+  },
+  {
+   "id": "mds/algebra-polynomials#def-intercept-term",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-intercept-term",
+   "kind": "def",
+   "title": "intercept term",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term"
+  },
+  {
+   "id": "mds/algebra-sums#def-summation",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-summation",
+   "kind": "def",
+   "title": "summation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-summation"
+  },
+  {
+   "id": "mds/algebra-trigonometry#def-radian",
+   "site": "mds",
+   "page": "algebra-trigonometry",
+   "div": "def-radian",
+   "kind": "def",
+   "title": "radian",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-radian"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-derivative",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-derivative",
+   "kind": "def",
+   "title": "derivative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative"
+  },
+  {
+   "id": "mds/calculus-derivatives#thm-chain-rule",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "thm-chain-rule",
+   "kind": "thm",
+   "title": "chain rule",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule"
+  },
+  {
+   "id": "pds/entropy#def-kl-divergence",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-kl-divergence",
+   "kind": "def",
+   "title": "kl divergence",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence"
+  },
+  {
+   "id": "pds/expectation#def-expectation",
+   "site": "pds",
+   "page": "expectation",
+   "div": "def-expectation",
+   "kind": "def",
+   "title": "expectation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/expectation.html#def-expectation"
+  },
+  {
+   "id": "pds/expectation#def-input",
+   "site": "pds",
+   "page": "expectation",
+   "div": "def-input",
+   "kind": "def",
+   "title": "input",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/expectation.html#def-input"
+  },
+  {
+   "id": "pds/loss-risk#def-input",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-input",
+   "kind": "def",
+   "title": "input",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-input"
+  },
+  {
+   "id": "pds/notation#def-random",
+   "site": "pds",
+   "page": "notation",
+   "div": "def-random",
+   "kind": "def",
+   "title": "random",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/notation.html#def-random"
+  },
+  {
+   "id": "pds/probability-basics#def-log-odds",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-log-odds",
+   "kind": "def",
+   "title": "log odds",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds"
+  },
+  {
+   "id": "pds/probability-basics#def-probability",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-probability",
+   "kind": "def",
+   "title": "probability",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-probability"
+  },
+  {
+   "id": "pds/probability-basics#thm-chain-rule-events",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "thm-chain-rule-events",
+   "kind": "thm",
+   "title": "chain rule events",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events"
+  },
+  {
+   "id": "pds/random-variables#def-cond-density",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-cond-density",
+   "kind": "def",
+   "title": "cond density",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-cond-density"
+  },
+  {
+   "id": "pds/random-variables#def-continuous-rv",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-continuous-rv",
+   "kind": "def",
+   "title": "continuous rv",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv"
+  },
+  {
+   "id": "pds/random-variables#def-distribution",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-distribution",
+   "kind": "def",
+   "title": "distribution",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-distribution"
+  },
+  {
+   "id": "pds/random-variables#def-normal",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-normal",
+   "kind": "def",
+   "title": "normal",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-normal"
+  },
+  {
+   "id": "pds/random-variables#def-pdf",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-pdf",
+   "kind": "def",
+   "title": "pdf",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-pdf"
+  },
+  {
+   "id": "pds/variance-covariance#def-cov-vec-x",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "def-cov-vec-x",
+   "kind": "def",
+   "title": "cov vec x",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x"
+  },
+  {
+   "id": "pds/variance-covariance#def-sd",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "def-sd",
+   "kind": "def",
+   "title": "sd",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-sd"
+  },
+  {
+   "id": "sds/classification#def-class",
+   "site": "sds",
+   "page": "classification",
+   "div": "def-class",
+   "kind": "def",
+   "title": "class",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/classification.html#def-class"
+  }
+ ],
+ "edges": [
+  [
+   "dds/applications#def-in-context-learning",
+   "dds/attention-transformers#def-pretraining"
+  ],
+  [
+   "dds/applications#def-in-context-learning",
+   "dds/language-models#def-language-model"
+  ],
+  [
+   "dds/applications#def-large-language-model",
+   "dds/attention-transformers#def-pretraining"
+  ],
+  [
+   "dds/applications#def-large-language-model",
+   "dds/attention-transformers#def-transformer-block"
+  ],
+  [
+   "dds/applications#def-large-language-model",
+   "dds/language-models#def-language-model"
+  ],
+  [
+   "dds/applications#def-lora",
+   "dds/attention-transformers#def-pretraining"
+  ],
+  [
+   "dds/applications#def-lora",
+   "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "dds/applications#def-vision-transformer",
+   "dds/attention-transformers#def-positional-encoding"
+  ],
+  [
+   "dds/applications#def-vision-transformer",
+   "dds/attention-transformers#def-transformer-block"
+  ],
+  [
+   "dds/attention-overview#def-contextualized-embedding",
+   "dds/attention-overview#def-token"
+  ],
+  [
+   "dds/attention-overview#def-contextualized-embedding",
+   "dds/rnns#def-embedding"
+  ],
+  [
+   "dds/attention-overview#def-contextualized-embedding",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "dds/attention-overview#def-token",
+   "dds/language-models#def-language-model"
+  ],
+  [
+   "dds/attention-overview#def-token",
+   "pds/expectation#def-input"
+  ],
+  [
+   "dds/attention-transformers#def-attention",
+   "dds/attention-transformers#def-key"
+  ],
+  [
+   "dds/attention-transformers#def-attention",
+   "dds/attention-transformers#def-query"
+  ],
+  [
+   "dds/attention-transformers#def-attention",
+   "dds/attention-transformers#def-value"
+  ],
+  [
+   "dds/attention-transformers#def-attention",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "dds/attention-transformers#def-attention"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "dds/attention-transformers#def-key"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "dds/attention-transformers#def-query"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "dds/attention-transformers#def-value"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "dds/attention-transformers#def-attention-head",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "dds/attention-transformers#def-causal-mask",
+   "dds/attention-transformers#def-self-attention"
+  ],
+  [
+   "dds/attention-transformers#def-cross-attention",
+   "dds/attention-transformers#def-attention"
+  ],
+  [
+   "dds/attention-transformers#def-key",
+   "dds/attention-transformers#def-query"
+  ],
+  [
+   "dds/attention-transformers#def-key",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "dds/attention-transformers#def-key",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "dds/attention-transformers#def-multi-head-attention",
+   "dds/attention-transformers#def-attention"
+  ],
+  [
+   "dds/attention-transformers#def-multi-head-attention",
+   "dds/attention-transformers#def-attention-head"
+  ],
+  [
+   "dds/attention-transformers#def-permutation-equivariance",
+   "dds/attention-transformers#def-self-attention"
+  ],
+  [
+   "dds/attention-transformers#def-positional-encoding",
+   "dds/attention-transformers#def-self-attention"
+  ],
+  [
+   "dds/attention-transformers#def-positional-encoding",
+   "dds/rnns#def-embedding"
+  ],
+  [
+   "dds/attention-transformers#def-pretraining",
+   "dds/attention-transformers#def-causal-mask"
+  ],
+  [
+   "dds/attention-transformers#def-pretraining",
+   "dds/cnns#def-fine-tuning"
+  ],
+  [
+   "dds/attention-transformers#def-query",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "dds/attention-transformers#def-query",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "dds/attention-transformers#def-query",
+   "lads/linear-algebra-vectors#def-weight"
+  ],
+  [
+   "dds/attention-transformers#def-query",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "dds/attention-transformers#def-self-attention",
+   "dds/attention-transformers#def-attention"
+  ],
+  [
+   "dds/attention-transformers#def-sinusoidal-encoding",
+   "dds/attention-transformers#def-positional-encoding"
+  ],
+  [
+   "dds/attention-transformers#def-sinusoidal-encoding",
+   "lads/linear-algebra-angles#def-angle"
+  ],
+  [
+   "dds/attention-transformers#def-sinusoidal-encoding",
+   "mds/algebra-trigonometry#def-radian"
+  ],
+  [
+   "dds/attention-transformers#def-transformer-block",
+   "dds/attention-transformers#def-multi-head-attention"
+  ],
+  [
+   "dds/attention-transformers#def-transformer-block",
+   "dds/feedforward-networks#def-feedforward-network"
+  ],
+  [
+   "dds/attention-transformers#def-transformer-block",
+   "dds/feedforward-networks#def-hidden-layer"
+  ],
+  [
+   "dds/attention-transformers#def-transformer-block",
+   "dds/normalization#def-layer-norm"
+  ],
+  [
+   "dds/attention-transformers#def-transformer-block",
+   "dds/training-deep-networks#def-residual-connection"
+  ],
+  [
+   "dds/attention-transformers#def-transformer-block",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "dds/attention-transformers#def-value",
+   "dds/attention-transformers#def-key"
+  ],
+  [
+   "dds/attention-transformers#def-value",
+   "dds/attention-transformers#def-query"
+  ],
+  [
+   "dds/attention-transformers#def-value",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "dds/attention-transformers#def-value",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "dds/backpropagation#def-backpropagation",
+   "dds/backpropagation#def-computational-graph"
+  ],
+  [
+   "dds/backpropagation#def-backpropagation",
+   "dds/pytorch-basics#def-automatic-differentiation"
+  ],
+  [
+   "dds/backpropagation#def-backpropagation",
+   "mds/calculus-derivatives#thm-chain-rule"
+  ],
+  [
+   "dds/backpropagation#def-vanishing-gradient",
+   "dds/backpropagation#def-backpropagation"
+  ],
+  [
+   "dds/backpropagation#def-vanishing-gradient",
+   "dds/training-deep-networks#def-exploding-gradient"
+  ],
+  [
+   "dds/backpropagation#thm-ce-logit-grad",
+   "dds/feedforward-networks#def-logits"
+  ],
+  [
+   "dds/cnns#def-fine-tuning",
+   "dds/cnns#def-transfer-learning"
+  ],
+  [
+   "dds/cnns#def-receptive-field",
+   "dds/feedforward-networks#def-unit"
+  ],
+  [
+   "dds/course-overview#def-deep-learning",
+   "dds/course-overview#def-representation-learning"
+  ],
+  [
+   "dds/data-loading#def-data-loader",
+   "dds/data-loading#def-map-style-dataset"
+  ],
+  [
+   "dds/dl-experiments#def-nuisance-hyperparameter",
+   "dds/dl-experiments#def-scientific-hyperparameter"
+  ],
+  [
+   "dds/ethics#def-model-card",
+   "dds/ethics#def-disaggregated-evaluation"
+  ],
+  [
+   "dds/feedforward-networks#def-activation-function",
+   "dds/feedforward-networks#def-hidden-layer"
+  ],
+  [
+   "dds/feedforward-networks#def-activation-function",
+   "lads/linear-algebra-linear-maps#def-affine-map"
+  ],
+  [
+   "dds/feedforward-networks#def-feedforward-network",
+   "dds/feedforward-networks#def-activation-function"
+  ],
+  [
+   "dds/feedforward-networks#def-feedforward-network",
+   "dds/feedforward-networks#def-hidden-layer"
+  ],
+  [
+   "dds/feedforward-networks#def-logits",
+   "pds/probability-basics#def-log-odds"
+  ],
+  [
+   "dds/feedforward-networks#def-pre-activation",
+   "dds/feedforward-networks#def-activation-function"
+  ],
+  [
+   "dds/feedforward-networks#def-pre-activation",
+   "dds/feedforward-networks#def-hidden-layer"
+  ],
+  [
+   "dds/feedforward-networks#def-relu",
+   "dds/feedforward-networks#def-activation-function"
+  ],
+  [
+   "dds/feedforward-networks#def-relu",
+   "dds/feedforward-networks#def-hidden-layer"
+  ],
+  [
+   "dds/feedforward-networks#def-unit",
+   "dds/feedforward-networks#def-hidden-layer"
+  ],
+  [
+   "dds/feedforward-networks#thm-log-softmax",
+   "dds/feedforward-networks#def-log-sum-exp"
+  ],
+  [
+   "dds/feedforward-networks#thm-universal-approximation",
+   "dds/feedforward-networks#def-activation-function"
+  ],
+  [
+   "dds/feedforward-networks#thm-universal-approximation",
+   "dds/feedforward-networks#def-relu"
+  ],
+  [
+   "dds/generative-models#def-diffusion-model",
+   "dds/generative-models#def-forward-process"
+  ],
+  [
+   "dds/generative-models#def-vae",
+   "dds/generative-models#def-reparameterization"
+  ],
+  [
+   "dds/generative-models#def-vae",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "dds/generative-models#def-vae",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "dds/generative-models#thm-best-discriminator",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/random-variables#def-cond-density"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "dds/generative-models#thm-forward-marginal",
+   "dds/generative-models#def-forward-process"
+  ],
+  [
+   "dds/generative-models#thm-forward-marginal",
+   "pds/variance-covariance#def-cov-vec-x"
+  ],
+  [
+   "dds/language-models#def-add-one-smoothing",
+   "dds/language-models#def-bigram-model"
+  ],
+  [
+   "dds/language-models#def-bigram-model",
+   "dds/language-models#def-language-model"
+  ],
+  [
+   "dds/language-models#def-greedy-decoding",
+   "dds/language-models#def-language-model"
+  ],
+  [
+   "dds/language-models#def-greedy-decoding",
+   "pds/notation#def-random"
+  ],
+  [
+   "dds/language-models#def-language-model",
+   "pds/probability-basics#thm-chain-rule-events"
+  ],
+  [
+   "dds/language-models#def-ngram-model",
+   "dds/language-models#def-bigram-model"
+  ],
+  [
+   "dds/language-models#def-ngram-model",
+   "dds/language-models#def-language-model"
+  ],
+  [
+   "dds/language-models#def-ngram-model",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "dds/language-models#def-perplexity",
+   "dds/language-models#def-language-model"
+  ],
+  [
+   "dds/language-models#def-perplexity",
+   "itds/entropy#def-perplexity"
+  ],
+  [
+   "dds/language-models#def-teacher-forcing",
+   "dds/language-models#def-language-model"
+  ],
+  [
+   "dds/language-models#def-temperature",
+   "dds/feedforward-networks#def-logits"
+  ],
+  [
+   "dds/language-models#def-temperature",
+   "dds/language-models#def-greedy-decoding"
+  ],
+  [
+   "dds/normalization#def-batch-norm",
+   "dds/feedforward-networks#def-pre-activation"
+  ],
+  [
+   "dds/normalization#def-layer-norm",
+   "dds/feedforward-networks#def-pre-activation"
+  ],
+  [
+   "dds/normalization#def-layer-norm",
+   "dds/feedforward-networks#def-unit"
+  ],
+  [
+   "dds/pytorch-basics#def-broadcasting",
+   "dds/pytorch-basics#def-shape"
+  ],
+  [
+   "dds/pytorch-basics#def-broadcasting",
+   "dds/pytorch-basics#def-tensor"
+  ],
+  [
+   "dds/pytorch-basics#def-device",
+   "dds/pytorch-basics#def-tensor"
+  ],
+  [
+   "dds/pytorch-basics#def-dtype",
+   "dds/pytorch-basics#def-tensor"
+  ],
+  [
+   "dds/pytorch-basics#def-module",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "dds/pytorch-basics#def-shape",
+   "dds/pytorch-basics#def-tensor"
+  ],
+  [
+   "dds/pytorch-basics#def-tensor",
+   "dds/course-overview#def-deep-learning"
+  ],
+  [
+   "dds/pytorch-basics#def-tensor",
+   "lads/linear-algebra-matrices#def-tensor"
+  ],
+  [
+   "dds/pytorch-basics#def-training-step",
+   "dds/pytorch-basics#def-automatic-differentiation"
+  ],
+  [
+   "dds/regularization#def-dropconnect",
+   "dds/feedforward-networks#def-pre-activation"
+  ],
+  [
+   "dds/regularization#def-dropconnect",
+   "dds/pytorch-basics#def-training-step"
+  ],
+  [
+   "dds/regularization#def-dropconnect",
+   "lads/linear-algebra-linear-maps#def-affine-offset"
+  ],
+  [
+   "dds/regularization#def-dropconnect",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "dds/regularization#def-dropconnect",
+   "lads/linear-algebra-vectors#def-weight"
+  ],
+  [
+   "dds/regularization#def-dropconnect",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "dds/regularization#def-dropconnect",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "dds/regularization#def-dropout",
+   "dds/feedforward-networks#def-unit"
+  ],
+  [
+   "dds/regularization#def-dropout",
+   "dds/pytorch-basics#def-training-step"
+  ],
+  [
+   "dds/regularization#def-sparse-representation",
+   "dds/feedforward-networks#def-hidden-layer"
+  ],
+  [
+   "dds/regularization#def-sparse-representation",
+   "dds/feedforward-networks#def-unit"
+  ],
+  [
+   "dds/regularization#def-sparse-representation",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "dds/rnns#def-bptt",
+   "dds/backpropagation#def-backpropagation"
+  ],
+  [
+   "dds/rnns#def-bptt",
+   "dds/rnns#thm-bptt"
+  ],
+  [
+   "dds/rnns#def-deep-input",
+   "dds/feedforward-networks#def-hidden-layer"
+  ],
+  [
+   "dds/rnns#def-deep-output-rnn",
+   "dds/feedforward-networks#def-feedforward-network"
+  ],
+  [
+   "dds/rnns#def-deep-output-rnn",
+   "dds/feedforward-networks#def-hidden-layer"
+  ],
+  [
+   "dds/rnns#def-deep-transition-rnn",
+   "dds/feedforward-networks#def-feedforward-network"
+  ],
+  [
+   "dds/rnns#def-deep-transition-rnn",
+   "dds/feedforward-networks#def-hidden-layer"
+  ],
+  [
+   "dds/rnns#def-truncated-bptt",
+   "dds/rnns#def-bptt"
+  ],
+  [
+   "dds/rnns#def-truncated-bptt",
+   "dds/rnns#thm-bptt"
+  ],
+  [
+   "dds/rnns#def-truncated-bptt",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "dds/rnns#lem-state-jacobian",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "dds/rnns#thm-bptt",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "dds/rnns#thm-jacobian-bound",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "dds/training-deep-networks#def-glorot-initialization",
+   "dds/pytorch-basics#def-shape"
+  ],
+  [
+   "dds/training-deep-networks#def-glorot-initialization",
+   "lads/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "dds/training-deep-networks#def-glorot-initialization",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "dds/training-deep-networks#def-glorot-initialization",
+   "pds/notation#def-random"
+  ],
+  [
+   "dds/training-deep-networks#def-glorot-initialization",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "dds/training-deep-networks#def-glorot-initialization",
+   "pds/variance-covariance#def-sd"
+  ],
+  [
+   "dds/training-deep-networks#def-gradient-clipping",
+   "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "dds/training-deep-networks#def-he-initialization",
+   "lads/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "dds/training-deep-networks#def-he-initialization",
+   "mds/algebra-polynomials#def-intercept-term"
+  ],
+  [
+   "dds/training-deep-networks#def-he-initialization",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "dds/training-deep-networks#def-leaky-relu",
+   "dds/feedforward-networks#def-unit"
+  ],
+  [
+   "dds/training-deep-networks#def-leaky-relu",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "dds/training-deep-networks#def-residual-connection",
+   "dds/feedforward-networks#def-hidden-layer"
+  ],
+  [
+   "dds/training-deep-networks#def-residual-connection",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "dds/training-deep-networks#def-saliency-map",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "dds/training-deep-networks#def-saliency-map",
+   "sds/classification#def-class"
+  ],
+  [
+   "dds/training-deep-networks#def-saturation",
+   "dds/feedforward-networks#def-pre-activation"
+  ],
+  [
+   "dds/training-deep-networks#def-saturation",
+   "dds/feedforward-networks#def-unit"
+  ],
+  [
+   "dds/training-deep-networks#def-saturation",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "dds/training-deep-networks#prp-tanh-derivative",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "dds/training-deep-networks#prp-tanh-derivative",
+   "mds/calculus-derivatives#def-derivative"
+  ]
+ ],
+ "cycles": [],
+ "forwardReferences": []
+}
