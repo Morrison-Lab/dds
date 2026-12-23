@@ -46,7 +46,7 @@ with and without [batch normalization](#def-batch-norm).
 
 :::
 
-Each block brings every [pre-activation](feedforward-networks.qmd#def-pre-activation) back to [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) 1 across the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) before the [ReLU](feedforward-networks.qmd#def-relu), <!-- check-term-links: allow: a building block of the network, not a block matrix -->
+Each block brings every [pre-activation](feedforward-networks.qmd#def-pre-activation) back to [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) 1 across the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) before the [ReLU](feedforward-networks.qmd#def-relu),
 so the images stay as far apart at the last block as at the first. <!-- check-term-links: allow: pictures, not images of a function -->
 
 :::
