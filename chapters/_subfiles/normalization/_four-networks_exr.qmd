@@ -6,6 +6,7 @@ Which of `make_deep()`,
 `make_deep(make_norm=nn.BatchNorm1d)`,
 `make_deep(residual=True)`
 and `make_deep(make_norm=nn.BatchNorm1d, residual=True)`
-reaches the lowest training loss in the 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of `train()`?
+reaches the lowest [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) in the 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of `train()`,
+on average over 10 [random seed](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed)s?
 
 :::

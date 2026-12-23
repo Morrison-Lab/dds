@@ -60,6 +60,13 @@ def train(net, n_epochs=5, lr=0.01, batch_size=32, seed=0):
     return train_loss, test_acc
 
 
+def train_seeds(n_seeds=10, **options):
+    # Runs train() once for each seed from 1 to n_seeds; one row per run.
+    # The seed sets the starting weights and the order of the minibatches.
+    runs = [train(make_deep(seed=seed, **options), seed=seed) for seed in range(1, n_seeds + 1)]
+    return pd.DataFrame(runs, columns=["train_loss", "test_accuracy"])
+
+
 def first_layer_grad(net):
     # Size of the loss gradient for the first layer's weights, on 256 training images.
     net.train()
@@ -95,6 +102,8 @@ then 20 copies of `Block`.
 `train()` runs 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of minibatch stochastic [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent),
 with batch size 32
 and [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.01.
+`train_seeds()` repeats `train()` for 10 values of the [seed](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed),
+which sets the starting [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) and the order of the minibatches.
 `first_layer_grad()` measures the size of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) that reaches the first layer.
 `image_spread()` measures how much the images differ after each block: <!-- check-term-links: allow: a building block of the network, not a block matrix -->
 the [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of each [unit](feedforward-networks.qmd#def-unit)'s output across 256 images, <!-- check-term-links: allow: pictures, not images of a function -->
