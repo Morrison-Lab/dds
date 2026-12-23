@@ -1118,6 +1118,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square"
   },
   {
+   "id": "mds/algebra-exponentials#def-logarithm",
+   "site": "mds",
+   "page": "algebra-exponentials",
+   "div": "def-logarithm",
+   "kind": "def",
+   "title": "logarithm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm"
+  },
+  {
    "id": "mds/algebra-polynomials#def-intercept-term",
    "site": "mds",
    "page": "algebra-polynomials",
@@ -1156,6 +1166,26 @@
    "title": "chain rule",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule"
+  },
+  {
+   "id": "pds/entropy#def-kl-divergence",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-kl-divergence",
+   "kind": "def",
+   "title": "kl divergence",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence"
+  },
+  {
+   "id": "pds/expectation#def-expectation",
+   "site": "pds",
+   "page": "expectation",
+   "div": "def-expectation",
+   "kind": "def",
+   "title": "expectation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/expectation.html#def-expectation"
   },
   {
    "id": "pds/expectation#def-input",
@@ -1216,6 +1246,26 @@
    "title": "chain rule events",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events"
+  },
+  {
+   "id": "pds/random-variables#def-cond-density",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-cond-density",
+   "kind": "def",
+   "title": "cond density",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-cond-density"
+  },
+  {
+   "id": "pds/random-variables#def-continuous-rv",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-continuous-rv",
+   "kind": "def",
+   "title": "continuous rv",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv"
   },
   {
    "id": "pds/random-variables#def-distribution",
@@ -1600,8 +1650,28 @@
    "dds/generative-models#def-reparameterization"
   ],
   [
+   "dds/generative-models#def-vae",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "dds/generative-models#def-vae",
+   "pds/loss-risk#def-input"
+  ],
+  [
    "dds/generative-models#thm-best-discriminator",
    "pds/random-variables#def-pdf"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/expectation#def-expectation"
   ],
   [
    "dds/generative-models#thm-elbo",
@@ -1610,6 +1680,14 @@
   [
    "dds/generative-models#thm-elbo",
    "pds/probability-basics#def-probability"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/random-variables#def-cond-density"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/random-variables#def-continuous-rv"
   ],
   [
    "dds/generative-models#thm-elbo",
