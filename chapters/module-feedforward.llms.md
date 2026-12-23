@@ -25,8 +25,9 @@ Lecture page: [Feedforward Networks](../chapters/feedforward-networks.llms.md)
 | Lecture section | Book section |
 |:---|:---|
 | [Layers](../chapters/feedforward-networks.llms.md#layers) | [6.1 Example: Learning XOR](https://www.deeplearningbook.org/contents/mlp.html); [6.3 Hidden Units](https://www.deeplearningbook.org/contents/mlp.html) |
-| [Output units and losses](../chapters/feedforward-networks.llms.md#output-units-and-losses) | [6.2 Gradient-Based Learning](https://www.deeplearningbook.org/contents/mlp.html) |
 | [Representational power](../chapters/feedforward-networks.llms.md#representational-power) | [6.4 Architecture Design](https://www.deeplearningbook.org/contents/mlp.html) |
+| [Output units and losses](../chapters/feedforward-networks.llms.md#output-units-and-losses) | [6.2 Gradient-Based Learning](https://www.deeplearningbook.org/contents/mlp.html) |
+| [Training a network](../chapters/feedforward-networks.llms.md#training-a-network) | [6.2 Gradient-Based Learning](https://www.deeplearningbook.org/contents/mlp.html) |
 
 # 2 Backpropagation
 

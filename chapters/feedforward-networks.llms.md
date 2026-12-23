@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-10-29
+Last modified: 2026-12-23
 
 Show code
 
@@ -25,11 +25,12 @@ Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which
 
 ## 1.1 Plan for this lecture
 
-[The PyTorch chapter](../chapters/pytorch-basics.llms.md) fit the [soft 0-or-1 rule](../chapters/pytorch-basics.llms.md#sol-soft-rule-module), a model with one [parameter](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter). This lecture builds models that learn their own [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) of the digits:
+[The PyTorch chapter](../chapters/pytorch-basics.llms.md) fit the [soft 0-or-1 rule](../chapters/pytorch-basics.llms.md#sol-soft-rule-module), a model with one [parameter](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter). These notes build models that learn their own [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) of the digits:
 
 1.  what a stack of linear layers can and cannot compute, and what a function applied between the layers changes;
-2.  how a network turns its last layer’s numbers into class probabilities and a loss, and how PyTorch computes that loss without overflowing;
-3.  how much a network with one layer of learned [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) can represent.
+2.  which [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with one layer of learned [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) can represent, and what more layers add;
+3.  how a network turns its last layer’s numbers into [class](https://morrison-lab.github.io/sds/classification.html#def-class) [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and a [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function), and how PyTorch computes that loss without overflowing;
+4.  whether [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) finds the functions that a network can represent.
 
 ## 1.2 The digits as tensors
 
@@ -161,7 +162,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >      0.44 0.63 0.61 0.41 0.43 0.56 0.49 0.54 0.56 0.56 0.46 0.42 0.59 0.46
 >      0.55 0.54 0.6  0.46]
 >
-> In [Solution 2](#sol-function-between), `torch.sigmoid(first(x))` is a [hidden layer](#def-hidden-layer) of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 32. For the first test image it holds the 32 numbers printed, each between 0 and 1. [`.detach()`](https://rdrr.io/r/base/base-internal.html) drops the record that [automatic differentiation](../chapters/pytorch-basics.llms.md#def-automatic-differentiation) keeps, so that NumPy can print the values.
+> In [Solution 2](#sol-function-between), `torch.sigmoid(first(x))` is a [hidden layer](#def-hidden-layer) of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 32. For the first test image it holds the 32 numbers printed, each between 0 and 1. [`.detach()`](https://docs.pytorch.org/docs/stable/generated/torch.Tensor.detach.html) drops the record that [automatic differentiation](../chapters/pytorch-basics.llms.md#def-automatic-differentiation) keeps, so that NumPy can print the values.
 
 > **NOTE:**
 >
@@ -229,17 +230,34 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >     "tanh": torch.tanh(z),
 >     "max(0, z)": torch.relu(z),
 > }
-> fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
 > for name, value in activations.items():
->     ax.plot(z, value, label=name);
-> ax.axhline(0, color="gray", linewidth=0.5);
-> ax.set_xlabel("z");
-> ax.set_ylabel("g(z)");
-> ax.legend();
-> plt.show()
+>     print(name, value[[0, -1]].numpy().round(3))
 > ```
 >
-> [![Graphs of the logistic function, tanh and max(0, z) for z from -4 to 4. The logistic and tanh curves are S-shaped and level off on both sides; max(0, z) is 0 for negative z and rises along the line z for positive z.](feedforward-networks_files/figure-html/unnamed-chunk-7-1.png)](feedforward-networks_files/figure-html/unnamed-chunk-7-1.png)
+>     logistic [0.018 0.982]
+>     tanh [-0.999  0.999]
+>     max(0, z) [0. 4.]
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+> > for name, value in activations.items():
+> >     ax.plot(z, value, label=name);
+> > ax.axhline(0, color="gray", linewidth=0.5);
+> > ax.set_xlabel("z");
+> > ax.set_ylabel("g(z)");
+> > ax.legend();
+> > plt.show()
+> > ```
+> >
+> > [![Graphs of the logistic function, tanh and max(0, z) for z from -4 to 4. The logistic and tanh curves are S-shaped and level off on both sides; max(0, z) is 0 for negative z and rises along the line z for positive z.](feedforward-networks_files/figure-html/unnamed-chunk-8-1.png)](feedforward-networks_files/figure-html/unnamed-chunk-8-1.png "Figure 1: The logistic function, \tanh and \maxf{0, z}.")
+> >
+> > Figure 1: The [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), $\tanh$ and $\maxf{0, z}$.
+>
+> The printed pairs are each function’s values at $z = -4$ and $z = 4$, the ends of [Figure 1](#fig-three-activations).
 >
 > - **Large positive** $z$. $\sigmoidf{z}$ levels off at 1, and $\tanhf{z}$ levels off at 1, while $\maxf{0, z} = z$ keeps growing.
 > - **Large negative** $z$. $\sigmoidf{z}$ levels off at 0, and $\tanhf{z}$ levels off at $-1$, while $\maxf{0, z}$ is exactly 0 for every negative $z$.
@@ -282,26 +300,36 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 > ``` python
 > z = torch.linspace(-4, 4, 401, requires_grad=True)
-> fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+> functions = {"logistic": torch.sigmoid, "tanh": torch.tanh, "ReLU": torch.relu}
 > slopes = {}
-> for name, g in [("logistic", torch.sigmoid), ("tanh", torch.tanh), ("ReLU", torch.relu)]:
->     (slope,) = torch.autograd.grad(g(z).sum(), z)
->     slopes[name] = slope
->     ax.plot(z.detach(), slope, label=name);
-> ax.set_xlabel("z");
-> ax.set_ylabel("g'(z)");
-> ax.legend();
-> plt.show()
-> ```
->
-> [![Derivatives of the logistic function, tanh and the ReLU for z from -4 to 4. The logistic and tanh derivatives peak at z = 0 and fall toward 0 on both sides; the ReLU derivative is 0 for negative z and 1 for positive z.](feedforward-networks_files/figure-html/unnamed-chunk-9-3.png)](feedforward-networks_files/figure-html/unnamed-chunk-9-3.png)
->
-> Show code
->
-> ``` python
+> for name, g in functions.items():
+>     (slopes[name],) = torch.autograd.grad(g(z).sum(), z)
 > largest_logistic_slope = slopes["logistic"].max().item()
 > logistic_slope_at_4 = slopes["logistic"][-1].item()
+> print(largest_logistic_slope, logistic_slope_at_4)
 > ```
+>
+>     0.25 0.017662733793258667
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+> > for name, slope in slopes.items():
+> >     # The ReLU's derivative jumps at 0, so its two sides are drawn apart.
+> >     height = slope.where(z.abs() > 1e-6, torch.nan) if name == "ReLU" else slope
+> >     ax.plot(z.detach(), height.detach(), label=name);
+> > ax.set_xlabel("z");
+> > ax.set_ylabel("g'(z)");
+> > ax.legend();
+> > plt.show()
+> > ```
+> >
+> > [![Derivatives of the logistic function, tanh and the ReLU for z from -4 to 4. The logistic and tanh derivatives peak at z = 0 and fall toward 0 on both sides; the ReLU derivative is 0 for negative z and 1 for positive z.](feedforward-networks_files/figure-html/unnamed-chunk-12-3.png)](feedforward-networks_files/figure-html/unnamed-chunk-12-3.png "Figure 2: The derivatives of the three activation functions of Exercise 3.")
+> >
+> > Figure 2: The [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the three [activation functions](#def-activation-function) of [Exercise 3](#exr-three-activations).
 >
 > Each output of `g(z)` depends only on the matching entry of `z`, so the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of `g(z).sum()` holds the derivative $g'(z)$ at each point.
 >
@@ -330,7 +358,46 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Example 6 (An MLP for the digits)**  
+> **Example 6 (A network with two hidden layers, drawn)** [Figure 3](#fig-drawn-network) draws a small [feedforward network](#def-feedforward-network) with $K = 2$ [hidden layers](#def-hidden-layer). Each circle is one entry of a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector): an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), a [unit](#def-unit) or an output. Each line is one weight, the entry of $\matr{W}^{(\layeridx)}$ that multiplies the circle on its left in the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) for the circle on its right. The [biases](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) and the [activation function](#def-activation-function) are not drawn.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > def draw_network(ax, sizes, labels):
+> >     # One column of circles per layer, and a line for each weight.
+> >     heights = [[(size - 1) / 2 - i for i in range(size)] for size in sizes]
+> >     for k in range(len(sizes) - 1):
+> >         for left in heights[k]:
+> >             for right in heights[k + 1]:
+> >                 ax.plot([k, k + 1], [left, right], color="gray", lw=0.8, zorder=1);
+> >     for k, column in enumerate(heights):
+> >         ax.scatter([k] * len(column), column, s=350, color="white",
+> >                    edgecolor="black", zorder=2);
+> >         ax.text(k, -2.2, labels[k], ha="center", va="center");
+> >     for k in range(len(sizes) - 1):
+> >         weight_name = r"$\mathbf{W}^{(" + str(k + 1) + ")}$"
+> >         ax.text(k + 0.5, 1.9, weight_name, ha="center", va="center");
+> >     ax.set_ylim(-2.6, 2.2);
+> >     ax.axis("off");
+> >
+> >
+> > fig, ax = plt.subplots(figsize=(6, 3), layout="constrained")
+> > layer_names = ["input", "hidden layer 1", "hidden layer 2", "output"]
+> > draw_network(ax, [3, 4, 3, 2], layer_names)
+> > plt.show()
+> > ```
+> >
+> > [![Four columns of circles, from left to right: 3 inputs, a hidden layer of 4 units, a hidden layer of 3 units, and 2 outputs. A line joins every circle to every circle in the next column, and no line skips a column or stays inside one.](feedforward-networks_files/figure-html/unnamed-chunk-13-5.png)](feedforward-networks_files/figure-html/unnamed-chunk-13-5.png "Figure 3: A feedforward network with 3 inputs, hidden layers of 4 and 3 units, and 2 outputs.")
+> >
+> > Figure 3: A [feedforward network](#def-feedforward-network) with 3 [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input), [hidden layers](#def-hidden-layer) of 4 and 3 [units](#def-unit), and 2 outputs.
+>
+> Each circle in one column is joined to every circle in the next, which is what [fully connected](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected) means, and every line runs from left to right.
+
+> **NOTE:**
+>
+> **Example 7 (An MLP for the digits)**  
 >
 > Show code
 >
@@ -373,17 +440,237 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 > *Deep Learning*’s [Chapter 6](https://www.deeplearningbook.org/contents/mlp.html) covers [feedforward networks](#def-feedforward-network), their output units and their [activation functions](#def-activation-function) [\[1, Ch. 6\]](#ref-goodfellow2016deep).
 
-# 3 Output units and losses
+# 3 Representational power
 
-## 3.1 From scores to probabilities
-
-> **NOTE:**
->
-> **Exercise 5 (From scores to probabilities)** The [MLP](#def-feedforward-network) of [Example 6](#exm-feedforward-network) gives each image 10 real numbers, positive or negative. How can they become 10 probabilities, one per digit, each positive and adding up to 1?
+## 3.1 Bends in a ReLU network
 
 > **NOTE:**
 >
-> *Solution 5*. Apply the [softmax function](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax): exponentiate each number, which makes it positive, then divide by the sum of the exponentials, which makes them add up to 1.
+> **Exercise 5 (The shape of a small ReLU network)** An [MLP](#def-feedforward-network) has one input $z \in \reals$, one [hidden layer](#def-hidden-layer) of $L$ [ReLU](#def-relu) [unit](#def-unit)s, and one output with no [activation function](#def-activation-function):
+>
+> $$\hy = c + \sumto{i}{L} v_i \maxf{0, w_i z + b_i}.$$
+>
+> What does the graph of $\hy$ against $z$ look like?
+
+> **NOTE:**
+>
+> *Solution 5*. For $w_i \neq 0$, [unit](#def-unit) $i$ is 0 on one side of $z = -b_i / w_i$ and the line $w_i z + b_i$ on the other, so its graph is two straight pieces that meet at that point. A weighted sum of such graphs, plus a constant, is still made of straight pieces. It can change slope only where some unit does. So the graph of $\hy$ is a connected chain of straight pieces, with at most $L$ bends.
+>
+> Show code
+>
+> ``` python
+> _ = torch.manual_seed(3)
+> tiny = nn.Sequential(nn.Linear(1, 3), nn.ReLU(), nn.Linear(3, 1))
+> z = torch.linspace(-3, 3, 601).unsqueeze(1)
+> with torch.no_grad():
+>     y_hat = tiny(z)
+>     bends = (-tiny[0].bias / tiny[0].weight.squeeze()).numpy()
+> print(bends)
+> ```
+>
+>     [-0.9542271  -0.07196611 -2.0540195 ]
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+> > ax.plot(z, y_hat);
+> > for bend in bends:
+> >     ax.axvline(bend, color="gray", linestyle=":");
+> > ax.set_xlabel("z");
+> > ax.set_ylabel("network output");
+> > plt.show()
+> > ```
+> >
+> > [![Output of a random ReLU network with 3 hidden units for inputs from -3 to 3: a chain of straight segments that changes slope only at the dotted vertical lines marking the units' bend points.](feedforward-networks_files/figure-html/unnamed-chunk-16-7.png)](feedforward-networks_files/figure-html/unnamed-chunk-16-7.png "Figure 4: A random network with one hidden layer of 3 ReLU units. Each dotted line marks where one unit bends. ")
+> >
+> > Figure 4: A [random](https://morrison-lab.github.io/pds/notation.html#def-random) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with one [hidden layer](#def-hidden-layer) of 3 [ReLU units](#def-relu). Each dotted line marks where one [unit](#def-unit) bends.
+>
+> For a random network with $L = 3$, the dotted lines mark the three points $-b_i / w_i$, and the graph bends at each one that lies in the plotted range.
+
+> **NOTE:**
+>
+> **Exercise 6 (Following any curve)** Let $f$ be a continuous function on an interval $[a, b]$. Could a network like the one in [Exercise 5](#exr-relu-bends) follow $f$ as closely as you like?
+
+> **NOTE:**
+>
+> *Solution 6*. Yes, with enough [unit](#def-unit)s. Mark points on the graph of $f$ at closely spaced values of $z$, and join neighbouring points with straight lines. Because $f$ is continuous on a closed interval, it changes little between nearby points, so the joined-up graph stays as close to $f$ as you like once the points are close enough together. Call the inner points $t_1 < \dots < t_{n - 1}$, and the slopes of the $n$ pieces $s_1, \dots, s_n$. A network like the one in [Exercise 5](#exr-relu-bends) draws the joined-up graph on $[a, b]$ with $n$ [unit](#def-unit)s, one per piece, each with $w_i = 1$:
+>
+> - $c = f(a)$ starts the graph at the first point;
+> - the unit $s_1 \maxf{0, z - a}$ gives the first piece its slope;
+> - for each inner point $t_j$, the unit $\paren{s_{j + 1} - s_j} \maxf{0, z - t_j}$ is 0 to the left of $t_j$, and changes the slope from $s_j$ to $s_{j + 1}$ at $t_j$.
+
+> **NOTE:**
+>
+> **Theorem 1 (Universal approximation)** Let $g$ be a continuous [activation function](#def-activation-function) that is not a polynomial, such as the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) or the [ReLU](#def-relu). For every continuous function $f$ on a closed and bounded set $\mathcal{X} \subset \reals^{\inputdim}$ and every $\epsilon > 0$, there is a [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) $L$ and [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) $\vw_i \in \reals^{\inputdim}$ and $b_i, v_i, c \in \reals$ such that
+>
+> $$\abs{f(\vx) - \paren{c + \sumto{i}{L} v_i \, g\paren{\tp{\vw_i} \vx + b_i}}} < \epsilon
+> \quad \text{for every } \vx \in \mathcal{X}.$$
+>
+> [\[1, Sec. 6.4.1\]](#ref-goodfellow2016deep), [\[5\]](#ref-leshno1993multilayer).
+
+> **NOTE:**
+>
+> *Proof*. For one input and the [ReLU](#def-relu), [Solution 6](#sol-any-curve) gives the idea. Cybenko [\[6\]](#ref-cybenko1989approximation) proved the theorem for logistic-shaped [activation functions](#def-activation-function), Hornik [\[7\]](#ref-hornik1991approximation) for bounded nonconstant ones, and Leshno et al. [\[5\]](#ref-leshno1993multilayer) for every [activation function](#def-activation-function) that is not a polynomial; those proofs need more analysis than these notes assume.
+
+> **NOTE:**
+>
+> **Example 8 (Universal approximation for one input)** For one [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), the [ReLU](#def-relu) and a [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval) $\sb{a, b}$, [Solution 6](#sol-any-curve) builds the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) that [Theorem 1](#thm-universal-approximation) promises. Here it follows $f(z) = \sinf{z}$ on $\sb{0, 2 \pi}$ with $n$ [unit](#def-unit)s, one for each straight piece.
+>
+> Show code
+>
+> ``` python
+> def follow(f, a, b, n):
+>     # The network of n ReLU units that joins n + 1 points on the graph of f.
+>     points = torch.linspace(a, b, n + 1)
+>     slopes = f(points).diff() / points.diff()
+>     v = torch.cat([slopes[:1], slopes.diff()])
+>
+>     def network(z):
+>         units = torch.relu(z.unsqueeze(1) - points[:-1])
+>         return f(points[0]) + (v * units).sum(dim=1)
+>
+>     return network
+>
+>
+> z = torch.linspace(0, 2 * torch.pi, 1001)
+> gaps = {}
+> for n in [4, 8, 16]:
+>     network = follow(torch.sin, 0, 2 * torch.pi, n)
+>     gaps[n] = (network(z) - torch.sin(z)).abs().max().item()
+> print(gaps)
+> ```
+>
+>     {4: 0.21051323413848877, 8: 0.07037723064422607, 16: 0.018846452236175537}
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > fig, ax = plt.subplots(figsize=(6, 3), layout="constrained")
+> > ax.plot(z, torch.sin(z), color="black", lw=2, label="f(z) = sin z");
+> > for n, style in [(4, "--"), (8, "-")]:
+> >     ax.plot(z, follow(torch.sin, 0, 2 * torch.pi, n)(z), style, label=f"{n} units");
+> > ax.set_xlabel("z");
+> > ax.set_ylabel("height");
+> > ax.legend();
+> > plt.show()
+> > ```
+> >
+> > [![One period of the sine curve, with two chains of straight pieces that join points on it. The chain of 4 pieces cuts across the curve's peak and trough sides; the chain of 8 pieces stays closer to the curve.](feedforward-networks_files/figure-html/unnamed-chunk-19-9.png)](feedforward-networks_files/figure-html/unnamed-chunk-19-9.png "Figure 5: The networks of Solution 6 with 4 and 8 units, following \sinf{z}.")
+> >
+> > Figure 5: The [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of [Solution 6](#sol-any-curve) with 4 and 8 [units](#def-unit), following $\sinf{z}$.
+>
+> The largest gap between the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) and $f$ is 0.21 with 4 [unit](#def-unit)s, 0.07 with 8 and 0.02 with 16. So any $\epsilon > 0$ can be met, at the cost of more [unit](#def-unit)s.
+
+## 3.2 What more layers add
+
+> **NOTE:**
+>
+> **Exercise 7 (A network applied to its own output)** Take the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)
+>
+> $$t(z) = \reluf{2 z} - \reluf{4 z - 2},
+> \tag{1}$$
+>
+> which is an [MLP](#def-feedforward-network) with one [hidden layer](#def-hidden-layer) of 2 [ReLU units](#def-relu). On $\sb{0, 1}$ the [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) of $t$ rises in a straight line from 0 to 1 at $z = \frac{1}{2}$, then falls in a straight line back to 0.
+>
+> What does the graph of $t(t(z))$ look like on $\sb{0, 1}$?
+
+> **NOTE:**
+>
+> *Solution 7*. As $z$ goes from 0 to $\frac{1}{2}$, $t(z)$ goes from 0 all the way to 1, so $t(t(z))$ runs through the whole [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) of $t$, up to 1 and back to 0, in half the space. As $z$ goes from $\frac{1}{2}$ to 1, $t(z)$ comes back from 1 to 0, so $t(t(z))$ runs through the same graph again, from right to left. The graph therefore has 2 peaks and 4 straight pieces. Each further application of $t$ doubles both numbers.
+>
+> Show code
+>
+> ``` python
+> def tent(z):
+>     return torch.relu(2 * z) - torch.relu(4 * z - 2)
+>
+>
+> z = torch.linspace(0, 1, 1025)
+> heights = [z]
+> for k in range(3):
+>     heights.append(tent(heights[-1]))
+> # Between two bends the height changes at a constant rate, so a bend is
+> # a grid point where the difference between neighbours changes.
+> n_bends = [(h.diff().diff() != 0).sum().item() for h in heights[1:]]
+> print(n_bends)
+> ```
+>
+>     [1, 3, 7]
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.4), sharey=True, layout="constrained")
+> > titles = ["t(z)", "t(t(z))", "t(t(t(z)))"]
+> > for ax, height, title in zip(axes, heights[1:], titles):
+> >     ax.plot(z, height);
+> >     ax.set_title(title, fontsize=10);
+> >     ax.set_xlabel("z");
+> > axes[0].set_ylabel("height");
+> > plt.show()
+> > ```
+> >
+> > [![Three graphs over the interval from 0 to 1, each made of straight pieces between 0 and 1. The first has one peak, the second two, and the third four.](feedforward-networks_files/figure-html/unnamed-chunk-22-11.png)](feedforward-networks_files/figure-html/unnamed-chunk-22-11.png "Figure 6: The function t of Equation 1 applied once, twice and three times.")
+> >
+> > Figure 6: The function $t$ of [Equation 1](#eq-tent) applied once, twice and three times.
+>
+> The numbers printed are the bends for one, two and three applications of $t$, each one fewer than the number of pieces.
+>
+> $t(t(z))$ is an [MLP](#def-feedforward-network) too, with two [hidden layers](#def-hidden-layer) of 2 [unit](#def-unit)s: the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) to the second [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [ReLU](#def-relu)s, $2 t(z)$ and $4 t(z) - 2$, are [affine functions](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of the first layer’s [unit](#def-unit)s. The construction is Telgarsky’s [\[8, Sec. 3\]](#ref-telgarsky2016benefits).
+
+> **NOTE:**
+>
+> **Exercise 8 (Depth against width)** Applying the function $t$ of [Equation 1](#eq-tent) $K$ times in a row is a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with $K$ [hidden layers](#def-hidden-layer) of 2 [unit](#def-unit)s, so it has $2 K$ [unit](#def-unit)s in all. At least how many [unit](#def-unit)s does a [ReLU](#def-relu) network with one [hidden layer](#def-hidden-layer) need to draw the same [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) on $\sb{0, 1}$?
+
+> **NOTE:**
+>
+> *Solution 8*. The minimum is $2^K$ [unit](#def-unit)s.
+>
+> By [Solution 7](#sol-tent-twice) the [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) has $2^K$ straight pieces, and by [Solution 6](#sol-any-curve) one [unit](#def-unit) per piece is enough. Fewer are not enough:
+>
+> - **Each bend needs a [unit](#def-unit) of its own.** The [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) has $2^K - 1$ bends, and by [Solution 5](#sol-relu-bends) each [unit](#def-unit) makes at most one.
+> - **One [unit](#def-unit) per bend cannot give the first piece its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope).** Each piece covers a height of 1 over a length of $2^{-K}$, so the slopes alternate between $2^K$ and $-2^K$, and each bend changes the slope by $2^{K + 1}$, up or down. A [ReLU unit](#def-relu) is flat on one side of its bend, so on the other side its slope is $2^{K + 1}$ or $-2^{K + 1}$. On the first piece the slopes of the [unit](#def-unit)s then add up to a multiple of $2^{K + 1}$, never to $2^K$.
+>
+> Here are both counts for several numbers of [hidden layers](#def-hidden-layer):
+>
+> Show code
+>
+> ``` python
+> for K in [2, 3, 5, 10]:
+>     print(f"{K} layers: {2 * K} units; one layer: {2 ** K} units")
+> ```
+>
+>     2 layers: 4 units; one layer: 4 units
+>     3 layers: 6 units; one layer: 8 units
+>     5 layers: 10 units; one layer: 32 units
+>     10 layers: 20 units; one layer: 1024 units
+>
+> From $K = 3$ on, the deeper [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) needs fewer [unit](#def-unit)s. Its count grows in proportion to $K$, while the count for one [hidden layer](#def-hidden-layer) doubles with each step of $K$.
+
+> **NOTE:**
+>
+> *Remark 2* (What universal approximation leaves out). [Theorem 1](#thm-universal-approximation) says that some network of one [hidden layer](#def-hidden-layer) comes within $\epsilon$ of $f$. It does not say how wide that network must be, a [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) that can grow very fast with the number of inputs $\inputdim$, nor that training finds its [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), nor that it predicts new data well [\[1, Sec. 6.4.1\]](#ref-goodfellow2016deep).
+>
+> [Depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) can cut the number of [unit](#def-unit)s, as it did in [Solution 8](#sol-tent-units). In general, for [ReLU](#def-relu) networks with the same total number of [unit](#def-unit)s, the number of pieces a deep network can make grows exponentially with its number of layers, while a network with one hidden layer makes far fewer [\[9\]](#ref-montufar2014linear). Some functions with many pieces therefore need far fewer [unit](#def-unit)s in a network with several layers.
+
+# 4 Output units and losses
+
+## 4.1 From scores to probabilities
+
+> **NOTE:**
+>
+> **Exercise 9 (From scores to probabilities)** The [MLP](#def-feedforward-network) of [Example 7](#exm-feedforward-network) gives each image 10 real numbers, positive or negative. How can they become 10 probabilities, one per digit, each positive and adding up to 1?
+
+> **NOTE:**
+>
+> *Solution 9*. Apply the [softmax function](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax): exponentiate each number, which makes it positive, then divide by the sum of the exponentials, which makes them add up to 1.
 >
 > Show code
 >
@@ -416,14 +703,15 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Example 7 (Shifting the logits)**  
+> **Example 9 (Shifting the logits)**  
 >
 > Show code
 >
 > ``` python
 > logits = mlp(x_test[:1])
 > shifted = logits + 5
-> softmax_gap = (torch.softmax(shifted, dim=1) - torch.softmax(logits, dim=1)).abs().max().item()
+> gaps = torch.softmax(shifted, dim=1) - torch.softmax(logits, dim=1)
+> softmax_gap = gaps.abs().max().item()
 > print(logits.detach().numpy().round(3))
 > ```
 >
@@ -441,11 +729,11 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Exercise 6 (The loss before training)** The untrained [MLP](#def-feedforward-network) of [Example 6](#exm-feedforward-network) gives each test image probabilities near $\frac{1}{10}$. About what mean [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) loss should it have on the [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set)?
+> **Exercise 10 (The loss before training)** The untrained [MLP](#def-feedforward-network) of [Example 7](#exm-feedforward-network) gives each test image probabilities near $\frac{1}{10}$. About what mean [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) loss should it have on the [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set)?
 
 > **NOTE:**
 >
-> *Solution 6*. The [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) loss of one image is $-\log$ of the probability the network gives its true class. If every probability is $\frac{1}{10}$, every image’s loss is $-\log \frac{1}{10} = \log 10$, and so is their mean.
+> *Solution 10*. The [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) loss of one image is $-\log$ of the probability the network gives its true class. If every probability is $\frac{1}{10}$, every image’s loss is $-\log \frac{1}{10} = \log 10$, and so is their mean.
 >
 > Show code
 >
@@ -458,15 +746,15 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 > `nn.functional.cross_entropy` takes the [logits](#def-logits) and the true digits, and returns the mean loss over the [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set), 2.307, close to $\log 10 \approx 2.303$. A training run whose first loss is far from $\log C$, for $C$ classes, is worth checking for a bug before it runs further.
 
-## 3.2 Computing the loss from logits
+## 4.2 Computing the loss from logits
 
 > **NOTE:**
 >
-> **Exercise 7 (Softmax straight from its formula)** A trained network can be confident, with [logits](#def-logits) in the hundreds. Take `z` to be the first test image’s logits from [Example 7](#exm-logits) times 1,000. What goes wrong when the softmax of `z` is computed with its formula, `torch.exp(z) / torch.exp(z).sum()`?
+> **Exercise 11 (Softmax straight from its formula)** A trained network can be confident, with [logits](#def-logits) in the hundreds. Take `z` to be the first test image’s logits from [Example 9](#exm-logits) times 1,000. What goes wrong when the softmax of `z` is computed with its formula, `torch.exp(z) / torch.exp(z).sum()`?
 
 > **NOTE:**
 >
-> *Solution 7*.
+> *Solution 11*.
 >
 > Show code
 >
@@ -510,11 +798,11 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Exercise 8 (The log of a softmax probability)** The [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) needs $\log \softmaxf{\vz}_m$, not the probability itself. Write $\log \softmaxf{\vz}_m$ without a [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction).
+> **Exercise 12 (The log of a softmax probability)** The [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) needs $\log \softmaxf{\vz}_m$, not the probability itself. Write $\log \softmaxf{\vz}_m$ without a [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction).
 
 > **NOTE:**
 >
-> *Solution 8*. $$\begin{aligned}
+> *Solution 12*. $$\begin{aligned}
 > \log \softmaxf{\vz}_m
 > &= \log \frac{\e{z_m}}{\sumto{k}{C} \e{z_k}}
 > && \text{(the softmax function)} \\
@@ -536,7 +824,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Example 8 (Log-sum-exp of the logits)**  
+> **Example 10 (Log-sum-exp of the logits)**  
 >
 > Show code
 >
@@ -552,17 +840,17 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Theorem 1 (Log softmax)** For $\vz \in \reals^C$ and $m = 1, \dots, C$,
+> **Theorem 2 (Log softmax)** For $\vz \in \reals^C$ and $m = 1, \dots, C$,
 >
 > $$\log \softmaxf{\vz}_m = z_m - \operatorname{LSE}(\vz).$$
 
 > **NOTE:**
 >
-> *Proof*. By [Solution 8](#sol-log-softmax) and [Definition 8](#def-log-sum-exp).
+> *Proof*. By [Solution 12](#sol-log-softmax) and [Definition 8](#def-log-sum-exp).
 
 > **NOTE:**
 >
-> **Example 9 (Log softmax of the logits)**  
+> **Example 11 (Log softmax of the logits)**  
 >
 > Show code
 >
@@ -587,11 +875,11 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Exercise 9 (Computing log-sum-exp without overflow)** Let $c$ be any number. Write $\operatorname{LSE}(\vz)$ in terms of $c$ and $\operatorname{LSE}$ of the shifted vector $\vz - c$, whose entries are $z_k - c$.
+> **Exercise 13 (Computing log-sum-exp without overflow)** Let $c$ be any number. Write $\operatorname{LSE}(\vz)$ in terms of $c$ and $\operatorname{LSE}$ of the shifted vector $\vz - c$, whose entries are $z_k - c$.
 
 > **NOTE:**
 >
-> *Solution 9*. $$\begin{aligned}
+> *Solution 13*. $$\begin{aligned}
 > \operatorname{LSE}(\vz)
 > &= \log \sumto{k}{C} \e{z_k}
 > && \text{(definition of $\operatorname{LSE}$)} \\
@@ -607,25 +895,25 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Theorem 2 (Shifting log-sum-exp)** For $\vz \in \reals^C$ and any $c \in \reals$,
+> **Theorem 3 (Shifting log-sum-exp)** For $\vz \in \reals^C$ and any $c \in \reals$,
 >
 > $$\operatorname{LSE}(\vz) = c + \operatorname{LSE}(\vz - c).$$
 
 > **NOTE:**
 >
-> *Proof*. By [Solution 9](#sol-shift-lse).
+> *Proof*. By [Solution 13](#sol-shift-lse).
 
 > **NOTE:**
 >
-> **Exercise 10 (Choosing the shift)** Which $c$ in [Theorem 2](#thm-shift-lse) keeps every exponential in $\operatorname{LSE}(\vz - c)$ from overflowing?
+> **Exercise 14 (Choosing the shift)** Which $c$ in [Theorem 3](#thm-shift-lse) keeps every exponential in $\operatorname{LSE}(\vz - c)$ from overflowing?
 
 > **NOTE:**
 >
-> *Solution 10*. Take $c = \max_k z_k$. Then every exponent $z_k - c$ is at most 0, so no exponential exceeds 1. One exponent is exactly 0, so the sum is at least 1, and its log is not $-\infty$.
+> *Solution 14*. Take $c = \max_k z_k$. Then every exponent $z_k - c$ is at most 0, so no exponential exceeds 1. One exponent is exactly 0, so the sum is at least 1, and its log is not $-\infty$.
 
 > **NOTE:**
 >
-> **Example 10 (The confident logits again)**  
+> **Example 12 (The confident logits again)**  
 >
 > Show code
 >
@@ -646,69 +934,58 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >     tensor([-403.7620, -428.0196, -292.4266, -324.3521,    0.0000, -364.2654,
 >             -537.2988, -308.9669, -359.2179, -561.8227])
 >
-> For the [logits](#def-logits) times 1,000 of [Solution 7](#sol-naive-softmax), shifting by their largest entry gives $\operatorname{LSE} = 404.2$, the same value `torch.logsumexp` returns, and `torch.log_softmax` gives finite log probabilities where the formula gave `nan`.
+> For the [logits](#def-logits) times 1,000 of [Solution 11](#sol-naive-softmax), shifting by their largest entry gives $\operatorname{LSE} = 404.2$, the same value `torch.logsumexp` returns, and `torch.log_softmax` gives finite log probabilities where the formula gave `nan`.
 
 > **NOTE:**
 >
-> *Remark 2* (Why PyTorch’s cross-entropy takes logits). `nn.CrossEntropyLoss` and `nn.functional.cross_entropy` take [logits](#def-logits), not probabilities. They compute the log probabilities by [Theorem 1](#thm-log-softmax), with the shift of [Theorem 2](#thm-shift-lse), so the loss stays finite for any logits. A classification network built for them ends with a linear layer and no softmax: softmax is applied only when probabilities are wanted for their own sake, as in [Solution 5](#sol-scores-to-probabilities). Putting `nn.Softmax` at the end of the network and then calling `nn.CrossEntropyLoss` applies softmax twice.
+> *Remark 3* (Why PyTorch’s cross-entropy takes logits). `nn.CrossEntropyLoss` and `nn.functional.cross_entropy` take [logits](#def-logits), not probabilities. They compute the log probabilities by [Theorem 2](#thm-log-softmax), with the shift of [Theorem 3](#thm-shift-lse), so the loss stays finite for any logits. A classification network built for them ends with a linear layer and no softmax: softmax is applied only when probabilities are wanted for their own sake, as in [Solution 9](#sol-scores-to-probabilities). Putting `nn.Softmax` at the end of the network and then calling `nn.CrossEntropyLoss` applies softmax twice.
 
-## 3.3 Other kinds of output
-
-> **NOTE:**
->
-> **Exercise 11 (An output layer for two classes)** An [MLP](#def-feedforward-network) is to tell 0s from 1s, predicting the probability that a digit is a 1. What should its output layer compute?
+## 4.3 Other kinds of output
 
 > **NOTE:**
 >
-> *Solution 11*. One number $z$, the [logit](#def-logits) of a 1, turned into a probability by the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), $\sigmoidf{z}$. That is the [soft 0-or-1 rule](../chapters/pytorch-basics.llms.md#sol-soft-rule-module) of the PyTorch chapter, with $z$ computed by a network instead of from one [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature).
+> **Exercise 15 (An output layer for two classes)** An [MLP](#def-feedforward-network) is to tell 0s from 1s, predicting the probability that a digit is a 1. What should its output layer compute?
+
+> **NOTE:**
+>
+> *Solution 15*. One number $z$, the [logit](#def-logits) of a 1, turned into a probability by the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), $\sigmoidf{z}$. That is the [soft 0-or-1 rule](../chapters/pytorch-basics.llms.md#sol-soft-rule-module) of the PyTorch chapter, with $z$ computed by a network instead of from one [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature).
 >
 > Two outputs with softmax would also work, but they carry one number too many: $\softmaxf{z_1, z_2}_2 = \sigmoidf{z_2 - z_1}$, so only the difference of the two [logits](#def-logits) matters.
 
 > **NOTE:**
 >
-> **Exercise 12 (A loss for two classes)** What loss should training minimize for the output layer of [Solution 11](#sol-two-class-output)?
+> **Exercise 16 (An output layer for a number)** An [MLP](#def-feedforward-network) is to predict a car’s fuel economy in miles per gallon. What should its output layer compute?
 
 > **NOTE:**
 >
-> *Solution 12*. Use the [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss), which is the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) loss for two classes. PyTorch’s `nn.BCEWithLogitsLoss` takes the [logit](#def-logits) $z$ itself, for the reason of [Remark 2](#rem-cross-entropy-takes-logits).
+> *Solution 16*. One number, with no [activation function](#def-activation-function): any real number can be a prediction, and squashing it with the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) or the [ReLU](#def-relu) would rule some out.
 
 > **NOTE:**
 >
-> **Exercise 13 (An output layer for a number)** An [MLP](#def-feedforward-network) is to predict a car’s fuel economy in miles per gallon. What should its output layer compute?
-
-> **NOTE:**
->
-> *Solution 13*. One number, with no [activation function](#def-activation-function): any real number can be a prediction, and squashing it with the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) or the [ReLU](#def-relu) would rule some out.
-
-> **NOTE:**
->
-> **Exercise 14 (A loss for a number)** What loss should training minimize for the output layer of [Solution 13](#sol-real-output)?
-
-> **NOTE:**
->
-> *Solution 14*. Use the mean squared error, PyTorch’s `nn.MSELoss`. Minimizing the mean squared error is maximum likelihood when the output is the mean of a normal distribution with a fixed variance [\[1, Sec. 6.2.2.1\]](#ref-goodfellow2016deep), just as the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) loss is maximum likelihood for the probabilities of the classes.
-
-> **NOTE:**
->
-> *Remark 3* (Output layers and their losses). [Solution 5](#sol-scores-to-probabilities), [Solution 11](#sol-two-class-output) and [Solution 13](#sol-real-output) pair each kind of target with an output layer and a loss, each the negative log-likelihood of a distribution for the target [\[1, Sec. 6.2.2\]](#ref-goodfellow2016deep):
+> *Remark 4* (Output layers and their losses). This table gathers the answers of [Solution 9](#sol-scores-to-probabilities), [Solution 15](#sol-two-class-output) and [Solution 16](#sol-real-output):
 >
 > | Target | Output layer | Distribution | PyTorch loss |
 > |:---|:---|:---|:---|
 > | A real number | One number, no activation | Normal with fixed variance | `nn.MSELoss` |
 > | One of 2 classes | One [logit](#def-logits), [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) | Bernoulli | `nn.BCEWithLogitsLoss` |
 > | One of $C$ classes | $C$ [logits](#def-logits), softmax | Categorical | `nn.CrossEntropyLoss` |
+>
+> Each [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer) goes with a [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function), the negative [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) for the [target](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable) [\[1, Sec. 6.2.2\]](#ref-goodfellow2016deep).
+>
+> - **A real number.** Minimizing the mean squared error is maximum likelihood when the output is the mean of a normal distribution with a fixed variance [\[1, Sec. 6.2.2.1\]](#ref-goodfellow2016deep).
+> - **One of 2 classes.** This loss is the [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss), the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) for two classes. PyTorch’s version takes the [logit](#def-logits) itself, for the reason of [Remark 3](#rem-cross-entropy-takes-logits).
 
-# 4 Representational power
+# 5 Training a network
 
-## 4.1 Training the MLP
+## 5.1 Training the MLP
 
 > **NOTE:**
 >
-> **Exercise 15 (Training the MLP on the digits)** Train the [MLP](#def-feedforward-network) of [Example 6](#exm-feedforward-network) on the 1,200 training images, with `nn.CrossEntropyLoss`, taking 500 steps of `torch.optim.SGD` with a [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) of 0.5, each on the whole [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set). What fraction of the test images does it classify correctly?
+> **Exercise 17 (Training the MLP on the digits)** Train the [MLP](#def-feedforward-network) of [Example 7](#exm-feedforward-network) on the 1,200 training images, with `nn.CrossEntropyLoss`, taking 500 steps of `torch.optim.SGD` with a [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) of 0.5, each on the whole [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set). What fraction of the test images does it classify correctly?
 
 > **NOTE:**
 >
-> *Solution 15*.
+> *Solution 17*.
 >
 > Show code
 >
@@ -731,74 +1008,11 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 > The trained network classifies 97.0% of the 597 test images correctly, against 10% for guessing. The loop is the [training step](../chapters/pytorch-basics.llms.md#def-training-step) of the PyTorch chapter, and the predicted digit is the one with the largest [logit](#def-logits), which is also the one with the largest softmax probability.
 
-## 4.2 Bends in a ReLU network
+## 5.2 Wider networks
 
 > **NOTE:**
 >
-> **Exercise 16 (The shape of a small ReLU network)** An [MLP](#def-feedforward-network) has one input $z \in \reals$, one [hidden layer](#def-hidden-layer) of $L$ [ReLU](#def-relu) [unit](#def-unit)s, and one output with no [activation function](#def-activation-function):
->
-> $$\hy = c + \sumto{i}{L} v_i \maxf{0, w_i z + b_i}.$$
->
-> What does the graph of $\hy$ against $z$ look like?
-
-> **NOTE:**
->
-> *Solution 16*. For $w_i \neq 0$, [unit](#def-unit) $i$ is 0 on one side of $z = -b_i / w_i$ and the line $w_i z + b_i$ on the other, so its graph is two straight pieces that meet at that point. A weighted sum of such graphs, plus a constant, is still made of straight pieces. It can change slope only where some unit does. So the graph of $\hy$ is a connected chain of straight pieces, with at most $L$ bends.
->
-> Show code
->
-> ``` python
-> _ = torch.manual_seed(3)
-> tiny = nn.Sequential(nn.Linear(1, 3), nn.ReLU(), nn.Linear(3, 1))
-> z = torch.linspace(-3, 3, 601).unsqueeze(1)
-> with torch.no_grad():
->     y_hat = tiny(z)
->     bends = (-tiny[0].bias / tiny[0].weight.squeeze()).numpy()
-> fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
-> ax.plot(z, y_hat);
-> for bend in bends:
->     ax.axvline(bend, color="gray", linestyle=":");
-> ax.set_xlabel("z");
-> ax.set_ylabel("network output");
-> plt.show()
-> ```
->
-> [![Output of a random ReLU network with 3 hidden units for inputs from -3 to 3: a chain of straight segments that changes slope only at the dotted vertical lines marking the units' bend points.](feedforward-networks_files/figure-html/unnamed-chunk-19-5.png)](feedforward-networks_files/figure-html/unnamed-chunk-19-5.png)
->
-> For a random network with $L = 3$, the dotted lines mark the three points $-b_i / w_i$, and the graph bends at each one that lies in the plotted range.
-
-> **NOTE:**
->
-> **Exercise 17 (Following any curve)** Let $f$ be a continuous function on an interval $[a, b]$. Could a network like the one in [Exercise 16](#exr-relu-bends) follow $f$ as closely as you like?
-
-> **NOTE:**
->
-> *Solution 17*. Yes, with enough [unit](#def-unit)s. Mark points on the graph of $f$ at closely spaced values of $z$, and join neighbouring points with straight lines. Because $f$ is continuous on a closed interval, it changes little between nearby points, so the joined-up graph stays as close to $f$ as you like once the points are close enough together. Call the inner points $t_1 < \dots < t_{n - 1}$, and the slopes of the $n$ pieces $s_1, \dots, s_n$. A network like the one in [Exercise 16](#exr-relu-bends) draws the joined-up graph on $[a, b]$ with $n$ [unit](#def-unit)s, one per piece, each with $w_i = 1$:
->
-> - $c = f(a)$ starts the graph at the first point;
-> - the unit $s_1 \maxf{0, z - a}$ gives the first piece its slope;
-> - for each inner point $t_j$, the unit $\paren{s_{j + 1} - s_j} \maxf{0, z - t_j}$ is 0 to the left of $t_j$, and changes the slope from $s_j$ to $s_{j + 1}$ at $t_j$.
-
-> **NOTE:**
->
-> **Theorem 3 (Universal approximation)** Let $g$ be a continuous [activation function](#def-activation-function) that is not a polynomial, such as the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) or the [ReLU](#def-relu). For every continuous function $f$ on a closed and bounded set $\mathcal{X} \subset \reals^{\inputdim}$ and every $\epsilon > 0$, there is a [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) $L$ and [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) $\vw_i \in \reals^{\inputdim}$ and $b_i, v_i, c \in \reals$ such that
->
-> $$\abs{f(\vx) - \paren{c + \sumto{i}{L} v_i \, g\paren{\tp{\vw_i} \vx + b_i}}} < \epsilon
-> \quad \text{for every } \vx \in \mathcal{X}.$$
->
-> [\[1, Sec. 6.4.1\]](#ref-goodfellow2016deep), [\[5\]](#ref-leshno1993multilayer).
-
-> **NOTE:**
->
-> *Proof*. For one input and the [ReLU](#def-relu), [Solution 17](#sol-any-curve) gives the idea. Cybenko [\[6\]](#ref-cybenko1989approximation) proved the theorem for logistic-shaped [activation functions](#def-activation-function), Hornik [\[7\]](#ref-hornik1991approximation) for bounded nonconstant ones, and Leshno et al. [\[5\]](#ref-leshno1993multilayer) for every [activation function](#def-activation-function) that is not a polynomial; those proofs need more analysis than these notes assume.
-
-> **NOTE:**
->
-> **Example 11 (Universal approximation for one input)** For one input, the [ReLU](#def-relu) and a closed interval $[a, b]$, [Solution 17](#sol-any-curve) builds the network that [Theorem 3](#thm-universal-approximation) promises: it joins points on the graph of $f$ with straight pieces, and gives the network one [unit](#def-unit) for each piece. Making the pieces shorter brings the network closer to $f$, at the cost of more [unit](#def-unit)s.
-
-> **NOTE:**
->
-> **Exercise 18 (Wider networks on the Auto data)** Fit networks with one [hidden layer](#def-hidden-layer) of [ReLU](#def-relu) [unit](#def-unit)s, of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 1, 3 and 20, to miles per gallon on horsepower in the [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto). How does the training mean squared error change as the width grows?
+> **Exercise 18 (Wider networks on the Auto data)** Fit networks with one [hidden layer](#def-hidden-layer) of [ReLU](#def-relu) [unit](#def-unit)s, of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 1, 3 and 20, to miles per gallon in the [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto), from horsepower rescaled to mean 0 and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 1. [Train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) each [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 10 times, from different [random](https://morrison-lab.github.io/pds/notation.html#def-random) starting [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter), by 3,000 steps of [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) on all the cars, with a [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) of 0.01. How does the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse) depend on the [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) and on the start?
 
 > **NOTE:**
 >
@@ -808,9 +1022,8 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 > ``` python
 > auto = pd.read_csv("data/auto.csv")
-> hp = torch.tensor(auto["horsepower"].to_numpy(), dtype=torch.float32).unsqueeze(1)
-> mpg = torch.tensor(auto["mpg"].to_numpy(), dtype=torch.float32).unsqueeze(1)
-> hp_scaled = (hp - hp.mean()) / hp.std()
+> hp = torch.tensor(auto["horsepower"].to_numpy(), dtype=torch.float32)
+> mpg = torch.tensor(auto["mpg"].to_numpy(), dtype=torch.float32)
 > print(auto[["horsepower", "mpg"]].head(3))
 > ```
 >
@@ -822,53 +1035,81 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > Show code
 >
 > ``` python
-> n_steps = 3000
+> n_runs, n_steps = 10, 3000
 >
 >
-> def fit_width(width, steps=n_steps):
->     # Fit a one-hidden-layer ReLU network of `width` units to mpg on horsepower.
->     torch.manual_seed(2)
->     net = nn.Sequential(nn.Linear(1, width), nn.ReLU(), nn.Linear(width, 1))
->     optimizer = torch.optim.SGD(net.parameters(), lr=0.01)
->     for step in range(steps):
+> def predict(params, z):
+>     # The network of the bends exercise, one row of output per run.
+>     c, v, w, b = params
+>     pre = z.unsqueeze(1) * w.unsqueeze(1) + b.unsqueeze(1)
+>     return c + (torch.relu(pre) * v.unsqueeze(1)).sum(dim=2)
+>
+>
+> def fit_width(width):
+>     # Train n_runs networks of `width` units at once, from nn.Linear's
+>     # default starting weights for these two layers.
+>     torch.manual_seed(481)
+>     output_bound = 1 / width ** 0.5
+>     shapes = [(1, output_bound), (width, output_bound), (width, 1), (width, 1)]
+>     params = [torch.empty(n_runs, n).uniform_(-bound, bound).requires_grad_()
+>               for n, bound in shapes]
+>     optimizer = torch.optim.SGD(params, lr=0.01)
+>     for step in range(n_steps):
 >         optimizer.zero_grad()
->         loss = nn.functional.mse_loss(net(hp_scaled), mpg)
->         loss.backward()
+>         mse = ((predict(params, hp_scaled) - mpg) ** 2).mean(dim=1)
+>         # Each run's error depends only on its own row, so one backward pass
+>         # through the sum gives every run its own gradient.
+>         mse.sum().backward()
 >         optimizer.step()
->     return net, loss.item()
+>     return [p.detach() for p in params]
 >
 >
-> grid = torch.linspace(hp.min().item(), hp.max().item(), 300).unsqueeze(1)
-> fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
-> ax.scatter(hp, mpg, s=6, color="gray", alpha=0.6);
-> auto_mse = {}
-> for width in [1, 3, 20]:
->     net, auto_mse[width] = fit_width(width)
->     with torch.no_grad():
->         ax.plot(grid, net((grid - hp.mean()) / hp.std()), label=f"width {width}");
-> ax.set_xlabel("horsepower");
-> ax.set_ylabel("mpg");
-> ax.legend();
-> plt.show()
+> hp_scaled = (hp - hp.mean()) / hp.std()
+> widths = [1, 3, 20]
+> fits = {width: fit_width(width) for width in widths}
+> fitted = {width: predict(fits[width], hp_scaled) for width in widths}
+> auto_mse = {width: ((fitted[width] - mpg) ** 2).mean(dim=1) for width in widths}
+> for width in widths:
+>     print(width, auto_mse[width].sort().values.numpy().round(1))
 > ```
 >
-> [![Scatter plot of miles per gallon against horsepower for the Auto data, with the fitted curves of one-hidden-layer ReLU networks of width 1, 3 and 20 drawn over the points.](feedforward-networks_files/figure-html/unnamed-chunk-20-7.png)](feedforward-networks_files/figure-html/unnamed-chunk-20-7.png)
+>     1 [19.6 19.6 19.6 19.9 23.9 23.9 60.8 60.8 60.8 60.8]
+>     3 [18.5 18.5 18.9 19.2 19.2 19.2 19.4 19.6 23.9 60.8]
+>     20 [18.1 18.1 18.1 18.1 18.2 18.2 18.2 18.3 18.3 18.4]
 >
-> Show code
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > grid = torch.linspace(hp.min().item(), hp.max().item(), 300)
+> > fig, (left, right) = plt.subplots(1, 2, figsize=(7, 3.2), layout="constrained")
+> > left.scatter(hp, mpg, s=6, color="gray", alpha=0.6);
+> > for k, width in enumerate(widths):
+> >     best = auto_mse[width].argmin()
+> >     curve = predict(fits[width], (grid - hp.mean()) / hp.std())[best]
+> >     left.plot(grid, curve, label=f"width {width}");
+> >     right.scatter([k] * n_runs, auto_mse[width], alpha=0.5);
+> > left.set_xlabel("horsepower");
+> > left.set_ylabel("miles per gallon");
+> > left.legend();
+> > right.set_xticks(range(len(widths)), widths);
+> > right.set_xlabel("width");
+> > right.set_ylabel("training mean squared error");
+> > right.set_ylim(bottom=0);
+> > plt.show()
+> > ```
+> >
+> > [![Two graphs side by side. On the left, miles per gallon against horsepower for the Auto data, with the best fitted curve of each width: all three fall as horsepower grows. On the right, the training mean squared error of each run at widths 1, 3 and 20. At widths 1 and 3 some runs lie far above the others; at width 20 the 10 runs lie almost on top of one another.](feedforward-networks_files/figure-html/unnamed-chunk-34-13.png)](feedforward-networks_files/figure-html/unnamed-chunk-34-13.png "Figure 7: Networks of three widths fitted to the Auto data.  Left: the run with the smallest error at each width.  Right: the error of every run. ")
+> >
+> > Figure 7: Networks of three widths fitted to the [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto). Left: the run with the smallest error at each [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width). Right: the error of every run.
 >
-> ``` python
-> print(auto_mse)
-> ```
+> The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto) hold 392 cars from the UCI Auto MPG dataset [\[10\]](#ref-quinlan1993auto), from a local copy, [`data/auto.csv`](data/auto.csv), of the version in lds. Each run takes 3,000 steps of [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) on the [mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse).
 >
->     {1: 19.619924545288086, 3: 18.540298461914062, 20: 18.385215759277344}
+> - **The best run improves with [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width).** Its [training error](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-error) is 19.6 with 1 [unit](#def-unit), 18.5 with 3 and 18.1 with 20.
+> - **The narrowest [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) was stuck at a poor fit most often.** A run can end with the same [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) for every car, the mean miles per gallon of all the cars, and an error of 60.8. With 1 [unit](#def-unit), 4 of the 10 runs do so, against 1 of 10 with 3 [unit](#def-unit)s. With 20 [unit](#def-unit)s, the errors of all 10 runs lie between 18.1 and 18.4.
 >
-> The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto) hold 392 cars from the UCI Auto MPG dataset [\[8\]](#ref-quinlan1993auto), from a local copy, [`data/auto.csv`](data/auto.csv), of the version in lds. Each network fits miles per gallon on horsepower, rescaled to mean 0 and standard deviation 1, by 3,000 steps of [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) on the mean squared error. With 1 [unit](#def-unit) the fit can bend only once, and its training mean squared error is 19.6. With 3 [unit](#def-unit)s it is 18.5, and with 20 it is 18.4. So the error falls as the network gets wider. [Theorem 3](#thm-universal-approximation) says that a wide enough network can follow any continuous curve; it does not say that following the [training data](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training-data) more closely predicts new cars better.
-
-> **NOTE:**
->
-> *Remark 4* (What universal approximation leaves out). [Theorem 3](#thm-universal-approximation) says that some network of one [hidden layer](#def-hidden-layer) comes within $\epsilon$ of $f$. It does not say how wide that network must be, a [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) that can grow very fast with the number of inputs $\inputdim$, nor that training finds its [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), nor that it predicts new data well [\[1, Sec. 6.4.1\]](#ref-goodfellow2016deep).
->
-> [Depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) helps with the first of these. A [ReLU](#def-relu) network’s graph is made of straight pieces, as [Solution 16](#sol-relu-bends) showed for one input. For networks with the same total number of [unit](#def-unit)s, the number of pieces a deep network can make grows exponentially with its number of layers, while a network with one hidden layer makes far fewer [\[9\]](#ref-montufar2014linear). Some functions with many pieces therefore need far fewer [unit](#def-unit)s in a network with several layers.
+> The best run with 1 unit shows that one unit can do better than the runs with one prediction for every car. In those runs [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) did not find the better [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), which [Remark 2](#rem-approximation-limits) warns about. The remark also warns that a smaller training error does not promise better predictions for new cars.
 
 # References
 
@@ -902,10 +1143,14 @@ K. Hornik, “Approximation capabilities of multilayer feedforward networks,” 
 
 \[8\]
 
-R. Quinlan, “Auto MPG.” UCI Machine Learning Repository, 1993. doi: [10.24432/C5859H](https://doi.org/10.24432/C5859H).
+M. Telgarsky, “Benefits of depth in neural networks,” in *29th annual conference on learning theory*, in Proceedings of machine learning research, vol. 49. 2016, pp. 1517–1539. Available: <https://proceedings.mlr.press/v49/telgarsky16.html>
 
 \[9\]
 
 G. Montúfar, R. Pascanu, K. Cho, and Y. Bengio, “On the number of linear regions of deep neural networks,” in *Advances in neural information processing systems*, 2014. Available: <https://arxiv.org/abs/1402.1869>
+
+\[10\]
+
+R. Quinlan, “Auto MPG.” UCI Machine Learning Repository, 1993. doi: [10.24432/C5859H](https://doi.org/10.24432/C5859H).
 
 Back to top
