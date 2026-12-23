@@ -25,8 +25,8 @@ assert abs(slow_run[-1] - 0.91) < 0.015
 #| fig-alt: "Validation accuracy against epoch, from 1 to 100, for width 512 at learning rates 0.03 and the best rate from the sweep. The best-rate curve is flat near 0.95 after epoch 20. The 0.03 curve starts lower, rises slowly from about 0.88 at epoch 20 to about 0.91 at epoch 100, below the other curve from epoch 20 on."
 fig, ax = plt.subplots(figsize=(6, 3))
 ax.plot(range(1, 101), long_run, label=f"learning rate {best_rate[512]}");
-ax.plot(range(1, 101), slow_run, label="learning rate 0.03");
-ax.axvline(20, linestyle="--", color="gray");
+ax.plot(range(1, 101), slow_run, "--", label="learning rate 0.03");
+ax.axvline(20, linestyle=":", color="gray");
 ax.set_xlabel("epoch");
 ax.set_ylabel("validation accuracy");
 ax.legend();
@@ -35,7 +35,7 @@ plt.show()
 ```
 
 Validation [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) after each [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of 100-epoch runs of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 512 at two [learning rates](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate);
-the dashed line marks epoch 20.
+the dotted line marks epoch 20. <!-- check-term-links: allow: a line drawn in the plot -->
 
 :::
 

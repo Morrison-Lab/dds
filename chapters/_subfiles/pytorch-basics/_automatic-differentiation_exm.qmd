@@ -48,10 +48,10 @@ assert abs(three_slopes[1]) < min(abs(three_slopes[0]), abs(three_slopes[2])) / 
 #|   and the one at 12 slopes up.
 fig, ax = plt.subplots(figsize=(6, 3.2), layout="constrained")
 ax.plot(cutoffs, grid_loss, color="gray");
-for c, height, slope_c in zip(three_cutoffs, three_losses, three_slopes):
+for c, height, slope_c, style in zip(three_cutoffs, three_losses, three_slopes, ["-", "--", ":"]):
     ends = np.array([c - 1.5, c + 1.5])
     line = height + slope_c * (ends - c)
-    ax.plot(ends, line, linewidth=2.5, label=f"slope {slope_c:.2f}");
+    ax.plot(ends, line, style, linewidth=2.5, label=f"slope {slope_c:.2f}");
     ax.plot(c, height, "o", color="black", markersize=4);
 ax.set_xlabel(r"cutoff $\theta$");
 ax.set_ylabel("mean log loss");

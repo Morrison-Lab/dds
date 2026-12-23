@@ -73,10 +73,10 @@ assert worst_mse[2] < best_mse[0]
 grid = torch.linspace(hp.min().item(), hp.max().item(), 300)
 fig, (left, right) = plt.subplots(1, 2, figsize=(7, 3.2), layout="constrained")
 left.scatter(hp, mpg, s=6, color="gray", alpha=0.6);
-for k, width in enumerate(widths):
+for k, (width, style) in enumerate(zip(widths, ["-", "--", ":"])):
     best = auto_mse[width].argmin()
     curve = predict(fits[width], (grid - hp.mean()) / hp.std())[best]
-    left.plot(grid, curve, label=f"width {width}");
+    left.plot(grid, curve, style, linewidth=2, label=f"width {width}");
     right.scatter([k] * n_runs, auto_mse[width], alpha=0.5);
 left.set_xlabel("horsepower");
 left.set_ylabel("miles per gallon");

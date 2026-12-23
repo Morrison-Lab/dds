@@ -5,17 +5,25 @@ No.
 ::: {#fig-ae-codes}
 
 ```{python}
-#| fig-alt: "A scatter plot of 1,200 points in the plane, coloured by digit from 0 to 9. Points of the same digit cluster together. Some clusters stand apart and others overlap."
-fig, ax = plt.subplots(figsize=(5, 4))
-points = ax.scatter(ae_codes[:, 0], ae_codes[:, 1], c=y_train, cmap="tab10", s=6);
-fig.colorbar(points, ax=ax, label="digit");
+#| fig-alt: "A scatter plot of 1,200 points in the plane, each drawn as the digit of its image, from 0 to 9. Points of the same digit cluster together. Some clusters stand apart and others overlap."
+def plot_digits(ax, codes):
+    # Draw each image's code as its digit, so that color is not the only cue.
+    for digit in range(10):
+        rows = y_train == digit
+        ax.scatter(codes[rows, 0], codes[rows, 1], marker=f"${digit}$",
+                   color=f"C{digit}", s=22, linewidth=0.2);
+
+
+fig, ax = plt.subplots(figsize=(5.5, 4.4))
+plot_digits(ax, ae_codes);
 ax.set_xlabel("code 1");
 ax.set_ylabel("code 2");
 fig.tight_layout();
 plt.show()
 ```
 
-The [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)'s 2-number codes of the training images.
+The [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)'s 2-number codes of the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+each drawn as the digit it shows.
 
 :::
 

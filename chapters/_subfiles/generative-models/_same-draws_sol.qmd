@@ -46,21 +46,21 @@ against `r py$vae_rare` for the [variational autoencoder](#def-vae)'s.
 ::: {#fig-code-spread}
 
 ```{python}
-#| fig-alt: "Two scatter plots side by side on the same axes, each of 1,200 codes coloured by digit, with a black circle centered at 0. On the left, the autoencoder's codes spread far beyond the circle, and most lie outside it. On the right, almost all of the variational autoencoder's codes lie inside the circle and fill it."
+#| fig-alt: "Two scatter plots side by side on the same axes, each of 1,200 codes drawn as the digits of their images, with a black circle centered at 0. On the left, the autoencoder's codes spread far beyond the circle, and most lie outside it. On the right, almost all of the variational autoencoder's codes lie inside the circle and fill it."
 fig, axes = plt.subplots(1, 2, figsize=(8, 4.2), sharex=True, sharey=True)
 titles = ["autoencoder", "variational autoencoder"]
 for ax, codes, title in zip(axes, [ae_codes, vae_codes], titles):
-    points = ax.scatter(codes[:, 0], codes[:, 1], c=y_train, cmap="tab10", s=5);
+    plot_digits(ax, codes);
     ax.add_patch(plt.Circle((0, 0), radius, fill=False, linewidth=1.5));
     ax.set_aspect("equal");
     ax.set_xlabel("code 1");
     ax.set_title(title);
 axes[0].set_ylabel("code 2");
-fig.colorbar(points, ax=axes, label="digit");
+fig.tight_layout();
 plt.show()
 ```
 
-Codes of the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Codes of the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images, each drawn as its digit. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 The [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) holds 95% of the draws from $\dNf{\vzero, \idmat}$.
 
 :::
