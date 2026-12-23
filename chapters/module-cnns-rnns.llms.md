@@ -26,7 +26,7 @@ Lecture page: [Convolutional networks](../chapters/cnns.llms.md)
 
 | Lecture section | Book section |
 |:---|:---|
-| [Convolutional layers in PyTorch](../chapters/cnns.llms.md#convolutional-layers-in-pytorch) | [9.1 The Convolution Operation](https://www.deeplearningbook.org/contents/convnets.html); [9.5 Variants of the Basic Convolution Function](https://www.deeplearningbook.org/contents/convnets.html) |
+| [Convolution and pooling in PyTorch](../chapters/cnns.llms.md#convolution-and-pooling-in-pytorch) | [9.1 The Convolution Operation](https://www.deeplearningbook.org/contents/convnets.html); [9.3 Pooling](https://www.deeplearningbook.org/contents/convnets.html); [9.5 Variants of the Basic Convolution Function](https://www.deeplearningbook.org/contents/convnets.html) |
 | [What one output can see](../chapters/cnns.llms.md#what-one-output-can-see) | [9.2 Motivation](https://www.deeplearningbook.org/contents/convnets.html) |
 | [Shifted digits](../chapters/cnns.llms.md#shifted-digits) | [9.2 Motivation](https://www.deeplearningbook.org/contents/convnets.html) |
 | [Architectures](../chapters/cnns.llms.md#architectures) | [9.11 Convolutional Networks and the History of Deep Learning](https://www.deeplearningbook.org/contents/convnets.html) |

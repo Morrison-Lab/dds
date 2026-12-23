@@ -237,6 +237,24 @@
    "external": false
   },
   {
+   "id": "dds/cnns#def-global-average-pooling",
+   "site": "dds",
+   "page": "cnns",
+   "div": "def-global-average-pooling",
+   "kind": "def",
+   "title": "Global average pooling (GAP)",
+   "external": false
+  },
+  {
+   "id": "dds/cnns#def-one-by-one-convolution",
+   "site": "dds",
+   "page": "cnns",
+   "div": "def-one-by-one-convolution",
+   "kind": "def",
+   "title": "One-by-one convolution ($1 \\times 1$ convolution, pointwise convolution)",
+   "external": false
+  },
+  {
    "id": "dds/cnns#def-receptive-field",
    "site": "dds",
    "page": "cnns",
@@ -1126,6 +1144,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average"
   },
   {
+   "id": "lads/linear-algebra-vectors#def-weighted-sum",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-weighted-sum",
+   "kind": "def",
+   "title": "weighted sum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum"
+  },
+  {
    "id": "mds/algebra-basics#def-square",
    "site": "mds",
    "page": "algebra-basics",
@@ -1590,6 +1618,22 @@
   [
    "dds/cnns#def-fine-tuning",
    "dds/cnns#def-transfer-learning"
+  ],
+  [
+   "dds/cnns#def-global-average-pooling",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "dds/cnns#def-global-average-pooling",
+   "lads/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "dds/cnns#def-one-by-one-convolution",
+   "lads/linear-algebra-linear-maps#def-affine-offset"
+  ],
+  [
+   "dds/cnns#def-one-by-one-convolution",
+   "lads/linear-algebra-vectors#def-weighted-sum"
   ],
   [
    "dds/cnns#def-receptive-field",
