@@ -1,0 +1,9 @@
+::: {#def-global-average-pooling}
+
+#### Global average pooling (GAP)
+
+**Global average pooling** (**GAP**) replaces each [feature map](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) by the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of all its entries.
+It turns $C$ feature maps with any number of rows and columns into a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $C$ numbers <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+[@lin2014network, section 3.2].
+
+:::

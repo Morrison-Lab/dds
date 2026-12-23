@@ -1,0 +1,9 @@
+::: {#exr-one-by-one}
+
+#### A filter of one pixel
+
+`nn.Conv2d(16, 4, 1)` is a [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with $1 \times 1$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter),
+so each output pixel reads only one pixel of its [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input).
+What does the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) compute at that pixel?
+
+:::

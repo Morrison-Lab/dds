@@ -1,0 +1,8 @@
+::: {#exr-image-size}
+
+#### An image of another size
+
+`make_cnn()` was built for $8 \times 8$ images. <!-- check-term-links: allow: a picture, not the image of a function -->
+Which of its [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) keeps it from reading a $12 \times 12$ image? <!-- check-term-links: allow: a picture, not the image of a function -->
+
+:::
