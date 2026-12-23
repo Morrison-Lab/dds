@@ -377,9 +377,9 @@ The exercises use the same digits, split and network as the [feedforward network
 > print(backprop_seconds, difference_seconds, fd_gap)
 > ```
 >
->     0.0005255911500000821 0.02936341400001652 0.00042344233952462673
+>     0.0006497275500009891 0.04984300999996094 0.00042344233952462673
 >
-> One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took 0.53 milliseconds, for every parameter of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network). Finite differences for only the 320 entries of $\matr{W}_2$ took 29 milliseconds, 56 times as long, and agree with backpropagation only to within 0.00042, since a finite difference is an approximation. Timings vary from run to run; the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
+> One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took 0.65 milliseconds, for every parameter of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network). Finite differences for only the 320 entries of $\matr{W}_2$ took 50 milliseconds, 77 times as long, and agree with backpropagation only to within 0.00042, since a finite difference is an approximation. Timings vary from run to run; the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
 
 > **NOTE:**
 >

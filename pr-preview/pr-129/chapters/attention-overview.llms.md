@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21
+Last modified: 2026-12-23
 
 Show code
 
@@ -75,7 +75,7 @@ $$\condPr{w_t}{w_1, \dots, w_{t-1}} \approx \condPr{w_t}{w_{t-n+1}, \dots, w_{t-
 
 - Rather than treating a [token](#def-token) as an index into a table, represent it as a vector in $\reals^d$:
 
-$$\text{"lamp"} \;\longmapsto\; \begin{bmatrix} 0.6 & 0.1 & 0.8 & 0.3 & 0.5 \end{bmatrix}^\top$$
+$$\text{"lamp"} \;\longmapsto\; \tp{\sbmat{0.6 & 0.1 & 0.8 & 0.3 & 0.5}}$$
 
 - Such a vector is a *word [embedding](../chapters/rnns.llms.md#def-embedding)*. The [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) learns it rather than a person designing it. The geometry it learns carries meaning: tokens used in similar contexts are close to one another
 
@@ -168,7 +168,7 @@ $$\attnweight_{ij} = \frac{\expf{\attnscore_{ij}}}{\sumto{k}{T} \expf{\attnscore
 
 $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
-- Attention pulls each [token](#def-token) towards the tokens it scored highly against, and away from the ones it did not. `crane` moves towards `lake`
+- Attention pulls each [token](#def-token) towards the tokens it scored highly against: `crane` moves towards `lake`
 
 ## 4.4 Queries, keys and values
 
@@ -180,23 +180,15 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
   - The vectors that get averaged are the [values](../chapters/attention-transformers.llms.md#def-value).
 
-- Written with all $T$ tokens stacked into the [rows of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\matr{Q}$, $\matr{K}$ and $\matr{V}$, the whole computation is one expression:
-
-$$\attentionf{\matr{Q}, \matr{K}, \matr{V}} = \softmaxf{\frac{\matr{Q}\tp{\matr{K}}}{\sqrt{d_k}}} \matr{V} \tag{4}$$
-
-- The $\sqrt{d_k}$ in the denominator does not appear in the score of [Equation 2](#eq-attention-score), and it matters. When the entries of the queries and keys are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), with mean 0 and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1, each entry of $\matr{Q}\tp{\matr{K}}$ has variance $d_k$ ([Why divide by](../chapters/attention-transformers.llms.md#exr-dot-variance) $\sqrt{d_k}$?), so its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) grows like $\sqrt{d_k}$. The [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of a vector with a few very large entries is nearly one-hot, and its [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is then nearly zero. Dividing by $\sqrt{d_k}$ keeps the scores in a range where the softmax still has a usable gradient
+- The definition of [scaled dot-product attention](../chapters/attention-transformers.llms.md#def-attention) writes steps 1 to 3 as one [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [expression](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-expression). It also divides each score by $\sqrt{d_k}$ before the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax), where $d_k$ is the number of entries in each query. The solution to the exercise [Why divide by](../chapters/attention-transformers.llms.md#exr-dot-variance) $\sqrt{d_k}$? derives that scaling
 
 ## 4.5 Where are the trainable parameters?
 
 - Steps 1 to 3 have none. Every quantity is a fixed function of the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) [embeddings](../chapters/rnns.llms.md#def-embedding), so there is nothing for [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) to learn
 
-- We fix the missing [parameters](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) by giving the query, key and value roles their own linear [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer):
+- [Self-attention](../chapters/attention-transformers.llms.md#def-self-attention) adds [parameters](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) by [multiplying](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) the [embeddings](../chapters/rnns.llms.md#def-embedding) by three learned [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), one each for the [queries](../chapters/attention-transformers.llms.md#def-query), the [keys](../chapters/attention-transformers.llms.md#def-key) and the [values](../chapters/attention-transformers.llms.md#def-value)
 
-$$\matr{Q} = \mX \matr{W}^Q, \qquad \matr{K} = \mX \matr{W}^K, \qquad \matr{V} = \mX \matr{W}^V$$
-
-- Now $\matr{W}^Q, \matr{W}^K, \matr{W}^V$ are the [parameters](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter). The [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) learns *what to compare* (the query and key [projections](https://morrison-lab.github.io/lads/linear-algebra-direct-sums.html#def-projection)) separately from *what to pass along* (the value projection). That separation is why we use three [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) rather than one
-
-- Together, the projections and the three steps form one **[self-attention](../chapters/attention-transformers.llms.md#def-self-attention) block**. The block is “self” attention because the queries, keys and values all come from the same [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence)
+- The [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) learns *what to compare* (the [queries](../chapters/attention-transformers.llms.md#def-query) and [keys](../chapters/attention-transformers.llms.md#def-key)) separately from *what to pass along* (the [values](../chapters/attention-transformers.llms.md#def-value)). That separation is why [self-attention](../chapters/attention-transformers.llms.md#def-self-attention) uses three [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) rather than one
 
 > **NOTE:**
 >
@@ -214,13 +206,11 @@ $$\matr{Q} = \mX \matr{W}^Q, \qquad \matr{K} = \mX \matr{W}^K, \qquad \matr{V} =
 
 # 5 Multi-head attention
 
-- One block learns one notion of relevance. But `crane` relates to `lake` for a different reason than a verb relates to its subject, and a single attention distribution has to [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) those notions together
+- One [self-attention](../chapters/attention-transformers.llms.md#def-self-attention) computation learns one notion of relevance. But `crane` relates to `lake` for a different reason than a verb relates to its subject, and a single attention distribution, the weights $\attnweight_{i1}, \dots, \attnweight_{iT}$, has to [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) those notions together
 
-- So we run $h$ blocks in parallel, each with its own $\matr{W}^Q_m, \matr{W}^K_m, \matr{W}^V_m$, and concatenate their outputs:
+- So [multi-head attention](../chapters/attention-transformers.llms.md#def-multi-head-attention) runs several [heads](../chapters/attention-transformers.llms.md#def-attention-head) side by side, each with its own [query](../chapters/attention-transformers.llms.md#def-query), [key](../chapters/attention-transformers.llms.md#def-key) and [value](../chapters/attention-transformers.llms.md#def-value) [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix). Each head can then learn a different kind of relationship
 
-$$\multiheadf{\mX} = \begin{bmatrix} \attnhead_1 & \cdots & \attnhead_h \end{bmatrix} \matr{W}^O \tag{5}$$
-
-- Each [head](../chapters/attention-transformers.llms.md#def-attention-head) of [multi-head attention](../chapters/attention-transformers.llms.md#def-multi-head-attention) learns a different kind of relationship. In a trained [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) the heads are interpretable often enough to be worth looking at. In the BERT model that Clark et al. [\[15\]](#ref-clark2019bert) studied:
+- In a trained [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) the heads are interpretable often enough to be worth looking at. In the BERT model that Clark et al. [\[15\]](#ref-clark2019bert) studied:
 
   - four heads put more than half of their attention on the previous [token](#def-token) [\[15, Sec. 3.1\]](#ref-clark2019bert);
 
@@ -228,7 +218,7 @@ $$\multiheadf{\mX} = \begin{bmatrix} \attnhead_1 & \cdots & \attnhead_h \end{bma
 
   - one head often attends from a mention of an entity to an earlier mention of it [\[15, Sec. 4.3\]](#ref-clark2019bert).
 
-- In practice we give each head $d/h$ [dimensions](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension) rather than $d$. Then [multi-head attention](../chapters/attention-transformers.llms.md#def-multi-head-attention) costs about the same as single-head attention on the full [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width)
+- Each of $h$ heads usually works in $d/h$ [dimensions](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension) rather than $d$. The computation for all $h$ heads is then close to that for one head in $d$ dimensions [\[16, Sec. 3.2.2\]](#ref-vaswani2017attention). The exercise [Do more heads cost more?](../chapters/attention-transformers.llms.md#exr-heads-cost) counts the [parameters](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter)
 
 > **NOTE:**
 >
@@ -237,72 +227,68 @@ $$\multiheadf{\mX} = \begin{bmatrix} \attnhead_1 & \cdots & \attnhead_h \end{bma
 
 > **NOTE:**
 >
-> GeeksforGeeks explains [multi-head attention](https://www.geeksforgeeks.org/nlp/multi-head-attention-mechanism/) [\[16\]](#ref-gfg2026multihead).
+> GeeksforGeeks explains [multi-head attention](https://www.geeksforgeeks.org/nlp/multi-head-attention-mechanism/) [\[17\]](#ref-gfg2026multihead).
 
 # 6 The transformer block
 
 ## 6.1 Attention and a feedforward network
 
-- [Multi-head attention](../chapters/attention-transformers.llms.md#def-multi-head-attention) mixes information *across* positions. It does no per-position processing at all, so we pair it with a [feedforward network](../chapters/feedforward-networks.llms.md#def-feedforward-network) (FFN) that processes each position separately:
+- A **[transformer block](../chapters/attention-transformers.llms.md#def-transformer-block)** has two steps:
 
-$$\ffnf{\vz} = \reluf{\vz \matr{W}_1 + \vecf{b}_1} \matr{W}_2 + \vecf{b}_2 \tag{6}$$
+  - [Multi-head attention](../chapters/attention-transformers.llms.md#def-multi-head-attention) mixes information *across* positions.
 
-- We wrap both sublayers in a [residual connection](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-residual-connection) and a [layer normalization](../chapters/normalization.llms.md#def-layer-norm) — the “Add & Norm” of the original diagram:
+  - A [feedforward network](../chapters/feedforward-networks.llms.md#def-feedforward-network) with [ReLU](../chapters/feedforward-networks.llms.md#def-relu) as its [activation function](../chapters/feedforward-networks.llms.md#def-activation-function) [\[16, Sec. 3.3\]](#ref-vaswani2017attention) then transforms the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) at each position separately.
 
-$$\vz = \layernormf{\vx + \multiheadf{\vx}} \tag{7}$$
-
-$$\vy = \layernormf{\vz + \ffnf{\vz}} \tag{8}$$
+- Each step has a [residual connection](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-residual-connection) and a [layer normalization](../chapters/normalization.llms.md#def-layer-norm)
 
 - The residual connections make [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) trainable, for the same reason as in [Backpropagation](https://morrison-lab.github.io/lds/chapters/backpropagation.html#sec-residual-connections): they give the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) a path to the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) that does not pass through the sublayer’s [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter)
 
-- That whole assembly is one **[transformer block](../chapters/attention-transformers.llms.md#def-transformer-block)**, the T in Generative Pre-trained Transformer (GPT)
+- The transformer is the T in Generative Pre-trained Transformer (GPT)
 
 ## 6.2 Position
 
-- Attention is [permutation-equivariant](../chapters/attention-transformers.llms.md#def-permutation-equivariance): permute the [rows of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\mX$ and every $\vecf{c}_i$ is permuted with them, unchanged. The mechanism has no notion of order
+- Attention is [permutation-equivariant](../chapters/attention-transformers.llms.md#def-permutation-equivariance): when the [token](#def-token)s are reordered, each token’s output moves with it, unchanged. The mechanism has no notion of order
 
 - Ignoring order is a serious problem for language, where “the owl saw the cat” and “the cat saw the owl” use the same [token](#def-token)s. The standard fix adds a *[positional encoding](../chapters/attention-transformers.llms.md#def-positional-encoding)* to each [embedding](../chapters/rnns.llms.md#def-embedding) before the first block. Then a token’s vector carries where it sits as well as what it is
 
 > **NOTE:**
 >
 > - The CS224N lecture on [self-attention](../chapters/attention-transformers.llms.md#def-self-attention) builds the transformer, [from 36:18](https://www.youtube.com/watch?v=ptuGllU5SQQ&t=2178s) [\[6\]](#ref-manning2021cs224n), Lecture 9.
-> - Starmer explains [the transformer](https://www.youtube.com/watch?v=zxQyTK8quyY) [\[17\]](#ref-starmer2023transformer).
+> - Starmer explains [the transformer](https://www.youtube.com/watch?v=zxQyTK8quyY) [\[18\]](#ref-starmer2023transformer).
 
 > **NOTE:**
 >
-> The first lecture of Stanford’s Transformers and [Large Language Models](../chapters/applications.llms.md#def-large-language-model) course (CME 295) goes from tokenization and [embeddings](../chapters/rnns.llms.md#def-embedding) through attention to the [full transformer](https://www.youtube.com/watch?v=114i2Kz-LZA) [\[18\]](#ref-amidi2026cme295), Lecture 1.
+> The first lecture of Stanford’s Transformers and [Large Language Models](../chapters/applications.llms.md#def-large-language-model) course (CME 295) goes from tokenization and [embeddings](../chapters/rnns.llms.md#def-embedding) through attention to the [full transformer](https://www.youtube.com/watch?v=114i2Kz-LZA) [\[19\]](#ref-amidi2026cme295), Lecture 1.
 
 > **NOTE:**
 >
 > GeeksforGeeks explains:
 >
-> - [the transformer](https://www.geeksforgeeks.org/machine-learning/getting-started-with-transformers/) [\[19\]](#ref-gfg2026transformer)
-> - [layer normalization](https://www.geeksforgeeks.org/deep-learning/what-is-layer-normalization/) [\[20\]](#ref-gfg2026layernorm)
-> - [positional encoding](https://www.geeksforgeeks.org/nlp/positional-encoding-in-transformers/) [\[21\]](#ref-gfg2026positional)
+> - [the transformer](https://www.geeksforgeeks.org/machine-learning/getting-started-with-transformers/) [\[20\]](#ref-gfg2026transformer)
+> - [layer normalization](https://www.geeksforgeeks.org/deep-learning/what-is-layer-normalization/) [\[21\]](#ref-gfg2026layernorm)
+> - [positional encoding](https://www.geeksforgeeks.org/nlp/positional-encoding-in-transformers/) [\[22\]](#ref-gfg2026positional)
 
 > **NOTE:**
 >
-> The University of Washington’s [Machine Learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) course (CSE 446) slides cover [attention](https://courses.cs.washington.edu/courses/cse446/26sp/schedule/lectures/22-attention.pdf) and [transformers](https://courses.cs.washington.edu/courses/cse446/26sp/schedule/lectures/23-transformers.pdf) [\[22\]](#ref-jaques2026cse446), Lectures 22 and 23.
+> The University of Washington’s [Machine Learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) course (CSE 446) slides cover [attention](https://courses.cs.washington.edu/courses/cse446/26sp/schedule/lectures/22-attention.pdf) and [transformers](https://courses.cs.washington.edu/courses/cse446/26sp/schedule/lectures/23-transformers.pdf) [\[23\]](#ref-jaques2026cse446), Lectures 22 and 23.
 
 # 7 From blocks to large language models
 
-- [Transformer blocks](../chapters/attention-transformers.llms.md#def-transformer-block) take a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of vectors and return a sequence of vectors of the same [shape](../chapters/pytorch-basics.llms.md#def-shape), so they stack:
-
-$$\mX \;\rightarrow\; \text{block} \;\rightarrow\; \text{block} \;\rightarrow\; \cdots \;\rightarrow\; \text{block} \;\rightarrow\; \matr{H}$$
+- [Transformer blocks](../chapters/attention-transformers.llms.md#def-transformer-block) take a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of vectors and return a sequence of vectors of the same [shape](../chapters/pytorch-basics.llms.md#def-shape). They therefore stack, with each one reading the output of the one before it
 
 - A stack of them is the main body of a [large language model](../chapters/applications.llms.md#def-large-language-model). To [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) the next [token](#def-token), we take the final-layer vector at the last position and pass it through one more linear [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with a [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax), producing a distribution over the whole vocabulary
 
-- [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) is next-token [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) on very large quantities of text, most of it collected from the web. The [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) are large: GPT-3 has 175 billion trainable [parameters](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [\[23\]](#ref-brown2020gpt3). Parameter counts for later commercial models are mostly undisclosed, so read any figure you meet for them as an unverified estimate, and check where it came from before repeating it
+- [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) is next-token [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) on very large quantities of text, most of it collected from the web. The [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) are large: GPT-3 has 175 billion trainable [parameters](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [\[24\]](#ref-brown2020gpt3). Parameter counts for later commercial models are mostly undisclosed, so read any figure you meet for them as an unverified estimate, and check where it came from before repeating it
 
-- The model learns more than language from that corpus. It also absorbs the information in the text, the copyrighted material in the text, and the [biases](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) in the text. We take up this point in [Ethics and Fairness](https://morrison-lab.github.io/lds/chapters/ethics.html)
-
-> **NOTE:**
->
-> Starmer explains [decoder-only transformers](https://www.youtube.com/watch?v=bQ5BoolX9Ag) [\[24\]](#ref-starmer2023decoderonly), the kind behind ChatGPT.
+- The model learns more than language from that corpus. It also absorbs the information in the text, the copyrighted material in the text, and the [historical bias](https://morrison-lab.github.io/lds/chapters/ethics.html#def-historical-bias) that the text records, which [Ethics and Fairness](https://morrison-lab.github.io/lds/chapters/ethics.html) covers
 
 > **NOTE:**
 >
-> GeeksforGeeks [introduces large language models](https://www.geeksforgeeks.org/artificial-intelligence/large-language-model-llm/) [\[25\]](#ref-gfg2026llm).
+> Starmer explains [decoder-only transformers](https://www.youtube.com/watch?v=bQ5BoolX9Ag) [\[25\]](#ref-starmer2023decoderonly), the kind behind ChatGPT.
+
+> **NOTE:**
+>
+> GeeksforGeeks [introduces large language models](https://www.geeksforgeeks.org/artificial-intelligence/large-language-model-llm/) [\[26\]](#ref-gfg2026llm).
 
 # 8 Transformers beyond language
 
@@ -318,7 +304,7 @@ $$\mX \;\rightarrow\; \text{block} \;\rightarrow\; \text{block} \;\rightarrow\; 
 
 > **NOTE:**
 >
-> GeeksforGeeks explains [the vision transformer](https://www.geeksforgeeks.org/deep-learning/vision-transformer-vit-architecture/) [\[26\]](#ref-gfg2025vit), which embeds image patches as tokens.
+> GeeksforGeeks explains [the vision transformer](https://www.geeksforgeeks.org/deep-learning/vision-transformer-vit-architecture/) [\[27\]](#ref-gfg2025vit), which embeds image patches as tokens.
 
 # 9 Attention in code
 
@@ -438,11 +424,11 @@ This section computes [scaled dot-product attention](../chapters/attention-trans
 
 # 10 Further reading
 
-- Vaswani et al. [\[27\]](#ref-vaswani2017attention) — the paper the [transformer block](../chapters/attention-transformers.llms.md#def-transformer-block) comes from
+- Vaswani et al. [\[16\]](#ref-vaswani2017attention) — the paper the [transformer block](../chapters/attention-transformers.llms.md#def-transformer-block) comes from
 
 - Lin et al. [\[28\]](#ref-lin2022transformers) — a survey of the variants that followed, free on [arXiv:2106.04554](https://arxiv.org/abs/2106.04554)
 
-- Amidi and Amidi [\[18\]](#ref-amidi2026cme295) — Stanford’s course on transformers and [large language models](../chapters/applications.llms.md#def-large-language-model), whose first lecture, [Transformers](https://www.youtube.com/watch?v=114i2Kz-LZA) (1 h 44 min), goes from tokenization and [embeddings](../chapters/rnns.llms.md#def-embedding) through attention to the full transformer; [its syllabus](https://cme295.stanford.edu/syllabus/) lists what each later lecture covers
+- Amidi and Amidi [\[19\]](#ref-amidi2026cme295) — Stanford’s course on transformers and [large language models](../chapters/applications.llms.md#def-large-language-model), whose first lecture, [Transformers](https://www.youtube.com/watch?v=114i2Kz-LZA) (1 h 44 min), goes from tokenization and [embeddings](../chapters/rnns.llms.md#def-embedding) through attention to the full transformer; [its syllabus](https://cme295.stanford.edu/syllabus/) lists what each later lecture covers
 
 - Starmer [\[29\]](#ref-starmer2025nnguide), on word embeddings, attention and transformers, illustrated, with PyTorch tutorials
 
@@ -514,51 +500,51 @@ K. Clark, U. Khandelwal, O. Levy, and C. D. Manning, “What does BERT look at? 
 
 \[16\]
 
-GeeksforGeeks, “Multi-head attention mechanism.” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/nlp/multi-head-attention-mechanism/>
+A. Vaswani *et al.*, “Attention is all you need,” in *Advances in neural information processing systems*, 2017. Available: <https://arxiv.org/abs/1706.03762>
 
 \[17\]
 
-J. Starmer, “Transformer neural networks, ChatGPT’s foundation, clearly explained.” StatQuest, video on YouTube, 2023. Available: <https://www.youtube.com/watch?v=zxQyTK8quyY>
+GeeksforGeeks, “Multi-head attention mechanism.” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/nlp/multi-head-attention-mechanism/>
 
 \[18\]
 
-A. Amidi and S. Amidi, “CME 295: Transformers and large language models, autumn 2026.” Stanford University, course webpage with lecture slides and recorded lectures, 2026. Available: <https://cme295.stanford.edu/>
+J. Starmer, “Transformer neural networks, ChatGPT’s foundation, clearly explained.” StatQuest, video on YouTube, 2023. Available: <https://www.youtube.com/watch?v=zxQyTK8quyY>
 
 \[19\]
 
-GeeksforGeeks, “Transformers in machine learning.” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/machine-learning/getting-started-with-transformers/>
+A. Amidi and S. Amidi, “CME 295: Transformers and large language models, autumn 2026.” Stanford University, course webpage with lecture slides and recorded lectures, 2026. Available: <https://cme295.stanford.edu/>
 
 \[20\]
 
-GeeksforGeeks, “What is layer normalization?” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/deep-learning/what-is-layer-normalization/>
+GeeksforGeeks, “Transformers in machine learning.” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/machine-learning/getting-started-with-transformers/>
 
 \[21\]
 
-GeeksforGeeks, “Positional encoding in transformers.” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/nlp/positional-encoding-in-transformers/>
+GeeksforGeeks, “What is layer normalization?” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/deep-learning/what-is-layer-normalization/>
 
 \[22\]
 
-N. Jaques, “CSE 446/546: Machine learning, lecture slides.” University of Washington, 2026. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://courses.cs.washington.edu/courses/cse446/26sp/schedule/lectures/>
+GeeksforGeeks, “Positional encoding in transformers.” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/nlp/positional-encoding-in-transformers/>
 
 \[23\]
 
-T. B. Brown *et al.*, “Language models are few-shot learners,” in *Advances in neural information processing systems*, 2020, pp. 1877–1901. Available: <https://arxiv.org/abs/2005.14165>
+N. Jaques, “CSE 446/546: Machine learning, lecture slides.” University of Washington, 2026. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://courses.cs.washington.edu/courses/cse446/26sp/schedule/lectures/>
 
 \[24\]
 
-J. Starmer, “Decoder-only transformers, ChatGPTs specific transformer, clearly explained.” StatQuest, video on YouTube, 2023. Available: <https://www.youtube.com/watch?v=bQ5BoolX9Ag>
+T. B. Brown *et al.*, “Language models are few-shot learners,” in *Advances in neural information processing systems*, 2020, pp. 1877–1901. Available: <https://arxiv.org/abs/2005.14165>
 
 \[25\]
 
-GeeksforGeeks, “Introduction to large language model (LLM).” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/artificial-intelligence/large-language-model-llm/>
+J. Starmer, “Decoder-only transformers, ChatGPTs specific transformer, clearly explained.” StatQuest, video on YouTube, 2023. Available: <https://www.youtube.com/watch?v=bQ5BoolX9Ag>
 
 \[26\]
 
-GeeksforGeeks, “Vision transformer (ViT) architecture.” GeeksforGeeks, tutorial article, 2025. Available: <https://www.geeksforgeeks.org/deep-learning/vision-transformer-vit-architecture/>
+GeeksforGeeks, “Introduction to large language model (LLM).” GeeksforGeeks, tutorial article, 2026. Available: <https://www.geeksforgeeks.org/artificial-intelligence/large-language-model-llm/>
 
 \[27\]
 
-A. Vaswani *et al.*, “Attention is all you need,” in *Advances in neural information processing systems*, 2017. Available: <https://arxiv.org/abs/1706.03762>
+GeeksforGeeks, “Vision transformer (ViT) architecture.” GeeksforGeeks, tutorial article, 2025. Available: <https://www.geeksforgeeks.org/deep-learning/vision-transformer-vit-architecture/>
 
 \[28\]
 
