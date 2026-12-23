@@ -1154,6 +1154,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum"
   },
   {
+   "id": "mcs/functions#def-function",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-function",
+   "kind": "def",
+   "title": "function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/functions.html#def-function"
+  },
+  {
    "id": "mds/algebra-basics#def-square",
    "site": "mds",
    "page": "algebra-basics",
@@ -1573,7 +1583,15 @@
   ],
   [
    "dds/attention-transformers#def-transformer-block",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "dds/attention-transformers#def-transformer-block",
    "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "dds/attention-transformers#def-transformer-block",
+   "mcs/functions#def-function"
   ],
   [
    "dds/attention-transformers#def-value",

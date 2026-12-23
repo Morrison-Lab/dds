@@ -604,11 +604,11 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 12 (Transformer block)** A **Transformer block** maps an $n \times d$ matrix $\matr{H}$ to another $n \times d$ matrix in two steps, each wrapped in a [residual connection](../chapters/training-deep-networks.llms.md#def-residual-connection):
+> **Definition 12 (Transformer block)** A **Transformer block** is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that takes an $n \times d$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{H}$ to another $n \times d$ matrix $\matr{H}''$ in two steps, each wrapped in a [residual connection](../chapters/training-deep-networks.llms.md#def-residual-connection):
 >
 > $$\begin{aligned}
 > \matr{H}' &= \matr{H} + \multiheadf{\layernormf{\matr{H}}}, \\
-> \operatorname{Block}\paren{\matr{H}} &= \matr{H}' + \ffnf{\layernormf{\matr{H}'}},
+> \matr{H}'' &= \matr{H}' + \ffnf{\layernormf{\matr{H}'}},
 > \end{aligned}
 > \tag{2}$$
 >
