@@ -18,11 +18,16 @@ class VAE(nn.Module):
         return self.decoder(z), mu, log_var
 
 
-def vae_loss(model, batch):
+def vae_terms(model, batch):
+    # The reconstruction loss and the KL term, each averaged over the images.
     reconstruction, mu, log_var = model(batch)
     fit = F.binary_cross_entropy(reconstruction, batch, reduction="sum")
     kl = 0.5 * (mu**2 + log_var.exp() - 1 - log_var).sum()
-    return (fit + kl) / len(batch)
+    return fit / len(batch), kl / len(batch)
+
+
+def vae_loss(model, batch):
+    return sum(vae_terms(model, batch))
 
 
 _ = torch.manual_seed(1)

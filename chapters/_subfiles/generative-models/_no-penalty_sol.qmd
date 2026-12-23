@@ -1,0 +1,52 @@
+::: {#sol-no-penalty}
+
+Typical [standard deviations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) shrink toward 0.
+
+The noise in the code makes the decoder's task harder, <!-- check-term-links: allow: the random input of a generator, not the noise of a regression model -->
+because one image reaches the decoder as many different codes. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+The reconstruction [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) therefore rewards a smaller $\vecf{\sigma}(\vx)$,
+and nothing opposes it.
+The KL term does:
+by @thm-kl-normal, it holds $-\logf{\sigma^2}$, which grows without bound as $\sigma$ goes to 0. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+```{python}
+#| code-fold: show
+def fit_only_loss(model, batch):
+    return vae_terms(model, batch)[0]
+
+
+def code_spread(model):
+    # The typical standard deviation of one image's code,
+    # and the spread of the images' means.
+    with torch.no_grad():
+        mu, log_var = model.encoder(x_train).chunk(2, dim=1)
+    return torch.exp(0.5 * log_var).median().item(), mu.std(dim=0).mean().item()
+
+
+_ = torch.manual_seed(1)
+no_penalty = VAE()
+train_model(no_penalty, fit_only_loss)
+spreads = [code_spread(vae), code_spread(no_penalty)]
+print(pd.DataFrame(
+    spreads,
+    index=["with the KL term", "without it"],
+    columns=["one image", "between images"],
+).round(3))
+```
+
+```{python}
+#| include: false
+# Hidden: stops the render if the spreads do not move as the prose says.
+assert spreads[0][0] > 0.15
+assert spreads[1][0] < 0.05
+assert spreads[1][1] > 1.5 * spreads[0][1]
+```
+
+Without the KL term,
+the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of an image's code falls from `r sprintf("%.2f", py$spreads[[1]][[1]])` to `r sprintf("%.3f", py$spreads[[2]][[1]])`, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of different images spread `r sprintf("%.1f", py$spreads[[2]][[2]] / py$spreads[[1]][[2]])` times as far apart. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Each code is then almost a fixed point, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so the [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) is almost the plain [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder) again,
+with codes that follow no distribution we know. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

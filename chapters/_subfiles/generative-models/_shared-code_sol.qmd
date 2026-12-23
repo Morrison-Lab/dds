@@ -1,0 +1,25 @@
+::: {#sol-shared-code}
+
+$u$ should be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the values $x_1, \dots, x_m$.
+Let $\smean{x} = \frac{1}{m} \sumto{i}{m} x_i$, with $0 < \smean{x} < 1$.
+
+$$
+\begin{aligned}
+f(u) &= -\smean{x} \logf{u} - (1 - \smean{x}) \logf{1 - u} && \text{(average each term)} \\
+f'(u) &= -\frac{\smean{x}}{u} + \frac{1 - \smean{x}}{1 - u} && \text{(differentiate)} \\
+0 &= -\frac{\smean{x}}{u} + \frac{1 - \smean{x}}{1 - u} && \text{(set } f'(u) = 0 \text{)} \\
+0 &= -\smean{x} (1 - u) + (1 - \smean{x}) u && \text{(multiply by } u (1 - u) \text{)} \\
+0 &= u - \smean{x} && \text{(expand and cancel)} \\
+u &= \smean{x}. && \text{(solve for } u \text{)}
+\end{aligned}
+$$
+
+$f''(u) = \smean{x} / u^2 + (1 - \smean{x}) / (1 - u)^2 > 0$,
+so $u = \smean{x}$ is the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum).
+If $\smean{x}$ is 0 or 1, $f$ falls all the way to that value of $u$.
+
+So the best image for a shared code is the average of the images that share it. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Strokes that do not line up average to grey, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+which makes the edges soft.
+
+:::

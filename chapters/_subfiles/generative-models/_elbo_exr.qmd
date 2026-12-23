@@ -1,0 +1,24 @@
+:::: {.grad-only}
+
+::: {#exr-elbo}
+
+#### A bound on the log probability
+
+A [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) draws a code from the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\pf{\vz}$,
+and then an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vx$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pf{\vx \given \vz}$.
+Let $q$ be any density for the code that is positive everywhere,
+and let $\vZ \sim q$.
+Show that
+
+$$
+\logf{\pf{\vx}} \ge \E{\logf{\pf{\vx \given \vZ}}} - \kldivf{q(\vz)}{\pf{\vz}}.
+$$
+
+::: {.callout-tip}
+#### Hint
+For every $\vz$, $\pf{\vx} = \pf{\vx \given \vz} \pf{\vz} / \pf{\vz \given \vx}$.
+:::
+
+:::
+
+::::

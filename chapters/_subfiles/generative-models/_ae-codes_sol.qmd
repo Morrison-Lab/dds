@@ -5,7 +5,7 @@ No.
 ::: {#fig-ae-codes}
 
 ```{python}
-#| fig-alt: "A scatter plot of 1,200 points in the plane, coloured by digit from 0 to 9. Points of the same digit cluster together. The clusters of 0, 2 and 6 stand apart, while those of 3, 5, 7, 8 and 9 overlap near the middle."
+#| fig-alt: "A scatter plot of 1,200 points in the plane, coloured by digit from 0 to 9. Points of the same digit cluster together. Some clusters stand apart and others overlap."
 fig, ax = plt.subplots(figsize=(5, 4))
 points = ax.scatter(ae_codes[:, 0], ae_codes[:, 1], c=y_train, cmap="tab10", s=6);
 fig.colorbar(points, ax=ax, label="digit");
@@ -24,13 +24,26 @@ The [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#d
 ae_code_mean = ae_codes.mean(dim=0).tolist()
 ae_code_sd = ae_codes.std(dim=0).tolist()
 print(ae_code_mean, ae_code_sd)
+gaps = torch.cdist(ae_codes, ae_codes).fill_diagonal_(math.inf)
+same_digit = (y_train[gaps.argmin(dim=1)] == y_train).float()
+same_share = [same_digit[y_train == digit].mean().item() for digit in range(10)]
+print([round(share, 2) for share in same_share])
+```
+
+```{python}
+#| include: false
+# Hidden: stops the render if the clusters are not as the prose and alt text say.
+assert min(same_share) > 0.25
+assert max(same_share) > 0.9
+assert min(same_share) < 0.7
 ```
 
 The codes have means `r sprintf("%.2f", py$ae_code_mean[[1]])` and `r sprintf("%.2f", py$ae_code_mean[[2]])`,
 and standard deviations `r sprintf("%.2f", py$ae_code_sd[[1]])` and `r sprintf("%.2f", py$ae_code_sd[[2]])`.
-Images of the same digit get nearby codes,
-and some digits, such as 0, 2 and 6, stand apart,
-while others, such as 3, 5, 7, 8 and 9, overlap.
+Images of the same digit get nearby codes, but some digits overlap. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+The nearest other code belongs to the same digit
+for `r sprintf("%.0f%%", 100 * max(unlist(py$same_share)))` of the images of a `r which.max(unlist(py$same_share)) - 1`, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and for only `r sprintf("%.0f%%", 100 * min(unlist(py$same_share)))` of the images of a `r which.min(unlist(py$same_share)) - 1`. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 Nothing in `ae_loss()` says where the codes should lie,
 so these numbers come out of training,
 and a different seed would move them.
