@@ -93,7 +93,7 @@ print(x_train.shape, x_test.shape)
 
     torch.Size([1200, 64]) torch.Size([597, 64])
 
-The digits are the handwritten digits of the [feedforward networks chapter](../chapters/feedforward-networks.llms.md) [\[1\]](#ref-alpaydin1998optdigits), 8 by 8 images with pixel values scaled to lie between 0 and 1. 1,200 images are for training and the other 597 for testing. `mlp()` builds an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) from a list of layer sizes, and `train_model()` runs [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) on minibatches of 64 training images.
+The digits are the handwritten digits of the [feedforward networks chapter](../chapters/feedforward-networks.llms.md) [\[1\]](#ref-alpaydin1998optdigits), 8 by 8 images with pixel values scaled to lie between 0 and 1. 1,200 images are for training and the other 597 for testing. `mlp()` builds an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) from a list of layer sizes, and `train_model()` runs [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) on minibatches of 64 training images.
 
 # 2 Autoencoders
 
@@ -227,13 +227,13 @@ print(autoencoder)
 
 > **NOTE:**
 >
-> *Solution 3*. Let the encoder output a normal distribution for each image, with a mean and a standard deviation for each coordinate of the code, and train the decoder on draws from it. Then add to the loss the [KL divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) of each of those distributions from $\dNf{0, 1}$. The penalty pulls every image’s distribution toward the standard normal, so a draw from $\dNf{\vzero, \idmat}$ lands where the decoder has seen codes. This needs two results: the KL divergence between two normal distributions, and a way to differentiate through a random draw.
+> *Solution 3*. Let the encoder output a normal distribution for each image, with a mean and a standard deviation for each coordinate of the code, and train the decoder on draws from it. Then add to the loss the [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of each of those distributions from $\dNf{0, 1}$. The penalty pulls every image’s distribution toward the standard normal, so a draw from $\dNf{\vzero, \idmat}$ lands where the decoder has seen codes. This needs two results: the KL divergence between two normal distributions, and a way to differentiate through a random draw.
 
 ## 3.2 Distance from a standard normal
 
 > **NOTE:**
 >
-> **Exercise 4 (How far is a normal distribution from the standard normal?)** Let $q = \dNf{\mu, \sigma^2}$ and $p = \dNf{0, 1}$. Find the [KL divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) $\kldivf{q}{p}$ as a formula in $\mu$ and $\sigma$.
+> **Exercise 4 (How far is a normal distribution from the standard normal?)** Let $q = \dNf{\mu, \sigma^2}$ and $p = \dNf{0, 1}$. Find the [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{q}{p}$ as a formula in $\mu$ and $\sigma$.
 
 > **NOTE:**
 >
@@ -284,7 +284,7 @@ print(autoencoder)
 
 > **NOTE:**
 >
-> **Exercise 5 (A gradient through a random draw)** An encoder outputs $\mu$ and $\sigma$, and the next layer gets a draw $z$ from $\dNf{\mu, \sigma^2}$. How can we write $z$ so that the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the loss reaches $\mu$ and $\sigma$?
+> **Exercise 5 (A gradient through a random draw)** An encoder outputs $\mu$ and $\sigma$, and the next layer gets a draw $z$ from $\dNf{\mu, \sigma^2}$. How can we write $z$ so that the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of the loss reaches $\mu$ and $\sigma$?
 
 > **NOTE:**
 >
@@ -375,7 +375,7 @@ print(autoencoder)
 
 > **NOTE:**
 >
-> *Remark 1* (The loss as a bound). When the reconstruction loss is the negative log probability that the decoder gives $\vx$, as the binary [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) of `vae_loss()` would be for pixels that are each 0 or 1, the negative of the [variational autoencoder](#def-vae)’s loss is a one-draw estimate [\[2, Sec. 2.3\]](#ref-kingma2014auto) of what Kingma and Welling [\[2, Sec. 2.2\]](#ref-kingma2014auto) call the variational lower bound, a lower bound on the log probability of $\vx$. Many sources call it the evidence lower bound (ELBO).
+> *Remark 1* (The loss as a bound). When the reconstruction loss is the negative log probability that the decoder gives $\vx$, as the binary [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) of `vae_loss()` would be for pixels that are each 0 or 1, the negative of the [variational autoencoder](#def-vae)’s loss is a one-draw estimate [\[2, Sec. 2.3\]](#ref-kingma2014auto) of what Kingma and Welling [\[2, Sec. 2.2\]](#ref-kingma2014auto) call the variational lower bound, a lower bound on the log probability of $\vx$. Many sources call it the evidence lower bound (ELBO).
 
 ## 3.5 Sampling
 
@@ -551,7 +551,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> *Remark 2* (The generator’s loss in practice). [Example 4](#exm-gan) follows Goodfellow et al. [\[7, Sec. 3\]](#ref-goodfellow2014generative), who train $G$ to maximize $\logf{D(G(\vecf{Z}))}$ instead of minimizing $V(D, G)$. This gives larger [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) early in training, when $D$ rejects the made-up points easily.
+> *Remark 2* (The generator’s loss in practice). [Example 4](#exm-gan) follows Goodfellow et al. [\[7, Sec. 3\]](#ref-goodfellow2014generative), who train $G$ to maximize $\logf{D(G(\vecf{Z}))}$ instead of minimizing $V(D, G)$. This gives larger [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) early in training, when $D$ rejects the made-up points easily.
 
 ## 4.3 The best detective
 

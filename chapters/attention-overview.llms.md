@@ -93,7 +93,7 @@ $$\text{"lamp"} \;\longmapsto\; \begin{bmatrix} 0.6 & 0.1 & 0.8 & 0.3 & 0.5 \end
 
 > **NOTE:**
 >
-> **Definition 2 (Contextualized embedding)** A **contextualized embedding** of a [token](#def-token) in a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) is a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) for that token that depends on the other tokens of the sequence, not only on the token itself. A static word [embedding](../chapters/rnns.llms.md#def-embedding) gives every copy of a word the same vector; a contextualized embedding can give each copy its own [\[5, Sec. 3\]](#ref-peters2018deep).
+> **Definition 2 (Contextualized embedding)** A **contextualized embedding** of a [token](#def-token) in a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) is a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) for that token that depends on the other tokens of the sequence, not only on the token itself. A static word [embedding](../chapters/rnns.llms.md#def-embedding) gives every copy of a word the same vector; a contextualized embedding can give each copy its own [\[5, Sec. 3\]](#ref-peters2018deep).
 
 > **NOTE:**
 >

@@ -960,6 +960,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm"
   },
   {
+   "id": "lads/linear-algebra-linear-maps#def-affine-map",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-affine-map",
+   "kind": "def",
+   "title": "affine map",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map"
+  },
+  {
    "id": "lads/linear-algebra-linear-maps#def-affine-offset",
    "site": "lads",
    "page": "linear-algebra-linear-maps",
@@ -1080,46 +1090,6 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average"
   },
   {
-   "id": "mcs/functions#def-function",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-function",
-   "kind": "def",
-   "title": "function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-function"
-  },
-  {
-   "id": "mcs/functions#def-logistic-function",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-logistic-function",
-   "kind": "def",
-   "title": "logistic function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-logistic-function"
-  },
-  {
-   "id": "mcs/functions#def-sequence",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-sequence",
-   "kind": "def",
-   "title": "sequence",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-sequence"
-  },
-  {
-   "id": "mcs/number-systems#def-real-numbers",
-   "site": "mcs",
-   "page": "number-systems",
-   "div": "def-real-numbers",
-   "kind": "def",
-   "title": "real numbers",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers"
-  },
-  {
    "id": "mds/algebra-basics#def-square",
    "site": "mds",
    "page": "algebra-basics",
@@ -1220,6 +1190,16 @@
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-probability"
   },
   {
+   "id": "pds/probability-basics#thm-chain-rule-events",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "thm-chain-rule-events",
+   "kind": "thm",
+   "title": "chain rule events",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events"
+  },
+  {
    "id": "pds/random-variables#def-distribution",
    "site": "pds",
    "page": "random-variables",
@@ -1318,10 +1298,6 @@
   [
    "dds/attention-overview#def-contextualized-embedding",
    "lads/linear-algebra-vectors#def-column-vector"
-  ],
-  [
-   "dds/attention-overview#def-contextualized-embedding",
-   "mcs/functions#def-sequence"
   ],
   [
    "dds/attention-overview#def-token",
@@ -1540,6 +1516,10 @@
    "dds/feedforward-networks#def-hidden-layer"
   ],
   [
+   "dds/feedforward-networks#def-activation-function",
+   "lads/linear-algebra-linear-maps#def-affine-map"
+  ],
+  [
    "dds/feedforward-networks#def-feedforward-network",
    "dds/feedforward-networks#def-activation-function"
   ],
@@ -1584,10 +1564,6 @@
    "dds/feedforward-networks#def-relu"
   ],
   [
-   "dds/feedforward-networks#thm-universal-approximation",
-   "mcs/functions#def-logistic-function"
-  ],
-  [
    "dds/generative-models#def-diffusion-model",
    "dds/generative-models#def-forward-process"
   ],
@@ -1618,6 +1594,10 @@
   [
    "dds/language-models#def-greedy-decoding",
    "pds/notation#def-random"
+  ],
+  [
+   "dds/language-models#def-language-model",
+   "pds/probability-basics#thm-chain-rule-events"
   ],
   [
    "dds/language-models#def-ngram-model",
@@ -1721,7 +1701,7 @@
   ],
   [
    "dds/regularization#def-dropconnect",
-   "pds/expectation#def-input"
+   "pds/loss-risk#def-input"
   ],
   [
    "dds/regularization#def-dropconnect",
@@ -1745,7 +1725,7 @@
   ],
   [
    "dds/regularization#def-sparse-representation",
-   "pds/expectation#def-input"
+   "pds/loss-risk#def-input"
   ],
   [
    "dds/rnns#def-bptt",
@@ -1758,14 +1738,6 @@
   [
    "dds/rnns#def-deep-input",
    "dds/feedforward-networks#def-hidden-layer"
-  ],
-  [
-   "dds/rnns#def-deep-input",
-   "mcs/functions#def-function"
-  ],
-  [
-   "dds/rnns#def-deep-input",
-   "mcs/functions#def-sequence"
   ],
   [
    "dds/rnns#def-deep-output-rnn",
@@ -1805,7 +1777,7 @@
   ],
   [
    "dds/rnns#thm-jacobian-bound",
-   "pds/expectation#def-input"
+   "pds/loss-risk#def-input"
   ],
   [
    "dds/training-deep-networks#def-glorot-initialization",
@@ -1817,7 +1789,7 @@
   ],
   [
    "dds/training-deep-networks#def-glorot-initialization",
-   "pds/expectation#def-input"
+   "pds/loss-risk#def-input"
   ],
   [
    "dds/training-deep-networks#def-glorot-initialization",
@@ -1845,7 +1817,7 @@
   ],
   [
    "dds/training-deep-networks#def-he-initialization",
-   "pds/expectation#def-input"
+   "pds/loss-risk#def-input"
   ],
   [
    "dds/training-deep-networks#def-leaky-relu",
@@ -1861,11 +1833,11 @@
   ],
   [
    "dds/training-deep-networks#def-residual-connection",
-   "pds/expectation#def-input"
+   "pds/loss-risk#def-input"
   ],
   [
    "dds/training-deep-networks#def-saliency-map",
-   "pds/expectation#def-input"
+   "pds/loss-risk#def-input"
   ],
   [
    "dds/training-deep-networks#def-saliency-map",
@@ -1882,10 +1854,6 @@
   [
    "dds/training-deep-networks#def-saturation",
    "mds/calculus-derivatives#def-derivative"
-  ],
-  [
-   "dds/training-deep-networks#prp-tanh-derivative",
-   "mcs/number-systems#def-real-numbers"
   ],
   [
    "dds/training-deep-networks#prp-tanh-derivative",
