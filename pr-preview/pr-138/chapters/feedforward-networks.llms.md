@@ -79,7 +79,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > && \text{(group the terms that do not involve $\vx$)}
 > \end{aligned}$$
 >
-> So the stack is an [affine function](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function) of $\vx$, the same kind of function as one `nn.Linear(64, 10)`, with weight matrix $\matr{W}_2 \matr{W}_1$ and bias $\matr{W}_2 \vecf{b}_1 + \vecf{b}_2$. The 32 numbers in the middle add nothing that one layer could not compute.
+> So the stack is an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of $\vx$, the same kind of function as one `nn.Linear(64, 10)`, with weight matrix $\matr{W}_2 \matr{W}_1$ and bias $\matr{W}_2 \vecf{b}_1 + \vecf{b}_2$. The 32 numbers in the middle add nothing that one layer could not compute.
 >
 > Show code
 >
@@ -102,11 +102,11 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Exercise 2 (A function between the layers)** Suppose the [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function), $\sigmoidf{z} = 1 / \paren{1 + \e{-z}}$, is applied to each of the 32 numbers between the two layers of [Exercise 1](#exr-two-linear), giving `second(torch.sigmoid(first(x)))`. Is that stack still an [affine function](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function) of $\vx$?
+> **Exercise 2 (A function between the layers)** Suppose the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), $\sigmoidf{z} = 1 / \paren{1 + \e{-z}}$, is applied to each of the 32 numbers between the two layers of [Exercise 1](#exr-two-linear), giving `second(torch.sigmoid(first(x)))`. Is that stack still an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of $\vx$?
 >
 > > **TIP:**
 > >
-> > An [affine function](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function) $f$ maps the midpoint of two inputs to the midpoint of their outputs: $f\paren{\frac{1}{2}(\vx + \vx')} = \frac{1}{2}\paren{f(\vx) + f(\vx')}$. Try two digits.
+> > An [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) $f$ maps the midpoint of two inputs to the midpoint of their outputs: $f\paren{\frac{1}{2}(\vx + \vx')} = \frac{1}{2}\paren{f(\vx) + f(\vx')}$. Try two digits.
 
 > **NOTE:**
 >
@@ -128,9 +128,9 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 >     2.9802322387695312e-08 0.0003224611282348633 0.2633136212825775
 >
-> No. Take the first two test images, which show the digits 2 and 8. For them, the stack with nothing between its layers maps their midpoint to the midpoint of their outputs, to within 3e-08, a rounding error. With $\sigmoid$ between the layers it misses by up to 0.00032, far more than a rounding error, so it is not an [affine function](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function). Even so, $\sigmoid$ bends the untrained stack only a little. The untrained first layer’s numbers for these two images have a mean absolute value of 0.26, and near 0, $\sigmoid$ is close to its tangent line, $\frac{1}{2} + \frac{z}{4}$. Training can move the numbers to where $\sigmoid$ bends.
+> No. Take the first two test images, which show the digits 2 and 8. For them, the stack with nothing between its layers maps their midpoint to the midpoint of their outputs, to within 3e-08, a rounding error. With $\sigmoid$ between the layers it misses by up to 0.00032, far more than a rounding error, so it is not an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map). Even so, $\sigmoid$ bends the untrained stack only a little. The untrained first layer’s numbers for these two images have a mean absolute value of 0.26, and near 0, $\sigmoid$ is close to its tangent line, $\frac{1}{2} + \frac{z}{4}$. Training can move the numbers to where $\sigmoid$ bends.
 >
-> The [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) bends each of the 32 numbers, so each of the 10 outputs is an affine function of 32 bent [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature), not of the pixels. Training moves $\matr{W}_1$ and $\vecf{b}_1$ as well as $\matr{W}_2$ and $\vecf{b}_2$, so it chooses those features.
+> The [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) bends each of the 32 numbers, so each of the 10 outputs is an affine function of 32 bent [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature), not of the pixels. Training moves $\matr{W}_1$ and $\vecf{b}_1$ as well as $\matr{W}_2$ and $\vecf{b}_2$, so it chooses those features.
 
 > **NOTE:**
 >
@@ -173,7 +173,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Definition 3 (Activation function (nonlinearity))** An **[activation function](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation-function)**, or **nonlinearity**, is a fixed function $g: \reals \to \reals$, not an [affine function](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function), that a network applies to each entry of an affine function of the layer before, so that a [hidden layer](#def-hidden-layer) is
+> **Definition 3 (Activation function (nonlinearity))** An **[activation function](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation-function)**, or **nonlinearity**, is a fixed function $g: \reals \to \reals$, not an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map), that a network applies to each entry of an affine function of the layer before, so that a [hidden layer](#def-hidden-layer) is
 >
 > $$\vhidval = g\paren{\matr{W} \vx + \vecf{b}},$$
 >
@@ -200,7 +200,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 >     [0.387 0.423 0.483 0.412]
 >
-> In [Example 1](#exm-hidden-layer) the [activation function](#def-activation-function) is the [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function), $g(z) = \sigmoidf{z} = 1 / \paren{1 + \e{-z}}$. The first line printed holds the first 4 entries of $\matr{W}_1 \vx + \vecf{b}_1$ for the first test image, and the second holds the logistic function of each. The logistic function maps each entry separately: entry 1 of the output depends only on entry 1 of the input.
+> In [Example 1](#exm-hidden-layer) the [activation function](#def-activation-function) is the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), $g(z) = \sigmoidf{z} = 1 / \paren{1 + \e{-z}}$. The first line printed holds the first 4 entries of $\matr{W}_1 \vx + \vecf{b}_1$ for the first test image, and the second holds the logistic function of each. The logistic function maps each entry separately: entry 1 of the output depends only on entry 1 of the input.
 
 > **NOTE:**
 >
@@ -214,7 +214,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Exercise 3 (Three activation functions)** How do the [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) $\sigmoidf{z}$, the hyperbolic tangent $\tanhf{z}$, and the function $\maxf{0, z}$ behave as $\abs{z}$ grows large?
+> **Exercise 3 (Three activation functions)** How do the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) $\sigmoidf{z}$, the hyperbolic tangent $\tanhf{z}$, and the function $\maxf{0, z}$ behave as $\abs{z}$ grows large?
 
 > **NOTE:**
 >
@@ -244,7 +244,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > - **Large positive** $z$. $\sigmoidf{z}$ levels off at 1, and $\tanhf{z}$ levels off at 1, while $\maxf{0, z} = z$ keeps growing.
 > - **Large negative** $z$. $\sigmoidf{z}$ levels off at 0, and $\tanhf{z}$ levels off at $-1$, while $\maxf{0, z}$ is exactly 0 for every negative $z$.
 >
-> $\tanh$ is a rescaled [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function), $\tanhf{z} = 2 \sigmoidf{2z} - 1$, so its graph is the same S curve, centred on 0 instead of $\frac{1}{2}$.
+> $\tanh$ is a rescaled [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), $\tanhf{z} = 2 \sigmoidf{2z} - 1$, so its graph is the same S curve, centred on 0 instead of $\frac{1}{2}$.
 
 > **NOTE:**
 >
@@ -303,13 +303,13 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > logistic_slope_at_4 = slopes["logistic"][-1].item()
 > ```
 >
-> Each output of `g(z)` depends only on the matching entry of `z`, so the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of `g(z).sum()` holds the derivative $g'(z)$ at each point.
+> Each output of `g(z)` depends only on the matching entry of `z`, so the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of `g(z).sum()` holds the derivative $g'(z)$ at each point.
 >
 > - **Logistic.** Its derivative peaks at 0.25 at $z = 0$, and is close to 0 once $\abs{z}$ is large: 0.018 at $z = 4$.
 > - **tanh.** Its derivative peaks at 1 at $z = 0$ and is also close to 0 for large $\abs{z}$.
 > - **[ReLU](#def-relu).** Its derivative is 1 for every positive $z$ and exactly 0 for every negative $z$. At $z = 0$ it has no derivative; PyTorch uses 0 there.
 >
-> A [unit](#def-unit) whose [pre-activation](#def-pre-activation) sits where the derivative is near 0 is [saturated](../chapters/training-deep-networks.llms.md#def-saturation): a small change in its weights barely changes its output, so the gradient that training follows is small too. The [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) and $\tanh$ [saturate](../chapters/training-deep-networks.llms.md#def-saturation) on both sides, and ReLU only on its negative side.
+> A [unit](#def-unit) whose [pre-activation](#def-pre-activation) sits where the derivative is near 0 is [saturated](../chapters/training-deep-networks.llms.md#def-saturation): a small change in its weights barely changes its output, so the gradient that training follows is small too. The [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) and $\tanh$ [saturate](../chapters/training-deep-networks.llms.md#def-saturation) on both sides, and ReLU only on its negative side.
 
 ## 2.4 Feedforward networks
 
@@ -441,11 +441,11 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Exercise 6 (The loss before training)** The untrained [MLP](#def-feedforward-network) of [Example 6](#exm-feedforward-network) gives each test image probabilities near $\frac{1}{10}$. About what mean [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) loss should it have on the [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set)?
+> **Exercise 6 (The loss before training)** The untrained [MLP](#def-feedforward-network) of [Example 6](#exm-feedforward-network) gives each test image probabilities near $\frac{1}{10}$. About what mean [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) loss should it have on the [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set)?
 
 > **NOTE:**
 >
-> *Solution 6*. The [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) loss of one image is $-\log$ of the probability the network gives its true class. If every probability is $\frac{1}{10}$, every image’s loss is $-\log \frac{1}{10} = \log 10$, and so is their mean.
+> *Solution 6*. The [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) loss of one image is $-\log$ of the probability the network gives its true class. If every probability is $\frac{1}{10}$, every image’s loss is $-\log \frac{1}{10} = \log 10$, and so is their mean.
 >
 > Show code
 >
@@ -660,7 +660,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> *Solution 11*. One number $z$, the [logit](#def-logits) of a 1, turned into a probability by the [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function), $\sigmoidf{z}$. That is the [soft 0-or-1 rule](../chapters/pytorch-basics.llms.md#sol-soft-rule-module) of the PyTorch chapter, with $z$ computed by a network instead of from one [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature).
+> *Solution 11*. One number $z$, the [logit](#def-logits) of a 1, turned into a probability by the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), $\sigmoidf{z}$. That is the [soft 0-or-1 rule](../chapters/pytorch-basics.llms.md#sol-soft-rule-module) of the PyTorch chapter, with $z$ computed by a network instead of from one [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature).
 >
 > Two outputs with softmax would also work, but they carry one number too many: $\softmaxf{z_1, z_2}_2 = \sigmoidf{z_2 - z_1}$, so only the difference of the two [logits](#def-logits) matters.
 
@@ -670,7 +670,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> *Solution 12*. Use the [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-log-loss), which is the [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) loss for two classes. PyTorch’s `nn.BCEWithLogitsLoss` takes the [logit](#def-logits) $z$ itself, for the reason of [Remark 2](#rem-cross-entropy-takes-logits).
+> *Solution 12*. Use the [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss), which is the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) loss for two classes. PyTorch’s `nn.BCEWithLogitsLoss` takes the [logit](#def-logits) $z$ itself, for the reason of [Remark 2](#rem-cross-entropy-takes-logits).
 
 > **NOTE:**
 >
@@ -678,7 +678,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> *Solution 13*. One number, with no [activation function](#def-activation-function): any real number can be a prediction, and squashing it with the [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) or the [ReLU](#def-relu) would rule some out.
+> *Solution 13*. One number, with no [activation function](#def-activation-function): any real number can be a prediction, and squashing it with the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) or the [ReLU](#def-relu) would rule some out.
 
 > **NOTE:**
 >
@@ -686,7 +686,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> *Solution 14*. Use the mean squared error, PyTorch’s `nn.MSELoss`. Minimizing the mean squared error is maximum likelihood when the output is the mean of a normal distribution with a fixed variance [\[1, Sec. 6.2.2.1\]](#ref-goodfellow2016deep), just as the [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) loss is maximum likelihood for the probabilities of the classes.
+> *Solution 14*. Use the mean squared error, PyTorch’s `nn.MSELoss`. Minimizing the mean squared error is maximum likelihood when the output is the mean of a normal distribution with a fixed variance [\[1, Sec. 6.2.2.1\]](#ref-goodfellow2016deep), just as the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) loss is maximum likelihood for the probabilities of the classes.
 
 > **NOTE:**
 >
@@ -695,7 +695,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > | Target | Output layer | Distribution | PyTorch loss |
 > |:---|:---|:---|:---|
 > | A real number | One number, no activation | Normal with fixed variance | `nn.MSELoss` |
-> | One of 2 classes | One [logit](#def-logits), [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) | Bernoulli | `nn.BCEWithLogitsLoss` |
+> | One of 2 classes | One [logit](#def-logits), [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) | Bernoulli | `nn.BCEWithLogitsLoss` |
 > | One of $C$ classes | $C$ [logits](#def-logits), softmax | Categorical | `nn.CrossEntropyLoss` |
 
 # 4 Representational power
@@ -781,7 +781,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Theorem 3 (Universal approximation)** Let $g$ be a continuous [activation function](#def-activation-function) that is not a polynomial, such as the [logistic function](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function) or the [ReLU](#def-relu). For every continuous function $f$ on a closed and bounded set $\mathcal{X} \subset \reals^{\inputdim}$ and every $\epsilon > 0$, there is a [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) $L$ and [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) $\vw_i \in \reals^{\inputdim}$ and $b_i, v_i, c \in \reals$ such that
+> **Theorem 3 (Universal approximation)** Let $g$ be a continuous [activation function](#def-activation-function) that is not a polynomial, such as the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) or the [ReLU](#def-relu). For every continuous function $f$ on a closed and bounded set $\mathcal{X} \subset \reals^{\inputdim}$ and every $\epsilon > 0$, there is a [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) $L$ and [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) $\vw_i \in \reals^{\inputdim}$ and $b_i, v_i, c \in \reals$ such that
 >
 > $$\abs{f(\vx) - \paren{c + \sumto{i}{L} v_i \, g\paren{\tp{\vw_i} \vx + b_i}}} < \epsilon
 > \quad \text{for every } \vx \in \mathcal{X}.$$

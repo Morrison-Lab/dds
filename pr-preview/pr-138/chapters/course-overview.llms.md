@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-10-25
+Last modified: 2026-12-22
 
 Show code
 
@@ -26,7 +26,7 @@ The order of topics in these notes follows Brian Hutchinson’s CSCI 481/581, us
 
 The [syllabus](https://morrison-lab.github.io/csci481/chapters/syllabus.html) covers how the course runs. This lecture is about what the course is for:
 
-1.  why hand-designed [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) run out, shown on a dataset of handwritten digits;
+1.  why hand-designed [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) run out, shown on a dataset of handwritten digits;
 2.  what [representation learning](#def-representation-learning) and [deep learning](#def-deep-learning) are;
 3.  where deep learning sits within [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) and [artificial intelligence](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-artificial-intelligence);
 4.  a short history of neural networks;
@@ -97,13 +97,13 @@ The Optical Recognition of Handwritten Digits data [\[1\]](#ref-alpaydin1998optd
 
 > **NOTE:**
 >
-> *Remark 1* (One image, two arrangements). The file stores each image as a row of 64 numbers, a [feature vector](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature-vector) in $\reals^{64}$, the form that models such as [logistic regression](https://morrison-lab.github.io/lds/chapters/logistic-regression.html) take as input. [Figure 1](#fig-digits-grid) draws the same 64 numbers as an 8 by 8 grid: with rows and columns counted from 0, the pixel in row $i$ and column $j$ is entry $8i + j$ of the vector. `pixels.reshape(-1, 8, 8)` turns the rows of the file into grids, and nothing about the numbers changes. Models that look at pixels’ neighbors, such as convolutional networks, keep the grid.
+> *Remark 1* (One image, two arrangements). The file stores each image as a row of 64 numbers, a [feature vector](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector) in $\reals^{64}$, the form that models such as [logistic regression](https://morrison-lab.github.io/lds/chapters/logistic-regression.html) take as input. [Figure 1](#fig-digits-grid) draws the same 64 numbers as an 8 by 8 grid: with rows and columns counted from 0, the pixel in row $i$ and column $j$ is entry $8i + j$ of the vector. `pixels.reshape(-1, 8, 8)` turns the rows of the file into grids, and nothing about the numbers changes. Models that look at pixels’ neighbors, such as convolutional networks, keep the grid.
 
 ## 2.2 Writing a feature by hand
 
 > **NOTE:**
 >
-> **Exercise 2 (A feature for 0 or 1)** Using the 0s and 1s in [Figure 1](#fig-digits-grid), write a [feature](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature): one number, computed from an image’s 64 pixels, that tends to be small for a 0 and large for a 1.
+> **Exercise 2 (A feature for 0 or 1)** Using the 0s and 1s in [Figure 1](#fig-digits-grid), write a [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature): one number, computed from an image’s 64 pixels, that tends to be small for a 0 and large for a 1.
 >
 > > **TIP:**
 > >
@@ -111,7 +111,7 @@ The Optical Recognition of Handwritten Digits data [\[1\]](#ref-alpaydin1998optd
 
 > **NOTE:**
 >
-> *Solution 2*. A 0 is a loop around an empty middle, and a 1 is a stroke down the middle. One [feature](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) is the average ink in the middle of the grid: rows 2 to 5 and columns 3 and 4, counting from 0, eight pixels in all.
+> *Solution 2*. A 0 is a loop around an empty middle, and a 1 is a stroke down the middle. One [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) is the average ink in the middle of the grid: rows 2 to 5 and columns 3 and 4, counting from 0, eight pixels in all.
 >
 > ``` python
 > center_ink = images[:, 2:6, 3:5].mean(axis=(1, 2))
@@ -204,11 +204,11 @@ zerosOnes = digitRows
 >
 >     6.0 8 360
 >
-> With a cutoff of 6, the rule gets 8 of the 360 images of 0s and 1s wrong, 2.2%. One [feature](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature), chosen by looking at a few images, is enough to tell these two digits apart.
+> With a cutoff of 6, the rule gets 8 of the 360 images of 0s and 1s wrong, 2.2%. One [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature), chosen by looking at a few images, is enough to tell these two digits apart.
 
 > **NOTE:**
 >
-> **Exercise 4 (A feature for 3 or 8)** Using the 3s and 8s in [Figure 1](#fig-digits-grid), write a [feature](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) that tends to be small for a 3 and large for an 8.
+> **Exercise 4 (A feature for 3 or 8)** Using the 3s and 8s in [Figure 1](#fig-digits-grid), write a [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) that tends to be small for a 3 and large for an 8.
 >
 > > **TIP:**
 > >
@@ -216,7 +216,7 @@ zerosOnes = digitRows
 
 > **NOTE:**
 >
-> *Solution 4*. An 8 closes its loops on the left, and a 3 leaves the left open. One [feature](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) is the average ink on the left of the middle rows: rows 2 to 5 and columns 0 to 2. Search its cutoffs as [Solution 3](#sol-zero-one-cutoff) did, to see how well it works.
+> *Solution 4*. An 8 closes its loops on the left, and a 3 leaves the left open. One [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) is the average ink on the left of the middle rows: rows 2 to 5 and columns 0 to 2. Search its cutoffs as [Solution 3](#sol-zero-one-cutoff) did, to see how well it works.
 >
 > ``` python
 > left_ink = images[:, 2:6, 0:3].mean(axis=(1, 2))
@@ -234,7 +234,7 @@ zerosOnes = digitRows
 
 > **NOTE:**
 >
-> **Exercise 5 (How many pairs?)** Telling all ten digits apart one pair at a time, as [Exercise 2](#exr-zero-or-one) and [Exercise 4](#exr-three-or-eight) did, takes a [feature](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) for every pair of digits. How many pairs of digits are there?
+> **Exercise 5 (How many pairs?)** Telling all ten digits apart one pair at a time, as [Exercise 2](#exr-zero-or-one) and [Exercise 4](#exr-three-or-eight) did, takes a [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) for every pair of digits. How many pairs of digits are there?
 
 > **NOTE:**
 >
@@ -250,11 +250,11 @@ zerosOnes = digitRows
 > && \text{(divide)}
 > \end{aligned}$$
 >
-> That is 45 [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) to design and test by hand, and [Solution 4](#sol-three-or-eight) shows that some pairs need more than one.
+> That is 45 [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) to design and test by hand, and [Solution 4](#sol-three-or-eight) shows that some pairs need more than one.
 
 > **NOTE:**
 >
-> **Exercise 6 (Two features for ten digits)** Describe each image by the two [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) so far, its center ink and its left ink. Classify each image as the digit whose average pair of features, over all the images of that digit, is nearest to the image’s own pair. What share of the images does this classifier get right?
+> **Exercise 6 (Two features for ten digits)** Describe each image by the two [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) so far, its center ink and its left ink. Classify each image as the digit whose average pair of features, over all the images of that digit, is nearest to the image’s own pair. What share of the images does this classifier get right?
 
 > **NOTE:**
 >
@@ -275,7 +275,7 @@ zerosOnes = digitRows
 >
 >     0.467
 >
-> The two [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) get 46.7% of the images right, so more than half of the images are still misread. This share is measured on the same images the digit averages were computed from, so it is a training accuracy, and new images would likely do a little worse.
+> The two [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) get 46.7% of the images right, so more than half of the images are still misread. This share is measured on the same images the digit averages were computed from, so it is a training accuracy, and new images would likely do a little worse.
 
 > **NOTE:**
 >
@@ -292,15 +292,15 @@ zerosOnes = digitRows
 >
 >     0.102
 >
-> Guessing the most common digit gets 10.2% right, against 46.7% for the two [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) ([Solution 6](#sol-two-features-ten-digits)), so the features carry real information. Doing better this way means designing more features, and features designed for digits do not carry over to faces, speech or text.
+> Guessing the most common digit gets 10.2% right, against 46.7% for the two [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) ([Solution 6](#sol-two-features-ten-digits)), so the features carry real information. Doing better this way means designing more features, and features designed for digits do not carry over to faces, speech or text.
 
 > **NOTE:**
 >
-> **Definition 1 (Feature engineering)** **Feature engineering** is designing by hand the [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) that a model takes as input, using what a person knows about the problem [\[2, Ch. 1\]](#ref-goodfellow2016deep).
+> **Definition 1 (Feature engineering)** **Feature engineering** is designing by hand the [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) that a model takes as input, using what a person knows about the problem [\[2, Ch. 1\]](#ref-goodfellow2016deep).
 
 > **NOTE:**
 >
-> **Example 1 (Center ink and left ink)** Center ink ([Solution 2](#sol-zero-or-one)) and left ink ([Solution 4](#sol-three-or-eight)) are engineered [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature), which other sources also call hand-designed or hand-crafted features. Each one encodes a fact a person noticed about the shapes of digits: a 0 is empty in the middle, so its center ink averages 1.7 against 13.3 for a 1, and a 3 is open on the left, so its left ink averages 0.9 against 3.6 for an 8.
+> **Example 1 (Center ink and left ink)** Center ink ([Solution 2](#sol-zero-or-one)) and left ink ([Solution 4](#sol-three-or-eight)) are engineered [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature), which other sources also call hand-designed or hand-crafted features. Each one encodes a fact a person noticed about the shapes of digits: a 0 is empty in the middle, so its center ink averages 1.7 against 13.3 for a 1, and a 3 is open on the left, so its left ink averages 0.9 against 3.6 for an 8.
 
 # 3 Learning the features
 
@@ -308,19 +308,19 @@ zerosOnes = digitRows
 
 > **NOTE:**
 >
-> **Exercise 8 (Who chooses the features?)** In [Exercise 6](#exr-two-features-ten-digits) a person chose the [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature), and the data chose only the digit averages. What else could choose the features?
+> **Exercise 8 (Who chooses the features?)** In [Exercise 6](#exr-two-features-ten-digits) a person chose the [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature), and the data chose only the digit averages. What else could choose the features?
 
 > **NOTE:**
 >
-> *Solution 8*. The data could. A learning algorithm already chooses a model’s weights to fit the data, and it can choose the [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) the same way, as the hidden layer of a neural network does in [lds’s neural networks chapter](https://morrison-lab.github.io/lds/chapters/neural-nets.html#sec-learning-the-features).
+> *Solution 8*. The data could. A learning algorithm already chooses a model’s weights to fit the data, and it can choose the [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) the same way, as the hidden layer of a neural network does in [lds’s neural networks chapter](https://morrison-lab.github.io/lds/chapters/neural-nets.html#sec-learning-the-features).
 
 > **NOTE:**
 >
-> **Definition 2 (Representation learning (feature learning))** **Representation learning**, or **feature learning**, is [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) in which the algorithm learns from data the [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) a model computes from its raw input, as well as how the model maps those features to its output [\[2, Ch. 1\]](#ref-goodfellow2016deep).
+> **Definition 2 (Representation learning (feature learning))** **Representation learning**, or **feature learning**, is [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) in which the algorithm learns from data the [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) a model computes from its raw input, as well as how the model maps those features to its output [\[2, Ch. 1\]](#ref-goodfellow2016deep).
 
 > **NOTE:**
 >
-> **Example 2 (Two learned features for the digits)** [Principal component analysis](https://morrison-lab.github.io/lds/chapters/unsupervised-learning.html#sec-pca) (PCA) learns [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) from data with no labels: it finds the directions in the 64-dimensional space of pixel vectors along which the images vary most, and an image’s features are its coordinates along those directions [\[2, Sec. 2.12\]](#ref-goodfellow2016deep). Give the classifier of [Exercise 6](#exr-two-features-ten-digits) the first two of these coordinates in place of center ink and left ink:
+> **Example 2 (Two learned features for the digits)** [Principal component analysis](https://morrison-lab.github.io/lds/chapters/dimensionality-reduction.html#sec-pca) (PCA) learns [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) from data with no labels: it finds the directions in the 64-dimensional space of pixel vectors along which the images vary most, and an image’s features are its coordinates along those directions [\[2, Sec. 2.12\]](#ref-goodfellow2016deep). Give the classifier of [Exercise 6](#exr-two-features-ten-digits) the first two of these coordinates in place of center ink and left ink:
 >
 > ``` python
 > centered = pixels - pixels.mean(axis=0)
@@ -339,19 +339,19 @@ zerosOnes = digitRows
 
 > **NOTE:**
 >
-> **Exercise 9 (Features of features)** lds calls a neural network deep when its [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) gives it more than one hidden layer. Each hidden layer computes its [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) from the layer before it. What could a second layer of features describe in a digit more easily than a first layer, computed straight from the pixels?
+> **Exercise 9 (Features of features)** lds calls a neural network deep when its [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) gives it more than one hidden layer. Each hidden layer computes its [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) from the layer before it. What could a second layer of features describe in a digit more easily than a first layer, computed straight from the pixels?
 
 > **NOTE:**
 >
-> *Solution 9*. A second layer can build [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) out of features. A first layer might respond to short strokes in particular places; a second can combine strokes into loops, corners and lines; and the output layer can combine those into digits. Each layer describes the image in larger parts than the layer before it [\[2, Ch. 1\]](#ref-goodfellow2016deep).
+> *Solution 9*. A second layer can build [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) out of features. A first layer might respond to short strokes in particular places; a second can combine strokes into loops, corners and lines; and the output layer can combine those into digits. Each layer describes the image in larger parts than the layer before it [\[2, Ch. 1\]](#ref-goodfellow2016deep).
 
 > **NOTE:**
 >
-> **Definition 3 (Deep learning)** **[Deep learning](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-deep-learning)** is [representation learning](#def-representation-learning) with models that compose many layers of learned [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature), each layer computed from the one before it [\[2, Ch. 1\]](#ref-goodfellow2016deep).
+> **Definition 3 (Deep learning)** **[Deep learning](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-deep-learning)** is [representation learning](#def-representation-learning) with models that compose many layers of learned [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature), each layer computed from the one before it [\[2, Ch. 1\]](#ref-goodfellow2016deep).
 
 > **NOTE:**
 >
-> **Example 3 (AlexNet)** AlexNet, a network for sorting photographs into 1000 classes, has eight layers with weights: five convolutional layers, then three fully connected ones. Its 60 million parameters were learned from 1.2 million labeled images, and the 96 filters of its first layer learned on their own to respond to edges at different angles and to patches of color [\[3\]](#ref-krizhevsky2012imagenet). Nobody designed those [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature); training found them.
+> **Example 3 (AlexNet)** AlexNet, a network for sorting photographs into 1000 classes, has eight layers with weights: five convolutional layers, then three fully connected ones. Its 60 million parameters were learned from 1.2 million labeled images, and the 96 filters of its first layer learned on their own to respond to edges at different angles and to patches of color [\[3\]](#ref-krizhevsky2012imagenet). Nobody designed those [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature); training found them.
 
 > **NOTE:**
 >
@@ -361,7 +361,7 @@ zerosOnes = digitRows
 
 > **NOTE:**
 >
-> 3Blue1Brown builds a network with two hidden layers for handwritten digits, and asks what [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) its layers might learn, in [But what is a neural network?](https://www.youtube.com/watch?v=aircAruvnKk) [\[4\]](#ref-sanderson2017neuralnetwork).
+> 3Blue1Brown builds a network with two hidden layers for handwritten digits, and asks what [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) its layers might learn, in [But what is a neural network?](https://www.youtube.com/watch?v=aircAruvnKk) [\[4\]](#ref-sanderson2017neuralnetwork).
 
 > **NOTE:**
 >
@@ -375,7 +375,7 @@ zerosOnes = digitRows
 >
 > - A spam filter whose rules a person wrote.
 > - The classifier of [Exercise 6](#exr-two-features-ten-digits), on center ink and left ink.
-> - The same classifier on the two PCA [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) of [Example 2](#exm-representation-learning).
+> - The same classifier on the two PCA [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) of [Example 2](#exm-representation-learning).
 > - AlexNet ([Example 3](#exm-deep-learning)).
 
 > **NOTE:**
@@ -383,7 +383,7 @@ zerosOnes = digitRows
 > *Solution 10*. Only AlexNet. The four fields of [Figure 3](#fig-nested-fields) each contain the next, so all four programs are [artificial intelligence](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-artificial-intelligence), the last three are [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning), the last two are [representation learning](#def-representation-learning), and the last is also [deep learning](#def-deep-learning):
 >
 > - The hand-written spam filter follows rules and learns nothing from data.
-> - The classifier on center ink and left ink learns the digit averages from data, but a person chose its [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature).
+> - The classifier on center ink and left ink learns the digit averages from data, but a person chose its [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature).
 > - The classifier on PCA features learns its features too, but only one layer of them.
 > - AlexNet learns eight layers, each computed from the one before.
 

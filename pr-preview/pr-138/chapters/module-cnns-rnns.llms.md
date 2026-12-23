@@ -2,9 +2,9 @@
 
 Published
 
-Last modified: 2026-12-09
+Last modified: 2026-12-22
 
-Module 4 covers [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) built for grids, such as images, and for [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence), such as text. Module 4 follows Chapters 9 and 10 of *Deep Learning* [\[1\]](#ref-goodfellow2016deep), in the book’s Part II, and the [language models](../chapters/language-models.llms.md#def-language-model) of the book’s Section 12.4.
+Module 4 covers [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) built for grids, such as images, and for [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence), such as text. Module 4 follows Chapters 9 and 10 of *Deep Learning* [\[1\]](#ref-goodfellow2016deep), in the book’s Part II, and the [language models](../chapters/language-models.llms.md#def-language-model) of the book’s Section 12.4.
 
 The book’s main chapters for this module (the tables also link sections of other chapters where a lecture section draws on them):
 
@@ -52,7 +52,7 @@ Lecture page: [Language models](../chapters/language-models.llms.md)
 | Lecture section | Book section |
 |:---|:---|
 | [Counting](../chapters/language-models.llms.md#counting) | [12.4.1 n-grams](https://www.deeplearningbook.org/contents/applications.html) |
-| [Scoring a language model](../chapters/language-models.llms.md#scoring-a-language-model) | [12.4 Natural Language Processing](https://www.deeplearningbook.org/contents/applications.html) |
+| [Scoring a language model](../chapters/language-models.llms.md#scoring-a-language-model) | [12.4 Natural Language Processing](https://www.deeplearningbook.org/contents/applications.html); [12.4.1 n-grams](https://www.deeplearningbook.org/contents/applications.html) |
 | [A recurrent language model](../chapters/language-models.llms.md#a-recurrent-language-model) | [10.2 Recurrent Neural Networks](https://www.deeplearningbook.org/contents/rnn.html); [12.4.2 Neural Language Models](https://www.deeplearningbook.org/contents/applications.html) |
 | [Generating text](../chapters/language-models.llms.md#generating-text) | [10.2 Recurrent Neural Networks](https://www.deeplearningbook.org/contents/rnn.html) |
 
