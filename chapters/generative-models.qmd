@@ -142,7 +142,11 @@ The exercises are new.
 
 {{< slidebreak >}}
 
-{{< include _subfiles/generative-models/_elbo_exm.qmd >}}
+{{< include _subfiles/generative-models/_elbo-gap_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_elbo-gap_sol.qmd >}}
 
 {{< slidebreak >}}
 

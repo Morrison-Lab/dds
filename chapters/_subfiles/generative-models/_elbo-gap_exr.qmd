@@ -1,0 +1,17 @@
+:::: {.grad-only}
+
+::: {#exr-elbo-gap}
+
+#### A bound we can check
+
+Let the code be one number with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\dNf{0, 1}$,
+and the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) one number with density $\dNf{z, 1}$ given the code $z$.
+This [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) is simple enough to know the other two densities exactly:
+the input has density $\dNf{0, 2}$,
+and the code has density $\dNf{x / 2, 1 / 2}$ given $x$.
+At $x = 1$, how far is the bound of @thm-elbo below $\logf{\pf{x}}$ <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+for $q = \dNf{0, 1 / 2}$ and for $q = \dNf{1 / 2, 1 / 2}$?
+
+:::
+
+::::
