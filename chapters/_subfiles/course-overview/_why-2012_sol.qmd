@@ -12,8 +12,10 @@ Three things changed:
   which do many multiplications at once [@krizhevsky2012imagenet].
   Faster hardware let networks grow larger [@goodfellow2016deep, section 1.2.3].
 - **Techniques.**
-  AlexNet used rectified linear units and dropout,
-  which made a large network faster to train and less prone to overfitting [@krizhevsky2012imagenet].
+  AlexNet used [rectified linear units](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu),
+  which made it faster to [train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training),
+  and [dropout](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-dropout),
+  which made it less prone to [overfitting](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-overfitting) [@krizhevsky2012imagenet].
 
 The algorithm itself, gradient descent with backpropagation, changed little.
 

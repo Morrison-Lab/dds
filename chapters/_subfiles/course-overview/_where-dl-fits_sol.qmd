@@ -1,8 +1,7 @@
 ::: {#sol-where-dl-fits}
 
 Only AlexNet.
-The four fields of @fig-nested-fields each contain the next,
-so all four programs are [artificial intelligence](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-artificial-intelligence),
+All four programs are [artificial intelligence](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-artificial-intelligence),
 the last three are [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning),
 the last two are [representation learning](#def-representation-learning),
 and the last is also [deep learning](#def-deep-learning):

@@ -1,0 +1,63 @@
+::: {#sol-learned-features-count}
+
+```{python}
+#| code-fold: show
+counts = np.arange(1, 65)
+acc_pca = np.array([
+    nearest_mean_accuracy(pca_features[:, :count], labels)
+    for count in counts
+])
+# The shares with 1, 2, 10, 20 and 64 features.
+print(acc_pca[[0, 1, 9, 19, 63]].round(3))
+acc_two, acc_twenty, acc_all = acc_pca[1], acc_pca[19], acc_pca[63]
+```
+
+```{python}
+#| include: false
+# Stops the render if the prose or the alt text stops being true.
+assert acc_pca[0] < acc_hand < acc_two
+assert acc_twenty > 0.89
+assert np.ptp(acc_pca[19:]) < 0.01
+assert np.isclose(acc_all, nearest_mean_accuracy(pixels, labels))
+```
+
+::: {#fig-learned-features-count}
+
+```{python}
+#| code-fold: true
+#| results: false
+#| collapse: true
+#| fig-alt: "A line of the share of images classified correctly against the number of PCA features, from 1 to 64. The line climbs steeply over the first ten features, then bends, and is nearly flat at about 0.9 from 20 features on. A single cross marks center ink and left ink, at two features, below the line."
+def draw_shares(counts, shares, hand_share):
+    fig, ax = plt.subplots(figsize=(6, 2.8), layout="constrained")
+    ax.plot(counts, shares, label="PCA features")
+    ax.plot([2], [hand_share], "x", color="black", label="center ink and left ink")
+    ax.set_xlabel("number of features")
+    ax.set_ylabel("share of images right")
+    ax.set_ylim(0, 1)
+    ax.legend(loc="lower right")
+    plt.show()
+
+draw_shares(counts, acc_pca, acc_hand)
+```
+
+The share of the images that <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+the [classifier](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) gets right,
+by the number of [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) it uses.
+
+:::
+
+Two PCA [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) get `r sprintf("%.1f", 100 * py$acc_two)`% right,
+against `r sprintf("%.1f", 100 * py$acc_hand)`% for the two hand-designed ones,
+and nobody told PCA what a digit looks like.
+Twenty get `r sprintf("%.1f", 100 * py$acc_twenty)`%,
+and nobody had to design or try out any of them.
+
+The other 44 add almost nothing: all 64 get `r sprintf("%.1f", 100 * py$acc_all)`%.
+With all 64 the [classifier](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) does exactly as well as it does on the raw pixels,
+because the PCA [coordinates](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates) only move the origin and turn or flip the axes,
+which keeps every [distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance) that the classifier compares.
+These shares are [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [accuracies](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy),
+as in @sol-two-features-ten-digits.
+
+:::

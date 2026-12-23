@@ -1,0 +1,11 @@
+::: {#exr-learned-features-count}
+
+#### How many learned features?
+
+Give the classifier of @exr-two-features-ten-digits
+the first PCA [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) of @exm-representation-learning
+in place of center ink and left ink,
+then the first two, and so on up to all 64.
+How does the share of the images it gets right change as features are added? <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+
+:::

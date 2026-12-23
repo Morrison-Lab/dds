@@ -1,0 +1,49 @@
+::: {#fig-pixel-weights}
+
+```{python}
+#| code-fold: true
+#| results: false
+#| collapse: true
+#| fig-alt: "Four 8 by 8 grids of pixel weights, with positive weights in red, negative weights in blue and zero in white. The center ink grid is white except for a solid red block, four rows tall and two columns wide, in the middle. The left ink grid is white except for a solid red block, four rows tall and three columns wide, at the left edge. The grids of the first and second PCA features have patches of both red and blue, of varying strength, spread over the middle columns, and are close to white in the leftmost and rightmost columns."
+# The weight each feature puts on each pixel, as 8 by 8 grids.
+center_weights = np.zeros((8, 8))
+center_weights[2:6, 3:5] = 1 / 8
+left_weights = np.zeros((8, 8))
+left_weights[2:6, 0:3] = 1 / 12
+weight_grids = {
+    "Center ink": center_weights,
+    "Left ink": left_weights,
+    "First PCA feature": vt[0].reshape(8, 8),
+    "Second PCA feature": vt[1].reshape(8, 8),
+}
+
+def draw_weights(grids):
+    fig, axes = plt.subplots(1, len(grids), figsize=(8, 2.3), layout="constrained")
+    for ax, (name, grid) in zip(axes, grids.items()):
+        # Each grid has its own color scale, symmetric around zero.
+        limit = np.abs(grid).max()
+        ax.imshow(grid, cmap="RdBu_r", vmin=-limit, vmax=limit)
+        ax.set_title(name, fontsize=10)
+        ax.set_xticks([])
+        ax.set_yticks([])
+    plt.show()
+
+draw_weights(weight_grids)
+```
+
+The [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) that each [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) puts on each of the 64 pixels:
+red is positive, blue is negative and white is zero,
+on a color scale of each grid's own.
+A person chose the two grids on the left, and the digit images chose the two on the right. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+
+:::
+
+```{python}
+#| include: false
+# Stops the render if the figure's caption or alt text stops being true.
+assert np.allclose(pixels @ center_weights.ravel(), center_ink)
+assert np.allclose(pixels @ left_weights.ravel(), left_ink)
+for direction in vt[:2]:
+    assert (direction > 0.1).sum() > 5 and (direction < -0.1).sum() > 5
+    assert np.abs(direction.reshape(8, 8)[:, [0, 7]]).max() < 0.02
+```
