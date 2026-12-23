@@ -16,6 +16,7 @@ print(layer_grad, layer_spread[0], layer_spread[-1])
 # Stop the render if the prose below stops being true.
 assert plain_spread[-1] < layer_spread[-1] < 0.7 * layer_spread[0]
 assert layer_spread[-1] < batch_spread[-1]
+assert layer_runs["train_loss"].max() - layer_runs["train_loss"].min() > 0.3
 assert layer_runs["train_loss"].mean() > batch_runs["train_loss"].mean()
 assert layer_runs["test_accuracy"].mean() < batch_runs["test_accuracy"].mean()
 ```
