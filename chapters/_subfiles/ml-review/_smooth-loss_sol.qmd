@@ -10,7 +10,7 @@ print(c_log, log_loss.min(), error_at_c_log)
 Yes.
 The curve in @fig-log-loss-curve is smooth, with one lowest point.
 Its slope is nonzero at every other cutoff,
-so a step against the slope always goes downhill,
+so a small enough step against the slope always goes downhill,
 and gradient descent has a direction to follow.
 
 The lowest [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss) is at $\param$ = `r sprintf("%.2f", py$c_log)`.
