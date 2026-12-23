@@ -1,0 +1,34 @@
+::: {#sol-fit-cars}
+
+```{python}
+#| code-fold: show
+def make_net(n_inputs, seed=1):
+    torch.manual_seed(seed)
+    return nn.Sequential(
+        nn.Linear(n_inputs, 32), nn.ReLU(), nn.Linear(32, 1)
+    )
+
+
+mse = nn.MSELoss()
+mpg_net = make_net(n_measured)
+mpg_adam = torch.optim.Adam(mpg_net.parameters(), lr=0.01)
+car_loader = DataLoader(cars, batch_size=16, shuffle=True)
+fit(mpg_net, car_loader, mse, mpg_adam, n_epochs=50)
+with torch.no_grad():
+    net_mse = mse(mpg_net(x_valid).squeeze(1), mpg_valid)
+mean_mse = mse(mpg_train.mean().expand_as(mpg_valid), mpg_valid)
+net_rmse, mean_rmse = net_mse.item() ** 0.5, mean_mse.item() ** 0.5
+print(f"network {net_rmse:.2f}, mean {mean_rmse:.2f}")
+```
+
+```{python}
+#| include: false
+# The prose says that the network's error is less than half of the mean's.
+assert net_rmse < mean_rmse / 2
+```
+
+The [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)'s [root mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-rmse) is `r sprintf("%.1f", py$net_rmse)` miles per gallon,
+less than half of the `r sprintf("%.1f", py$mean_rmse)` miles per gallon
+from [predicting](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) cars' mean for every car.
+
+:::

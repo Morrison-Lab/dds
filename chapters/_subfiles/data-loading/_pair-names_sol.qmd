@@ -1,0 +1,34 @@
+::: {#sol-pair-names}
+
+```{python}
+#| code-fold: show
+class PairNames(Dataset):
+    def __len__(self):
+        return len(names) ** 2
+
+    def __getitem__(self, i):
+        first, second = divmod(i, len(names))
+        return f"{names[first]} or {names[second]}?"
+
+
+pair_names = PairNames()
+print(len(pair_names))
+print(pair_names[394])
+```
+
+```{python}
+#| include: false
+# The prose says that example 394 pairs car 1 with car 2.
+assert divmod(394, len(names)) == (1, 2)
+assert len(pair_names) == n_name_pairs
+```
+
+Example 394 is car 1 with car 2,
+because 394 is 1 times `r py$n_cars` plus 2.
+Python makes the string when the code asks for example 394,
+and makes no other pair.
+
+`PairNames` inherits from PyTorch's class `Dataset`, <!-- check-term-links: allow: a Python class -->
+the base class of PyTorch's map-style datasets. <!-- check-term-links: allow: a Python class -->
+
+:::

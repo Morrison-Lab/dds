@@ -1,0 +1,141 @@
+---
+title: "Loading Data in Minibatches"
+format:
+  html: default
+  revealjs:
+    output-file: data-loading-slides.html
+  pdf:
+    output-file: data-loading-handout.pdf
+resources:
+  - data/auto.csv
+---
+
+```{r}
+# The Python chunks on this page import these; reticulate provisions them.
+# Attaching reticulate gives the inline R its `py` object.
+library(reticulate)
+source("../tools/use-torch.R")
+use_torch(c("numpy", "pandas"))
+```
+
+::: notes
+Brian Hutchinson's CSCI 481/581 sets the order of topics in these notes,
+which follow it with his permission;
+this page covers part of his module on the course's tools.
+The exercises are new.
+:::
+
+# Welcome
+
+## Plan for this lecture
+
+{{< include _subfiles/data-loading/_plan_sec.qmd >}}
+
+## The cars
+
+{{< include _subfiles/data-loading/_cars-setup_sec.qmd >}}
+
+# Examples on request
+
+## One car at a time
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/data-loading/_one-car_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/data-loading/_one-car_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/data-loading/_map-style-dataset_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/data-loading/_map-style-dataset_exm.qmd >}}
+
+## Pairs of cars
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/data-loading/_pair-names_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/data-loading/_pair-names_sol.qmd >}}
+
+# Minibatches of examples
+
+## Gathering examples
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/data-loading/_first-names_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/data-loading/_first-names_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/data-loading/_data-loader_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/data-loading/_data-loader_exm.qmd >}}
+
+{{< include _subfiles/data-loading/_dataset_read.qmd >}}
+
+# One training function
+
+## The function
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/data-loading/_fit_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/data-loading/_fit_sol.qmd >}}
+
+## Two problems
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/data-loading/_fit-cars_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/data-loading/_fit-cars_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/data-loading/_make-pairs_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/data-loading/_make-pairs_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/data-loading/_fit-pairs_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/data-loading/_fit-pairs_sol.qmd >}}
+
+## Handing over the loop
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/data-loading/_lightning_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/data-loading/_lightning_read.qmd >}}
+
+# References
+
+::: {#refs}
+:::

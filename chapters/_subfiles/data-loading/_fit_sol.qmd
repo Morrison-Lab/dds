@@ -1,0 +1,18 @@
+::: {#sol-fit}
+
+```{python}
+#| code-fold: show
+def fit(net, loader, loss_fn, optimizer, n_epochs):
+    for epoch in range(n_epochs):
+        for inputs, targets in loader:
+            optimizer.zero_grad()
+            loss = loss_fn(net(inputs).squeeze(1), targets)
+            loss.backward()
+            optimizer.step()
+```
+
+The inner loop makes one pass over the examples, which is one [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). <!-- check-term-links: allow: a Python loop -->
+Its body is the [training step](pytorch-basics.qmd#def-training-step) of the PyTorch chapter.
+The function never mentions cars or the number of examples.
+
+:::

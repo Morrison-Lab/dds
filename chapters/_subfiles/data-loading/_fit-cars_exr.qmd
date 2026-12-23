@@ -1,0 +1,13 @@
+::: {#exr-fit-cars}
+
+#### Miles per gallon of new cars
+
+Use `fit` to [train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) that [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) a car's miles per gallon from its measurements.
+Give it one [hidden layer](feedforward-networks.qmd#def-hidden-layer) of 32 [ReLU unit](feedforward-networks.qmd#def-relu)s.
+Train it with `nn.MSELoss()` and [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) at [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.01,
+for 50 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of `DataLoader(cars, batch_size=16, shuffle=True)`.
+
+How does its [root mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-rmse) on the [validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set) compare
+with that of [predicting](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) cars' mean miles per gallon for every car?
+
+:::

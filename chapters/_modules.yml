@@ -181,6 +181,10 @@ modules:
         "Momentum and Adam": ["8.3", "8.5"]
         "Changing the learning rate": ["8.3"]
         "Starting weights": ["8.4"]
+      data-loading:
+        "Examples on request": []
+        "Minibatches of examples": ["8.1"]
+        "One training function": []
       regularization:
         "Stopping early": ["7.8"]
         "Weight decay": ["7.1"]

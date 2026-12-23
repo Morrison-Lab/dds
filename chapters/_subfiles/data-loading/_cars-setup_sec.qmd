@@ -1,0 +1,41 @@
+```{python}
+#| code-fold: show
+import pandas as pd
+import torch
+from torch import nn
+from torch.utils.data import DataLoader, Dataset, TensorDataset
+
+auto = pd.read_csv("data/auto.csv")
+measured = ["cylinders", "displacement", "horsepower",
+            "weight", "acceleration", "year"]
+x = torch.tensor(auto[measured].to_numpy(), dtype=torch.float32)
+mpg = torch.tensor(auto["mpg"].to_numpy(), dtype=torch.float32)
+
+_ = torch.manual_seed(481)
+n_train = 300
+order = torch.randperm(len(x))
+x_train, mpg_train = x[order[:n_train]], mpg[order[:n_train]]
+x_valid, mpg_valid = x[order[n_train:]], mpg[order[n_train:]]
+center, spread = x_train.mean(dim=0), x_train.std(dim=0)
+x_train = (x_train - center) / spread
+x_valid = (x_valid - center) / spread
+print(auto[["name", "mpg"] + measured].head(3).T)
+```
+
+```{python}
+#| include: false
+# Counts that the prose reads.
+n_cars, n_valid, n_measured = len(x), len(x_valid), len(measured)
+n_name_pairs = n_cars**2
+assert int(auto.isna().sum().sum()) == 0
+```
+
+{{< slidebreak >}}
+
+The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto) hold `r py$n_cars` cars from the UCI Auto MPG [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [@quinlan1993auto],
+from a local copy, [`data/auto.csv`](data/auto.csv).
+The [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) are `r py$n_measured` measurements of each car,
+and the [target](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable) is its fuel economy in miles per gallon.
+A [random](https://morrison-lab.github.io/pds/notation.html#def-random) `r py$n_train` cars form the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set),
+and the other `r py$n_valid` form the [validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set).
+Each measurement is rescaled by its mean and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) over the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) cars.
