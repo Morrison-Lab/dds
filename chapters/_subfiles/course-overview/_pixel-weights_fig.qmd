@@ -32,9 +32,10 @@ draw_weights(weight_grids)
 ```
 
 The [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) that each [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) puts on each of the 64 pixels:
-red is positive, blue is negative and white is zero,
-on a color scale of each grid's own.
-A person chose the two grids on the left, and the digit images chose the two on the right. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+red is positive, blue is negative, and white is zero.
+Each grid has its own color scale.
+A person chose the two grids on the left,
+and the digit images chose the two on the right. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 
 :::
 

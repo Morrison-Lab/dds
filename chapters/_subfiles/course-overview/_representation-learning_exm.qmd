@@ -21,7 +21,8 @@ print(pca_features.shape)
 Each PCA feature is a [weighted sum](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum) of the 64 pixels,
 after each pixel's average is subtracted.
 Center ink and left ink are weighted sums of the pixels too.
-A person chose their [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight), and the data chose the weights of the PCA features.
+A person chose their [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight),
+and the data chose the weights of the PCA features.
 The [classifier](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) of @exr-two-features-ten-digits can turn either kind of feature into a digit,
 and it learns how from the data too, by computing the digit [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean).
 
