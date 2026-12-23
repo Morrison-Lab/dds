@@ -55,6 +55,7 @@ print(x_train.shape, x_test.shape)
 ```
 
 The digits are the handwritten digits of the [feedforward networks chapter](feedforward-networks.qmd) [@alpaydin1998optdigits],
+from the file [`data/optdigits-test.csv`](data/optdigits-test.csv):
 8 by 8 images with pixel values scaled to lie between 0 and 1.
 `r format(py$n_train, big.mark = ",")` images are for training
 and the other `r py$n_test` for testing.
