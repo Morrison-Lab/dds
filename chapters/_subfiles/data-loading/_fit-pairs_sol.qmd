@@ -9,7 +9,6 @@ pair_net = make_net(2 * n_measured)
 pair_adam = torch.optim.Adam(pair_net.parameters(), lr=0.01)
 pair_loader = DataLoader(pairs, batch_size=256, shuffle=True)
 fit(pair_net, pair_loader, nn.BCEWithLogitsLoss(), pair_adam, n_epochs=1)
-
 inputs, targets = make_pairs(x_valid, mpg_valid).tensors
 with torch.no_grad():
     says_first = pair_net(inputs).squeeze(1) > 0
@@ -27,7 +26,6 @@ assert share_right > 0.8 and share_zero < 0.55
 After one pass over the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair),
 the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) is right for `r sprintf("%.0f", 100 * py$share_right)`% of the pairs of validation cars.
 Always answering 0 would be right for `r sprintf("%.0f", 100 * py$share_zero)`%.
-
 A [logit](feedforward-networks.qmd#def-logits) above 0 is a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) above one half,
 so `says_first` is true for the pairs in which the network picks the first car.
 

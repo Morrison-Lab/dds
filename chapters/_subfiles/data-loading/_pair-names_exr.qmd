@@ -3,8 +3,9 @@
 #### Every pair of cars
 
 The `r py$n_cars` cars make `r format(py$n_name_pairs, big.mark = ",")` [ordered pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair)s, counting each car paired with itself.
-Write a class `PairNames` whose objects are [map-style dataset](#def-map-style-dataset)s of all these [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair), <!-- check-term-links: allow: a Python class -->
-but which never stores the pairs.
+Write a class `PairNames`, <!-- check-term-links: allow: a Python class -->
+whose objects are [map-style dataset](#def-map-style-dataset)s of all these [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair).
+The class never stores the pairs. <!-- check-term-links: allow: a Python class -->
 Each example is a string such as `"buick skylark 320 or plymouth satellite?"`.
 Put the pairs that start with car 0 first,
 then the pairs that start with car 1, and so on.

@@ -12,8 +12,7 @@ class PairNames(Dataset):
 
 
 pair_names = PairNames()
-print(len(pair_names))
-print(pair_names[394])
+print(len(pair_names), pair_names[394], sep="\n")
 ```
 
 ```{python}
@@ -25,10 +24,9 @@ assert len(pair_names) == n_name_pairs
 
 Example 394 is car 1 with car 2,
 because 394 is 1 times `r py$n_cars` plus 2.
-Python makes the string when the code asks for example 394,
+Python makes the string
+when the code asks for example 394,
 and makes no other pair.
-
-`PairNames` inherits from PyTorch's class `Dataset`, <!-- check-term-links: allow: a Python class -->
-the base class of PyTorch's map-style datasets. <!-- check-term-links: allow: a Python class -->
+PyTorch's `Dataset` is the base class of PyTorch's map-style datasets. <!-- check-term-links: allow: a Python class -->
 
 :::

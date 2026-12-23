@@ -11,7 +11,8 @@ def fit(net, loader, loss_fn, optimizer, n_epochs):
             optimizer.step()
 ```
 
-The inner loop makes one pass over the examples, which is one [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). <!-- check-term-links: allow: a Python loop -->
+The inner loop makes one pass over the examples, <!-- check-term-links: allow: a Python loop -->
+which is one [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch).
 Its body is the [training step](pytorch-basics.qmd#def-training-step) of the PyTorch chapter.
 The function never mentions cars or the number of examples.
 

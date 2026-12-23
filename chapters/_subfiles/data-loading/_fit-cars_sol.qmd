@@ -4,9 +4,7 @@
 #| code-fold: show
 def make_net(n_inputs, seed=1):
     torch.manual_seed(seed)
-    return nn.Sequential(
-        nn.Linear(n_inputs, 32), nn.ReLU(), nn.Linear(32, 1)
-    )
+    return nn.Sequential(nn.Linear(n_inputs, 32), nn.ReLU(), nn.Linear(32, 1))
 
 
 mse = nn.MSELoss()
@@ -15,9 +13,8 @@ mpg_adam = torch.optim.Adam(mpg_net.parameters(), lr=0.01)
 car_loader = DataLoader(cars, batch_size=16, shuffle=True)
 fit(mpg_net, car_loader, mse, mpg_adam, n_epochs=50)
 with torch.no_grad():
-    net_mse = mse(mpg_net(x_valid).squeeze(1), mpg_valid)
-mean_mse = mse(mpg_train.mean().expand_as(mpg_valid), mpg_valid)
-net_rmse, mean_rmse = net_mse.item() ** 0.5, mean_mse.item() ** 0.5
+    net_rmse = mse(mpg_net(x_valid).squeeze(1), mpg_valid).sqrt().item()
+    mean_rmse = mse(mpg_train.mean().expand(n_valid), mpg_valid).sqrt().item()
 print(f"network {net_rmse:.2f}, mean {mean_rmse:.2f}")
 ```
 
