@@ -285,8 +285,10 @@ Each applies to every page, not only the one that prompted it.
   so write "*The Elements of Statistical Learning* notes" with a bracketed citation.
 - **Link an id on another of the lab's sites by its short form, never by its full URL** (Ezra, dds#128).
   Write `[Adam](@vcods:def-adam)` to link your own words,
-  or `@vcods:def-adam` for a labeled reference, "Definition 6 in Step Length and Momentum (Vector Calculus and Optimization for Data Science)".
-  The render looks up which page holds the id, so the link survives a move to another page.
+  or `@vcods:def-adam` for a labeled reference,
+  "Definition 6 in Step Length and Momentum (Vector Calculus and Optimization for Data Science)".
+  The render looks up which page holds the id,
+  so the link survives a move to another page.
   Fix every `cross-site-xrefs` warning in the render:
   it names an id that the site lacks or that has moved to another site.
   Apply this to lines you are editing, not as a sweep.
