@@ -55,7 +55,8 @@ The function $t$ of @eq-tent applied once, twice and three times.
 
 :::
 
-The bends printed are one fewer than the pieces.
+The numbers printed are the bends for one, two and three applications of $t$,
+each one fewer than the number of pieces.
 
 $t(t(z))$ is an [MLP](#def-feedforward-network) too, with two [hidden layers](#def-hidden-layer) of 2 [unit](#def-unit)s:
 the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) to the second [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [ReLU](#def-relu)s, $2 t(z)$ and $4 t(z) - 2$,

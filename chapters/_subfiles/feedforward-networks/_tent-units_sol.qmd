@@ -1,20 +1,33 @@
 ::: {#sol-tent-units}
 
+The minimum is $2^K$ [unit](#def-unit)s. <!-- check-term-links: allow: the smallest count, not the minimum of a function -->
+
 By @sol-tent-twice the [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) has $2^K$ straight pieces,
-so it has $2^K - 1$ bends.
-By @sol-relu-bends a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with one [hidden layer](#def-hidden-layer) has at most one bend for each of its [unit](#def-unit)s.
-So it needs at least $2^K - 1$ [unit](#def-unit)s.
+and by @sol-any-curve one [unit](#def-unit) per piece is enough.
+Fewer are not enough:
+
+- **Each bend needs a [unit](#def-unit) of its own.**
+  The [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) has $2^K - 1$ bends,
+  and by @sol-relu-bends each [unit](#def-unit) makes at most one.
+- **One [unit](#def-unit) per bend cannot give the first piece its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope).**
+  Each piece covers a height of 1 over a length of $2^{-K}$, <!-- check-term-links: allow: the length of an interval, not of a list -->
+  so the slopes alternate between $2^K$ and $-2^K$,
+  and each bend changes the slope by $2^{K + 1}$, up or down.
+  A [ReLU unit](#def-relu) is flat on one side of its bend, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+  so on the other side its slope is $2^{K + 1}$ or $-2^{K + 1}$.
+  On the first piece the slopes of the [unit](#def-unit)s then add up to a multiple of $2^{K + 1}$,
+  never to $2^K$.
 
 Here are both counts for several numbers of [hidden layers](#def-hidden-layer):
 
 ```{python}
 #| code-fold: show
 for K in [2, 3, 5, 10]:
-    print(f"{K} layers: {2 * K} units; one layer: at least {2 ** K - 1}")
+    print(f"{K} layers: {2 * K} units; one layer: {2 ** K} units")
 ```
 
-From $K = 3$ on, the deeper network needs fewer [unit](#def-unit)s.
+From $K = 3$ on, the deeper [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) needs fewer [unit](#def-unit)s.
 Its count grows in proportion to $K$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-while the count for one [hidden layer](#def-hidden-layer) about doubles with each step of $K$.
+while the count for one [hidden layer](#def-hidden-layer) doubles with each step of $K$.
 
 :::
