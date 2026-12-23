@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22
+Last modified: 2026-12-23
 
 Show code
 
@@ -243,7 +243,7 @@ zerosOnes = digitRows
 > $$\begin{aligned}
 > \text{number of pairs}
 > &= \frac{10 \times 9}{2}
-> && \text{(first digit, second digit, divided by the 2 orders of a pair)} \\
+> && \text{(ordered pairs, divided by 2 orders)} \\
 > &= \frac{90}{2}
 > && \text{(multiply)} \\
 > &= 45
@@ -275,7 +275,7 @@ zerosOnes = digitRows
 >
 >     0.467
 >
-> The two [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) get 46.7% of the images right, so more than half of the images are still misread. This share is measured on the same images the digit averages were computed from, so it is a training accuracy, and new images would likely do a little worse.
+> The two [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) get 46.7% of the images right, so more than half of the images are still misread. This share is measured on the images the [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) came from, so it is a [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy), which does not say how well the rule does on new images.
 
 > **NOTE:**
 >
@@ -320,30 +320,118 @@ zerosOnes = digitRows
 
 > **NOTE:**
 >
-> **Example 2 (Two learned features for the digits)** [Principal component analysis](https://morrison-lab.github.io/lds/chapters/dimensionality-reduction.html#sec-pca) (PCA) learns [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) from data with no labels: it finds the directions in the 64-dimensional space of pixel vectors along which the images vary most, and an image’s features are its coordinates along those directions [\[2, Sec. 2.12\]](#ref-goodfellow2016deep). Give the classifier of [Exercise 6](#exr-two-features-ten-digits) the first two of these coordinates in place of center ink and left ink:
+> **Example 2 (Principal component analysis on the digits)** [Principal component analysis](https://morrison-lab.github.io/lds/chapters/dimensionality-reduction.html#sec-pca) (PCA) learns [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) from data with no labels: it finds the directions in the 64-dimensional space of pixel vectors along which the images vary most, and an image’s features are its [coordinates](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates) along those directions, starting with the direction of most variation [\[2, Sec. 2.12\]](#ref-goodfellow2016deep).
 >
 > ``` python
 > centered = pixels - pixels.mean(axis=0)
-> # The rows of vt are the directions of greatest variance, largest first.
+> # Each row of vt is a direction, greatest variance first.
 > _, _, vt = np.linalg.svd(centered, full_matrices=False)
-> learned_features = centered @ vt[:2].T
-> acc_learned = nearest_mean_accuracy(learned_features, labels)
-> print(round(acc_learned, 3), round(acc_hand, 3))
+> pca_features = centered @ vt.T
+> print(pca_features.shape)
 > ```
 >
->     0.618 0.467
+>     (1797, 64)
 >
-> The two learned features get 61.8% of the images right, against 46.7% for the two engineered ones, both measured on the images they were learned from, and nobody told PCA what a digit looks like.
+> Each PCA feature is a [weighted sum](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum) of the 64 pixels, after each pixel’s average is subtracted. Center ink and left ink are weighted sums of the pixels too. A person chose their [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight), and the data chose the weights of the PCA features. The [classifier](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) of [Exercise 6](#exr-two-features-ten-digits) can turn either kind of feature into a digit, and it learns how from the data too, by computing the digit [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean).
+
+> **NOTE:**
+>
+> Show code
+>
+> ``` python
+> # The weight each feature puts on each pixel, as 8 by 8 grids.
+> center_weights = np.zeros((8, 8))
+> center_weights[2:6, 3:5] = 1 / 8
+> left_weights = np.zeros((8, 8))
+> left_weights[2:6, 0:3] = 1 / 12
+> weight_grids = {
+>     "Center ink": center_weights,
+>     "Left ink": left_weights,
+>     "First PCA feature": vt[0].reshape(8, 8),
+>     "Second PCA feature": vt[1].reshape(8, 8),
+> }
+>
+> def draw_weights(grids):
+>     fig, axes = plt.subplots(1, len(grids), figsize=(8, 2.3), layout="constrained")
+>     for ax, (name, grid) in zip(axes, grids.items()):
+>         # Each grid has its own color scale, symmetric around zero.
+>         limit = np.abs(grid).max()
+>         ax.imshow(grid, cmap="RdBu_r", vmin=-limit, vmax=limit)
+>         ax.set_title(name, fontsize=10)
+>         ax.set_xticks([])
+>         ax.set_yticks([])
+>     plt.show()
+>
+> draw_weights(weight_grids)
+> ```
+>
+> [![Four 8 by 8 grids of pixel weights, with positive weights in red, negative weights in blue and zero in white. The center ink grid is white except for a solid red block, four rows tall and two columns wide, in the middle. The left ink grid is white except for a solid red block, four rows tall and three columns wide, at the left edge. The grids of the first and second PCA features have patches of both red and blue, of varying strength, spread over the middle columns, and are close to white in the leftmost and rightmost columns.](course-overview_files/figure-html/unnamed-chunk-12-3.png)](course-overview_files/figure-html/unnamed-chunk-12-3.png "Figure 3: The weight that each feature puts on each of the 64 pixels: red is positive, blue is negative, and white is zero. Each grid has its own color scale. A person chose the two grids on the left, and the digit images chose the two on the right. ")
+>
+> Figure 3: The [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) that each [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) puts on each of the 64 pixels: red is positive, blue is negative, and white is zero. Each grid has its own color scale. A person chose the two grids on the left, and the digit images chose the two on the right.
+
+> **NOTE:**
+>
+> **Exercise 9 (How many learned features?)** Give the classifier of [Exercise 6](#exr-two-features-ten-digits) the first PCA [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) of [Example 2](#exm-representation-learning) in place of center ink and left ink, then the first two, and so on up to all 64. How does the share of the images it gets right change as features are added?
+
+> **NOTE:**
+>
+> *Solution 9*.
+>
+> Show code
+>
+> ``` python
+> counts = np.arange(1, 65)
+> acc_pca = np.array([
+>     nearest_mean_accuracy(pca_features[:, :count], labels)
+>     for count in counts
+> ])
+> # The shares with 1, 2, 10, 20 and 64 features.
+> print(acc_pca[[0, 1, 9, 19, 63]].round(3))
+> ```
+>
+>     [0.372 0.618 0.883 0.903 0.905]
+>
+> Show code
+>
+> ``` python
+> acc_two, acc_twenty, acc_all = acc_pca[1], acc_pca[19], acc_pca[63]
+> ```
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > def draw_shares(counts, shares, hand_share):
+> >     fig, ax = plt.subplots(figsize=(6, 2.8), layout="constrained")
+> >     ax.plot(counts, shares, label="PCA features")
+> >     ax.plot([2], [hand_share], "x", color="black", label="center ink and left ink")
+> >     ax.set_xlabel("number of features")
+> >     ax.set_ylabel("share of images right")
+> >     ax.set_ylim(0, 1)
+> >     ax.legend(loc="lower right")
+> >     plt.show()
+> >
+> > draw_shares(counts, acc_pca, acc_hand)
+> > ```
+> >
+> > [![A line of the share of images classified correctly against the number of PCA features, from 1 to 64. The line climbs steeply over the first ten features, then bends, and is nearly flat at about 0.9 from 20 features on. A single cross marks center ink and left ink, at two features, below the line.](course-overview_files/figure-html/unnamed-chunk-16-5.png)](course-overview_files/figure-html/unnamed-chunk-16-5.png "Figure 4: The share of the images that  the classifier gets right, by the number of features it uses.")
+> >
+> > Figure 4: The share of the images that the [classifier](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) gets right, by the number of [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) it uses.
+>
+> Two PCA [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) get 61.8% right, against 46.7% for the two hand-designed ones, and nobody told PCA what a digit looks like. Twenty get 90.3%, and nobody had to design or try out any of them.
+>
+> The other 44 add almost nothing: all 64 get 90.5%. With all 64 the [classifier](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) does exactly as well as it does on the raw pixels, because the PCA [coordinates](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates) only move the origin and turn or flip the axes, which keeps every [distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance) that the classifier compares. These shares are [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [accuracies](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy), as in [Solution 6](#sol-two-features-ten-digits).
 
 ## 3.2 Deep learning
 
 > **NOTE:**
 >
-> **Exercise 9 (Features of features)** lds calls a neural network deep when its [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) gives it more than one hidden layer. Each hidden layer computes its [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) from the layer before it. What could a second layer of features describe in a digit more easily than a first layer, computed straight from the pixels?
+> **Exercise 10 (Features of features)** lds calls a neural network deep when its [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) gives it more than one hidden layer. Each hidden layer computes its [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) from the layer before it. What could a second layer of features describe in a digit more easily than a first layer, computed straight from the pixels?
 
 > **NOTE:**
 >
-> *Solution 9*. A second layer can build [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) out of features. A first layer might respond to short strokes in particular places; a second can combine strokes into loops, corners and lines; and the output layer can combine those into digits. Each layer describes the image in larger parts than the layer before it [\[2, Ch. 1\]](#ref-goodfellow2016deep).
+> *Solution 10*. A second layer can build [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) out of features. A first layer might respond to short strokes in particular places; a second can combine strokes into loops, corners and lines; and the output layer can combine those into digits. Each layer describes the image in larger parts than the layer before it [\[2, Ch. 1\]](#ref-goodfellow2016deep).
 
 > **NOTE:**
 >
@@ -351,11 +439,11 @@ zerosOnes = digitRows
 
 > **NOTE:**
 >
-> **Example 3 (AlexNet)** AlexNet, a network for sorting photographs into 1000 classes, has eight layers with weights: five convolutional layers, then three fully connected ones. Its 60 million parameters were learned from 1.2 million labeled images, and the 96 filters of its first layer learned on their own to respond to edges at different angles and to patches of color [\[3\]](#ref-krizhevsky2012imagenet). Nobody designed those [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature); training found them.
+> **Example 3 (AlexNet)** AlexNet, a network for sorting photographs into 1000 classes, has eight layers with weights: five convolutional layers, then three fully connected ones. Its 60 million parameters were learned from 1.2 million labeled images, and the 96 filters of its first layer learned on their own to respond to edges at different angles and to patches of color [\[3\]](#ref-krizhevsky2012imagenet). [Depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) mattered: removing any one of the middle layers lost about 2 percentage points of top-1 accuracy, the share of photographs whose class is the network’s first guess [\[3\]](#ref-krizhevsky2012imagenet). Nobody designed those [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature); training found them.
 
 > **NOTE:**
 >
-> *Remark 2* (Counting depth). These notes count a network’s [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) as lds does, by its layers of weights, so AlexNet ([Example 3](#exm-deep-learning)) has depth 8. Other sources count only the hidden layers, or every layer including the input, and Goodfellow, Bengio and Courville measure depth as the longest path through the model’s computational graph, noting that there is no single correct way to count it [\[2, Ch. 1\]](#ref-goodfellow2016deep). “How deep is deep” has no agreed cutoff either.
+> *Remark 2* (Counting depth). These notes count a network’s [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) as lds does, by its layers of weights, so AlexNet ([Example 3](#exm-deep-learning)) has depth 8. Other sources count only the hidden layers, or every layer including the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input). Goodfellow, Bengio and Courville describe two more ways to count: the longest path through the steps that compute the [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model)’s output, and the depth of a diagram that links each of its concepts to the simpler ones it is built from. They conclude that a network has no single correct depth, and that there is no consensus on how much depth a model needs to count as [deep learning](#def-deep-learning) [\[2, Ch. 1\]](#ref-goodfellow2016deep).
 >
 > [Deep learning](#def-deep-learning) models are almost all [neural networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html). Their name comes from early models of neurons, but the networks in these notes are not models of the brain.
 
@@ -371,16 +459,16 @@ zerosOnes = digitRows
 
 > **NOTE:**
 >
-> **Exercise 10 (Which programs are deep learning?)** Which of these programs are deep learning ([Definition 3](#def-deep-learning))?
+> **Exercise 11 (Which programs are deep learning?)** Which of these programs are deep learning ([Definition 3](#def-deep-learning))?
 >
 > - A spam filter whose rules a person wrote.
 > - The classifier of [Exercise 6](#exr-two-features-ten-digits), on center ink and left ink.
-> - The same classifier on the two PCA [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) of [Example 2](#exm-representation-learning).
+> - The same classifier on the PCA [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) of [Example 2](#exm-representation-learning).
 > - AlexNet ([Example 3](#exm-deep-learning)).
 
 > **NOTE:**
 >
-> *Solution 10*. Only AlexNet. The four fields of [Figure 3](#fig-nested-fields) each contain the next, so all four programs are [artificial intelligence](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-artificial-intelligence), the last three are [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning), the last two are [representation learning](#def-representation-learning), and the last is also [deep learning](#def-deep-learning):
+> *Solution 11*. Only AlexNet. All four programs are [artificial intelligence](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-artificial-intelligence), the last three are [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning), the last two are [representation learning](#def-representation-learning), and the last is also [deep learning](#def-deep-learning):
 >
 > - The hand-written spam filter follows rules and learns nothing from data.
 > - The classifier on center ink and left ink learns the digit averages from data, but a person chose its [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature).
@@ -420,9 +508,9 @@ zerosOnes = digitRows
 > plt.show()
 > ```
 >
-> [![Four nested ellipses, each inside the one before. The outermost is labelled artificial intelligence, with the example of a spam filter with hand-written rules. Inside it is machine learning, with the example of a classifier on hand-designed features. Inside that is representation learning, with the example of PCA features. The innermost is deep learning, with the example of AlexNet.](course-overview_files/figure-html/unnamed-chunk-12-3.png)](course-overview_files/figure-html/unnamed-chunk-12-3.png "Figure 3: Deep learning is a kind of representation learning, which is a kind of machine learning, which is one approach to artificial intelligence. After the Venn diagram in Deep Learning [@goodfellow2016deep, Ch. 1], with this chapter’s examples.")
+> [![Four nested ellipses, each inside the one before. The outermost is labelled artificial intelligence, with the example of a spam filter with hand-written rules. Inside it is machine learning, with the example of a classifier on hand-designed features. Inside that is representation learning, with the example of PCA features. The innermost is deep learning, with the example of AlexNet.](course-overview_files/figure-html/unnamed-chunk-17-7.png)](course-overview_files/figure-html/unnamed-chunk-17-7.png "Figure 5: Deep learning is a kind of representation learning, which is a kind of machine learning, which is one approach to artificial intelligence. After the Venn diagram in Deep Learning [@goodfellow2016deep, Ch. 1], with this chapter’s examples.")
 >
-> Figure 3: [Deep learning](#def-deep-learning) is a kind of [representation learning](#def-representation-learning), which is a kind of [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning), which is one approach to [artificial intelligence](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-artificial-intelligence). After the Venn diagram in *Deep Learning* [\[2, Ch. 1\]](#ref-goodfellow2016deep), with this chapter’s examples.
+> Figure 5: [Deep learning](#def-deep-learning) is a kind of [representation learning](#def-representation-learning), which is a kind of [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning), which is one approach to [artificial intelligence](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-artificial-intelligence). After the Venn diagram in *Deep Learning* [\[2, Ch. 1\]](#ref-goodfellow2016deep), with this chapter’s examples.
 
 # 4 A short history
 
@@ -440,17 +528,19 @@ The three waves of neural network research. {.caption-top .table}
 
 The first wave faded after Minsky and Papert [\[11\]](#ref-minsky1969perceptrons) showed that a perceptron, which has no hidden layer, cannot compute some simple functions of its inputs, such as the exclusive or of two binary inputs. Networks with hidden layers can, and backpropagation, one result of the second wave, trained them [\[2, Sec. 1.2.1\]](#ref-goodfellow2016deep), [\[7\]](#ref-rumelhart1986learning).
 
-> **NOTE:**
->
-> **Exercise 11 (Why did it take until 2012?)** Backpropagation for networks with hidden layers was published in 1986 [\[7\]](#ref-rumelhart1986learning), but deep networks only took over image recognition with AlexNet in 2012 [\[3\]](#ref-krizhevsky2012imagenet). What could have changed in those years?
+The second wave faded in the mid-1990s. Companies built on neural networks had promised more than they could deliver, and other kinds of [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning), such as [kernel](https://morrison-lab.github.io/lds/chapters/svms-kernels.html#def-kernel-function) machines, were succeeding at many tasks [\[2, Sec. 1.2.1\]](#ref-goodfellow2016deep).
 
 > **NOTE:**
 >
-> *Solution 11*. Three things changed:
+> **Exercise 12 (Why did it take until 2012?)** Backpropagation for networks with hidden layers was published in 1986 [\[7\]](#ref-rumelhart1986learning), but deep networks only took over image recognition with AlexNet in 2012 [\[3\]](#ref-krizhevsky2012imagenet). What could have changed in those years?
+
+> **NOTE:**
+>
+> *Solution 12*. Three things changed:
 >
 > - **Data.** AlexNet learned from 1.2 million labeled images [\[3\]](#ref-krizhevsky2012imagenet); the zip-code network of 1989 learned from 7,291 digits [\[8\]](#ref-lecun1989backpropagation). Datasets grew this way across the field [\[2, Sec. 1.2.2\]](#ref-goodfellow2016deep).
 > - **Computing power.** AlexNet was trained on two graphics processing units (GPUs), chips built for the arithmetic of drawing images, which do many multiplications at once [\[3\]](#ref-krizhevsky2012imagenet). Faster hardware let networks grow larger [\[2, Sec. 1.2.3\]](#ref-goodfellow2016deep).
-> - **Techniques.** AlexNet used rectified linear units and dropout, which made a large network faster to train and less prone to overfitting [\[3\]](#ref-krizhevsky2012imagenet).
+> - **Techniques.** AlexNet used [rectified linear units](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu), which made it faster to [train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training), and [dropout](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-dropout), which made it less prone to [overfitting](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-overfitting) [\[3\]](#ref-krizhevsky2012imagenet).
 >
 > The algorithm itself, gradient descent with backpropagation, changed little.
 
@@ -458,18 +548,14 @@ The first wave faded after Minsky and Papert [\[11\]](#ref-minsky1969perceptrons
 
 ## 5.1 Topics
 
-These notes cover these topics, in this order; the [calendar](https://morrison-lab.github.io/csci481/chapters/calendar.html) says when each is taught.
+Six modules hold the lectures in these notes, and each module’s page lists its lectures. The [calendar](https://morrison-lab.github.io/csci481/chapters/calendar.html) says when each lecture is taught.
 
-- Tensors and automatic differentiation in PyTorch
-- Feedforward networks, and backpropagation
-- Optimization for deep networks
-- Regularization, normalization and residual connections
-- Convolutional networks
-- Sequence models and language modeling
-- Attention and Transformers
-- Generative models: autoencoders, generative adversarial networks and diffusion
-- Running [deep learning](#def-deep-learning) experiments
-- Applications, large language models, and ethics
+1.  [Introduction and machine learning basics](../chapters/module-basics.llms.md): this overview, [a review of machine learning](../chapters/ml-review.llms.md), and [tensors and automatic differentiation in PyTorch](../chapters/pytorch-basics.llms.md)
+2.  [Deep feedforward networks](../chapters/module-feedforward.llms.md): [layers and activations](../chapters/feedforward-networks.llms.md), [backpropagation](../chapters/backpropagation.llms.md), and [training deep networks](../chapters/training-deep-networks.llms.md)
+3.  [Optimization and regularization](../chapters/module-optimization.llms.md): [optimization](../chapters/optimization.llms.md), [loading data in minibatches](../chapters/data-loading.llms.md), [regularization](../chapters/regularization.llms.md), and [normalization](../chapters/normalization.llms.md)
+4.  [Convolutional and recurrent networks](../chapters/module-cnns-rnns.llms.md): [convolutional networks](../chapters/cnns.llms.md), [recurrent networks](../chapters/rnns.llms.md), and [language models](../chapters/language-models.llms.md)
+5.  [Practical methodology and applications](../chapters/module-practice.llms.md): [running experiments](../chapters/dl-experiments.llms.md), [attention and Transformers](../chapters/attention-transformers.llms.md), [applications, including large language models](../chapters/applications.llms.md), and [ethics](../chapters/ethics.llms.md)
+6.  [Deep generative models](../chapters/module-generative.llms.md): [autoencoders, generative adversarial networks, and diffusion](../chapters/generative-models.llms.md)
 
 ## 5.2 Tools and prerequisites
 

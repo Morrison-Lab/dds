@@ -237,6 +237,24 @@
    "external": false
   },
   {
+   "id": "dds/cnns#def-global-average-pooling",
+   "site": "dds",
+   "page": "cnns",
+   "div": "def-global-average-pooling",
+   "kind": "def",
+   "title": "Global average pooling (GAP)",
+   "external": false
+  },
+  {
+   "id": "dds/cnns#def-one-by-one-convolution",
+   "site": "dds",
+   "page": "cnns",
+   "div": "def-one-by-one-convolution",
+   "kind": "def",
+   "title": "One-by-one convolution ($1 \\times 1$ convolution, pointwise convolution)",
+   "external": false
+  },
+  {
    "id": "dds/cnns#def-receptive-field",
    "site": "dds",
    "page": "cnns",
@@ -279,6 +297,24 @@
    "div": "def-representation-learning",
    "kind": "def",
    "title": "Representation learning (feature learning)",
+   "external": false
+  },
+  {
+   "id": "dds/data-loading#def-data-loader",
+   "site": "dds",
+   "page": "data-loading",
+   "div": "def-data-loader",
+   "kind": "def",
+   "title": "Data loader",
+   "external": false
+  },
+  {
+   "id": "dds/data-loading#def-map-style-dataset",
+   "site": "dds",
+   "page": "data-loading",
+   "div": "def-map-style-dataset",
+   "kind": "def",
+   "title": "Map-style dataset",
    "external": false
   },
   {
@@ -489,6 +525,15 @@
    "external": false
   },
   {
+   "id": "dds/generative-models#def-mode-collapse",
+   "site": "dds",
+   "page": "generative-models",
+   "div": "def-mode-collapse",
+   "kind": "def",
+   "title": "Mode collapse",
+   "external": false
+  },
+  {
    "id": "dds/generative-models#def-reparameterization",
    "site": "dds",
    "page": "generative-models",
@@ -513,6 +558,15 @@
    "div": "thm-best-discriminator",
    "kind": "thm",
    "title": "The optimal discriminator",
+   "external": false
+  },
+  {
+   "id": "dds/generative-models#thm-elbo",
+   "site": "dds",
+   "page": "generative-models",
+   "div": "thm-elbo",
+   "kind": "thm",
+   "title": "The variational lower bound",
    "external": false
   },
   {
@@ -1090,6 +1144,26 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average"
   },
   {
+   "id": "lads/linear-algebra-vectors#def-weighted-sum",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-weighted-sum",
+   "kind": "def",
+   "title": "weighted sum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum"
+  },
+  {
+   "id": "mcs/functions#def-function",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-function",
+   "kind": "def",
+   "title": "function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/functions.html#def-function"
+  },
+  {
    "id": "mds/algebra-basics#def-square",
    "site": "mds",
    "page": "algebra-basics",
@@ -1098,6 +1172,16 @@
    "title": "square",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square"
+  },
+  {
+   "id": "mds/algebra-exponentials#def-logarithm",
+   "site": "mds",
+   "page": "algebra-exponentials",
+   "div": "def-logarithm",
+   "kind": "def",
+   "title": "logarithm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm"
   },
   {
    "id": "mds/algebra-polynomials#def-intercept-term",
@@ -1138,6 +1222,26 @@
    "title": "chain rule",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule"
+  },
+  {
+   "id": "pds/entropy#def-kl-divergence",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-kl-divergence",
+   "kind": "def",
+   "title": "kl divergence",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence"
+  },
+  {
+   "id": "pds/expectation#def-expectation",
+   "site": "pds",
+   "page": "expectation",
+   "div": "def-expectation",
+   "kind": "def",
+   "title": "expectation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/expectation.html#def-expectation"
   },
   {
    "id": "pds/expectation#def-input",
@@ -1200,6 +1304,26 @@
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events"
   },
   {
+   "id": "pds/random-variables#def-cond-density",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-cond-density",
+   "kind": "def",
+   "title": "cond density",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-cond-density"
+  },
+  {
+   "id": "pds/random-variables#def-continuous-rv",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-continuous-rv",
+   "kind": "def",
+   "title": "continuous rv",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv"
+  },
+  {
    "id": "pds/random-variables#def-distribution",
    "site": "pds",
    "page": "random-variables",
@@ -1218,6 +1342,16 @@
    "title": "normal",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-normal"
+  },
+  {
+   "id": "pds/random-variables#def-pdf",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-pdf",
+   "kind": "def",
+   "title": "pdf",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-pdf"
   },
   {
    "id": "pds/variance-covariance#def-cov-vec-x",
@@ -1449,7 +1583,15 @@
   ],
   [
    "dds/attention-transformers#def-transformer-block",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "dds/attention-transformers#def-transformer-block",
    "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "dds/attention-transformers#def-transformer-block",
+   "mcs/functions#def-function"
   ],
   [
    "dds/attention-transformers#def-value",
@@ -1504,12 +1646,32 @@
    "dds/cnns#def-transfer-learning"
   ],
   [
+   "dds/cnns#def-global-average-pooling",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "dds/cnns#def-global-average-pooling",
+   "lads/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "dds/cnns#def-one-by-one-convolution",
+   "lads/linear-algebra-linear-maps#def-affine-offset"
+  ],
+  [
+   "dds/cnns#def-one-by-one-convolution",
+   "lads/linear-algebra-vectors#def-weighted-sum"
+  ],
+  [
    "dds/cnns#def-receptive-field",
    "dds/feedforward-networks#def-unit"
   ],
   [
    "dds/course-overview#def-deep-learning",
    "dds/course-overview#def-representation-learning"
+  ],
+  [
+   "dds/data-loading#def-data-loader",
+   "dds/data-loading#def-map-style-dataset"
   ],
   [
    "dds/dl-experiments#def-nuisance-hyperparameter",
@@ -1578,6 +1740,50 @@
   [
    "dds/generative-models#def-vae",
    "dds/generative-models#def-reparameterization"
+  ],
+  [
+   "dds/generative-models#def-vae",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "dds/generative-models#def-vae",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "dds/generative-models#thm-best-discriminator",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/random-variables#def-cond-density"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "dds/generative-models#thm-elbo",
+   "pds/random-variables#def-pdf"
   ],
   [
    "dds/generative-models#thm-forward-marginal",

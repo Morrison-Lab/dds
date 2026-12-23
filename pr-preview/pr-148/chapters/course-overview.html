@@ -320,60 +320,6 @@ window.MathJax.tex.macros = Object.assign({}, window.MathJax.tex.macros || {},
 </script><script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script><link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 <link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-videos.callout {
-  border-left-color: #283593;
-}
-div.callout-videos.callout-style-default .callout-header {
-  background-color: rgba(40, 53, 147, 0.13);
-}
-div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f144' !important;
-  background-image: none;
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-exr.callout {
   border-left-color: #FFA500;
 }
@@ -384,15 +330,25 @@ div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-solution.callout {
-  border-left-color: #4E342E;
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
 }
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
 }
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-grad-only.callout {
   border-left-color: #8D6E00;
@@ -408,6 +364,110 @@ div.callout-grad-only.callout-style-default .callout-icon::before, div.callout-g
   content: '\f19d' !important;
   background-image: none;
 }
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-videos.callout {
+  border-left-color: #283593;
+}
+div.callout-videos.callout-style-default .callout-header {
+  background-color: rgba(40, 53, 147, 0.13);
+}
+div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f144' !important;
+  background-image: none;
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-reading.callout {
   border-left-color: #00695C;
 }
@@ -421,66 +481,6 @@ div.callout-reading.callout-style-default .callout-icon::before, div.callout-rea
   font-style: normal;
   content: '\f518' !important;
   background-image: none;
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -746,6 +746,10 @@ window.Quarto = {
  <span class="dropdown-text">Optimization</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../chapters/data-loading.html">
+ <span class="dropdown-text">Loading Data in Minibatches</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../chapters/regularization.html">
  <span class="dropdown-text">Regularization</span></a>
   </li>  
@@ -921,6 +925,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/data-loading.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Loading Data in Minibatches</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/regularization.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Regularization</span></a>
   </div>
@@ -1081,7 +1091,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-22</p>
+      <p class="date">Last modified: 2026-12-23</p>
     </div>
   </div>
   
@@ -1548,7 +1558,7 @@ Figure&nbsp;2: The center ink of each image of a 0 or a 1, and the mistakes made
 \begin{aligned}
 \text{number of pairs}
 &amp;= \frac{10 \times 9}{2}
-&amp;&amp; \text{(first digit, second digit, divided by the 2 orders of a pair)} \\
+&amp;&amp; \text{(ordered pairs, divided by 2 orders)} \\
 &amp;= \frac{90}{2}
 &amp;&amp; \text{(multiply)} \\
 &amp;= 45
@@ -1607,7 +1617,7 @@ Figure&nbsp;2: The center ink of each image of a 0 or a 1, and the mistakes made
 <pre><code>0.467</code></pre>
 </div>
 </div>
-<p>The two <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a> get 46.7% of the images right, so more than half of the images are still misread. This share is measured on the same images the digit averages were computed from, so it is a training accuracy, and new images would likely do a little worse.</p>
+<p>The two <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a> get 46.7% of the images right, so more than half of the images are still misread. This share is measured on the images the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">averages</a> came from, so it is a <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training">training</a> <a href="https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy">accuracy</a>, which does not say how well the rule does on new images.</p>
 </div>
 </div>
 </div>
@@ -1756,46 +1766,91 @@ Figure&nbsp;2: The center ink of each image of a 0 or a 1, and the mistakes made
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-representation-learning" class="quarto-xref">Example&nbsp;2</a> (Two learned features for the digits)
+<span class="screen-reader-only">Exm</span><a href="#exm-representation-learning" class="quarto-xref">Example&nbsp;2</a> (Principal component analysis on the digits)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-23" class="callout-23-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-representation-learning" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Two learned features for the digits)</strong></span> <a href="https://morrison-lab.github.io/lds/chapters/dimensionality-reduction.html#sec-pca">Principal component analysis</a> (PCA) learns <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a> from data with no labels: it finds the directions in the 64-dimensional space of pixel vectors along which the images vary most, and an image’s features are its coordinates along those directions <span class="citation" data-cites="goodfellow2016deep"><a href="#ref-goodfellow2016deep" role="doc-biblioref">[2, Sec. 2.12]</a></span>. Give the classifier of <a href="#exr-two-features-ten-digits" class="quarto-xref">Exercise&nbsp;6</a> the first two of these coordinates in place of center ink and left ink:</p>
+<p><span class="theorem-title"><strong>Example 2 (Principal component analysis on the digits)</strong></span> <a href="https://morrison-lab.github.io/lds/chapters/dimensionality-reduction.html#sec-pca">Principal component analysis</a> (PCA) learns <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a> from data with no labels: it finds the directions in the 64-dimensional space of pixel vectors along which the images vary most, and an image’s features are its <a href="https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates">coordinates</a> along those directions, starting with the direction of most variation <span class="citation" data-cites="goodfellow2016deep"><a href="#ref-goodfellow2016deep" role="doc-biblioref">[2, Sec. 2.12]</a></span>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>centered <span class="op">=</span> pixels <span class="op">-</span> pixels.mean(axis<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># The rows of vt are the directions of greatest variance, largest first.</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Each row of vt is a direction, greatest variance first.</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>_, _, vt <span class="op">=</span> np.linalg.svd(centered, full_matrices<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>learned_features <span class="op">=</span> centered <span class="op">@</span> vt[:<span class="dv">2</span>].T</span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>acc_learned <span class="op">=</span> nearest_mean_accuracy(learned_features, labels)</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(acc_learned, <span class="dv">3</span>), <span class="bu">round</span>(acc_hand, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>pca_features <span class="op">=</span> centered <span class="op">@</span> vt.T</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pca_features.shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>0.618 0.467</code></pre>
+<pre><code>(1797, 64)</code></pre>
 </div>
 </div>
-<p>The two learned features get 61.8% of the images right, against 46.7% for the two engineered ones, both measured on the images they were learned from, and nobody told PCA what a digit looks like.</p>
+<p>Each PCA feature is a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum">weighted sum</a> of the 64 pixels, after each pixel’s average is subtracted. Center ink and left ink are weighted sums of the pixels too. A person chose their <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight">weights</a>, and the data chose the weights of the PCA features. The <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification">classifier</a> of <a href="#exr-two-features-ten-digits" class="quarto-xref">Exercise&nbsp;6</a> can turn either kind of feature into a digit, and it learns how from the data too, by computing the digit <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">averages</a>.</p>
 </div>
 </div>
 </div>
 </div>
-</section><section id="deep-learning" class="level2" data-number="3.2"><h2 data-number="3.2" class="anchored" data-anchor-id="deep-learning">
-<span class="header-section-number">3.2</span> Deep learning</h2>
+<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The weight each feature puts on each pixel, as 8 by 8 grids.</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>center_weights <span class="op">=</span> np.zeros((<span class="dv">8</span>, <span class="dv">8</span>))</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>center_weights[<span class="dv">2</span>:<span class="dv">6</span>, <span class="dv">3</span>:<span class="dv">5</span>] <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> <span class="dv">8</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>left_weights <span class="op">=</span> np.zeros((<span class="dv">8</span>, <span class="dv">8</span>))</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>left_weights[<span class="dv">2</span>:<span class="dv">6</span>, <span class="dv">0</span>:<span class="dv">3</span>] <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> <span class="dv">12</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>weight_grids <span class="op">=</span> {</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Center ink"</span>: center_weights,</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Left ink"</span>: left_weights,</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"First PCA feature"</span>: vt[<span class="dv">0</span>].reshape(<span class="dv">8</span>, <span class="dv">8</span>),</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Second PCA feature"</span>: vt[<span class="dv">1</span>].reshape(<span class="dv">8</span>, <span class="dv">8</span>),</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> draw_weights(grids):</span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="bu">len</span>(grids), figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">2.3</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ax, (name, grid) <span class="kw">in</span> <span class="bu">zip</span>(axes, grids.items()):</span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Each grid has its own color scale, symmetric around zero.</span></span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>        limit <span class="op">=</span> np.<span class="bu">abs</span>(grid).<span class="bu">max</span>()</span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>        ax.imshow(grid, cmap<span class="op">=</span><span class="st">"RdBu_r"</span>, vmin<span class="op">=-</span>limit, vmax<span class="op">=</span>limit)</span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>        ax.set_title(name, fontsize<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>        ax.set_xticks([])</span>
+<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>        ax.set_yticks([])</span>
+<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
+<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-24"><a href="#cb22-24" aria-hidden="true" tabindex="-1"></a>draw_weights(weight_grids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-pixel-weights" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-pixel-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight">weight</a> that each <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">feature</a> puts on each of the 64 pixels: red is positive, blue is negative, and white is zero. Each grid has its own color scale. A person chose the two grids on the left, and the digit images chose the two on the right.
+</figcaption><div aria-describedby="fig-pixel-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="course-overview_files/figure-html/unnamed-chunk-12-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;3: The weight that each feature puts on each of the 64 pixels: red is positive, blue is negative, and white is zero. Each grid has its own color scale. A person chose the two grids on the left, and the digit images chose the two on the right. "><img src="course-overview_files/figure-html/unnamed-chunk-12-3.png" class="img-fluid figure-img" alt="Four 8 by 8 grids of pixel weights, with positive weights in red, negative weights in blue and zero in white. The center ink grid is white except for a solid red block, four rows tall and two columns wide, in the middle. The left ink grid is white except for a solid red block, four rows tall and three columns wide, at the left edge. The grids of the first and second PCA features have patches of both red and blue, of varying strength, spread over the middle columns, and are close to white in the leftmost and rightmost columns." width="768"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-why-layers" class="quarto-xref">Exercise&nbsp;9</a> (Features of features)
+<span class="screen-reader-only">Exr</span><a href="#exr-learned-features-count" class="quarto-xref">Exercise&nbsp;9</a> (How many learned features?)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-24" class="callout-24-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="exr-why-layers" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (Features of features)</strong></span> lds calls a neural network deep when its <a href="https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth">depth</a> gives it more than one hidden layer. Each hidden layer computes its <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a> from the layer before it. What could a second layer of features describe in a digit more easily than a first layer, computed straight from the pixels?</p>
+<div id="exr-learned-features-count" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 9 (How many learned features?)</strong></span> Give the classifier of <a href="#exr-two-features-ten-digits" class="quarto-xref">Exercise&nbsp;6</a> the first PCA <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">feature</a> of <a href="#exm-representation-learning" class="quarto-xref">Example&nbsp;2</a> in place of center ink and left ink, then the first two, and so on up to all 64. How does the share of the images it gets right change as features are added? </p>
 </div>
 </div>
 </div>
@@ -1806,20 +1861,109 @@ Figure&nbsp;2: The center ink of each image of a 0 or a 1, and the mistakes made
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-why-layers" class="quarto-xref">Solution&nbsp;9</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-learned-features-count" class="quarto-xref">Solution&nbsp;9</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-25" class="callout-25-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
+<div id="sol-learned-features-count" class="proof solution">
+<p><span class="proof-title"><em>Solution 9</em>. </span></p>
+<div class="cell">
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">65</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>acc_pca <span class="op">=</span> np.array([</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    nearest_mean_accuracy(pca_features[:, :count], labels)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> count <span class="kw">in</span> counts</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="co"># The shares with 1, 2, 10, 20 and 64 features.</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(acc_pca[[<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">9</span>, <span class="dv">19</span>, <span class="dv">63</span>]].<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[0.372 0.618 0.883 0.903 0.905]</code></pre>
+</div>
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>acc_two, acc_twenty, acc_all <span class="op">=</span> acc_pca[<span class="dv">1</span>], acc_pca[<span class="dv">19</span>], acc_pca[<span class="dv">63</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> draw_shares(counts, shares, hand_share):</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">2.8</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    ax.plot(counts, shares, label<span class="op">=</span><span class="st">"PCA features"</span>)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    ax.plot([<span class="dv">2</span>], [hand_share], <span class="st">"x"</span>, color<span class="op">=</span><span class="st">"black"</span>, label<span class="op">=</span><span class="st">"center ink and left ink"</span>)</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"number of features"</span>)</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">"share of images right"</span>)</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>    ax.legend(loc<span class="op">=</span><span class="st">"lower right"</span>)</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>draw_shares(counts, acc_pca, acc_hand)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-learned-features-count" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-learned-features-count-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The share of the images that the <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification">classifier</a> gets right, by the number of <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a> it uses.
+</figcaption><div aria-describedby="fig-learned-features-count-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="course-overview_files/figure-html/unnamed-chunk-16-5.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;4: The share of the images that  the classifier gets right, by the number of features it uses."><img src="course-overview_files/figure-html/unnamed-chunk-16-5.png" class="img-fluid figure-img" alt="A line of the share of images classified correctly against the number of PCA features, from 1 to 64. The line climbs steeply over the first ten features, then bends, and is nearly flat at about 0.9 from 20 features on. A single cross marks center ink and left ink, at two features, below the line." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>Two PCA <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a> get 61.8% right, against 46.7% for the two hand-designed ones, and nobody told PCA what a digit looks like. Twenty get 90.3%, and nobody had to design or try out any of them.</p>
+<p>The other 44 add almost nothing: all 64 get 90.5%. With all 64 the <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification">classifier</a> does exactly as well as it does on the raw pixels, because the PCA <a href="https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates">coordinates</a> only move the origin and turn or flip the axes, which keeps every <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance">distance</a> that the classifier compares. These shares are <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training">training</a> <a href="https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy">accuracies</a>, as in <a href="#sol-two-features-ten-digits" class="quarto-xref">Solution&nbsp;6</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section id="deep-learning" class="level2" data-number="3.2"><h2 data-number="3.2" class="anchored" data-anchor-id="deep-learning">
+<span class="header-section-number">3.2</span> Deep learning</h2>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-why-layers" class="quarto-xref">Exercise&nbsp;10</a> (Features of features)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-26" class="callout-26-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-why-layers" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 10 (Features of features)</strong></span> lds calls a neural network deep when its <a href="https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth">depth</a> gives it more than one hidden layer. Each hidden layer computes its <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a> from the layer before it. What could a second layer of features describe in a digit more easily than a first layer, computed straight from the pixels?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-why-layers" class="quarto-xref">Solution&nbsp;10</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-27" class="callout-27-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <div id="sol-why-layers" class="proof solution">
-<p><span class="proof-title"><em>Solution 9</em>. </span>A second layer can build <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a> out of features. A first layer might respond to short strokes in particular places; a second can combine strokes into loops, corners and lines; and the output layer can combine those into digits. Each layer describes the image in larger parts than the layer before it <span class="citation" data-cites="goodfellow2016deep"><a href="#ref-goodfellow2016deep" role="doc-biblioref">[2, Ch. 1]</a></span>.</p>
+<p><span class="proof-title"><em>Solution 10</em>. </span>A second layer can build <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a> out of features. A first layer might respond to short strokes in particular places; a second can combine strokes into loops, corners and lines; and the output layer can combine those into digits. Each layer describes the image in larger parts than the layer before it <span class="citation" data-cites="goodfellow2016deep"><a href="#ref-goodfellow2016deep" role="doc-biblioref">[2, Ch. 1]</a></span>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1828,7 +1972,7 @@ Figure&nbsp;2: The center ink of each image of a 0 or a 1, and the mistakes made
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-26" class="callout-26-contents callout-collapse collapse show">
+<div id="callout-28" class="callout-28-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-deep-learning" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Deep learning)</strong></span> <strong><a href="https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-deep-learning">Deep learning</a></strong> is <a href="#def-representation-learning">representation learning</a> with models that compose many layers of learned <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a>, each layer computed from the one before it <span class="citation" data-cites="goodfellow2016deep"><a href="#ref-goodfellow2016deep" role="doc-biblioref">[2, Ch. 1]</a></span>.</p>
@@ -1837,7 +1981,7 @@ Figure&nbsp;2: The center ink of each image of a 0 or a 1, and the mistakes made
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1846,16 +1990,16 @@ Figure&nbsp;2: The center ink of each image of a 0 or a 1, and the mistakes made
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-27" class="callout-27-contents callout-collapse collapse show">
+<div id="callout-29" class="callout-29-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-deep-learning" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (AlexNet)</strong></span> AlexNet, a network for sorting photographs into 1000 classes, has eight layers with weights: five convolutional layers, then three fully connected ones. Its 60 million parameters were learned from 1.2 million labeled images, and the 96 filters of its first layer learned on their own to respond to edges at different angles and to patches of color <span class="citation" data-cites="krizhevsky2012imagenet"><a href="#ref-krizhevsky2012imagenet" role="doc-biblioref">[3]</a></span>. Nobody designed those <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a>; training found them.</p>
+<p><span class="theorem-title"><strong>Example 3 (AlexNet)</strong></span> AlexNet, a network for sorting photographs into 1000 classes, has eight layers with weights: five convolutional layers, then three fully connected ones. Its 60 million parameters were learned from 1.2 million labeled images, and the 96 filters of its first layer learned on their own to respond to edges at different angles and to patches of color <span class="citation" data-cites="krizhevsky2012imagenet"><a href="#ref-krizhevsky2012imagenet" role="doc-biblioref">[3]</a></span>. <a href="https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth">Depth</a> mattered: removing any one of the middle layers lost about 2 percentage points of top-1 accuracy, the share of photographs whose class is the network’s first guess <span class="citation" data-cites="krizhevsky2012imagenet"><a href="#ref-krizhevsky2012imagenet" role="doc-biblioref">[3]</a></span>. Nobody designed those <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a>; training found them.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1864,10 +2008,10 @@ Figure&nbsp;2: The center ink of each image of a 0 or a 1, and the mistakes made
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-28" class="callout-28-contents callout-collapse collapse show">
+<div id="callout-30" class="callout-30-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-counting-depth" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Counting depth). </span>These notes count a network’s <a href="https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth">depth</a> as lds does, by its layers of weights, so AlexNet (<a href="#exm-deep-learning" class="quarto-xref">Example&nbsp;3</a>) has depth 8. Other sources count only the hidden layers, or every layer including the input, and Goodfellow, Bengio and Courville measure depth as the longest path through the model’s computational graph, noting that there is no single correct way to count it <span class="citation" data-cites="goodfellow2016deep"><a href="#ref-goodfellow2016deep" role="doc-biblioref">[2, Ch. 1]</a></span>. “How deep is deep” has no agreed cutoff either.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Counting depth). </span>These notes count a network’s <a href="https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth">depth</a> as lds does, by its layers of weights, so AlexNet (<a href="#exm-deep-learning" class="quarto-xref">Example&nbsp;3</a>) has depth 8. Other sources count only the hidden layers, or every layer including the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input">input</a>. Goodfellow, Bengio and Courville describe two more ways to count: the longest path through the steps that compute the <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model">model</a>’s output, and the depth of a diagram that links each of its concepts to the simpler ones it is built from. They conclude that a network has no single correct depth, and that there is no consensus on how much depth a model needs to count as <a href="#def-deep-learning">deep learning</a> <span class="citation" data-cites="goodfellow2016deep"><a href="#ref-goodfellow2016deep" role="doc-biblioref">[2, Ch. 1]</a></span>.</p>
 <p><a href="#def-deep-learning">Deep learning</a> models are almost all <a href="https://morrison-lab.github.io/lds/chapters/neural-nets.html">neural networks</a>. Their name comes from early models of neurons, but the networks in these notes are not models of the brain.</p>
 </div>
 </div>
@@ -1875,7 +2019,7 @@ Figure&nbsp;2: The center ink of each image of a 0 or a 1, and the mistakes made
 </div>
 <div id="watch-features" class="watch-anchor">
 <div class="callout callout-style-default callout-videos callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1884,7 +2028,7 @@ Figure&nbsp;2: The center ink of each image of a 0 or a 1, and the mistakes made
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-29" class="callout-29-contents callout-collapse collapse show">
+<div id="callout-31" class="callout-31-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>3Blue1Brown builds a network with two hidden layers for handwritten digits, and asks what <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a> its layers might learn, in <a href="https://www.youtube.com/watch?v=aircAruvnKk">But what is a neural network?</a> <span class="citation" data-cites="sanderson2017neuralnetwork"><a href="#ref-sanderson2017neuralnetwork" role="doc-biblioref">[4]</a></span>.</p>
 </div>
@@ -1893,7 +2037,7 @@ Figure&nbsp;2: The center ink of each image of a 0 or a 1, and the mistakes made
 </div>
 <div id="read-chapter-1" class="watch-anchor">
 <div class="callout callout-style-default callout-reading callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1902,7 +2046,7 @@ Figure&nbsp;2: The center ink of each image of a 0 or a 1, and the mistakes made
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-30" class="callout-30-contents callout-collapse collapse show">
+<div id="callout-32" class="callout-32-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>The introduction to <em>Deep Learning</em>, <a href="https://www.deeplearningbook.org/contents/intro.html">Chapter 1</a>, explains <a href="#def-representation-learning">representation learning</a> and deep learning at more length <span class="citation" data-cites="goodfellow2016deep"><a href="#ref-goodfellow2016deep" role="doc-biblioref">[2, Ch. 1]</a></span>.</p>
 </div>
@@ -1912,23 +2056,23 @@ Figure&nbsp;2: The center ink of each image of a 0 or a 1, and the mistakes made
 </section><section id="where-deep-learning-fits" class="level2" data-number="3.3"><h2 data-number="3.3" class="anchored" data-anchor-id="where-deep-learning-fits">
 <span class="header-section-number">3.3</span> Where deep learning fits</h2>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-where-dl-fits" class="quarto-xref">Exercise&nbsp;10</a> (Which programs are deep learning?)
+<span class="screen-reader-only">Exr</span><a href="#exr-where-dl-fits" class="quarto-xref">Exercise&nbsp;11</a> (Which programs are deep learning?)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-31" class="callout-31-contents callout-collapse collapse show">
+<div id="callout-33" class="callout-33-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-where-dl-fits" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10 (Which programs are deep learning?)</strong></span> Which of these programs are deep learning (<a href="#def-deep-learning" class="quarto-xref">Definition&nbsp;3</a>)?</p>
+<p><span class="theorem-title"><strong>Exercise 11 (Which programs are deep learning?)</strong></span> Which of these programs are deep learning (<a href="#def-deep-learning" class="quarto-xref">Definition&nbsp;3</a>)?</p>
 <ul>
 <li>A spam filter whose rules a person wrote.</li>
 <li>The classifier of <a href="#exr-two-features-ten-digits" class="quarto-xref">Exercise&nbsp;6</a>, on center ink and left ink.</li>
-<li>The same classifier on the two PCA <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a> of <a href="#exm-representation-learning" class="quarto-xref">Example&nbsp;2</a>.</li>
+<li>The same classifier on the PCA <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a> of <a href="#exm-representation-learning" class="quarto-xref">Example&nbsp;2</a>.</li>
 <li>AlexNet (<a href="#exm-deep-learning" class="quarto-xref">Example&nbsp;3</a>).</li>
 </ul>
 </div>
@@ -1936,19 +2080,19 @@ Figure&nbsp;2: The center ink of each image of a 0 or a 1, and the mistakes made
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-where-dl-fits" class="quarto-xref">Solution&nbsp;10</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-where-dl-fits" class="quarto-xref">Solution&nbsp;11</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-32" class="callout-32-contents callout-collapse collapse">
+<div id="callout-34" class="callout-34-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-where-dl-fits" class="proof solution">
-<p><span class="proof-title"><em>Solution 10</em>. </span>Only AlexNet. The four fields of <a href="#fig-nested-fields" class="quarto-xref">Figure&nbsp;3</a> each contain the next, so all four programs are <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-artificial-intelligence">artificial intelligence</a>, the last three are <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning">machine learning</a>, the last two are <a href="#def-representation-learning">representation learning</a>, and the last is also <a href="#def-deep-learning">deep learning</a>:</p>
+<p><span class="proof-title"><em>Solution 11</em>. </span>Only AlexNet. All four programs are <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-artificial-intelligence">artificial intelligence</a>, the last three are <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning">machine learning</a>, the last two are <a href="#def-representation-learning">representation learning</a>, and the last is also <a href="#def-deep-learning">deep learning</a>:</p>
 <ul>
 <li>The hand-written spam filter follows rules and learns nothing from data.</li>
 <li>The classifier on center ink and left ink learns the digit averages from data, but a person chose its <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature">features</a>.</li>
@@ -1965,40 +2109,40 @@ Figure&nbsp;2: The center ink of each image of a 0 or a 1, and the mistakes made
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Ellipse</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>fields <span class="op">=</span> [</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Artificial intelligence"</span>, <span class="st">"spam filter with hand-written rules"</span>),</span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Machine learning"</span>, <span class="st">"classifier on hand-designed features"</span>),</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Representation learning"</span>, <span class="st">"PCA features"</span>),</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Deep learning"</span>, <span class="st">"AlexNet"</span>),</span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> [<span class="st">"#dbe9f6"</span>, <span class="st">"#a6cbe6"</span>, <span class="st">"#6aa6d6"</span>, <span class="st">"#2f7bbf"</span>]</span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">4.5</span>))</span>
-<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> depth, ((name, example), color) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(fields, colors)):</span>
-<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Each ellipse sits inside the last, sharing its bottom edge.</span></span>
-<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>    width, height <span class="op">=</span> <span class="dv">10</span> <span class="op">-</span> <span class="fl">2.2</span> <span class="op">*</span> depth, <span class="fl">6.4</span> <span class="op">-</span> <span class="fl">1.5</span> <span class="op">*</span> depth</span>
-<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>    ax.add_patch(Ellipse((<span class="dv">5</span>, height <span class="op">/</span> <span class="dv">2</span>), width, height,</span>
-<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>                         facecolor<span class="op">=</span>color, edgecolor<span class="op">=</span><span class="st">"black"</span>))</span>
-<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>    text_color <span class="op">=</span> <span class="st">"white"</span> <span class="cf">if</span> depth <span class="op">==</span> <span class="dv">3</span> <span class="cf">else</span> <span class="st">"black"</span></span>
-<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>    ax.text(<span class="dv">5</span>, height <span class="op">-</span> <span class="fl">0.6</span>, name, ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"center"</span>,</span>
-<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>            fontsize<span class="op">=</span><span class="dv">11</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>, color<span class="op">=</span>text_color)</span>
-<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>    ax.text(<span class="dv">5</span>, height <span class="op">-</span> <span class="fl">1.0</span>, example, ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"center"</span>,</span>
-<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>            fontsize<span class="op">=</span><span class="dv">9</span>, style<span class="op">=</span><span class="st">"italic"</span>, color<span class="op">=</span>text_color)</span>
-<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">10.1</span>)</span>
-<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">6.5</span>)</span>
-<span id="cb22-24"><a href="#cb22-24" aria-hidden="true" tabindex="-1"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
-<span id="cb22-25"><a href="#cb22-25" aria-hidden="true" tabindex="-1"></a>ax.set_axis_off()</span>
-<span id="cb22-26"><a href="#cb22-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Ellipse</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>fields <span class="op">=</span> [</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Artificial intelligence"</span>, <span class="st">"spam filter with hand-written rules"</span>),</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Machine learning"</span>, <span class="st">"classifier on hand-designed features"</span>),</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Representation learning"</span>, <span class="st">"PCA features"</span>),</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Deep learning"</span>, <span class="st">"AlexNet"</span>),</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> [<span class="st">"#dbe9f6"</span>, <span class="st">"#a6cbe6"</span>, <span class="st">"#6aa6d6"</span>, <span class="st">"#2f7bbf"</span>]</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">4.5</span>))</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> depth, ((name, example), color) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(fields, colors)):</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Each ellipse sits inside the last, sharing its bottom edge.</span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>    width, height <span class="op">=</span> <span class="dv">10</span> <span class="op">-</span> <span class="fl">2.2</span> <span class="op">*</span> depth, <span class="fl">6.4</span> <span class="op">-</span> <span class="fl">1.5</span> <span class="op">*</span> depth</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>    ax.add_patch(Ellipse((<span class="dv">5</span>, height <span class="op">/</span> <span class="dv">2</span>), width, height,</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>                         facecolor<span class="op">=</span>color, edgecolor<span class="op">=</span><span class="st">"black"</span>))</span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>    text_color <span class="op">=</span> <span class="st">"white"</span> <span class="cf">if</span> depth <span class="op">==</span> <span class="dv">3</span> <span class="cf">else</span> <span class="st">"black"</span></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>    ax.text(<span class="dv">5</span>, height <span class="op">-</span> <span class="fl">0.6</span>, name, ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"center"</span>,</span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>            fontsize<span class="op">=</span><span class="dv">11</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>, color<span class="op">=</span>text_color)</span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a>    ax.text(<span class="dv">5</span>, height <span class="op">-</span> <span class="fl">1.0</span>, example, ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"center"</span>,</span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a>            fontsize<span class="op">=</span><span class="dv">9</span>, style<span class="op">=</span><span class="st">"italic"</span>, color<span class="op">=</span>text_color)</span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">10.1</span>)</span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">6.5</span>)</span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a>ax.set_axis_off()</span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-nested-fields" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-nested-fields-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: <a href="#def-deep-learning">Deep learning</a> is a kind of <a href="#def-representation-learning">representation learning</a>, which is a kind of <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning">machine learning</a>, which is one approach to <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-artificial-intelligence">artificial intelligence</a>. After the Venn diagram in <em>Deep Learning</em> <span class="citation" data-cites="goodfellow2016deep"><a href="#ref-goodfellow2016deep" role="doc-biblioref">[2, Ch. 1]</a></span>, with this chapter’s examples.
+Figure&nbsp;5: <a href="#def-deep-learning">Deep learning</a> is a kind of <a href="#def-representation-learning">representation learning</a>, which is a kind of <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning">machine learning</a>, which is one approach to <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-artificial-intelligence">artificial intelligence</a>. After the Venn diagram in <em>Deep Learning</em> <span class="citation" data-cites="goodfellow2016deep"><a href="#ref-goodfellow2016deep" role="doc-biblioref">[2, Ch. 1]</a></span>, with this chapter’s examples.
 </figcaption><div aria-describedby="fig-nested-fields-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="course-overview_files/figure-html/unnamed-chunk-12-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;3: Deep learning is a kind of representation learning, which is a kind of machine learning, which is one approach to artificial intelligence. After the Venn diagram in Deep Learning [@goodfellow2016deep, Ch. 1], with this chapter’s examples."><img src="course-overview_files/figure-html/unnamed-chunk-12-3.png" class="img-fluid figure-img" alt="Four nested ellipses, each inside the one before. The outermost is labelled artificial intelligence, with the example of a spam filter with hand-written rules. Inside it is machine learning, with the example of a classifier on hand-designed features. Inside that is representation learning, with the example of PCA features. The innermost is deep learning, with the example of AlexNet." width="672"></a></p>
+<figure class="figure"><p><a href="course-overview_files/figure-html/unnamed-chunk-17-7.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;5: Deep learning is a kind of representation learning, which is a kind of machine learning, which is one approach to artificial intelligence. After the Venn diagram in Deep Learning [@goodfellow2016deep, Ch. 1], with this chapter’s examples."><img src="course-overview_files/figure-html/unnamed-chunk-17-7.png" class="img-fluid figure-img" alt="Four nested ellipses, each inside the one before. The outermost is labelled artificial intelligence, with the example of a spam filter with hand-written rules. Inside it is machine learning, with the example of a classifier on hand-designed features. Inside that is representation learning, with the example of PCA features. The innermost is deep learning, with the example of AlexNet." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2045,45 +2189,46 @@ Figure&nbsp;3: <a href="#def-deep-learning">Deep learning</a> is a kind of <a hr
 </table>
 </div>
 <p>The first wave faded after <span class="citation" data-cites="minsky1969perceptrons">Minsky and Papert <a href="#ref-minsky1969perceptrons" role="doc-biblioref">[11]</a></span> showed that a perceptron, which has no hidden layer, cannot compute some simple functions of its inputs, such as the exclusive or of two binary inputs. Networks with hidden layers can, and backpropagation, one result of the second wave, trained them <span class="citation" data-cites="rumelhart1986learning goodfellow2016deep"><a href="#ref-goodfellow2016deep" role="doc-biblioref">[2, Sec. 1.2.1]</a>, <a href="#ref-rumelhart1986learning" role="doc-biblioref">[7]</a></span>.</p>
+<p>The second wave faded in the mid-1990s. Companies built on neural networks had promised more than they could deliver, and other kinds of <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning">machine learning</a>, such as <a href="https://morrison-lab.github.io/lds/chapters/svms-kernels.html#def-kernel-function">kernel</a> machines, were succeeding at many tasks <span class="citation" data-cites="goodfellow2016deep"><a href="#ref-goodfellow2016deep" role="doc-biblioref">[2, Sec. 1.2.1]</a></span>.</p>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-why-2012" class="quarto-xref">Exercise&nbsp;11</a> (Why did it take until 2012?)
+<span class="screen-reader-only">Exr</span><a href="#exr-why-2012" class="quarto-xref">Exercise&nbsp;12</a> (Why did it take until 2012?)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-33" class="callout-33-contents callout-collapse collapse show">
+<div id="callout-35" class="callout-35-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-why-2012" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 11 (Why did it take until 2012?)</strong></span> Backpropagation for networks with hidden layers was published in 1986 <span class="citation" data-cites="rumelhart1986learning"><a href="#ref-rumelhart1986learning" role="doc-biblioref">[7]</a></span>, but deep networks only took over image recognition with AlexNet in 2012 <span class="citation" data-cites="krizhevsky2012imagenet"><a href="#ref-krizhevsky2012imagenet" role="doc-biblioref">[3]</a></span>. What could have changed in those years?</p>
+<p><span class="theorem-title"><strong>Exercise 12 (Why did it take until 2012?)</strong></span> Backpropagation for networks with hidden layers was published in 1986 <span class="citation" data-cites="rumelhart1986learning"><a href="#ref-rumelhart1986learning" role="doc-biblioref">[7]</a></span>, but deep networks only took over image recognition with AlexNet in 2012 <span class="citation" data-cites="krizhevsky2012imagenet"><a href="#ref-krizhevsky2012imagenet" role="doc-biblioref">[3]</a></span>. What could have changed in those years?</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-why-2012" class="quarto-xref">Solution&nbsp;11</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-why-2012" class="quarto-xref">Solution&nbsp;12</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-34" class="callout-34-contents callout-collapse collapse">
+<div id="callout-36" class="callout-36-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-why-2012" class="proof solution">
-<p><span class="proof-title"><em>Solution 11</em>. </span>Three things changed:</p>
+<p><span class="proof-title"><em>Solution 12</em>. </span>Three things changed:</p>
 <ul>
 <li>
 <strong>Data.</strong> AlexNet learned from 1.2 million labeled images <span class="citation" data-cites="krizhevsky2012imagenet"><a href="#ref-krizhevsky2012imagenet" role="doc-biblioref">[3]</a></span>; the zip-code network of 1989 learned from 7,291 digits <span class="citation" data-cites="lecun1989backpropagation"><a href="#ref-lecun1989backpropagation" role="doc-biblioref">[8]</a></span>. Datasets grew this way across the field <span class="citation" data-cites="goodfellow2016deep"><a href="#ref-goodfellow2016deep" role="doc-biblioref">[2, Sec. 1.2.2]</a></span>.</li>
 <li>
 <strong>Computing power.</strong> AlexNet was trained on two graphics processing units (GPUs), chips built for the arithmetic of drawing images, which do many multiplications at once <span class="citation" data-cites="krizhevsky2012imagenet"><a href="#ref-krizhevsky2012imagenet" role="doc-biblioref">[3]</a></span>. Faster hardware let networks grow larger <span class="citation" data-cites="goodfellow2016deep"><a href="#ref-goodfellow2016deep" role="doc-biblioref">[2, Sec. 1.2.3]</a></span>.</li>
 <li>
-<strong>Techniques.</strong> AlexNet used rectified linear units and dropout, which made a large network faster to train and less prone to overfitting <span class="citation" data-cites="krizhevsky2012imagenet"><a href="#ref-krizhevsky2012imagenet" role="doc-biblioref">[3]</a></span>.</li>
+<strong>Techniques.</strong> AlexNet used <a href="https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu">rectified linear units</a>, which made it faster to <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training">train</a>, and <a href="https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-dropout">dropout</a>, which made it less prone to <a href="https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-overfitting">overfitting</a> <span class="citation" data-cites="krizhevsky2012imagenet"><a href="#ref-krizhevsky2012imagenet" role="doc-biblioref">[3]</a></span>.</li>
 </ul>
 <p>The algorithm itself, gradient descent with backpropagation, changed little.</p>
 </div>
@@ -2094,19 +2239,27 @@ Figure&nbsp;3: <a href="#def-deep-learning">Deep learning</a> is a kind of <a hr
 <span class="header-section-number">5</span> The road ahead</h1>
 <section id="topics" class="level2" data-number="5.1"><h2 data-number="5.1" class="anchored" data-anchor-id="topics">
 <span class="header-section-number">5.1</span> Topics</h2>
-<p>These notes cover these topics, in this order; the <a href="https://morrison-lab.github.io/csci481/chapters/calendar.html">calendar</a> says when each is taught.</p>
-<ul>
-<li>Tensors and automatic differentiation in PyTorch</li>
-<li>Feedforward networks, and backpropagation</li>
-<li>Optimization for deep networks</li>
-<li>Regularization, normalization and residual connections</li>
-<li>Convolutional networks</li>
-<li>Sequence models and language modeling</li>
-<li>Attention and Transformers</li>
-<li>Generative models: autoencoders, generative adversarial networks and diffusion</li>
-<li>Running <a href="#def-deep-learning">deep learning</a> experiments</li>
-<li>Applications, large language models, and ethics</li>
-</ul></section><section id="tools-and-prerequisites" class="level2" data-number="5.2"><h2 data-number="5.2" class="anchored" data-anchor-id="tools-and-prerequisites">
+<p>Six modules hold the lectures in these notes, and each module’s page lists its lectures. The <a href="https://morrison-lab.github.io/csci481/chapters/calendar.html">calendar</a> says when each lecture is taught.</p>
+<ol type="1">
+<li>
+<a href="../chapters/module-basics.html">Introduction and machine learning basics</a>: this overview, <a href="../chapters/ml-review.html">a review of machine learning</a>, and <a href="../chapters/pytorch-basics.html">tensors and automatic differentiation in PyTorch</a>
+</li>
+<li>
+<a href="../chapters/module-feedforward.html">Deep feedforward networks</a>: <a href="../chapters/feedforward-networks.html">layers and activations</a>, <a href="../chapters/backpropagation.html">backpropagation</a>, and <a href="../chapters/training-deep-networks.html">training deep networks</a>
+</li>
+<li>
+<a href="../chapters/module-optimization.html">Optimization and regularization</a>: <a href="../chapters/optimization.html">optimization</a>, <a href="../chapters/data-loading.html">loading data in minibatches</a>, <a href="../chapters/regularization.html">regularization</a>, and <a href="../chapters/normalization.html">normalization</a>
+</li>
+<li>
+<a href="../chapters/module-cnns-rnns.html">Convolutional and recurrent networks</a>: <a href="../chapters/cnns.html">convolutional networks</a>, <a href="../chapters/rnns.html">recurrent networks</a>, and <a href="../chapters/language-models.html">language models</a>
+</li>
+<li>
+<a href="../chapters/module-practice.html">Practical methodology and applications</a>: <a href="../chapters/dl-experiments.html">running experiments</a>, <a href="../chapters/attention-transformers.html">attention and Transformers</a>, <a href="../chapters/applications.html">applications, including large language models</a>, and <a href="../chapters/ethics.html">ethics</a>
+</li>
+<li>
+<a href="../chapters/module-generative.html">Deep generative models</a>: <a href="../chapters/generative-models.html">autoencoders, generative adversarial networks, and diffusion</a>
+</li>
+</ol></section><section id="tools-and-prerequisites" class="level2" data-number="5.2"><h2 data-number="5.2" class="anchored" data-anchor-id="tools-and-prerequisites">
 <span class="header-section-number">5.2</span> Tools and prerequisites</h2>
 <p>The code in these notes, and in the homework, is Python with PyTorch <span class="citation" data-cites="paszke2019pytorch"><a href="#ref-paszke2019pytorch" role="doc-biblioref">[12]</a></span>, plus NumPy where a lecture builds a method from scratch, and pandas and matplotlib for reading data and drawing plots. Every example here runs in seconds on a laptop’s CPU; the homework trains larger models.</p>
 <p>These notes build on <a href="https://morrison-lab.github.io/lds/">lds</a>, the <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning">machine learning</a> notes for this course’s prerequisite, and link to its definitions rather than repeating them. Its chapters on <a href="https://morrison-lab.github.io/lds/chapters/gradient-descent.html">gradient descent</a>, <a href="https://morrison-lab.github.io/lds/chapters/logistic-regression.html">logistic regression</a>, <a href="https://morrison-lab.github.io/lds/chapters/neural-nets.html">neural networks</a> and <a href="https://morrison-lab.github.io/lds/chapters/backpropagation.html">backpropagation</a> are the ones these notes lean on most.</p>
