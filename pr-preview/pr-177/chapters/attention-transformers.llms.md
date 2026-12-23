@@ -476,7 +476,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Exercise 7 (Adding the position itself)** Suppose that we skip the learned [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector), and add the number $t$ to every entry of the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the character at position $t$. In a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of 10,000 characters, how many times larger is the largest number added than a typical entry of the vectors that `embed` makes in [Example 6](#exm-self-attention)?
+> **Exercise 7 (Adding the position itself)** Suppose that we skip the learned [positional encoding](#def-positional-encoding), and add the number $t$ to every entry of the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the character at position $t$. In a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of 10,000 characters, how many times larger is the largest number added than a typical entry of the vectors that `embed` makes in [Example 6](#exm-self-attention)?
 
 > **NOTE:**
 >
@@ -493,7 +493,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 >
 >     0.7879250049591064 12690.294047107885
 >
-> The entries of `embed` are 0.8 on average, ignoring their signs, and the last position adds 9,999 to each entry. This added number is about 13,000 times as large as a typical entry. Far along the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence), the number for the position is far larger than anything that says which character is there. We want numbers that stay small, however long the sequence is.
+> The entries of `embed` are 0.8 on average, ignoring their signs, and the last position adds 9,999 to each entry. This added number is about 13,000 times as large as a typical entry. Far along the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence), the number for the position is far larger than the entries of the character’s [embedding](../chapters/rnns.llms.md#def-embedding). We want numbers that stay small, however long the sequence is.
 
 > **NOTE:**
 >
@@ -503,7 +503,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 > \qquad
 > p_{t, 2i + 1} = \cosf{\frac{t}{10000^{2i / d}}}.$$
 >
-> The [angles](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) are in [radians](https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-radian), and positions and entries both count from 0. Each $i$ gives one pair of entries, and a larger $i$ gives a pair that changes more slowly with $t$. None of the entries is learned. Vaswani et al. write $PE_{(pos, 2i)}$ for $p_{t, 2i}$, and $d_{\text{model}}$ for $d$.
+> The [angles](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) are in [radians](https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-radian), and positions and entries both count from 0. Each $i$ gives one pair of entries, and a larger $i$ gives a pair that changes more slowly with $t$. None of the entries is learned. Vaswani et al. [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $p_{t, 2i}$ by $PE_{(pos, 2i)}$ and $d$ by $d_{\text{model}}$.
 
 > **NOTE:**
 >
