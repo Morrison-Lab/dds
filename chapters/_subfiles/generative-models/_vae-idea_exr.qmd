@@ -2,8 +2,8 @@
 
 #### Codes we can draw
 
-The codes of @sol-ae-codes follow no distribution we know.
+The codes of @sol-ae-codes need not follow any distribution we know. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 What could the encoder output, and the loss add,
-so that the codes of the training images follow $\dNf{\vzero, \idmat}$?
+so that the codes of the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images lie roughly where draws from $\dNf{\vzero, \idmat}$ do? <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 :::

@@ -81,7 +81,7 @@ assert weak_distance > full_distance + 0.03
 
 A longer code sharpens the plain [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)'s copies of test images, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 from `r sprintf("%.0f%%", 100 * py$copy_sharpness[[1]])` of the real sharpness with 2 numbers to `r sprintf("%.0f%%", 100 * py$copy_sharpness[[3]])` with 32, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-because fewer images have to share a code. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+which fits the explanation that images blur when they have to share a code. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 The [variational autoencoder](#def-vae)'s new digits stay between
 `r sprintf("%.0f%%", 100 * min(unlist(py$made_sharpness)))` and `r sprintf("%.0f%%", 100 * max(unlist(py$made_sharpness)))`.
 
@@ -101,10 +101,10 @@ and new digits from a [variational autoencoder](#def-vae) with codes of 32 numbe
 
 Each code of a [variational autoencoder](#def-vae) is a random draw, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 and the KL term keeps the draws of different images overlapping. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-So images still share codes, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-whatever the code's length, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-and @sol-shared-code says
-that the decoder then [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) them.
+So one code can still come from several images, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and the decoder does best with a weighted version of the answer in @sol-shared-code:
+it [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) those images, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+with more weight on the ones more likely to give that code.
 A weaker KL term tests this explanation. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 With 8 numbers and the KL term multiplied by 0.3,
 the sharpness rises from `r sprintf("%.0f%%", 100 * py$made_sharpness[[2]])` to `r sprintf("%.0f%%", 100 * py$weak_sharpness)`.

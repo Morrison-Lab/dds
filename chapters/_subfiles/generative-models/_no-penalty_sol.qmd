@@ -46,7 +46,7 @@ assert spreads[1][1] > 1.5 * spreads[0][1]
 Without the KL term,
 the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of an image's code falls from `r sprintf("%.2f", py$spreads[[1]][[1]])` to `r sprintf("%.3f", py$spreads[[2]][[1]])`, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 and the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of different images spread `r sprintf("%.1f", py$spreads[[2]][[2]] / py$spreads[[1]][[2]])` times as far apart. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-Each code is then almost a fixed point, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+A typical image's code is then almost a fixed point, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 so the [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) is almost the plain [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder) again,
 with codes that follow no distribution we know. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 

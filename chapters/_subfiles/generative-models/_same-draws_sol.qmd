@@ -65,9 +65,9 @@ The [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def
 
 :::
 
-The draws in @fig-code-spread land in the [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle).
-It holds `r sprintf("%.0f%%", 100 * py$vae_inside)` of the [variational autoencoder](#def-vae)'s codes,
+The [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) in @fig-code-spread holds 95% of new draws,
+and `r sprintf("%.0f%%", 100 * py$vae_inside)` of the [variational autoencoder](#def-vae)'s codes,
 but only `r sprintf("%.0f%%", 100 * py$ae_inside)` of the [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)'s,
-so the draws rarely reach its outer clusters. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so new draws rarely reach its outer clusters. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 :::

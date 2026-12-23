@@ -6,12 +6,14 @@
 
 For a code with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\pf{\vz}$,
 an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pf{\vx \given \vz}$ given the code (or a density, if the input is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv)),
+both positive for every $\vz$,
 and $\vZ \sim q$ for any density $q$ that is positive everywhere,
 
 $$
 \logf{\pf{\vx}} = \E{\logf{\pf{\vx \given \vZ}}} - \kldivf{q(\vz)}{\pf{\vz}} + \kldivf{q(\vz)}{\pf{\vz \given \vx}},
 $$
 
+whenever the terms on the right are finite, <!-- check-term-links: allow: a finite number, not a finite measure -->
 and the last term is at least 0.
 
 @kingma2014auto [section 2.2] state it for a $q$ that depends on $\vx$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
