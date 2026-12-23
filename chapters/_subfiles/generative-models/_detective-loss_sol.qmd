@@ -1,0 +1,15 @@
+::: {#sol-detective-loss}
+
+For a label $y$ and a predicted probability $u$ of label 1, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) is $-y \logf{u} - (1 - y) \logf{1 - u}$.
+The real point has $y = 1$ and $u = \discf{\vx}$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so its [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) is $-\logf{\discf{\vx}}$.
+The made-up point has $y = 0$ and $u = \discf{\genf{\vz}}$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so its loss is $-\logf{1 - \discf{\genf{\vz}}}$.
+The sum is <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+$$
+-\logf{\discf{\vx}} - \logf{1 - \discf{\genf{\vz}}}.
+$$ {#eq-detective-loss}
+
+:::

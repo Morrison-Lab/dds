@@ -1,0 +1,16 @@
+::: {#sol-fixed-detective}
+
+Only copies of $\vx^*$.
+
+The [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) is an average over $\vz$,
+and the term for each $\vz$ depends only on its own point $\genf{\vz}$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Each term is smallest when $\genf{\vz} = \vx^*$,
+so the generator with the smallest average sends every $\vz$ to $\vx^*$.
+
+No term of the loss compares one made-up point with another, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so the loss never asks for variety.
+Only the discriminator can:
+once it learns to reject the repeated point, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+making that point no longer gives a small loss. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

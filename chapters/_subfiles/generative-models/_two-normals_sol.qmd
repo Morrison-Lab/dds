@@ -1,0 +1,59 @@
+::: {#sol-two-normals}
+
+To the left of $x = 1.5$, halfway between the two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+
+Divide the top and bottom of @thm-best-discriminator by $\pf{x}$,
+so that only the ratio of the [densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) matters: <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+$$
+\begin{aligned}
+\frac{\gendensf{x}}{\pf{x}}
+&= \frac{\expf{-(x - 3)^2 / 2}}{\expf{-x^2 / 2}} && \text{(two normals)} \\
+&= \expf{\frac{x^2 - (x - 3)^2}{2}} && \text{(subtract exponents)} \\
+&= \expf{3 x - 4.5} && \text{(expand the square)} \\
+\optdiscf{x}
+&= \frac{1}{1 + \gendensf{x} / \pf{x}} && \text{(divide by } \pf{x} \text{)} \\
+&= \frac{1}{1 + \expf{3 x - 4.5}} && \text{(substitute)} \\
+&= \sigmoidf{4.5 - 3 x}. && \text{(sigmoid)}
+\end{aligned}
+$$ {#eq-two-normals}
+
+The best discriminator is more than $\frac{1}{2}$ where $4.5 - 3 x > 0$,
+which is $x < 1.5$.
+
+::: {#fig-two-normals}
+
+```{python}
+#| fig-alt: "Two plots, one above the other, with the same horizontal axis from -4 to 7. The upper one has two bell curves of equal height, the real density centered at 0 and the generator's centered at 3, which cross at 1.5. The lower one is the best discriminator, which falls from 1 on the left to 0 on the right in an S shape and passes one half at 1.5."
+def plot_best_discriminator(real_mean, made_mean):
+    x = torch.linspace(-4, 7, 400)
+    p = torch.exp(-(x - real_mean) ** 2 / 2) / math.sqrt(2 * math.pi)
+    p_g = torch.exp(-(x - made_mean) ** 2 / 2) / math.sqrt(2 * math.pi)
+    fig, axes = plt.subplots(2, 1, figsize=(6, 3.6), sharex=True)
+    axes[0].plot(x, p, label="real");
+    axes[0].plot(x, p_g, "--", label="generator");
+    axes[0].set_ylabel("density");
+    axes[0].legend();
+    axes[1].plot(x, p / (p + p_g), color="black");
+    axes[1].set_ylabel("best D(x)");
+    axes[1].set_xlabel("x");
+    for ax in axes:
+        ax.axvline((real_mean + made_mean) / 2, color="grey", linewidth=0.8);
+    fig.tight_layout();
+
+
+plot_best_discriminator(0, 3)
+plt.show()
+```
+
+The densities of the real and made-up points, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and the best discriminator between them.
+The vertical line is at $x = 1.5$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::
+
+The best discriminator is a [logistic regression](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-logistic-regression) here.
+At the generator's points it slopes up toward the real ones, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and that [slope](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) tells the generator which way to move them.
+
+:::

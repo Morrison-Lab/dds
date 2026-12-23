@@ -1,0 +1,11 @@
+::: {#def-mode-collapse}
+
+#### Mode collapse
+
+A generator shows **mode collapse** when it sends many different draws of noise to nearly the same point, <!-- check-term-links: allow: the random input of a generator, not the noise of a regression model --> <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+so that its points miss much of the variety in the real data. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+@goodfellow2014generative [section 6] call this "the Helvetica scenario",
+and warn that it happens when the generator is trained too much between the discriminator's steps.
+
+:::

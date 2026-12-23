@@ -4,17 +4,11 @@
 
 ```{python}
 #| code-fold: show
-def far_share(points):
-    # Share of standardized points more than 0.3 from every real eruption.
-    nearest = torch.cdist(points, standardized).min(dim=1).values
-    return (nearest > 0.3).float().mean().item()
-
-
 with torch.no_grad():
     guess = predictor(path[n_steps], torch.full((1000,), float(n_steps)))
 last_bar = alpha_bars[-1]
 jumped = (path[n_steps] - (1 - last_bar).sqrt() * guess) / last_bar.sqrt()
-far_jump, far_steps = far_share(jumped), far_share(path[0])
+far_jump, far_steps = far_share(jumped, standardized), far_share(path[0], standardized)
 print(far_jump, far_steps)
 ```
 
@@ -51,7 +45,7 @@ The left panel of @fig-one-jump applies the formula of @sol-undo-noise once, at 
 By @sol-guess-error,
 that jump multiplies the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)'s error by `r sprintf("%.0f", py$factor_100)`. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 Of the points it makes,
-`r sprintf("%.0f%%", 100 * py$far_jump)` lie more than 0.3 [standard deviations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) from every real eruption, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+`r sprintf("%.0f%%", 100 * py$far_jump)` lie at a distance of more than 0.3, in standardized units, from every real eruption, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 against `r sprintf("%.1f%%", 100 * py$far_steps)` of the points made in 100 steps.
 
 :::
