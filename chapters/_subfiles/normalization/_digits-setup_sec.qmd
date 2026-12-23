@@ -87,7 +87,8 @@ print(make_deep()[:3])
 ```
 
 The exercises use the digits split of the [feedforward networks chapter](feedforward-networks.qmd),
-with `r format(py$n_train, big.mark = ",")` training images.
+with `r format(py$n_train, big.mark = ",")` [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images, <!-- check-term-links: allow: pictures, not images of a function -->
+read from [`data/optdigits-test.csv`](data/optdigits-test.csv) [@alpaydin1998optdigits].
 `make_deep()` builds an [MLP](feedforward-networks.qmd#def-feedforward-network) with 21 [hidden layers](feedforward-networks.qmd#def-hidden-layer) of 64 [ReLU](feedforward-networks.qmd#def-relu) [units](feedforward-networks.qmd#def-unit):
 a first layer from the pixels,
 then 20 copies of `Block`.
@@ -96,7 +97,7 @@ with batch size 32
 and [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.01.
 `first_layer_grad()` measures the size of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) that reaches the first layer.
 `image_spread()` measures how much the images differ after each block: <!-- check-term-links: allow: a building block of the network, not a block matrix -->
-the [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of each [unit](feedforward-networks.qmd#def-unit)'s output across 256 images,
+the [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of each [unit](feedforward-networks.qmd#def-unit)'s output across 256 images, <!-- check-term-links: allow: pictures, not images of a function -->
 averaged over the units.
 Standard deviations on this page divide by the number of values $n$, not by $n - 1$.
 The exercises count a network as having learned something
