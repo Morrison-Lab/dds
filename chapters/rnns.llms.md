@@ -271,9 +271,30 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), in
 > ``` python
 > # The prose below says the reader is still below the row reader.
 > assert clipped_acc < row_acc
+>
+> # One run can favor either reader, so compare them on several initializations.
+> # The two runs above used seed 1, so train only seeds 2 and 3 here.
+> clip_rows = [
+>     {"seed": 1, "clipping": "none", "accuracy": pixel_acc},
+>     {"seed": 1, "clipping": "to 1", "accuracy": clipped_acc},
+> ]
+> for seed in [2, 3]:
+>     for name, max_norm in [("none", math.inf), ("to 1", 1)]:
+>         net = make_reader(nn.RNN, 1, seed=seed)
+>         _ = train(net, n_epochs=20, max_norm=max_norm)
+>         clip_rows.append({"seed": seed, "clipping": name, "accuracy": accuracy(net)})
+> clip_runs = pd.DataFrame(clip_rows).pivot(index="seed", columns="clipping", values="accuracy")
+> n_clip_ahead = int((clip_runs["to 1"] > clip_runs["none"]).sum())
+> print(clip_runs.round(3))
 > ```
 >
-> With [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping), the pixel reader classifies 65.5% of the test digits correctly, against 31.0% without it. So clipping helps. Clipping caps the size of each [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient), so no gradient [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) sees can be as large as the spikes of [Figure 1](#fig-grad-norms). The reader is still 28.8 percentage points below the row reader of [Solution 2](#sol-rows).
+>     clipping   none   to 1
+>     seed                  
+>     1         0.310  0.655
+>     2         0.446  0.675
+>     3         0.655  0.673
+>
+> With [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping), the pixel reader classifies 65.5% of the test digits correctly, against 31.0% without it. So in this run clipping helps. Over initialization [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed) 1 to 3, the clipped reader is ahead on 3 of the 3, with mean [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) 66.8% against 47.0% without clipping. Without clipping, the accuracies run from 31.0% to 65.5%, so one run cannot show which reader is better. [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) results differ between computers, so your accuracies may differ from the ones above. Clipping caps the size of each [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient), so no gradient [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) sees can be as large as the spikes of [Figure 1](#fig-grad-norms). The reader is still 28.8 percentage points below the row reader of [Solution 2](#sol-rows).
 
 # 4 Backpropagation through time
 
@@ -894,7 +915,28 @@ print(v_h, v_x, sep="\n")
 > gap_digits = round(abs(gru_acc - lstm_acc) * len(y_test))
 > # The prose below says both gated readers beat both plain ones; stop if not.
 > assert min(gru_acc, lstm_acc) > max(pixel_acc, clipped_acc)
+>
+> # One run can favor either reader, so compare them on several initializations.
+> # The two runs above used seed 1, so train only seeds 2 and 3 here.
+> gated_rows = [
+>     {"seed": 1, "layer": "LSTM", "accuracy": lstm_acc},
+>     {"seed": 1, "layer": "GRU", "accuracy": gru_acc},
+> ]
+> for seed in [2, 3]:
+>     for layer in [nn.LSTM, nn.GRU]:
+>         net = make_reader(layer, 1, seed=seed)
+>         _ = train(net, n_epochs=20)
+>         gated_rows.append({"seed": seed, "layer": layer.__name__, "accuracy": accuracy(net)})
+> gated_runs = pd.DataFrame(gated_rows).pivot(index="seed", columns="layer", values="accuracy")
+> n_gru_ahead = int((gated_runs["GRU"] > gated_runs["LSTM"]).sum())
+> print(gated_runs.round(3))
 > ```
+>
+>     layer    GRU   LSTM
+>     seed               
+>     1      0.799  0.765
+>     2      0.893  0.827
+>     3      0.811  0.839
 >
 > | [Layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) reading the pixels | [Gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping) | [Test](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set) [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) |
 > |:---|:---|---:|
@@ -903,7 +945,7 @@ print(v_h, v_x, sep="\n")
 > | `nn.LSTM` | None | 76.5% |
 > | `nn.GRU` | None | 79.9% |
 >
-> The [GRU](#def-gru) reader classifies 79.9% of the test digits correctly, 3.4 percentage points above the [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) reader, with 75% as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) in its [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer). So yes: the two readers differ by 20 of the 597 test digits. Both gated readers beat the plain recurrent readers. On other tasks, Chung et al. [\[14\]](#ref-chung2014empirical) found neither gated layer consistently better than the other.
+> The [GRU](#def-gru) reader classifies 79.9% of the test digits correctly, 3.4 percentage points above the [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) reader, with 75% as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) in its [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer). So in this run, yes: the two readers differ by 20 of the 597 test digits. Over initialization [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed) 1 to 3, the GRU reader is ahead on 2 of the 3, with mean accuracy 83.4% against 81.1% for the LSTM reader. Three runs are too few to settle which layer is better, and [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) results differ between computers. In the table’s runs, both gated readers beat the plain recurrent readers. On other tasks, Chung et al. [\[14\]](#ref-chung2014empirical) found neither gated layer consistently better than the other.
 
 # 7 Symbols as vectors
 

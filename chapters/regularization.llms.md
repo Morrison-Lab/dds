@@ -147,7 +147,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(best_epoch, best_val_loss, final_row["train"], final_row["val"])
 > ```
 >
->     28 0.27951210737228394 0.0001482013612985611 0.36295410990715027
+>     28 0.2795121371746063 0.00014819897478446364 0.3629544973373413
 >
 > The training loss falls the whole time, to 1.5e-04 after 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). The validation loss falls to its lowest value, 0.280, at [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) 28, marked by the dotted line, and then rises to 0.363. After epoch 28 the network goes on fitting the training images in ways that do not carry over to new images: it [overfits](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-overfitting).
 
@@ -174,7 +174,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(test_loss_stopped, test_loss_final, acc_stopped, acc_final)
 > ```
 >
->     0.30516546964645386 0.3837578296661377 0.9238171577453613 0.9230152368545532
+>     0.30516546964645386 0.3837575912475586 0.9238171577453613 0.9230152368545532
 >
 > `fit()` already does [early stopping](#def-early-stopping): it keeps the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) of [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) 28 of [Solution 1](#sol-overfit-curves). On the 1247 test images, those parameters have loss 0.305, against 0.384 after all 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). The test accuracies are 92.4% and 92.3%. The [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) moves much less than the loss, because the loss also measures how much probability the network gives the true digit, not only whether that digit gets the most. `fit()` runs all 300 epochs; an early-stopping loop can instead end training once the validation loss has not improved for a set number of epochs.
 
@@ -221,12 +221,12 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > ```
 >
 >        weight_decay  train_loss  val_loss  weight_norm
->     0           0.0      0.0001    0.3630      22.9366
->     1           0.1      0.0007    0.3178      21.0996
->     2           1.0      0.0038    0.2757      15.5803
->     3          10.0      0.2164    0.4595       9.4235
+>     0           0.0      0.0001    0.3630      22.9367
+>     1           0.1      0.0007    0.3178      21.1002
+>     2           1.0      0.0038    0.2766      15.5826
+>     3          10.0      0.2165    0.4594       9.4238
 >
-> `weight_decay` $= 1$ ends with the lowest validation loss, 0.276, against 0.363 with no weight decay. Weight decay keeps the weights smaller: their norm after 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) falls from 22.9 with no weight decay to 9.4 with `weight_decay` $= 10$. At 10 its training loss is 0.216, against 1.5e-04 with no weight decay, so it fits its training images less closely.
+> `weight_decay` $= 1$ ends with the lowest validation loss, 0.277, against 0.363 with no weight decay. Weight decay keeps the weights smaller: their norm after 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) falls from 22.9 with no weight decay to 9.4 with `weight_decay` $= 10$. At 10 its training loss is 0.216, against 1.5e-04 with no weight decay, so it fits its training images less closely.
 
 # 4 Penalizing the hidden units
 
@@ -271,7 +271,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(plain_zero_share, plain_fewest, plain_most)
 > ```
 >
->     0.2565438449382782 159 206
+>     0.2565469741821289 159 206
 >
 > `plain_net[:2]` is the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)’s first two [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer), so it returns the [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of `plain_net`, the network trained without [regularization](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization) in [Solution 1](#sol-overfit-curves). On the 1,247 [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images, 26% of its [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit) are exactly zero, and each image leaves between 159 and 206 of the 256 units nonzero. A ReLU unit is zero wherever its [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation) is negative, so a ReLU layer gives a partly [sparse representation](#def-sparse-representation) with no [penalty](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization) at all.
 
@@ -325,14 +325,14 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 >
 >        penalty  zero_share  median_nonzero  most_nonzero  never_nonzero  val_loss  test_accuracy
 >     0    0.000      0.2565             192           206             42    0.3630         0.9230
->     1    0.001      0.8947              27            55             49    0.2888         0.9118
+>     1    0.001      0.8948              27            56             49    0.2882         0.9118
 >     2    0.010      0.9774               6            18            142    0.3664         0.9046
 >     3    0.100      0.9999               0             2            250    2.3535         0.0946
 >
 > The fits at the four [penalty weights](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) compare as follows.
 >
 > - **No [penalty](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization):** 26% of the hidden values are zero. The [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) image leaves 192 of the 256 [units](../chapters/feedforward-networks.llms.md#def-unit) nonzero. Some test image leaves 206 of them nonzero.
-> - **Penalty weight** $0.001$: 89% of the hidden values are zero. The median image leaves 27 units nonzero. No test image leaves more than 55 nonzero. The final validation [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) is 0.289, against 0.363 without the penalty. Test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) is 0.912, against 0.923 without the penalty.
+> - **Penalty weight** $0.001$: 89% of the hidden values are zero. The median image leaves 27 units nonzero. No test image leaves more than 56 nonzero. The final validation [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) is 0.288, against 0.363 without the penalty. Test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) is 0.912, against 0.923 without the penalty.
 > - **Penalty weight** $0.01$: The median image uses 6 units. Of the 256 units, 142 are zero on every test image. The validation loss is 0.366.
 > - **Penalty weight** $0.1$: 99.99% of the hidden values are zero. Test accuracy falls to 0.095. At this [weight](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) the penalty outweighs the fit.
 >
@@ -457,7 +457,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(drop_best_val, best_val_loss)
 > ```
 >
->     0.26976096630096436 0.27951210737228394
+>     0.26976102590560913 0.2795121371746063
 >
 > Yes. With [dropout](#def-dropout) the lowest validation loss is 0.270, against 0.280 without it.
 
@@ -469,7 +469,35 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> *Solution 8*. No. After 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) its validation loss is 0.398, against 0.363 without [dropout](#def-dropout). With dropout the validation loss still rises after its lowest point, so on these digits dropout does not replace [early stopping](#def-early-stopping).
+> *Solution 8*.
+>
+> Show code
+>
+> ``` python
+> # One run can favor either network, so compare them on several random seeds.
+> # The two runs above used seed 1, so train only seeds 2 to 5 here.
+> final_rows = [
+>     {"seed": 1, "network": "plain", "val": final_row["val"]},
+>     {"seed": 1, "network": "dropout", "val": drop_final_val},
+> ]
+> for seed in range(2, 6):
+>     for name, net in [("plain", make_net(seed)), ("dropout", make_dropout_net(seed=seed))]:
+>         history, _ = fit(net)
+>         final_rows.append({"seed": seed, "network": name, "val": history["val"].iloc[-1]})
+> final_runs = pd.DataFrame(final_rows).pivot(index="seed", columns="network", values="val")
+> n_drop_lower = int((final_runs["dropout"] < final_runs["plain"]).sum())
+> print(final_runs.round(4))
+> ```
+>
+>     network  dropout   plain
+>     seed                    
+>     1         0.3978  0.3630
+>     2         0.3665  0.3807
+>     3         0.4039  0.3877
+>     4         0.3485  0.3753
+>     5         0.3803  0.3795
+>
+> In this run, no. After 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) its validation loss is 0.398, against 0.363 without [dropout](#def-dropout). Each of the [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed) 1 to 5 sets both the starting [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) and the dropped [units](../chapters/feedforward-networks.llms.md#def-unit). Over those five pairs of runs, the loss with dropout is the smaller one on 2 of the 5. The mean loss is 0.379 with dropout and 0.377 without it. [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) results differ between computers, so your losses may differ from the ones above. In the first run, the validation loss with dropout still rises after reaching its lowest value, so in that run dropout does not replace [early stopping](#def-early-stopping).
 
 # 6 Dropping connections at random
 
@@ -587,7 +615,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(mean_error, var_error, all_masks_mb)
 > ```
 >
->     0.011581659317016602 0.04275437071919441 655.36
+>     0.011581599712371826 0.042754534631967545 655.36
 >
 > All $10{,}000$ [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) masks at once would take 655 MB.
 >
@@ -614,7 +642,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(gap_unit, gap_mean, gap_sd, gap_relu_draws, gap_relu_mean, gap_relu_normal)
 > ```
 >
->     32 0.007761687505990267 0.40905216336250305 0.17041316628456116 0.007761687505990267 0.1630295217037201
+>     32 0.007760780863463879 0.40905213356018066 0.17041268944740295 0.007760780863463879 0.16302907466888428
 >
 > Unit 32 has mean pre-activation 0.008 and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 0.409 under DropConnect. Its ReLU averages 0.170 over the draws, but the ReLU of its mean pre-activation is 0.008, because the ReLU is not linear. [Figure 2](#fig-dropconnect) shows its draws: the ReLU sends the negative half to zero, and keeps the positive half. Drawing $1{,}000$ values from a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with the same mean and variance, and [averaging](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) their ReLU, gives 0.163, close to the average over the masks. [Remark 2](#rem-dropconnect) says how Wan et al. [\[9\]](#ref-wan2013regularization) use that at [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) time.
 >
@@ -705,7 +733,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > plt.show()
 > ```
 >
-> [![Three 8 by 8 grayscale images of the same training digit: the original, a copy with random noise added to every pixel, and a copy moved one pixel to the right.](regularization_files/figure-html/unnamed-chunk-13-7.png)](regularization_files/figure-html/unnamed-chunk-13-7.png)
+> [![Three 8 by 8 grayscale images of the same training digit: the original, a copy with random noise added to every pixel, and a copy moved one pixel to the right.](regularization_files/figure-html/unnamed-chunk-14-7.png)](regularization_files/figure-html/unnamed-chunk-14-7.png)
 >
 > The first training image is a 0. Adding normal noise with standard deviation 0.2 to every pixel leaves it recognizable, and so does moving it one pixel to the right. Both are candidate transformations for [data augmentation](#def-data-augmentation) on the digits.
 
@@ -728,7 +756,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(noise_best_val, best_val_loss)
 > ```
 >
->     0.246241956949234 0.27951210737228394
+>     0.2462419867515564 0.2795121371746063
 >
 > Yes. The lowest validation loss with noise is 0.246, against 0.280 without it. Noise added to the inputs is one of the regularizers *Deep Learning* discusses [\[1, Sec. 7.5\]](#ref-goodfellow2016deep).
 
@@ -764,7 +792,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(shift_best_val, best_val_loss, val_acc_plain, val_acc_moved)
 > ```
 >
->     0.3100764751434326 0.27951210737228394 0.925000011920929 0.4300000071525574
+>     0.3100762665271759 0.2795121371746063 0.925000011920929 0.4300000071525574
 >
 > No. The lowest validation loss with shifts is 0.310, against 0.280 without them. A one-pixel move is not a small change for these images. Each pixel counts the ink in a 4-by-4 block of a 32-by-32 bitmap [\[2\]](#ref-alpaydin1998optdigits), so it moves the digit by 4 pixels of the original bitmap. The early-stopped network of [Example 1](#exm-early-stopping) classifies 92.5% of the validation images correctly, but only 43.0% of the same images moved one pixel to the right.
 

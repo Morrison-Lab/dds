@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23
+Last modified: 2026-12-24
 
 Show code
 
@@ -101,7 +101,7 @@ $$\text{"lamp"} \;\longmapsto\; \tp{\sbmat{0.6 & 0.1 & 0.8 & 0.3 & 0.5}}$$
 
 > **NOTE:**
 >
-> - The first lecture of Stanford’s Natural Language Processing with [Deep Learning](../chapters/course-overview.llms.md#def-deep-learning) course (CS224N) introduces word [embeddings](../chapters/rnns.llms.md#def-embedding), [from 23:33](https://www.youtube.com/watch?v=rmVRLeJRkl4&t=1413s) [\[6\]](#ref-manning2021cs224n), Lecture 1.
+> - The first lecture of Stanford’s Natural Language Processing with [Deep Learning](../chapters/course-overview.llms.md#def-deep-learning) course (CS224N) introduces word [embeddings](../chapters/rnns.llms.md#def-embedding), [from 23:33](https://www.youtube.com/watch?v=rmVRLeJRkl4&t=1413s) [\[6, Lecture 1\]](#ref-manning2021cs224n).
 > - Starmer explains [word embeddings](https://www.youtube.com/watch?v=viZrOnJclY0) [\[7\]](#ref-starmer2023wordembedding).
 
 > **NOTE:**
@@ -180,7 +180,7 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
   - The vectors that get averaged are the [values](../chapters/attention-transformers.llms.md#def-value).
 
-- The definition of [scaled dot-product attention](../chapters/attention-transformers.llms.md#def-attention) writes steps 1 to 3 as one [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [expression](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-expression). It also divides each score by $\sqrt{d_k}$ before the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax), where $d_k$ is the number of entries in each query. The solution to the exercise [Why divide by](../chapters/attention-transformers.llms.md#exr-dot-variance) $\sqrt{d_k}$? derives that scaling
+- The definition of [scaled dot-product attention](../chapters/attention-transformers.llms.md#def-attention) writes steps 1 to 3 as one [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [expression](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-expression). It also divides each score by $\sqrt{d_k}$ before the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax), where $d_k$ is the number of entries in each query. The solution to the exercise [Why divide by](../chapters/attention-transformers.llms.md#exr-dot-variance) $\sqrt{d_k}$? derives the division by $\sqrt{d_k}$
 
 ## 4.5 Where are the trainable parameters?
 
@@ -197,7 +197,7 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
 > **NOTE:**
 >
-> - The CS224N lecture on [self-attention](../chapters/attention-transformers.llms.md#def-self-attention) and transformers explains self-attention, [from 16:22](https://www.youtube.com/watch?v=ptuGllU5SQQ&t=982s) [\[6\]](#ref-manning2021cs224n), Lecture 9.
+> - The CS224N lecture on [self-attention](../chapters/attention-transformers.llms.md#def-self-attention) and transformers explains self-attention, [from 16:22](https://www.youtube.com/watch?v=ptuGllU5SQQ&t=982s) [\[6, Lecture 9\]](#ref-manning2021cs224n).
 > - Starmer works through [the matrix math of attention](https://www.youtube.com/watch?v=KphmOJnLAdI) [\[13\]](#ref-starmer2024transformermatrix).
 
 > **NOTE:**
@@ -223,7 +223,7 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 > **NOTE:**
 >
 > - Sanderson explains multiple heads, [from 19:19](https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1159s) [\[2, Ch. 6\]](#ref-sanderson2017nn).
-> - The CS224N lecture explains multi-headed attention, [from 42:57](https://www.youtube.com/watch?v=ptuGllU5SQQ&t=2577s) [\[6\]](#ref-manning2021cs224n), Lecture 9.
+> - The CS224N lecture explains multi-headed attention, [from 42:57](https://www.youtube.com/watch?v=ptuGllU5SQQ&t=2577s) [\[6, Lecture 9\]](#ref-manning2021cs224n).
 
 > **NOTE:**
 >
@@ -253,12 +253,12 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
 > **NOTE:**
 >
-> - The CS224N lecture on [self-attention](../chapters/attention-transformers.llms.md#def-self-attention) builds the transformer, [from 36:18](https://www.youtube.com/watch?v=ptuGllU5SQQ&t=2178s) [\[6\]](#ref-manning2021cs224n), Lecture 9.
+> - The CS224N lecture on [self-attention](../chapters/attention-transformers.llms.md#def-self-attention) builds the transformer, [from 36:18](https://www.youtube.com/watch?v=ptuGllU5SQQ&t=2178s) [\[6, Lecture 9\]](#ref-manning2021cs224n).
 > - Starmer explains [the transformer](https://www.youtube.com/watch?v=zxQyTK8quyY) [\[18\]](#ref-starmer2023transformer).
 
 > **NOTE:**
 >
-> The first lecture of Stanford’s Transformers and [Large Language Models](../chapters/applications.llms.md#def-large-language-model) course (CME 295) goes from tokenization and [embeddings](../chapters/rnns.llms.md#def-embedding) through attention to the [full transformer](https://www.youtube.com/watch?v=114i2Kz-LZA) [\[19\]](#ref-amidi2026cme295), Lecture 1.
+> The first lecture of Stanford’s Transformers and [Large Language Models](../chapters/applications.llms.md#def-large-language-model) course (CME 295) goes from tokenization and [embeddings](../chapters/rnns.llms.md#def-embedding) through attention to the [full transformer](https://www.youtube.com/watch?v=114i2Kz-LZA) [\[19, Lecture 1\]](#ref-amidi2026cme295).
 
 > **NOTE:**
 >
@@ -270,7 +270,7 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
 > **NOTE:**
 >
-> The University of Washington’s [Machine Learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) course (CSE 446) slides cover [attention](https://courses.cs.washington.edu/courses/cse446/26sp/schedule/lectures/22-attention.pdf) and [transformers](https://courses.cs.washington.edu/courses/cse446/26sp/schedule/lectures/23-transformers.pdf) [\[23\]](#ref-jaques2026cse446), Lectures 22 and 23.
+> The University of Washington’s [Machine Learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) course (CSE 446) slides cover [attention](https://courses.cs.washington.edu/courses/cse446/26sp/schedule/lectures/22-attention.pdf) and [transformers](https://courses.cs.washington.edu/courses/cse446/26sp/schedule/lectures/23-transformers.pdf) [\[23, Lectures 22 and 23\]](#ref-jaques2026cse446).
 
 # 7 From blocks to large language models
 

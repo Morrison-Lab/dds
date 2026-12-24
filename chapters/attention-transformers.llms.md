@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21
+Last modified: 2026-12-24
 
 Show code
 
@@ -409,9 +409,9 @@ The exercises use the text of the [language models chapter](../chapters/language
 > print(reverse_gap)
 > ```
 >
->     1.1920928955078125e-07
+>     5.960464477539063e-08
 >
-> The outputs come out in reverse order and are otherwise unchanged: the largest difference between the new outputs and the old ones reversed is 1e-07, a rounding error. Each character’s output is a weighted average whose weights depend on the vectors and not on where they sit, so [self-attention](#def-self-attention) on its own cannot tell `"First Citizen"` from `"nezitiC tsriF"`.
+> The outputs come out in reverse order and are otherwise unchanged: the largest difference between the new outputs and the old ones reversed is 6e-08, a rounding error. Each character’s output is a weighted average whose weights depend on the vectors and not on where they sit, so [self-attention](#def-self-attention) on its own cannot tell `"First Citizen"` from `"nezitiC tsriF"`.
 
 > **NOTE:**
 >
@@ -433,9 +433,9 @@ The exercises use the text of the [language models chapter](../chapters/language
 > print(gru_gap)
 > ```
 >
->     0.5011376142501831
+>     0.5011376738548279
 >
-> A [GRU](../chapters/rnns.llms.md#def-gru) layer given the same 13 vectors forwards and backwards does not just reverse its outputs: the largest difference between the two is 0.50, against 1e-07 for [self-attention](#def-self-attention) in [Solution 5](#sol-reverse). Each [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) depends on the vectors before it, so the GRU is not [permutation equivariant](#def-permutation-equivariance).
+> A [GRU](../chapters/rnns.llms.md#def-gru) layer given the same 13 vectors forwards and backwards does not just reverse its outputs: the largest difference between the two is 0.50, against 6e-08 for [self-attention](#def-self-attention) in [Solution 5](#sol-reverse). Each [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) depends on the vectors before it, so the GRU is not [permutation equivariant](#def-permutation-equivariance).
 
 ## 3.3 Positions
 
@@ -470,27 +470,98 @@ The exercises use the text of the [language models chapter](../chapters/language
 > print(pos_gap)
 > ```
 >
->     0.8557267785072327
+>     0.8557268381118774
 >
-> With a learnable (here untrained) [positional encoding](#def-positional-encoding) added to each character’s vector, the outputs for the reversed line are no longer the old outputs reversed: the largest difference is 0.86, against 1e-07 without it.
+> With a learnable (here untrained) [positional encoding](#def-positional-encoding) added to each character’s vector, the outputs for the reversed line are no longer the old outputs reversed: the largest difference is 0.86, against 6e-08 without it.
+
+> **NOTE:**
+>
+> **Exercise 7 (Adding the position itself)** Suppose that we skip the learned [positional encoding](#def-positional-encoding), and add the number $t$ to every entry of the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the character at position $t$. In a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of 10,000 characters, how many times larger is the largest number added than a typical entry of the vectors that `embed` makes in [Example 6](#exm-self-attention)?
+
+> **NOTE:**
+>
+> *Solution 7*.
+>
+> Show code
+>
+> ``` python
+> typical_entry = embed.weight.abs().mean().item()
+> largest_added = 10_000 - 1    # positions count from 0
+> times_larger = largest_added / typical_entry
+> print(typical_entry, times_larger)
+> ```
+>
+>     0.7879250049591064 12690.294047107885
+>
+> The entries of `embed` are 0.8 on average, ignoring their signs, and the last position adds 9,999 to each entry. This added number is about 13,000 times as large as a typical entry. Far along the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence), the number for the position is far larger than the entries of the character’s [embedding](../chapters/rnns.llms.md#def-embedding). We want numbers that stay small, however long the sequence is.
+
+> **NOTE:**
+>
+> **Definition 9 (Sinusoidal positional encoding)** A **sinusoidal positional encoding** is a [positional encoding](#def-positional-encoding) $\vp_t \in \reals^d$, for an even $d$. For $i = 0, 1, \dots, d / 2 - 1$, it has the entries [\[2, Sec. 3.5\]](#ref-vaswani2017attention)
+>
+> $$p_{t, 2i} = \sinf{\frac{t}{10000^{2i / d}}},
+> \qquad
+> p_{t, 2i + 1} = \cosf{\frac{t}{10000^{2i / d}}}.$$
+>
+> The [angles](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) are in [radians](https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-radian), and positions and entries both count from 0. Each $i$ gives one pair of entries, and a larger $i$ gives a pair that changes more slowly with $t$. None of the entries is learned. Vaswani et al. [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $p_{t, 2i}$ by $PE_{(pos, 2i)}$ and $d$ by $d_{\text{model}}$.
+
+> **NOTE:**
+>
+> **Example 9 (Fast entries and slow entries)**  
+>
+> Show code
+>
+> ``` python
+> width = 32
+> where_100 = torch.arange(100).unsqueeze(1)
+> pair = torch.arange(width // 2)
+> angle = where_100 / 10_000 ** (2 * pair / width)
+> encoding = torch.zeros(100, width)
+> encoding[:, 0::2] = angle.sin()
+> encoding[:, 1::2] = angle.cos()
+> last_pair_change = (encoding[-1, -2:] - encoding[0, -2:]).abs().max().item()
+> print(encoding.shape, last_pair_change)
+> ```
+>
+>     torch.Size([100, 32]) 0.017604058608412743
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > fig, ax = plt.subplots(figsize=(8, 2.4))
+> > image = ax.imshow(encoding.T, cmap="viridis", vmin=-1, vmax=1, aspect="auto");
+> > ax.set_xlabel("position t");
+> > ax.set_ylabel("entry");
+> > fig.colorbar(image, label="value");
+> > fig.tight_layout();
+> > plt.show()
+> > ```
+> >
+> > [![A heat map with 100 positions across and 32 entries down. The top rows alternate between -1 and 1 every few positions. The stripes get wider further down, and each of the bottom rows has almost one color from left to right, alternating between about 0 and about 1.](attention-transformers_files/figure-html/unnamed-chunk-18-7.png)](attention-transformers_files/figure-html/unnamed-chunk-18-7.png "Figure 4: The sinusoidal positional encoding of the first 100 positions, with d = 32. Read \vp_t from top to bottom, above position t.")
+> >
+> > Figure 4: The [sinusoidal positional encoding](#def-sinusoidal-encoding) of the first 100 positions, with $d = 32$. Read $\vp_t$ from top to bottom, above position $t$.
+>
+> Every entry lies between $-1$ and $1$, however large $t$ is. Entries 0 and 1 repeat about every 6 positions, since $2 \pi \approx 6.3$, and the last two entries change by less than 0.02 over all 100 positions.
 
 ## 3.4 Not looking ahead
 
 > **NOTE:**
 >
-> **Exercise 7 (Peeking at the answer)** A [language model](../chapters/language-models.llms.md#def-language-model) trained with [teacher forcing](../chapters/language-models.llms.md#def-teacher-forcing) predicts the next character at every position of a window at once. Suppose its [self-attention](#def-self-attention) lets position $t$ attend to position $t + 1$. What stops the model from reaching a training loss near 0?
+> **Exercise 8 (Peeking at the answer)** A [language model](../chapters/language-models.llms.md#def-language-model) trained with [teacher forcing](../chapters/language-models.llms.md#def-teacher-forcing) predicts the next character at every position of a window at once. Suppose its [self-attention](#def-self-attention) lets position $t$ attend to position $t + 1$. What stops the model from reaching a training loss near 0?
 
 > **NOTE:**
 >
-> *Solution 7*. Nothing stops it. The character it must predict at position $t$ is the input at position $t + 1$, so the model can learn to copy it. That model is useless for generating text, where the next character does not exist yet. The weights on every key after the query have to be 0.
+> *Solution 8*. Nothing stops it. The character it must predict at position $t$ is the input at position $t + 1$, so the model can learn to copy it. That model is useless for generating text, where the next character does not exist yet. The weights on every key after the query have to be 0.
 
 > **NOTE:**
 >
-> **Definition 9 (Causal mask)** A **causal mask** sets the score of key $j$ for query $i$ to $-\infty$ whenever $j > i$, before the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) in [self-attention](#def-self-attention). The softmax then gives those keys weight 0, so each position attends only to itself and the positions before it [\[2, Sec. 3.2.3\]](#ref-vaswani2017attention).
+> **Definition 10 (Causal mask)** A **causal mask** sets the score of key $j$ for query $i$ to $-\infty$ whenever $j > i$, before the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) in [self-attention](#def-self-attention). The softmax then gives those keys weight 0, so each position attends only to itself and the positions before it [\[2, Sec. 3.2.3\]](#ref-vaswani2017attention).
 
 > **NOTE:**
 >
-> **Example 9 (Masked weights for five characters)**  
+> **Example 10 (Masked weights for five characters)**  
 >
 > Show code
 >
@@ -528,27 +599,27 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Exercise 8 (Two things to look at)** A [self-attention](#def-self-attention) layer gives each query one row of weights over the positions. Can that one row put more than 0.9 of its weight on the previous character and also more than 0.9 on the first character of the current word?
+> **Exercise 9 (Two things to look at)** A [self-attention](#def-self-attention) layer gives each query one row of weights over the positions. Can that one row put more than 0.9 of its weight on the previous character and also more than 0.9 on the first character of the current word?
 
 > **NOTE:**
 >
-> *Solution 8*. No, unless the two are the same position. The weights in a row are positive and sum to 1, so 0.9 on one position leaves at most 0.1 for every other position. Looking at both needs two rows of weights for each query, each computed from its own query and key matrices.
+> *Solution 9*. No, unless the two are the same position. The weights in a row are positive and sum to 1, so 0.9 on one position leaves at most 0.1 for every other position. Looking at both needs two rows of weights for each query, each computed from its own query and key matrices.
 
 > **NOTE:**
 >
-> **Definition 10 (Attention head)** An **attention head** is [scaled dot-product attention](#def-attention) applied to [queries](#def-query), [keys](#def-key), and [values](#def-value) that its own three [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{W}_Q$, $\matr{W}_K$, and $\matr{W}_V$ compute from the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each matrix has $d$ [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) and $d_h$ [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column). Here $d$ is the [dimension](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension) of each [input vector](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector), which we call the [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) of the input. And $d_h$ is the dimension of each query, key, and value of the head, which we call the width of the head.
+> **Definition 11 (Attention head)** An **attention head** is [scaled dot-product attention](#def-attention) applied to [queries](#def-query), [keys](#def-key), and [values](#def-value) that its own three [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{W}_Q$, $\matr{W}_K$, and $\matr{W}_V$ compute from the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each matrix has $d$ [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) and $d_h$ [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column). Here $d$ is the [dimension](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension) of each [input vector](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector), which we call the [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) of the input. And $d_h$ is the dimension of each query, key, and value of the head, which we call the width of the head.
 
 > **NOTE:**
 >
-> **Example 10 (The weights of one head)** Take [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) $d = 64$ and a [head](#def-attention-head) of width $d_h = 16$. Each of $\matr{W}_Q$, $\matr{W}_K$, and $\matr{W}_V$ is a $64 \times 16$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), so the head has $3 \times 64 \times 16 = 3{,}072$ [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter). Its [queries](#def-query), [keys](#def-key), and [values](#def-value) each have 16 entries per position, against the input’s 64.
+> **Example 11 (The weights of one head)** Take [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) $d = 64$ and a [head](#def-attention-head) of width $d_h = 16$. Each of $\matr{W}_Q$, $\matr{W}_K$, and $\matr{W}_V$ is a $64 \times 16$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), so the head has $3 \times 64 \times 16 = 3{,}072$ [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter). Its [queries](#def-query), [keys](#def-key), and [values](#def-value) each have 16 entries per position, against the input’s 64.
 
 > **NOTE:**
 >
-> **Definition 11 (Multi-head attention)** **Multi-head attention** with $h$ [heads](#def-attention-head) runs $h$ copies of [scaled dot-product attention](#def-attention) side by side, head $i$ with its own matrices $\matr{W}_Q^{(i)}$, $\matr{W}_K^{(i)}$ and $\matr{W}_V^{(i)}$ of size $d \times d / h$. It joins the $h$ outputs, each $n \times d / h$, into one $n \times d$ matrix, and multiplies that by a $d \times d$ matrix $\matr{W}_O$ of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each head can weight the positions in its own way.
+> **Definition 12 (Multi-head attention)** **Multi-head attention** with $h$ [heads](#def-attention-head) runs $h$ copies of [scaled dot-product attention](#def-attention) side by side, head $i$ with its own matrices $\matr{W}_Q^{(i)}$, $\matr{W}_K^{(i)}$ and $\matr{W}_V^{(i)}$ of size $d \times d / h$. It joins the $h$ outputs, each $n \times d / h$, into one $n \times d$ matrix, and multiplies that by a $d \times d$ matrix $\matr{W}_O$ of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each head can weight the positions in its own way.
 
 > **NOTE:**
 >
-> **Example 11 (Counting the parameters)**  
+> **Example 12 (Counting the parameters)**  
 >
 > Show code
 >
@@ -575,11 +646,11 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Exercise 9 (Do more heads cost more?)** Does `nn.MultiheadAttention(64, num_heads)` have more [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) with 16 heads than with 1?
+> **Exercise 10 (Do more heads cost more?)** Does `nn.MultiheadAttention(64, num_heads)` have more [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) with 16 heads than with 1?
 
 > **NOTE:**
 >
-> *Solution 9*.
+> *Solution 10*.
 >
 > Show code
 >
@@ -590,25 +661,25 @@ The exercises use the text of the [language models chapter](../chapters/language
 >
 >     {'1': 16640, '16': 16640}
 >
-> No. It has 16,640 with 1 head, and 16,640 with 16. The count is the same as with 4 heads in [Example 11](#exm-multi-head-attention), because each of $h$ heads projects to $d / h$ columns, so the projections always have $d$ columns in all.
+> No. It has 16,640 with 1 head, and 16,640 with 16. The count is the same as with 4 heads in [Example 12](#exm-multi-head-attention), because each of $h$ heads projects to $d / h$ columns, so the projections always have $d$ columns in all.
 
 ## 4.2 The block
 
 > **NOTE:**
 >
-> **Exercise 10 (Mixing, then transforming)** [Self-attention](#def-self-attention) applies no nonlinear function to each position’s vector on its own. Which layer from the [feedforward networks chapter](../chapters/feedforward-networks.llms.md) could then apply a nonlinear function to each position’s vector?
+> **Exercise 11 (Mixing, then transforming)** [Self-attention](#def-self-attention) applies no nonlinear function to each position’s vector on its own. Which layer from the [feedforward networks chapter](../chapters/feedforward-networks.llms.md) could then apply a nonlinear function to each position’s vector?
 
 > **NOTE:**
 >
-> *Solution 10*. An [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network), applied to each position’s vector separately, with the same weights at every position. The [self-attention](#def-self-attention) mixes information across positions, and the MLP transforms each position’s vector on its own.
+> *Solution 11*. An [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network), applied to each position’s vector separately, with the same weights at every position. The [self-attention](#def-self-attention) mixes information across positions, and the MLP transforms each position’s vector on its own.
 
 > **NOTE:**
 >
-> **Definition 12 (Transformer block)** A **Transformer block** is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that takes an $n \times d$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{H}$ to another $n \times d$ matrix $\matr{H}''$ in two steps, each wrapped in a [residual connection](../chapters/training-deep-networks.llms.md#def-residual-connection):
+> **Definition 13 (Transformer block)** A **Transformer block** is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that turns an $n \times d$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{H}$ into another $n \times d$ matrix $\transformerblockf{\matr{H}}$ in two steps, each wrapped in a [residual connection](../chapters/training-deep-networks.llms.md#def-residual-connection):
 >
 > $$\begin{aligned}
 > \matr{H}' &= \matr{H} + \multiheadf{\layernormf{\matr{H}}}, \\
-> \matr{H}'' &= \matr{H}' + \ffnf{\layernormf{\matr{H}'}},
+> \transformerblockf{\matr{H}} &= \matr{H}' + \ffnf{\layernormf{\matr{H}'}},
 > \end{aligned}
 > \tag{2}$$
 >
@@ -616,7 +687,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Example 12 (One block in PyTorch)**  
+> **Example 13 (One block in PyTorch)**  
 >
 > Show code
 >
@@ -740,11 +811,11 @@ print(n_params(transformer), n_params(gru_lm))
 
 > **NOTE:**
 >
-> **Exercise 11 (A Transformer against a GRU)** Train `transformer` and `gru_lm` with `train_lm()` for 1,500 steps each, at [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.005. Which has the lower [perplexity](../chapters/language-models.llms.md#def-perplexity) on the validation text?
+> **Exercise 12 (A Transformer against a GRU)** Train `transformer` and `gru_lm` with `train_lm()` for 1,500 steps each, at [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.005. Which has the lower [perplexity](../chapters/language-models.llms.md#def-perplexity) on the validation text?
 
 > **NOTE:**
 >
-> *Solution 11*.
+> *Solution 12*.
 >
 > Show code
 >
@@ -756,7 +827,7 @@ print(n_params(transformer), n_params(gru_lm))
 > print(transformer_ppl, gru_ppl)
 > ```
 >
->     5.078182333358948 5.448328173785684
+>     5.103005322814633 5.42139819197611
 >
 > Show code
 >
@@ -765,17 +836,17 @@ print(n_params(transformer), n_params(gru_lm))
 > assert transformer_ppl < gru_ppl
 > ```
 >
-> The Transformer. Its validation [perplexity](../chapters/language-models.llms.md#def-perplexity) is 5.08, against 5.45 for the [GRU](../chapters/rnns.llms.md#def-gru), after the same number of steps on the same windows. The Transformer also has about 1.7 times as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), so this comparison does not separate the architecture from the size.
+> The Transformer. Its validation [perplexity](../chapters/language-models.llms.md#def-perplexity) is 5.10, against 5.42 for the [GRU](../chapters/rnns.llms.md#def-gru), after the same number of steps on the same windows. The Transformer also has about 1.7 times as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), so this comparison does not separate the architecture from the size.
 
 ## 5.3 Inside the first block
 
 > **NOTE:**
 >
-> **Exercise 12 (What the heads look at)** Plot the attention weights of each head of the first block of the trained `transformer`, for the first 32 characters of the validation text.
+> **Exercise 13 (What the heads look at)** Plot the attention weights of each head of the first block of the trained `transformer`, for the first 32 characters of the validation text.
 
 > **NOTE:**
 >
-> *Solution 12*.
+> *Solution 13*.
 >
 > Show code
 >
@@ -798,7 +869,7 @@ print(n_params(transformer), n_params(gru_lm))
 > print(previous_share)
 > ```
 >
->     [0.16548001766204834, 0.03492312133312225, 0.9533673524856567, 0.9868413209915161]
+>     [0.1746167093515396, 0.028563043102622032, 0.9625473022460938, 0.9875016212463379]
 >
 > Show code
 >
@@ -823,11 +894,11 @@ print(n_params(transformer), n_params(gru_lm))
 > > plt.show()
 > > ```
 > >
-> > [![Four heat maps, one per attention head, each 32 by 32, with the query position down the side and the key position across. Every map is dark above the diagonal. The heads differ in where along and below the diagonal their weight sits.](attention-transformers_files/figure-html/unnamed-chunk-23-1.png)](attention-transformers_files/figure-html/unnamed-chunk-23-1.png "Figure 4: The weights of the four heads of the first block over the first 32 validation characters. Row i shows the weights that the query at character i puts on each character j.")
+> > [![Four heat maps, one per attention head, each 32 by 32, with the query position down the side and the key position across. Every map is dark above the diagonal. The heads differ in where along and below the diagonal their weight sits.](attention-transformers_files/figure-html/unnamed-chunk-27-1.png)](attention-transformers_files/figure-html/unnamed-chunk-27-1.png "Figure 5: The weights of the four heads of the first block over the first 32 validation characters. Row i shows the weights that the query at character i puts on each character j.")
 > >
-> > Figure 4: The weights of the four heads of the first block over the first 32 validation characters. Row $i$ shows the weights that the query at character $i$ puts on each character $j$.
+> > Figure 5: The weights of the four heads of the first block over the first 32 validation characters. Row $i$ shows the weights that the query at character $i$ puts on each character $j$.
 >
-> Every map is 0 above the diagonal, from the [causal mask](#def-causal-mask). The heads differ. The average weight that each query puts on the character just before it is 0.17, 0.03, 0.95, 0.99 for heads 1 to 4. Of the four heads, 2 put more than 0.9 of their weight there, so those heads pass each position information about the character before it. No one taught the network to do that; training on the next character found it.
+> Every map is 0 above the diagonal, from the [causal mask](#def-causal-mask). The heads differ. The average weight that each query puts on the character just before it is 0.17, 0.03, 0.96, 0.99 for heads 1 to 4. Of the four heads, 2 put more than 0.9 of their weight there, so those heads pass each position information about the character before it. No one taught the network to do that; training on the next character found it.
 
 # 6 Targets from text
 
@@ -835,19 +906,19 @@ print(n_params(transformer), n_params(gru_lm))
 
 > **NOTE:**
 >
-> **Exercise 13 (Who labelled the text?)** Nobody labelled the Shakespeare text. Where did the targets in `train_lm()` come from?
+> **Exercise 14 (Who labelled the text?)** Nobody labelled the Shakespeare text. Where did the targets in `train_lm()` come from?
 
 > **NOTE:**
 >
-> *Solution 13*. From the text itself. Each window’s targets are the same window moved one character on, so any text at all gives as many targets as it has characters.
+> *Solution 14*. From the text itself. Each window’s targets are the same window moved one character on, so any text at all gives as many targets as it has characters.
 
 > **NOTE:**
 >
-> **Definition 13 (Pretraining)** **Pretraining** trains a network on unlabelled data, using targets that come from the data itself. Radford et al. [\[7, Sec. 3.1\]](#ref-radford2018improving) pretrain a Transformer with a [causal mask](#def-causal-mask) to predict each next token. Devlin et al. [\[10, Sec. 3.1\]](#ref-devlin2019bert) pretrain one without a [causal mask](#def-causal-mask) to predict tokens hidden from its input, choosing 15% of the positions at random. Both then [fine-tune](../chapters/cnns.llms.md#def-fine-tuning) the pretrained network on tasks with labels.
+> **Definition 14 (Pretraining)** **Pretraining** trains a network on unlabelled data, using targets that come from the data itself. Radford et al. [\[7, Sec. 3.1\]](#ref-radford2018improving) pretrain a Transformer with a [causal mask](#def-causal-mask) to predict each next token. Devlin et al. [\[10, Sec. 3.1\]](#ref-devlin2019bert) pretrain one without a [causal mask](#def-causal-mask) to predict tokens hidden from its input, choosing 15% of the positions at random. Both then [fine-tune](../chapters/cnns.llms.md#def-fine-tuning) the pretrained network on tasks with labels.
 
 > **NOTE:**
 >
-> **Example 13 (Hiding characters)**  
+> **Example 14 (Hiding characters)**  
 >
 > Show code
 >

@@ -226,7 +226,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(final_loss)
 > ```
 >
->     {'SGD': 0.5297544598579407, 'momentum': 0.5874408483505249, 'Adam': 0.10584728419780731}
+>     {'SGD': 0.5297544598579407, 'momentum': 0.5874408483505249, 'Adam': 0.10584726184606552}
 >
 > Show code
 >
@@ -453,9 +453,9 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(largest_row_gap, constant_acc)
 > ```
 >
->     0.0 0.09380234777927399
+>     1.043081283569336e-07 0.09380234777927399
 >
-> They stay identical: after training, the largest difference between any row of the first layer’s weight matrix and the first row is 0, so all 32 [unit](../chapters/feedforward-networks.llms.md#def-unit)s compute the same function of the pixels, and the network classifies only 9.4% of the test images correctly. [Unit](../chapters/feedforward-networks.llms.md#def-unit)s that start equal receive equal [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient), since each enters the output in the same way, so every step changes them equally. The network has, in effect, one hidden [unit](../chapters/feedforward-networks.llms.md#def-unit).
+> They stay identical: after training, the largest difference between any row of the first layer’s weight matrix and the first row is 1e-07, so all 32 [unit](../chapters/feedforward-networks.llms.md#def-unit)s compute the same function of the pixels, and the network classifies only 9.4% of the test images correctly. [Unit](../chapters/feedforward-networks.llms.md#def-unit)s that start equal receive equal [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient), since each enters the output in the same way, so every step changes them equally. The network has, in effect, one hidden [unit](../chapters/feedforward-networks.llms.md#def-unit).
 
 > **NOTE:**
 >

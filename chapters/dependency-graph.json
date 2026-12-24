@@ -165,6 +165,15 @@
    "external": false
   },
   {
+   "id": "dds/attention-transformers#def-sinusoidal-encoding",
+   "site": "dds",
+   "page": "attention-transformers",
+   "div": "def-sinusoidal-encoding",
+   "kind": "def",
+   "title": "Sinusoidal positional encoding",
+   "external": false
+  },
+  {
    "id": "dds/attention-transformers#def-transformer-block",
    "site": "dds",
    "page": "attention-transformers",
@@ -665,7 +674,7 @@
    "page": "normalization",
    "div": "def-batch-norm",
    "kind": "def",
-   "title": "Batch normalization",
+   "title": "Batch normalization (batch norm)",
    "external": false
   },
   {
@@ -674,7 +683,16 @@
    "page": "normalization",
    "div": "def-layer-norm",
    "kind": "def",
-   "title": "Layer normalization",
+   "title": "Layer normalization (layer norm)",
+   "external": false
+  },
+  {
+   "id": "dds/normalization#def-running-average",
+   "site": "dds",
+   "page": "normalization",
+   "div": "def-running-average",
+   "kind": "def",
+   "title": "Running average (exponential moving average)",
    "external": false
   },
   {
@@ -994,6 +1012,16 @@
    "url": "https://morrison-lab.github.io/itds/entropy.html#def-perplexity"
   },
   {
+   "id": "lads/linear-algebra-angles#def-angle",
+   "site": "lads",
+   "page": "linear-algebra-angles",
+   "div": "def-angle",
+   "kind": "def",
+   "title": "angle",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle"
+  },
+  {
    "id": "lads/linear-algebra-bases#def-dimension",
    "site": "lads",
    "page": "linear-algebra-bases",
@@ -1204,6 +1232,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-summation"
   },
   {
+   "id": "mds/algebra-trigonometry#def-radian",
+   "site": "mds",
+   "page": "algebra-trigonometry",
+   "div": "def-radian",
+   "kind": "def",
+   "title": "radian",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-radian"
+  },
+  {
    "id": "mds/calculus-derivatives#def-derivative",
    "site": "mds",
    "page": "calculus-derivatives",
@@ -1382,6 +1420,16 @@
    "title": "class",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/classification.html#def-class"
+  },
+  {
+   "id": "vcods/optimization-step-length#def-momentum",
+   "site": "vcods",
+   "page": "optimization-step-length",
+   "div": "def-momentum",
+   "kind": "def",
+   "title": "momentum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/vcods/optimization-step-length.html#def-momentum"
   }
  ],
  "edges": [
@@ -1560,6 +1608,18 @@
   [
    "dds/attention-transformers#def-self-attention",
    "dds/attention-transformers#def-attention"
+  ],
+  [
+   "dds/attention-transformers#def-sinusoidal-encoding",
+   "dds/attention-transformers#def-positional-encoding"
+  ],
+  [
+   "dds/attention-transformers#def-sinusoidal-encoding",
+   "lads/linear-algebra-angles#def-angle"
+  ],
+  [
+   "dds/attention-transformers#def-sinusoidal-encoding",
+   "mds/algebra-trigonometry#def-radian"
   ],
   [
    "dds/attention-transformers#def-transformer-block",
@@ -1850,12 +1910,28 @@
    "dds/feedforward-networks#def-pre-activation"
   ],
   [
+   "dds/normalization#def-batch-norm",
+   "lads/linear-algebra-vectors#def-mean"
+  ],
+  [
    "dds/normalization#def-layer-norm",
    "dds/feedforward-networks#def-pre-activation"
   ],
   [
    "dds/normalization#def-layer-norm",
    "dds/feedforward-networks#def-unit"
+  ],
+  [
+   "dds/normalization#def-layer-norm",
+   "dds/normalization#def-batch-norm"
+  ],
+  [
+   "dds/normalization#def-running-average",
+   "dds/normalization#def-batch-norm"
+  ],
+  [
+   "dds/normalization#def-running-average",
+   "vcods/optimization-step-length#def-momentum"
   ],
   [
    "dds/pytorch-basics#def-broadcasting",

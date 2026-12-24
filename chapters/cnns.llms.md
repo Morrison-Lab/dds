@@ -110,7 +110,7 @@ print(x_train.shape, x_test.shape)
 
     torch.Size([1200, 1, 8, 8]) torch.Size([597, 1, 8, 8])
 
-The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), split as in the [feedforward networks chapter](../chapters/feedforward-networks.llms.md), with 1,200 training images, but keep each image as a grid: a [tensor](../chapters/pytorch-basics.llms.md#def-tensor) of [shape](../chapters/pytorch-basics.llms.md#def-shape) $1 \times 8 \times 8$, for one [channel](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) of 8 rows and 8 columns. `train()` runs minibatch stochastic [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) with [momentum](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-momentum) 0.9, [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.05 and batch size 32. `make_cnn()` builds a small convolutional network, with 3,818 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter). `make_mlp()` builds an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 64 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit), with 4,810 parameters.
+The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), from the file [`data/optdigits-test.csv`](data/optdigits-test.csv), split as in the [feedforward networks chapter](../chapters/feedforward-networks.llms.md), with 1,200 training images, but keep each image as a grid: a [tensor](../chapters/pytorch-basics.llms.md#def-tensor) of [shape](../chapters/pytorch-basics.llms.md#def-shape) $1 \times 8 \times 8$, for one [channel](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) of 8 rows and 8 columns. `train()` runs minibatch stochastic [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) with [momentum](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-momentum) 0.9, [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.05 and batch size 32. `make_cnn()` builds a small convolutional network, with 3,818 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter). `make_mlp()` builds an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 64 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit), with 4,810 parameters.
 
 > **NOTE:**
 >
@@ -345,13 +345,13 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 > plt.show()
 > ```
 >
-> [![Three 9 by 9 grids of input pixels, for stacks of 1, 2 and 3 convolutional layers. The shaded pixels form a centered square 3, 5 and 7 pixels wide, and a dot marks the center pixel of each grid.](cnns_files/figure-html/unnamed-chunk-10-5.png)](cnns_files/figure-html/unnamed-chunk-10-5.png "Figure 3: The receptive field of one unit after 1, 2 and 3 convolutional layers with 3 \times 3 filters. The dot marks the position of the unit.")
+> [![Three 9 by 9 grids of input pixels, for stacks of 1, 2, and 3 convolutional layers. The shaded pixels form a centered square 3, 5, and 7 pixels wide, and a dot marks the center pixel of each grid.](cnns_files/figure-html/unnamed-chunk-10-5.png)](cnns_files/figure-html/unnamed-chunk-10-5.png "Figure 3: The receptive field of one unit after 1, 2, and 3 convolutional layers with 3 \times 3 filters. The dot marks the position of the unit.")
 >
-> Figure 3: The [receptive field](#def-receptive-field) of one [unit](../chapters/feedforward-networks.llms.md#def-unit) after 1, 2 and 3 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter). The dot marks the position of the unit.
+> Figure 3: The [receptive field](#def-receptive-field) of one [unit](../chapters/feedforward-networks.llms.md#def-unit) after 1, 2, and 3 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter). The dot marks the position of the unit.
 
 > **NOTE:**
 >
-> *Remark 1* (How fast a receptive field grows). A $k \times k$ [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1 makes each side of the [receptive field](#def-receptive-field) $k - 1$ pixels longer. So $L$ such layers of $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) give a receptive field of $(2L + 1) \times (2L + 1)$ pixels, away from the edges of the image. [Solution 4](#sol-receptive-field) found $L = 2$ layers and a $5 \times 5$ block, and [Figure 3](#fig-receptive-field-stacks) draws $L = 1$, 2 and 3. [Pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) and [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) make the receptive field grow faster, since each step of a later layer then moves farther across the input [\[4, Sec. 9.2\]](#ref-goodfellow2016deep).
+> *Remark 1* (How fast a receptive field grows). A $k \times k$ [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1 makes each side of the [receptive field](#def-receptive-field) $k - 1$ pixels longer. So $L$ such layers of $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) give a receptive field of $(2L + 1) \times (2L + 1)$ pixels, away from the edges of the image. [Solution 4](#sol-receptive-field) found $L = 2$ layers and a $5 \times 5$ block, and [Figure 3](#fig-receptive-field-stacks) draws $L = 1$, 2, and 3. [Pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) and [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) make the receptive field grow faster, since each step of a later layer then moves farther across the input [\[4, Sec. 9.2\]](#ref-goodfellow2016deep).
 
 ## 3.2 Small filters
 
@@ -451,7 +451,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 > print(relu_gap, pool_shape, pool_gap, pool_shift_gap)
 > ```
 >
->     0.0 [4, 4] 0.45514941215515137 0.5029639601707458
+>     0.0 [4, 4] 0.4551493525505066 0.5029639601707458
 >
 > A [ReLU](../chapters/feedforward-networks.llms.md#def-relu) acts on each pixel separately. So a ReLU is [translation equivariant](#def-equivariance) with no edge effect. On the [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) of `conv` for a test digit, `relu(shift_right(maps))` and `shift_right(relu(maps))` agree exactly. A $2 \times 2$ max [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer is not translation equivariant. Its output is 4 by 4. A shift of one input pixel is half an output pixel, and no whole-pixel shift of the pooled maps matches a half-pixel shift. The pooled maps of the shifted input differ by up to 0.46 from those of the unshifted input, and by up to 0.50 from those maps shifted one pixel right.
 
@@ -499,7 +499,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 > print(cnn_acc, cnn_shift_acc, mlp_acc, mlp_shift_acc)
 > ```
 >
->     0.9899497628211975 0.8073701858520508 0.9614740610122681 0.4438861012458801
+>     0.9882746934890747 0.8107202649116516 0.9614740610122681 0.4438861012458801
 >
 > Show code
 >
@@ -510,10 +510,10 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 >
 > | Network | Test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) | Shifted test accuracy |
 > |:---|---:|---:|
-> | Convolutional | 99.0% | 80.7% |
+> | Convolutional | 98.8% | 81.1% |
 > | [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) | 96.1% | 44.4% |
 >
-> The MLP loses more: 51.8 percentage points, against 18.3 for the convolutional network. The MLP has a separate weight for each pixel. A stroke that moves to a new column meets weights trained on other strokes. The [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) are [translation equivariant](#def-equivariance). They find the same strokes one column over. The [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer is not translation equivariant ([Example 2](#exm-equivariance)). The last linear layer has a separate weight for each pooled position, as the MLP has for each pixel.
+> The MLP loses more: 51.8 percentage points, against 17.8 for the convolutional network. The MLP has a separate weight for each pixel. A stroke that moves to a new column meets weights trained on other strokes. The [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) are [translation equivariant](#def-equivariance). They find the same strokes one column over. The [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer is not translation equivariant ([Example 2](#exm-equivariance)). The last linear layer has a separate weight for each pooled position, as the MLP has for each pixel.
 
 # 5 Architectures
 
@@ -532,7 +532,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> **Exercise 8 (Where VGG-16 keeps its parameters)** VGG-16 reads photos of $224 \times 224$ pixels with 3 [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) [\[5, Sec. 2\]](#ref-simonyan2015vgg). Its 13 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) have $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter), and come in groups of 2, 2, 3, 3 and 3 [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). The layers of the five groups return 64, 128, 256, 512 and 512 channels. A [max pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer follows each group, and the last one returns 512 [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) of $7 \times 7$ pixels. Then come 3 [fully connected layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected), with 4,096, 4,096 and 1,000 outputs. Which have more [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), the convolutional layers or the fully connected ones?
+> **Exercise 8 (Where VGG-16 keeps its parameters)** VGG-16 reads photos of $224 \times 224$ pixels with 3 [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) [\[5, Sec. 2\]](#ref-simonyan2015vgg). Its 13 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) have $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter), and come in groups of 2, 2, 3, 3, and 3 [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). The layers of the five groups return 64, 128, 256, 512, and 512 channels. A [max pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer follows each group, and the last one returns 512 [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) of $7 \times 7$ pixels. Then come 3 [fully connected layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected), with 4,096, 4,096, and 1,000 outputs. Which have more [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), the convolutional layers or the fully connected ones?
 >
 > Show code
 >
