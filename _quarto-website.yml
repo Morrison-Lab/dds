@@ -424,7 +424,24 @@ format:
     fig-pos: "H"
     documentclass: article
     # The shared math macros, for the preamble (tools/build_math_macros.py).
-    include-in-header: _math-macros.tex
+    include-in-header:
+      - _math-macros.tex
+      # Wrap long lines of code and of printed output at a space.
+      # LaTeX leaves them unwrapped by default, so they ran through the margin
+      # and sometimes off the paper. fvextra adds `breaklines` to the two
+      # environments Quarto writes: Highlighting for code, verbatim for output.
+      # A small arrow marks each continued line.
+      # `listparameters` keeps the space LaTeX's own verbatim leaves above and
+      # below the output.
+      # All of it waits for the start of the document, because tcolorbox, which
+      # draws the callout boxes, loads LaTeX's verbatim package after this
+      # header and so would undo the change to `verbatim`.
+      - text: |
+          \usepackage{fvextra}
+          \AtBeginDocument{%
+            \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines}%
+            \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,listparameters={\setlength{\topsep}{\dimexpr\topsep+\parskip\relax}}}%
+          }
     colorlinks: true
     links-as-notes: true
     number-sections: true
