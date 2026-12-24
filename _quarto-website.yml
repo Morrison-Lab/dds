@@ -473,6 +473,17 @@ format:
               \AssignSocketPlug{fntext/process}{mp}%
               \csname fnote_footnotetext:n\endcsname{#1}\endgroup}}
           \makeatother
+      # Pandoc loads footnotehyper only where it is installed, and otherwise the
+      # older footnote package, which breaks the tags of every footnote.
+      # Asking for it here makes Quarto install it.
+      # footnotehyper drops the footnotes of a `\parbox`, and Pandoc puts each
+      # reference in one, so `savenotes` keeps the links there.
+      - text: |
+          \usepackage{footnotehyper}
+          \AtBeginDocument{\ifdefined\CSLRightInline
+            \NewCommandCopy\ddsReference\CSLRightInline
+            \renewcommand\CSLRightInline[1]{\begin{savenotes}\ddsReference{#1}\end{savenotes}}%
+          \fi}
       # With tagging on, LaTeX sets each caption twice, first in a box that only
       # measures it, so a link in a caption printed its footnote twice.
       # In that box, a footnote is now only a mark of the same width.
