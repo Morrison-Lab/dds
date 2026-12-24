@@ -2,9 +2,9 @@
 
 Published
 
-Last modified: 2026-12-09
+Last modified: 2026-12-22
 
-Module 2 builds [feedforward networks](../chapters/feedforward-networks.llms.md#def-feedforward-network) and the back-propagation [algorithm](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-algorithm) that [trains](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) them. Module 2 follows Chapter 6 of *Deep Learning* [\[1\]](#ref-goodfellow2016deep), the first chapter of the book’s Part II, “Modern Practical Deep Networks”.
+Module 2 builds [feedforward networks](../chapters/feedforward-networks.llms.md#def-feedforward-network) and the back-propagation [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) that [trains](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) them. Module 2 follows Chapter 6 of *Deep Learning* [\[1\]](#ref-goodfellow2016deep), the first chapter of the book’s Part II, “Modern Practical Deep Networks”.
 
 The book’s main chapters for this module (the tables also link sections of other chapters where a lecture section draws on them):
 
@@ -25,8 +25,9 @@ Lecture page: [Feedforward Networks](../chapters/feedforward-networks.llms.md)
 | Lecture section | Book section |
 |:---|:---|
 | [Layers](../chapters/feedforward-networks.llms.md#layers) | [6.1 Example: Learning XOR](https://www.deeplearningbook.org/contents/mlp.html); [6.3 Hidden Units](https://www.deeplearningbook.org/contents/mlp.html) |
-| [Output units and losses](../chapters/feedforward-networks.llms.md#output-units-and-losses) | [6.2 Gradient-Based Learning](https://www.deeplearningbook.org/contents/mlp.html) |
 | [Representational power](../chapters/feedforward-networks.llms.md#representational-power) | [6.4 Architecture Design](https://www.deeplearningbook.org/contents/mlp.html) |
+| [Output units and losses](../chapters/feedforward-networks.llms.md#output-units-and-losses) | [6.2 Gradient-Based Learning](https://www.deeplearningbook.org/contents/mlp.html) |
+| [Training a network](../chapters/feedforward-networks.llms.md#training-a-network) | [6.2 Gradient-Based Learning](https://www.deeplearningbook.org/contents/mlp.html) |
 
 # 2 Backpropagation
 

@@ -2,9 +2,9 @@
 
 Published
 
-Last modified: 2026-12-09
+Last modified: 2026-12-22
 
-Module 4 covers [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) built for grids, such as images, and for [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence), such as text. Module 4 follows Chapters 9 and 10 of *Deep Learning* [\[1\]](#ref-goodfellow2016deep), in the book’s Part II, and the [language models](../chapters/language-models.llms.md#def-language-model) of the book’s Section 12.4.
+Module 4 covers [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) built for grids, such as images, and for [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence), such as text. Module 4 follows Chapters 9 and 10 of *Deep Learning* [\[1\]](#ref-goodfellow2016deep), in the book’s Part II, and the [language models](../chapters/language-models.llms.md#def-language-model) of the book’s Section 12.4.
 
 The book’s main chapters for this module (the tables also link sections of other chapters where a lecture section draws on them):
 
@@ -26,7 +26,7 @@ Lecture page: [Convolutional networks](../chapters/cnns.llms.md)
 
 | Lecture section | Book section |
 |:---|:---|
-| [Convolutional layers in PyTorch](../chapters/cnns.llms.md#convolutional-layers-in-pytorch) | [9.1 The Convolution Operation](https://www.deeplearningbook.org/contents/convnets.html); [9.5 Variants of the Basic Convolution Function](https://www.deeplearningbook.org/contents/convnets.html) |
+| [Convolution and pooling in PyTorch](../chapters/cnns.llms.md#convolution-and-pooling-in-pytorch) | [9.1 The Convolution Operation](https://www.deeplearningbook.org/contents/convnets.html); [9.3 Pooling](https://www.deeplearningbook.org/contents/convnets.html); [9.5 Variants of the Basic Convolution Function](https://www.deeplearningbook.org/contents/convnets.html) |
 | [What one output can see](../chapters/cnns.llms.md#what-one-output-can-see) | [9.2 Motivation](https://www.deeplearningbook.org/contents/convnets.html) |
 | [Shifted digits](../chapters/cnns.llms.md#shifted-digits) | [9.2 Motivation](https://www.deeplearningbook.org/contents/convnets.html) |
 | [Architectures](../chapters/cnns.llms.md#architectures) | [9.11 Convolutional Networks and the History of Deep Learning](https://www.deeplearningbook.org/contents/convnets.html) |
@@ -52,7 +52,7 @@ Lecture page: [Language models](../chapters/language-models.llms.md)
 | Lecture section | Book section |
 |:---|:---|
 | [Counting](../chapters/language-models.llms.md#counting) | [12.4.1 n-grams](https://www.deeplearningbook.org/contents/applications.html) |
-| [Scoring a language model](../chapters/language-models.llms.md#scoring-a-language-model) | [12.4 Natural Language Processing](https://www.deeplearningbook.org/contents/applications.html) |
+| [Scoring a language model](../chapters/language-models.llms.md#scoring-a-language-model) | [12.4 Natural Language Processing](https://www.deeplearningbook.org/contents/applications.html); [12.4.1 n-grams](https://www.deeplearningbook.org/contents/applications.html) |
 | [A recurrent language model](../chapters/language-models.llms.md#a-recurrent-language-model) | [10.2 Recurrent Neural Networks](https://www.deeplearningbook.org/contents/rnn.html); [12.4.2 Neural Language Models](https://www.deeplearningbook.org/contents/applications.html) |
 | [Generating text](../chapters/language-models.llms.md#generating-text) | [10.2 Recurrent Neural Networks](https://www.deeplearningbook.org/contents/rnn.html) |
 

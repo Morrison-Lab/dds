@@ -94,7 +94,7 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> **Exercise 1 (Too few eights)** A network is trained on the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) with all but 10 of its eights removed. Would its [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) on the whole [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set) show that it has trouble with eights?
+> **Exercise 1 (Too few eights)** A network is trained on the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) with all but 10 of its eights removed. Would its [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) on the whole [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set) show that it has trouble with eights?
 
 > **NOTE:**
 >
@@ -126,7 +126,7 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 > assert full_eights - few_eights > 0.15
 > ```
 >
-> Hardly. The [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) holds 100 eights. Trained on all of them, the network classifies 96.0% of the validation digits correctly; trained on 10 of them, 94.2%. On the 74 eights of the [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set) alone, its [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) falls from 91% to 69%. Eights are only 9% of the validation set, so a large drop on them is a small drop overall.
+> Hardly. The [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) holds 100 eights. Trained on all of them, the network classifies 96.0% of the validation digits correctly; trained on 10 of them, 94.2%. On the 74 eights of the [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set) alone, its [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) falls from 91% to 69%. Eights are only 9% of the validation set, so a large drop on them is a small drop overall.
 
 > **NOTE:**
 >
@@ -175,13 +175,13 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 > > |     8 |     74 |       0.91 |      0.69 |
 > > |     9 |     81 |       0.95 |      0.94 |
 > >
-> > Table 1: The [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) of the two networks of [Solution 1](#sol-few-eights) on each digit of the [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set).
+> > Table 1: The [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) of the two networks of [Solution 1](#sol-few-eights) on each digit of the [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set).
 >
-> [Table 1](#tbl-by-digit) is a [disaggregated evaluation](#def-disaggregated-evaluation) of the two networks, with the digits as the groups. Removing eights lowers the [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) on eights most. Even the network trained on every eight does better on some digits than on others, from 89% on 3s to 100% on 7s. Each digit has between 73 and 94 images in the [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set), so one image moves a digit’s accuracy by more than one percentage point, and differences of a point or two between digits could change with another random split.
+> [Table 1](#tbl-by-digit) is a [disaggregated evaluation](#def-disaggregated-evaluation) of the two networks, with the digits as the groups. Removing eights lowers the [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) on eights most. Even the network trained on every eight does better on some digits than on others, from 89% on 3s to 100% on 7s. Each digit has between 73 and 94 images in the [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set), so one image moves a digit’s accuracy by more than one percentage point, and differences of a point or two between digits could change with another random split.
 
 > **NOTE:**
 >
-> *Remark 1* (The same failure with people). A [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) with few eights is a small case of what [Ethics and Fairness](https://morrison-lab.github.io/lds/chapters/ethics.html#sec-bias-sources) in the DATA 471 notes calls representation bias: a group that appears less often in the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) can get less of the network’s [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy). Among [its documented cases](https://morrison-lab.github.io/lds/chapters/ethics.html#sec-documented-cases), Buolamwini and Gebru [\[3\]](#ref-buolamwini2018gender) evaluated commercial face-analysis systems separately on groups of faces and found [error rate](https://morrison-lab.github.io/lds/chapters/metrics.html#def-error-rate)s far higher for darker-skinned women than for lighter-skinned men; the benchmarks that the systems’ accuracy was usually reported on held mostly lighter-skinned faces.
+> *Remark 1* (The same failure with people). A [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) with few eights is a small case of what [Ethics and Fairness](https://morrison-lab.github.io/lds/chapters/ethics.html#sec-bias-sources) in the DATA 471 notes calls representation bias: a group that appears less often in the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) can get less of the network’s [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy). Among [its documented cases](https://morrison-lab.github.io/lds/chapters/ethics.html#sec-documented-cases), Buolamwini and Gebru [\[3\]](#ref-buolamwini2018gender) evaluated commercial face-analysis systems separately on groups of faces and found [error rate](https://morrison-lab.github.io/lds/chapters/first-model.html#def-error-rate)s far higher for darker-skinned women than for lighter-skinned men; the benchmarks that the systems’ accuracy was usually reported on held mostly lighter-skinned faces.
 
 # 3 What a network remembers
 
@@ -252,7 +252,7 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 > >
 > > Figure 1: The [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) of one network on the 100 digits it was trained on and on 100 digits it was not. Losses below $10^{-8}$ are drawn at $-8$.
 >
-> Here a network with a [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 256 [units](../chapters/feedforward-networks.llms.md#def-unit) is trained on 100 digits, and compared on those and on 100 others. Its median [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-cross-entropy-loss) is 5.6 times larger on the digits it was not trained on. 41% of those other digits have a larger [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) than any digit it was trained on, as [Figure 1](#fig-member-loss) shows.
+> Here a network with a [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 256 [units](../chapters/feedforward-networks.llms.md#def-unit) is trained on 100 digits, and compared on those and on 100 others. Its median [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) is 5.6 times larger on the digits it was not trained on. 41% of those other digits have a larger [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) than any digit it was trained on, as [Figure 1](#fig-member-loss) shows.
 
 > **NOTE:**
 >
@@ -260,7 +260,7 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> **Example 2 (Attacks on machine learning services)** Shokri et al. [\[4, Sec. I\]](#ref-shokri2017membership) ran [membership inference attack](#def-membership-inference)s on classifiers trained by Google’s and Amazon’s [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) services, which do not reveal the models they train. Against those models, their attacks guessed membership with a median [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) of 94% and 74%. On a data set of hospital stays in Texas, where knowing that a record was in the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) is itself sensitive, their attack was right over 70% of the time.
+> **Example 2 (Attacks on machine learning services)** Shokri et al. [\[4, Sec. I\]](#ref-shokri2017membership) ran [membership inference attack](#def-membership-inference)s on classifiers trained by Google’s and Amazon’s [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) services, which do not reveal the models they train. Against those models, their attacks guessed membership with a median [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) of 94% and 74%. On a data set of hospital stays in Texas, where knowing that a record was in the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) is itself sensitive, their attack was right over 70% of the time.
 
 > **NOTE:**
 >
@@ -296,7 +296,7 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> *Remark 2* (Overfitting and memorization). Yeom et al. [\[5, Sec. 3.2\]](#ref-yeom2018privacy) show that if an attack guesses “trained on” whenever a classifier is right, the share of training points it flags minus the share of other points it flags equals the classifier’s [generalization gap](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-generalization-gap) in [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy). The network of [Solution 2](#sol-membership) is right on 100% of its training digits and 92% of the others, so that guess is right 54% of the time on a half-and-half set. A network that [overfits](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-overfitting) gives away more about its [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set).
+> *Remark 2* (Overfitting and memorization). Yeom et al. [\[5, Sec. 3.2\]](#ref-yeom2018privacy) show that if an attack guesses “trained on” whenever a classifier is right, the share of training points it flags minus the share of other points it flags equals the classifier’s [generalization gap](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-generalization-gap) in [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy). The network of [Solution 2](#sol-membership) is right on 100% of its training digits and 92% of the others, so that guess is right 54% of the time on a half-and-half set. A network that [overfits](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-overfitting) gives away more about its [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set).
 >
 > [Large language model](../chapters/applications.llms.md#def-large-language-model)s can give away the training text itself, as [Ethics and Fairness](https://morrison-lab.github.io/lds/chapters/ethics.html#misinformation-and-privacy) in the DATA 471 notes describes; Carlini et al. [\[6\]](#ref-carlini2021extracting) found text that appeared in only one document of GPT-2’s [training data](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) among its outputs.
 
@@ -392,7 +392,7 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> *Solution 6*. What it is, what it was trained on, what it is meant for, how well it does, on which inputs it does worse, and what it was never tested on. A single [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) answers only the fourth. Its [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) and [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set) hold digits from the same 13 writers, so how well it reads another person’s handwriting is unknown, and its users should be told so.
+> *Solution 6*. What it is, what it was trained on, what it is meant for, how well it does, on which inputs it does worse, and what it was never tested on. A single [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) answers only the fourth. Its [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) and [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set) hold digits from the same 13 writers, so how well it reads another person’s handwriting is unknown, and its users should be told so.
 
 > **NOTE:**
 >
@@ -426,7 +426,7 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 > - **Model details:** a network with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 64 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit), 4,810 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), trained by full-batch [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) for 300 steps, for these notes.
 > - **Intended use:** teaching. It is not meant for reading real handwriting, such as on forms or checks.
 > - **Factors:** the digit, and the writer, which the data do not record.
-> - **Metrics:** [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy), overall and for each digit.
+> - **Metrics:** [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy), overall and for each digit.
 > - **Evaluation data:** 797 random images from [`data/optdigits-test.csv`](data/optdigits-test.csv) [\[1\]](#ref-alpaydin1998optdigits).
 > - **Training data:** the other 1,000 images of the same file, from the same 13 writers.
 > - **Quantitative analyses:** 96% correct overall, and from 89% on 3s to 100% on 7s ([Table 1](#tbl-by-digit)).
@@ -453,7 +453,7 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 > - **What:** 5,620 images of digits in all, each an 8 by 8 grid of counts from 0 to 16, with its digit as the label. 43 people wrote them: 30 wrote the 3,823 training images, and 13 others wrote the 1,797 test images used on this page. No other facts about the writers are recorded.
 > - **Collection:** the digits were written on a preprinted form, and programs from the United States National Institute of Standards and Technology turned them into 32 by 32 bitmaps.
 > - **Cleaning:** each 32 by 32 image was cut into 4 by 4 blocks, and the number of on pixels in each block counted.
-> - **Uses:** the authors kept the test writers apart from the training writers, to measure [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) on new writers.
+> - **Uses:** the authors kept the test writers apart from the training writers, to measure [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) on new writers.
 > - **Distribution:** the UCI Machine Learning Repository, under a CC BY 4.0 license.
 >
 > The description does not say who maintains the data. A [model card](#def-model-card) for a network trained on these digits can point to this datasheet for its training and evaluation data.

@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-10-30
+Last modified: 2026-12-23
 
 Show code
 
@@ -16,7 +16,7 @@ Show code
 # Attaching reticulate gives the inline R its `py` object.
 library(reticulate)
 source("../tools/use-torch.R")
-use_torch(c("numpy", "pandas"))
+use_torch(c("numpy", "pandas", "matplotlib"))
 ```
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; this page covers his module on convolutional networks. The exercises are new.
@@ -27,10 +27,10 @@ Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which
 
 The DATA 471 notes built [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) by hand, with [padding](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-padding), [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride), [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) and [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel). This lecture puts them to work in PyTorch:
 
-1.  the [shape](../chapters/pytorch-basics.llms.md#def-shape)s that `nn.Conv2d` takes and returns;
+1.  the [shape](../chapters/pytorch-basics.llms.md#def-shape)s that `nn.Conv2d` takes and returns, and how pooling and stride shrink an image;
 2.  how far across the image one output of a stack of layers can see;
 3.  what happens to a convolutional network, and to an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network), when a digit moves by one pixel;
-4.  a short history of the architectures built from these layers;
+4.  the architectures built from these layers, where they keep their [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), and two kinds of layer that save weights;
 5.  reusing a network trained on one task to start another.
 
 ## 1.2 The digits as images
@@ -40,6 +40,7 @@ Show code
 ``` python
 import copy
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import torch
@@ -111,7 +112,25 @@ print(x_train.shape, x_test.shape)
 
 The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), split as in the [feedforward networks chapter](../chapters/feedforward-networks.llms.md), with 1,200 training images, but keep each image as a grid: a [tensor](../chapters/pytorch-basics.llms.md#def-tensor) of [shape](../chapters/pytorch-basics.llms.md#def-shape) $1 \times 8 \times 8$, for one [channel](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) of 8 rows and 8 columns. `train()` runs minibatch stochastic [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) with [momentum](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-momentum) 0.9, [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.05 and batch size 32. `make_cnn()` builds a small convolutional network, with 3,818 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter). `make_mlp()` builds an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 64 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit), with 4,810 parameters.
 
-# 2 Convolutional layers in PyTorch
+> **NOTE:**
+>
+> Show code
+>
+> ``` python
+> fig, axes = plt.subplots(1, 10, figsize=(8, 1.2), layout="constrained")
+> for digit_class, ax in enumerate(axes):
+>     ax.imshow(x_train[y_train == digit_class][0, 0], cmap="gray_r", vmin=0, vmax=1);
+>     ax.set_title(str(digit_class));
+>     ax.set_xticks([]);
+>     ax.set_yticks([]);
+> plt.show()
+> ```
+>
+> [![Ten small grayscale images of handwritten digits in one row, one training image of each digit from 0 to 9, in order, drawn as dark ink on a white background at 8 by 8 pixel resolution.](cnns_files/figure-html/unnamed-chunk-3-1.png)](cnns_files/figure-html/unnamed-chunk-3-1.png "Figure 1: The first image of each digit in the training set. ")
+>
+> Figure 1: The first image of each digit in the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set).
+
+# 2 Convolution and pooling in PyTorch
 
 ## 2.1 The shape of the output
 
@@ -139,13 +158,88 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 >
 > `conv_out` has [shape](../chapters/pytorch-basics.llms.md#def-shape) $32 \times 8 \times 8 \times 8$: 32 images, each with 8 [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) of 8 rows and 8 columns. With [padding](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-padding) 1 and [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1, each side is $\floor{(8 + 2 - 3) / 1} + 1 = 8$ pixels long, the same as the input’s. PyTorch orders the dimensions as images, channels, rows and columns [\[2\]](#ref-pytorch_conv2d).
 
+## 2.2 Two kinds of pooling
+
+> **NOTE:**
+>
+> **Exercise 2 (Max pooling and average pooling)** `nn.MaxPool2d(2)` and `nn.AvgPool2d(2)` are [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). Each turns an $8 \times 8$ [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) digit into a $4 \times 4$ image. A pixel is 0 where the paper is blank and 1 where the ink is darkest. Which of the two layers keeps the pen strokes darker?
+
+> **NOTE:**
+>
+> *Solution 2*. [Max pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) does.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > one_digit = x_test[:1]
+> > max_pooled = nn.MaxPool2d(2)(one_digit)
+> > avg_pooled = nn.AvgPool2d(2)(one_digit)
+> > # The prose and the alt text say this; stop the render if it is false.
+> > assert (max_pooled >= avg_pooled).all()
+> > n_darker = (max_pooled > avg_pooled).sum().item()
+> > n_pooled = max_pooled.numel()
+> >
+> > panels = {
+> >     "digit": one_digit,
+> >     "max pooling": max_pooled,
+> >     "average pooling": avg_pooled,
+> > }
+> > fig, axes = plt.subplots(1, 3, figsize=(6, 2.3), layout="constrained")
+> > for ax, (name, image) in zip(axes, panels.items()):
+> >     ax.imshow(image[0, 0], cmap="gray_r", vmin=0, vmax=1);
+> >     ax.set_title(name);
+> >     ax.set_xticks([]);
+> >     ax.set_yticks([]);
+> > plt.show()
+> > ```
+> >
+> > [![Three grayscale images of one test digit side by side: the 8 by 8 original, its 4 by 4 max-pooled version and its 4 by 4 average-pooled version. No pixel of the average-pooled image is darker than the same pixel of the max-pooled image.](cnns_files/figure-html/unnamed-chunk-5-3.png)](cnns_files/figure-html/unnamed-chunk-5-3.png "Figure 2: One test digit before and after two kinds of pooling.")
+> >
+> > Figure 2: One [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) digit before and after two kinds of [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling).
+>
+> The [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of four numbers is never more than the largest of them, so no pixel is lighter after [max pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) than after [average pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling). For this digit, 11 of the 16 pixels are darker after max pooling, and the others are equal. A thin stroke covers only part of a $2 \times 2$ block. [Averaging](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) mixes the stroke with the blank pixels beside it.
+
+## 2.3 Pooling with weights
+
+> **NOTE:**
+>
+> **Exercise 3 (Average pooling as a convolution)** `nn.Conv2d(1, 1, 2, stride=2, bias=False)` is a [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with one $2 \times 2$ [filter](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) that moves 2 pixels at a time. Which [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) make its output equal to that of `nn.AvgPool2d(2)`?
+
+> **NOTE:**
+>
+> *Solution 3*. Each of the four [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) must be $\frac{1}{4}$. Each output of the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) is then a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of four pixels, each times $\frac{1}{4}$. That sum is their [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean).
+>
+> Show code
+>
+> ``` python
+> quarter_conv = nn.Conv2d(1, 1, 2, stride=2, bias=False)
+> with torch.no_grad():
+>     _ = quarter_conv.weight.fill_(1 / 4)
+>     conv_pool_diff = quarter_conv(x_test) - nn.AvgPool2d(2)(x_test)
+> conv_pool_gap = conv_pool_diff.abs().max().item()
+> print(conv_pool_gap)
+> ```
+>
+>     0.0
+>
+> Show code
+>
+> ``` python
+> # The prose says the two agree; stop the render if they do not.
+> assert conv_pool_gap < 1e-6
+> ```
+>
+> The printed number is the largest gap between the outputs of the two layers on the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images. On one [channel](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel), [average pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) is therefore a [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) whose weights are fixed. A layer with [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 2 that learns its weights shrinks the image too. ResNets do most of their shrinking with such layers [\[3, Sec. 3.3\]](#ref-he2016resnet).
+
 # 3 What one output can see
 
 ## 3.1 Two stacked layers
 
 > **NOTE:**
 >
-> **Exercise 2 (What one output can see)** `two_convs` below stacks two `nn.Conv2d(1, 1, 3, padding=1)` layers. Which pixels of an $8 \times 8$ input can change the output in row 4, column 4? Count rows and columns from 0.
+> **Exercise 4 (What one output can see)** `two_convs` below stacks two `nn.Conv2d(1, 1, 3, padding=1)` layers. Which pixels of an $8 \times 8$ input can change the output in row 4, column 4? Count rows and columns from 0.
 >
 > Show code
 >
@@ -165,7 +259,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> *Solution 2*.
+> *Solution 4*.
 >
 > Show code
 >
@@ -187,11 +281,11 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 >             [0, 0, 1, 1, 1, 1, 1, 0],
 >             [0, 0, 0, 0, 0, 0, 0, 0]], dtype=torch.int32)
 >
-> At $(4, 4)$, the second layer’s output reads a $3 \times 3$ block of the first layer’s output, rows and columns 3 to 5. Each of those 9 outputs of the first layer reads its own $3 \times 3$ block of the input, so together they read rows and columns 2 to 6. The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of that one output with respect to the input, printed as 1 where it is not 0, is not 0 on a block of 5 rows by 5 columns. Every other pixel leaves the output unchanged.
+> At $(4, 4)$, the second layer’s output reads a $3 \times 3$ block of the first layer’s output, rows and columns 3 to 5. Each of those 9 outputs of the first layer reads its own $3 \times 3$ block of the input, so together they read rows and columns 2 to 6. The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of that one output with respect to the input, printed as 1 where it is not 0, is not 0 on a block of 5 rows by 5 columns. Every other pixel leaves the output unchanged.
 
 > **NOTE:**
 >
-> **Definition 1 (Receptive field)** The **receptive field** of a [unit](../chapters/feedforward-networks.llms.md#def-unit) in a convolutional network is the set of input pixels whose values can change the unit’s value [\[3, Sec. 9.2\]](#ref-goodfellow2016deep).
+> **Definition 1 (Receptive field)** The **receptive field** of a [unit](../chapters/feedforward-networks.llms.md#def-unit) in a convolutional network is the set of input pixels whose values can change the unit’s value [\[4, Sec. 9.2\]](#ref-goodfellow2016deep).
 
 > **NOTE:**
 >
@@ -221,17 +315,53 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> *Remark 1* (How fast a receptive field grows). A $k \times k$ [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1 makes each side of the [receptive field](#def-receptive-field) $k - 1$ pixels longer. So $L$ such layers of $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) give a receptive field of $(2L + 1) \times (2L + 1)$ pixels, away from the edges of the image. [Solution 2](#sol-receptive-field) found $L = 2$ layers and a $5 \times 5$ block. [Pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) and [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) make the receptive field grow faster, since each step of a later layer then moves farther across the input [\[3, Sec. 9.2\]](#ref-goodfellow2016deep).
+> Show code
+>
+> ``` python
+> def pixels_seen(n_layers, side=9):
+>     # Which input pixels reach the center output of a stack of 3-by-3 layers.
+>     # Every weight is 1, so that no two paths cancel.
+>     layers = nn.Sequential(
+>         *[nn.Conv2d(1, 1, 3, padding=1, bias=False) for _ in range(n_layers)]
+>     )
+>     for layer in layers:
+>         _ = nn.init.ones_(layer.weight)
+>     image = torch.zeros(1, 1, side, side, requires_grad=True)
+>     layers(image)[0, 0, side // 2, side // 2].backward()
+>     return (image.grad[0, 0] != 0).float()
+>
+>
+> fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.5), layout="constrained")
+> for n_layers, ax in zip([1, 2, 3], axes):
+>     seen = pixels_seen(n_layers)
+>     # Each layer adds 2 pixels to the width.
+>     assert seen.sum().item() == (2 * n_layers + 1) ** 2
+>     ax.pcolormesh(seen, cmap="Blues", vmin=0, vmax=2, edgecolors="gray", linewidth=0.5);
+>     ax.plot(4.5, 4.5, "ko", markersize=4);
+>     ax.set_title(f"{n_layers} layer" + ("s" if n_layers > 1 else ""));
+>     ax.set_aspect("equal");
+>     ax.set_xticks([]);
+>     ax.set_yticks([]);
+> plt.show()
+> ```
+>
+> [![Three 9 by 9 grids of input pixels, for stacks of 1, 2 and 3 convolutional layers. The shaded pixels form a centered square 3, 5 and 7 pixels wide, and a dot marks the center pixel of each grid.](cnns_files/figure-html/unnamed-chunk-10-5.png)](cnns_files/figure-html/unnamed-chunk-10-5.png "Figure 3: The receptive field of one unit after 1, 2 and 3 convolutional layers with 3 \times 3 filters. The dot marks the position of the unit.")
+>
+> Figure 3: The [receptive field](#def-receptive-field) of one [unit](../chapters/feedforward-networks.llms.md#def-unit) after 1, 2 and 3 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter). The dot marks the position of the unit.
+
+> **NOTE:**
+>
+> *Remark 1* (How fast a receptive field grows). A $k \times k$ [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1 makes each side of the [receptive field](#def-receptive-field) $k - 1$ pixels longer. So $L$ such layers of $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) give a receptive field of $(2L + 1) \times (2L + 1)$ pixels, away from the edges of the image. [Solution 4](#sol-receptive-field) found $L = 2$ layers and a $5 \times 5$ block, and [Figure 3](#fig-receptive-field-stacks) draws $L = 1$, 2 and 3. [Pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) and [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) make the receptive field grow faster, since each step of a later layer then moves farther across the input [\[4, Sec. 9.2\]](#ref-goodfellow2016deep).
 
 ## 3.2 Small filters
 
 > **NOTE:**
 >
-> **Exercise 3 (Two small filters or one large one)** Two stacked $3 \times 3$ [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) and one $5 \times 5$ layer have the same [receptive field](#def-receptive-field). Suppose every layer has $C$ input [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) and $C$ output channels. Which of the two designs has fewer weights, not counting biases?
+> **Exercise 5 (Two small filters or one large one)** Two stacked $3 \times 3$ [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) and one $5 \times 5$ layer have the same [receptive field](#def-receptive-field). Suppose every layer has $C$ input [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) and $C$ output channels. Which of the two designs has fewer weights, not counting biases?
 
 > **NOTE:**
 >
-> *Solution 3*. A $k \times k$ layer from $C$ [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) to $C$ channels has one $k \times k \times C$ [filter](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) per output [channel](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel), so $k^2 C^2$ weights. Two $3 \times 3$ layers have $2 \times 9 C^2 = 18 C^2$ weights, and one $5 \times 5$ layer has $25 C^2$. So the two small layers have fewer weights, 72% as many. They can also apply an [activation function](../chapters/feedforward-networks.llms.md#def-activation-function) between them, as `make_cnn()` does, so they can compute functions of the patch that one layer cannot. The VGG networks are built from stacks of $3 \times 3$ layers for these two reasons [\[4, Sec. 2.3\]](#ref-simonyan2015vgg).
+> *Solution 5*. A $k \times k$ layer from $C$ [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) to $C$ channels has one $k \times k \times C$ [filter](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) per output [channel](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel), so $k^2 C^2$ weights. Two $3 \times 3$ layers have $2 \times 9 C^2 = 18 C^2$ weights, and one $5 \times 5$ layer has $25 C^2$. So the two small layers have fewer weights, 72% as many. They can also apply an [activation function](../chapters/feedforward-networks.llms.md#def-activation-function) between them, as `make_cnn()` does, so they can compute functions of the patch that one layer cannot. The VGG networks are built from stacks of $3 \times 3$ layers for these two reasons [\[5, Sec. 2.3\]](#ref-simonyan2015vgg).
 >
 > Show code
 >
@@ -254,7 +384,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> **Exercise 4 (Moving the input of a convolution)** `shift_right()` below moves each image one pixel to the right, filling the left column with 0. Apply a [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) to a test digit and to its shifted copy. How does the output for the shifted copy compare with the output for the original?
+> **Exercise 6 (Moving the input of a convolution)** `shift_right()` below moves each image one pixel to the right, filling the left column with 0. Apply a [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) to a test digit and to its shifted copy. How does the output for the shifted copy compare with the output for the original?
 >
 > Show code
 >
@@ -278,7 +408,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> *Solution 4*.
+> *Solution 6*.
 >
 > Show code
 >
@@ -300,7 +430,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> **Definition 2 (Translation equivariance)** A function $f$ from images to images is **translation equivariant** when shifting its input shifts its output by the same amount: $f(\operatorname{shift}(x)) = \operatorname{shift}(f(x))$ for every image $x$ and every shift [\[3, Sec. 9.2\]](#ref-goodfellow2016deep). A [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1 is translation equivariant, up to what happens at the edges of the image.
+> **Definition 2 (Translation equivariance)** A function $f$ from images to images is **translation equivariant** when shifting its input shifts its output by the same amount: $f(\operatorname{shift}(x)) = \operatorname{shift}(f(x))$ for every image $x$ and every shift [\[4, Sec. 9.2\]](#ref-goodfellow2016deep). A [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1 is translation equivariant, up to what happens at the edges of the image.
 
 > **NOTE:**
 >
@@ -329,7 +459,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> **Exercise 5 (Shifted test digits)** Train `make_cnn()` and `make_mlp()` with `train()`. Which network loses more test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) when every test digit is shifted one pixel right?
+> **Exercise 7 (Shifted test digits)** Train `make_cnn()` and `make_mlp()` with `train()`. Which network loses more test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) when every test digit is shifted one pixel right?
 >
 > Show code
 >
@@ -355,7 +485,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> *Solution 5*.
+> *Solution 7*.
 >
 > Show code
 >
@@ -378,7 +508,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 > assert mlp_acc - mlp_shift_acc > cnn_acc - cnn_shift_acc
 > ```
 >
-> | Network | Test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) | Shifted test accuracy |
+> | Network | Test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) | Shifted test accuracy |
 > |:---|---:|---:|
 > | Convolutional | 99.0% | 80.7% |
 > | [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) | 96.1% | 44.4% |
@@ -393,10 +523,214 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 >
 > *Remark 2* (Some convolutional networks that changed the field).
 >
-> - LeNet-5 read handwritten digits with three [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer), the first two each followed by subsampling, then a [fully connected](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected) layer and an output layer [\[5, Sec. II.B\]](#ref-lecun1998gradient).
-> - AlexNet won the 2012 ImageNet competition with 5 convolutional layers, [ReLU](../chapters/feedforward-networks.llms.md#def-relu) activations, [dropout](../chapters/regularization.llms.md#def-dropout) and training on GPUs [\[6, Sec. 3\]](#ref-krizhevsky2012imagenet).
-> - VGG networks stacked $3 \times 3$ convolutional layers, up to 19 weight layers deep [\[4, Sec. 2.3\]](#ref-simonyan2015vgg), for the reasons in [Solution 3](#sol-two-small-filters).
-> - ResNets added [residual connections](../chapters/training-deep-networks.llms.md#def-residual-connection) around pairs or triples of convolutional layers, and trained networks of more than 100 layers [\[7\]](#ref-he2016resnet). The [normalization chapter](../chapters/normalization.llms.md#rem-residual-block) used residual connections around single fully connected layers.
+> - LeNet-5 read handwritten digits with three [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer), the first two each followed by subsampling, then a [fully connected](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected) layer and an output layer [\[6, Sec. II.B\]](#ref-lecun1998gradient).
+> - AlexNet won the 2012 ImageNet competition with 5 convolutional layers, [ReLU](../chapters/feedforward-networks.llms.md#def-relu) activations, [dropout](../chapters/regularization.llms.md#def-dropout) and training on GPUs [\[7, Sec. 3\]](#ref-krizhevsky2012imagenet).
+> - VGG networks stacked $3 \times 3$ convolutional layers, up to 19 weight layers deep [\[5, Sec. 2.3\]](#ref-simonyan2015vgg), for the reasons in [Solution 5](#sol-two-small-filters).
+> - ResNets added [residual connections](../chapters/training-deep-networks.llms.md#def-residual-connection) around pairs or triples of convolutional layers, and trained networks of more than 100 layers [\[3\]](#ref-he2016resnet). The [normalization chapter](../chapters/normalization.llms.md#rem-residual-block) used residual connections around single fully connected layers.
+
+## 5.2 Counting parameters
+
+> **NOTE:**
+>
+> **Exercise 8 (Where VGG-16 keeps its parameters)** VGG-16 reads photos of $224 \times 224$ pixels with 3 [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) [\[5, Sec. 2\]](#ref-simonyan2015vgg). Its 13 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) have $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter), and come in groups of 2, 2, 3, 3 and 3 [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). The layers of the five groups return 64, 128, 256, 512 and 512 channels. A [max pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer follows each group, and the last one returns 512 [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) of $7 \times 7$ pixels. Then come 3 [fully connected layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected), with 4,096, 4,096 and 1,000 outputs. Which have more [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), the convolutional layers or the fully connected ones?
+>
+> Show code
+>
+> ``` python
+> def make_vgg_convs():
+>     layers, n_in = [], 3
+>     for width, n_convs in [(64, 2), (128, 2), (256, 3), (512, 3), (512, 3)]:
+>         for _ in range(n_convs):
+>             layers += [nn.Conv2d(n_in, width, 3, padding=1), nn.ReLU()]
+>             n_in = width
+>         layers.append(nn.MaxPool2d(2))
+>     return nn.Sequential(*layers)
+>
+>
+> # The meta device records each tensor's shape without storing its values.
+> with torch.device("meta"):
+>     photo = torch.empty(1, 3, 224, 224)
+>     vgg_convs = make_vgg_convs()
+>     vgg_maps = vgg_convs(photo)
+>     vgg_dense = nn.Sequential(
+>         nn.Flatten(),
+>         nn.Linear(vgg_maps[0].numel(), 4096), nn.ReLU(),
+>         nn.Linear(4096, 4096), nn.ReLU(),
+>         nn.Linear(4096, 1000),
+>     )
+> print(vgg_maps.shape)
+> ```
+>
+>     torch.Size([1, 512, 7, 7])
+
+> **NOTE:**
+>
+> *Solution 8*.
+>
+> Show code
+>
+> ``` python
+> n_vgg_convs = n_params(vgg_convs)
+> n_vgg_dense = n_params(vgg_dense)
+> n_vgg = n_vgg_convs + n_vgg_dense
+> n_vgg_first = n_params(vgg_dense[1])
+> print(n_vgg_convs, n_vgg_dense, n_vgg_first)
+> ```
+>
+>     14714688 123642856 102764544
+>
+> Show code
+>
+> ``` python
+> # The prose names the larger part; stop the render if it is the other one.
+> assert n_vgg_dense > n_vgg_convs
+> ```
+>
+> The 3 [fully connected layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected) have more, with 123.6 million of the 138.4 million [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), or 89%. The 13 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) share the other 14.7 million. The first [fully connected layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected) alone has 102.8 million, because it has a separate weight for each pixel of each [feature map](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) and each of its 4,096 outputs.
+
+## 5.3 Images of another size
+
+> **NOTE:**
+>
+> **Exercise 9 (An image of another size)** `make_cnn()` was built for $8 \times 8$ images. Which of its [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) keeps it from reading a $12 \times 12$ image?
+
+> **NOTE:**
+>
+> *Solution 9*. `nn.Linear`, the last [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer), does.
+>
+> Show code
+>
+> ``` python
+> size_net = make_cnn()
+> large_digit = nn.functional.pad(x_test[:1], (2, 2, 2, 2))
+> with torch.no_grad():
+>     large_maps = size_net[:5](large_digit)
+>     print(large_digit.shape, large_maps.shape)
+>     try:
+>         size_net(large_digit)
+>         size_error = None
+>     except RuntimeError as error:
+>         size_error = str(error)
+> ```
+>
+>     torch.Size([1, 1, 12, 12]) torch.Size([1, 16, 6, 6])
+>
+> Show code
+>
+> ``` python
+> print(size_error)
+> ```
+>
+>     addmm: mat1 and mat2 shapes cannot be multiplied (1x576 and 256x10)
+>
+> Show code
+>
+> ``` python
+> # The prose says that the network stops; stop the render if it runs.
+> assert size_error is not None
+> ```
+>
+> `large_digit` is a [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) digit with a border of 2 blank pixels. The [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) and the [max pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) move the same small window over an image of any size, so they accept the larger digit and return larger [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map). `nn.Linear` has one [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) for each [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), so it accepts only the number of inputs it was built for. A layer that turned each [feature map](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) into one number, such as its [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean), would give `nn.Linear` the same number of inputs for every image size.
+
+> **NOTE:**
+>
+> **Definition 3 (Global average pooling (GAP))** **Global average pooling** (**GAP**) replaces each [feature map](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) by the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of all its entries. It turns $C$ feature maps with any number of rows and columns into a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $C$ numbers [\[8, Sec. 3.2\]](#ref-lin2014network).
+
+> **NOTE:**
+>
+> **Example 3 (One network for two image sizes)**  
+>
+> Show code
+>
+> ``` python
+> gap_net = nn.Sequential(
+>     *make_cnn()[:5],
+>     nn.AdaptiveAvgPool2d(1),
+>     nn.Flatten(),
+>     nn.Linear(16, 10),
+> )
+> with torch.no_grad():
+>     small_scores = gap_net(x_test[:1])
+>     large_scores = gap_net(large_digit)
+> print(small_scores.shape, large_scores.shape)
+> ```
+>
+>     torch.Size([1, 10]) torch.Size([1, 10])
+>
+> Show code
+>
+> ``` python
+> print(n_params(make_cnn()), n_params(gap_net))
+> ```
+>
+>     3818 1418
+>
+> `gap_net` is `make_cnn()` with [global average pooling](#def-global-average-pooling) before its last [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). PyTorch writes that [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) as `nn.AdaptiveAvgPool2d(1)`. It returns 10 scores for the $8 \times 8$ digit and for the $12 \times 12$ one. Its last layer reads 16 numbers, one for each [feature map](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map), so the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) has 1,418 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) instead of 3,818. ResNets also put global average pooling before their one [fully connected layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected) [\[3, Sec. 3.3\]](#ref-he2016resnet).
+
+## 5.4 Filters of one pixel
+
+> **NOTE:**
+>
+> **Exercise 10 (A filter of one pixel)** `nn.Conv2d(16, 4, 1)` is a [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with $1 \times 1$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter), so each output pixel reads only one pixel of its [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input). What does the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) compute at that pixel?
+
+> **NOTE:**
+>
+> *Solution 10*. `nn.Conv2d(16, 4, 1)` applies one linear [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer), with 16 [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) and 4 outputs, to the pixel’s 16 [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel).
+>
+> Show code
+>
+> ``` python
+> pixel_conv = nn.Conv2d(16, 4, 1)
+> same_linear = nn.Linear(16, 4)
+> with torch.no_grad():
+>     _ = same_linear.weight.copy_(pixel_conv.weight[:, :, 0, 0])
+>     _ = same_linear.bias.copy_(pixel_conv.bias)
+>     maps_16 = make_cnn()[:4](x_test)
+>     by_conv = pixel_conv(maps_16)
+>     # nn.Linear acts on the last dimension, so move the channels there and back.
+>     by_linear = same_linear(maps_16.movedim(1, -1)).movedim(-1, 1)
+> one_by_one_gap = (by_conv - by_linear).abs().max().item()
+> print(by_conv.shape, one_by_one_gap)
+> ```
+>
+>     torch.Size([597, 4, 8, 8]) 5.960464477539063e-08
+>
+> Show code
+>
+> ``` python
+> # The prose says the two agree; stop the render if they do not.
+> assert one_by_one_gap < 1e-5
+> ```
+>
+> `same_linear` has the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) and [biases](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) of `pixel_conv`. Applied to every pixel of the [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) of the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images, the two layers agree up to rounding error. The layer mixes the [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) at a pixel, and never mixes one pixel with its neighbors.
+
+> **NOTE:**
+>
+> **Definition 4 (One-by-one convolution (**$1 \times 1$ convolution, pointwise convolution)) A **one-by-one convolution**, also called a $1 \times 1$ convolution or **pointwise convolution**, is a [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) whose [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) are one pixel high and one pixel wide. Each of its outputs is a [weighted sum](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum) of the [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) of one pixel, plus a [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) if the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) has one [\[8, Sec. 3.1\]](#ref-lin2014network).
+
+> **NOTE:**
+>
+> **Example 4 (Fewer channels for the costly layer)**  
+>
+> Show code
+>
+> ``` python
+> bottleneck = nn.Sequential(
+>     nn.Conv2d(256, 64, 1, bias=False),
+>     nn.Conv2d(64, 64, 3, padding=1, bias=False),
+>     nn.Conv2d(64, 256, 1, bias=False),
+> )
+> plain_pair = nn.Sequential(
+>     nn.Conv2d(256, 256, 3, padding=1, bias=False),
+>     nn.Conv2d(256, 256, 3, padding=1, bias=False),
+> )
+> n_bottleneck, n_pair = n_params(bottleneck), n_params(plain_pair)
+> print(n_bottleneck, n_pair)
+> ```
+>
+>     69632 1179648
+>
+> The deeper ResNets use blocks like `bottleneck` [\[3, Sec. 4.1\]](#ref-he2016resnet). A [one-by-one convolution](#def-one-by-one-convolution) cuts 256 [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) to 64, a $3 \times 3$ [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) works on those 64, and another one-by-one convolution restores 256. `plain_pair` stacks two $3 \times 3$ [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) on all 256 channels instead. Both read and return 256 channels. Neither has [biases](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset). The bottleneck has 69,632 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), and the pair has 1,179,648, about 17 times as many.
 
 # 6 Starting from another task
 
@@ -404,7 +738,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> **Exercise 6 (Twenty labelled images)** Suppose we must classify the digits 5 to 9 but have labels for only 20 images of them. `draw_few()` draws 20 such training images at random, and relabels the digits 5 to 9 as classes 0 to 4. Train `make_cnn(n_classes=5)` from its random starting weights on each draw, for 30 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch). How accurate is it on the test images of the digits 5 to 9, averaged over 10 draws of the 20 images?
+> **Exercise 11 (Twenty labelled images)** Suppose we must classify the digits 5 to 9 but have labels for only 20 images of them. `draw_few()` draws 20 such training images at random, and relabels the digits 5 to 9 as classes 0 to 4. Train `make_cnn(n_classes=5)` from its random starting weights on each draw, for 30 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). How accurate is it on the test images of the digits 5 to 9, averaged over 10 draws of the 20 images?
 >
 > Show code
 >
@@ -431,7 +765,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> *Solution 6*.
+> *Solution 11*.
 >
 > Show code
 >
@@ -447,13 +781,13 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 >
 >     [0.908 0.82  0.861 0.827 0.728 0.823 0.806 0.837 0.605 0.874]
 >
-> Averaged over the 10 draws, the network classifies 80.9% of the 294 test images correctly. Its [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) ranges from 60.5% to 90.8%, depending on which 20 images it was given.
+> Averaged over the 10 draws, the network classifies 80.9% of the 294 test images correctly. Its [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) ranges from 60.5% to 90.8%, depending on which 20 images it was given.
 
 ## 6.2 Reusing layers
 
 > **NOTE:**
 >
-> **Exercise 7 (Reusing the convolutional layers)**  
+> **Exercise 12 (Reusing the convolutional layers)**  
 >
 > Show code
 >
@@ -480,11 +814,11 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 >
 >     598 0.9933993220329285
 >
-> The [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) has 598 labelled images of the digits 0 to 4. `low_net` is `make_cnn(n_classes=5)` trained on them. `new_head()` copies `low_net`, replaces its last linear layer with a new one for the digits 5 to 9, and returns the copy with the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) to train. With `train_all=False`, those are only the new layer’s. The [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) keep the weights they learned on the digits 0 to 4. Trained this way on the 20 images of each draw, is the network more accurate than the networks of [Solution 6](#sol-few-labels)?
+> The [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) has 598 labelled images of the digits 0 to 4. `low_net` is `make_cnn(n_classes=5)` trained on them. `new_head()` copies `low_net`, replaces its last linear layer with a new one for the digits 5 to 9, and returns the copy with the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) to train. With `train_all=False`, those are only the new layer’s. The [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) keep the weights they learned on the digits 0 to 4. Trained this way on the 20 images of each draw, is the network more accurate than the networks of [Solution 11](#sol-few-labels)?
 
 > **NOTE:**
 >
-> *Solution 7*.
+> *Solution 12*.
 >
 > Show code
 >
@@ -514,11 +848,11 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> **Definition 3 (Transfer learning)** **Transfer learning** uses what a network learned on one task to start learning another task, usually one with far fewer labelled examples [\[3, Sec. 15.2\]](#ref-goodfellow2016deep). One common form keeps the early layers of a network trained on the first task, and trains a new last layer for the second. Networks trained on ImageNet are often reused this way: their first layers find edge-like patterns that are useful for many kinds of images [\[8\]](#ref-yosinski2014transferable).
+> **Definition 5 (Transfer learning)** **Transfer learning** uses what a network learned on one task to start learning another task, usually one with far fewer labelled examples [\[4, Sec. 15.2\]](#ref-goodfellow2016deep). One common form keeps the early layers of a network trained on the first task, and trains a new last layer for the second. Networks trained on ImageNet are often reused this way: their first layers find edge-like patterns that are useful for many kinds of images [\[9\]](#ref-yosinski2014transferable).
 
 > **NOTE:**
 >
-> **Example 3 (Fixing layers with `requires_grad`)**  
+> **Example 5 (Fixing layers with `requires_grad`)**  
 >
 > Show code
 >
@@ -532,17 +866,17 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 >
 >     1285 2533
 >
-> [Solution 7](#sol-reuse-features) is [transfer learning](#def-transfer-learning) from the digits 0 to 4 to the digits 5 to 9. It kept the [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) fixed by handing the optimizer only the new layer’s [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter). Another common way marks the reused parameters with `requires_grad_(False)`. Then [backpropagation](../chapters/backpropagation.llms.md#def-backpropagation) computes no [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) for them. Of the 2,533 parameters of the copy, 1,285 still require gradients.
+> [Solution 12](#sol-reuse-features) is [transfer learning](#def-transfer-learning) from the digits 0 to 4 to the digits 5 to 9. It kept the [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) fixed by handing the optimizer only the new layer’s [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter). Another common way marks the reused parameters with `requires_grad_(False)`. Then [backpropagation](../chapters/backpropagation.llms.md#def-backpropagation) computes no [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) for them. Of the 2,533 parameters of the copy, 1,285 still require gradients.
 
 ## 6.3 Training every layer
 
 > **NOTE:**
 >
-> **Exercise 8 (Training every layer from the reused weights)** `new_head(train_all=True)` returns all the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) of the copy, so training changes the [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) too, starting from the weights they learned on the digits 0 to 4. Trained this way on the 20 images of each draw, is the network more accurate than with the convolutional layers kept fixed?
+> **Exercise 13 (Training every layer from the reused weights)** `new_head(train_all=True)` returns all the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) of the copy, so training changes the [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) too, starting from the weights they learned on the digits 0 to 4. Trained this way on the 20 images of each draw, is the network more accurate than with the convolutional layers kept fixed?
 
 > **NOTE:**
 >
-> *Solution 8*.
+> *Solution 13*.
 >
 > Show code
 >
@@ -566,7 +900,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 > assert tuned_acc > scratch_acc
 > ```
 >
-> | Starting weights of the [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) | Layers trained | Mean test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) |
+> | Starting weights of the [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) | Layers trained | Mean test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) |
 > |:---|:---|---:|
 > | Random | All | 80.9% |
 > | Learned on the digits 0 to 4 | Last only | 84.6% |
@@ -576,11 +910,11 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> **Definition 4 (Fine-tuning)** **Fine-tuning** is [transfer learning](#def-transfer-learning) that trains every layer on the second task, starting from the weights learned on the first, rather than keeping the early layers fixed [\[8\]](#ref-yosinski2014transferable).
+> **Definition 6 (Fine-tuning)** **Fine-tuning** is [transfer learning](#def-transfer-learning) that trains every layer on the second task, starting from the weights learned on the first, rather than keeping the early layers fixed [\[9\]](#ref-yosinski2014transferable).
 
 > **NOTE:**
 >
-> **Example 4 (A smaller learning rate for the reused layers)**  
+> **Example 6 (A smaller learning rate for the reused layers)**  
 >
 > Show code
 >
@@ -600,13 +934,13 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 >
 >     [0.005, 0.05]
 >
-> [Solution 8](#sol-fine-tune) ran [fine-tuning](#def-fine-tuning) with one [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) for every layer. A PyTorch optimizer also takes a list of groups of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), each with its own options [\[9\]](#ref-pytorch_optim). `optimizer` here would move the reused [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with learning rate 0.005 and the new last layer with learning rate 0.05.
+> [Solution 13](#sol-fine-tune) ran [fine-tuning](#def-fine-tuning) with one [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) for every layer. A PyTorch optimizer also takes a list of groups of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), each with its own options [\[10\]](#ref-pytorch_optim). `optimizer` here would move the reused [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with learning rate 0.005 and the new last layer with learning rate 0.05.
 
 ## 6.4 Further reading
 
 > **NOTE:**
 >
-> *Deep Learning*’s [chapter 9](https://www.deeplearningbook.org/contents/convnets.html) covers convolutional networks [\[3\]](#ref-goodfellow2016deep). Dumoulin and Visin [\[10\]](#ref-dumoulin2016guide) work through convolution arithmetic with diagrams. Yosinski et al. [\[8\]](#ref-yosinski2014transferable) measure how well each layer of an ImageNet network transfers to a new task.
+> *Deep Learning*’s [chapter 9](https://www.deeplearningbook.org/contents/convnets.html) covers convolutional networks [\[4\]](#ref-goodfellow2016deep). Dumoulin and Visin [\[11\]](#ref-dumoulin2016guide) work through convolution arithmetic with diagrams. Yosinski et al. [\[9\]](#ref-yosinski2014transferable) measure how well each layer of an ImageNet network transfers to a new task.
 
 # 7 References
 
@@ -620,33 +954,37 @@ PyTorch Contributors, “Torch.nn.Conv2d.” PyTorch documentation, 2026. Availa
 
 \[3\]
 
-I. Goodfellow, Y. Bengio, and A. Courville, *Deep learning*. MIT Press, 2016. Available: <https://www.deeplearningbook.org/>
+K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image recognition,” in *Proceedings of the IEEE conference on computer vision and pattern recognition*, 2016, pp. 770–778. doi: [10.1109/CVPR.2016.90](https://doi.org/10.1109/CVPR.2016.90).
 
 \[4\]
 
-K. Simonyan and A. Zisserman, “Very deep convolutional networks for large-scale image recognition,” in *International conference on learning representations*, 2015. Available: <https://arxiv.org/abs/1409.1556>
+I. Goodfellow, Y. Bengio, and A. Courville, *Deep learning*. MIT Press, 2016. Available: <https://www.deeplearningbook.org/>
 
 \[5\]
 
-Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner, “Gradient-based learning applied to document recognition,” *Proceedings of the IEEE*, vol. 86, no. 11, pp. 2278–2324, 1998, doi: [10.1109/5.726791](https://doi.org/10.1109/5.726791).
+K. Simonyan and A. Zisserman, “Very deep convolutional networks for large-scale image recognition,” in *International conference on learning representations*, 2015. Available: <https://arxiv.org/abs/1409.1556>
 
 \[6\]
 
-A. Krizhevsky, I. Sutskever, and G. E. Hinton, “ImageNet classification with deep convolutional neural networks,” in *Advances in neural information processing systems*, 2012. Available: <https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks>
+Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner, “Gradient-based learning applied to document recognition,” *Proceedings of the IEEE*, vol. 86, no. 11, pp. 2278–2324, 1998, doi: [10.1109/5.726791](https://doi.org/10.1109/5.726791).
 
 \[7\]
 
-K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image recognition,” in *Proceedings of the IEEE conference on computer vision and pattern recognition*, 2016, pp. 770–778. doi: [10.1109/CVPR.2016.90](https://doi.org/10.1109/CVPR.2016.90).
+A. Krizhevsky, I. Sutskever, and G. E. Hinton, “ImageNet classification with deep convolutional neural networks,” in *Advances in neural information processing systems*, 2012. Available: <https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks>
 
 \[8\]
 
-J. Yosinski, J. Clune, Y. Bengio, and H. Lipson, “How transferable are features in deep neural networks?” in *Advances in neural information processing systems*, 2014. Available: <https://arxiv.org/abs/1411.1792>
+M. Lin, Q. Chen, and S. Yan, “Network in network,” in *International conference on learning representations*, 2014. Available: <https://arxiv.org/abs/1312.4400>
 
 \[9\]
 
-PyTorch Contributors, “Torch.optim.” PyTorch documentation, 2026. Available: <https://docs.pytorch.org/docs/stable/optim.html>
+J. Yosinski, J. Clune, Y. Bengio, and H. Lipson, “How transferable are features in deep neural networks?” in *Advances in neural information processing systems*, 2014. Available: <https://arxiv.org/abs/1411.1792>
 
 \[10\]
+
+PyTorch Contributors, “Torch.optim.” PyTorch documentation, 2026. Available: <https://docs.pytorch.org/docs/stable/optim.html>
+
+\[11\]
 
 V. Dumoulin and F. Visin, “A guide to convolution arithmetic for deep learning.” 2016. Available: <https://arxiv.org/abs/1603.07285>
 

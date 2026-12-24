@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-16
+Last modified: 2026-12-22
 
 Show code
 
@@ -29,8 +29,8 @@ The DATA 471 notes defined [recurrent layers](https://morrison-lab.github.io/lds
 
 1.  the [shape](../chapters/pytorch-basics.llms.md#def-shape)s that `nn.RNN` takes and returns;
 2.  reading a digit one row at a time, then one pixel at a time;
-3.  capping the size of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient);
-4.  why [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can [vanish or explode](#thm-jacobian-bound) over long sequences;
+3.  capping the size of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient);
+4.  why [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) can [vanish or explode](#thm-jacobian-bound) over long sequences;
 5.  [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) layers and a lighter gated layer;
 6.  turning symbols such as letters into vectors that a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) can learn.
 
@@ -115,7 +115,7 @@ print(make_reader(nn.RNN, 8))
       (out): Linear(in_features=32, out_features=10, bias=True)
     )
 
-The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), split as in the [feedforward networks chapter](../chapters/feedforward-networks.llms.md), with 1,200 training images. `Reader` reads each image as a sequence, `step_size` pixels at a time, and classifies it with a linear layer on the last [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state). With `step_size=8`, each step reads one row of the image. `train()` runs [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.01 and batch size 32.
+The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), in [`data/optdigits-test.csv`](data/optdigits-test.csv), split as in the [feedforward networks chapter](../chapters/feedforward-networks.llms.md), with 1,200 training images. `Reader` reads each image as a sequence, `step_size` pixels at a time, and classifies it with a linear layer on the last [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state). With `step_size=8`, each step reads one row of the image. `train()` runs [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.01 and batch size 32.
 
 # 2 Recurrent layers in PyTorch
 
@@ -147,7 +147,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> **Exercise 2 (Reading a digit row by row)** Train `make_reader(nn.RNN, 8)` for 10 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) with `train()`. What fraction of the test digits does it classify correctly?
+> **Exercise 2 (Reading a digit row by row)** Train `make_reader(nn.RNN, 8)` for 10 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) with `train()`. What fraction of the test digits does it classify correctly?
 
 > **NOTE:**
 >
@@ -170,7 +170,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> **Exercise 3 (Reading a digit pixel by pixel)** `make_reader(nn.RNN, 1)` reads each digit one pixel at a time, in 64 steps. Train it for 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) with `train()`. What fraction of the test digits does it classify correctly?
+> **Exercise 3 (Reading a digit pixel by pixel)** `make_reader(nn.RNN, 1)` reads each digit one pixel at a time, in 64 steps. Train it for 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) with `train()`. What fraction of the test digits does it classify correctly?
 
 > **NOTE:**
 >
@@ -194,7 +194,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 > assert pixel_acc < row_acc
 > ```
 >
-> It classifies only 61.3% of the test digits correctly, against 94.3% for the row reader of [Solution 2](#sol-rows). Both see every pixel, and the pixel reader trains for twice as many [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch). What differs is the length of each sequence: 64 steps rather than 8. [Theorem 1](#thm-jacobian-bound) bounds how fast a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can shrink or grow over that many steps.
+> It classifies only 61.3% of the test digits correctly, against 94.3% for the row reader of [Solution 2](#sol-rows). Both see every pixel, and the pixel reader trains for twice as many [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). What differs is the length of each sequence: 64 steps rather than 8. [Theorem 1](#thm-jacobian-bound) bounds how fast a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) can shrink or grow over that many steps.
 
 # 3 Large gradients
 
@@ -202,7 +202,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 
 > **NOTE:**
 >
-> **Exercise 4 (The size of the gradient during training)** `train()` returned the [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) before each step of training the pixel reader in [Solution 3](#sol-pixels), as `rnn_norms`. How large does the gradient get?
+> **Exercise 4 (The size of the gradient during training)** `train()` returned the [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) before each step of training the pixel reader in [Solution 3](#sol-pixels), as `rnn_norms`. How large does the gradient get?
 
 > **NOTE:**
 >
@@ -241,15 +241,15 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 > >
 > > [![Gradient norm against training step, on a log scale, for the pixel-by-pixel recurrent network. The norms start below 1, then mostly stay between 1 and 10, with spikes above 10 now and then. A few of the spikes pass 50.](rnns_files/figure-html/unnamed-chunk-6-1.png)](rnns_files/figure-html/unnamed-chunk-6-1.png "Figure 1: The norm of the gradient before each training step of the pixel reader.")
 > >
-> > Figure 1: The [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) before each [training step](../chapters/pytorch-basics.llms.md#def-training-step) of the pixel reader.
+> > Figure 1: The [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) before each [training step](../chapters/pytorch-basics.llms.md#def-training-step) of the pixel reader.
 >
-> The median [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) is 2.6, but the largest is 96, 37 times the median. 2% of the steps have a norm above 10. Over the last 100 steps the median norm is 3.6, and the reader ends at 61.3% test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy), 33.0 percentage points below the row reader of [Solution 2](#sol-rows).
+> The median [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) is 2.6, but the largest is 96, 37 times the median. 2% of the steps have a norm above 10. Over the last 100 steps the median norm is 3.6, and the reader ends at 61.3% test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy), 33.0 percentage points below the row reader of [Solution 2](#sol-rows).
 
 ## 3.2 Clipping
 
 > **NOTE:**
 >
-> **Exercise 5 (Clipping the gradient)** `train(net, max_norm=1)` applies [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping): before each step, `nn.utils.clip_grad_norm_` rescales any [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) with [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) above 1 to norm 1 [\[3\]](#ref-pytorch_clip_grad_norm). Trained this way for 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch), does the pixel reader classify more test digits correctly than in [Solution 3](#sol-pixels)?
+> **Exercise 5 (Clipping the gradient)** `train(net, max_norm=1)` applies [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping): before each step, `nn.utils.clip_grad_norm_` rescales any [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) with [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) above 1 to norm 1 [\[3\]](#ref-pytorch_clip_grad_norm). Trained this way for 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch), does the pixel reader classify more test digits correctly than in [Solution 3](#sol-pixels)?
 
 > **NOTE:**
 >
@@ -273,13 +273,13 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), sp
 > assert clipped_acc < row_acc
 > ```
 >
-> With [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping), the pixel reader classifies 64.5% of the test digits correctly, against 61.3% without it. So clipping helps. Clipping caps the size of each [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient), so no gradient [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) sees can be as large as the spikes of [Figure 1](#fig-grad-norms). The reader is still 29.8 percentage points below the row reader of [Solution 2](#sol-rows).
+> With [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping), the pixel reader classifies 64.5% of the test digits correctly, against 61.3% without it. So clipping helps. Clipping caps the size of each [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient), so no gradient [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) sees can be as large as the spikes of [Figure 1](#fig-grad-norms). The reader is still 29.8 percentage points below the row reader of [Solution 2](#sol-rows).
 
 # 4 Backpropagation through time
 
-A [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) reuses its [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) at every step, and that reuse is also what makes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) hard.
+A [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) reuses its [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) at every step, and that reuse is also what makes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) hard.
 
-Each example in this section reuses the [toy recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes, which reads the daily returns of the S&P 500 index from the `Smarket` data [\[4, Ch. 4\]](#ref-james2023introduction). The file [`data/smarket.csv`](data/smarket.csv) is a local copy of those data. The [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) has two [unit](../chapters/feedforward-networks.llms.md#def-unit)s, $\matr{W}_h = \begin{bmatrix} 0.5 & -0.4 \\ 0.3 & 0.6 \end{bmatrix}$ and $\vw_x = (1.0, -0.5)$, and its [input](https://morrison-lab.github.io/pds/expectation.html#def-input) is each day’s return divided by the [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of all of them.
+Each example in this section reuses the [toy recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes, which reads the daily returns of the S&P 500 index from the `Smarket` data [\[4, Ch. 4\]](#ref-james2023introduction). The file [`data/smarket.csv`](data/smarket.csv) is a local copy of those data. The [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) has two [unit](../chapters/feedforward-networks.llms.md#def-unit)s, $\matr{W}_h = \begin{bmatrix} 0.5 & -0.4 \\ 0.3 & 0.6 \end{bmatrix}$ and $\vw_x = (1.0, -0.5)$, and its [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) is each day’s return divided by the [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of all of them.
 
 Code: the toy layer and its input
 
@@ -378,7 +378,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> *Solution 10*. When $\norm{\matr{W}_h} < 1$, the bound $\norm{\matr{W}_h}^{T-k}$ shrinks geometrically in $T - k$. A change in $\vhidval_k$ then has an exponentially small effect on $\vhidval_T$, and so a [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) that depends on $\vhidval_T$ sends exponentially small [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) to the early steps. The [gradient vanishes](../chapters/backpropagation.llms.md#def-vanishing-gradient).
+> *Solution 10*. When $\norm{\matr{W}_h} < 1$, the bound $\norm{\matr{W}_h}^{T-k}$ shrinks geometrically in $T - k$. A change in $\vhidval_k$ then has an exponentially small effect on $\vhidval_T$, and so a [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) that depends on $\vhidval_T$ sends exponentially small [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) to the early steps. The [gradient vanishes](../chapters/backpropagation.llms.md#def-vanishing-gradient).
 
 > **NOTE:**
 >
@@ -398,7 +398,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> *Solution 12*. If $\matr{W}_h$ has an eigenvalue $\lambda$ with $\abs{\lambda} > 1$ and eigenvector $\vv$, then $\matr{W}_h^{T-k}\vv = \lambda^{T-k}\vv$, which grows geometrically, so $\norm{\matr{W}_h^{T-k}} \ge \abs{\lambda}^{T-k}$ and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can explode. With $\tanh$, the factors $\matr{D}_t$ shrink the product, and the bound of [Solution 9](#sol-jacobian-bound-part1b) does not rule out growth: it only limits it.
+> *Solution 12*. If $\matr{W}_h$ has an eigenvalue $\lambda$ with $\abs{\lambda} > 1$ and eigenvector $\vv$, then $\matr{W}_h^{T-k}\vv = \lambda^{T-k}\vv$, which grows geometrically, so $\norm{\matr{W}_h^{T-k}} \ge \abs{\lambda}^{T-k}$ and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) can explode. With $\tanh$, the factors $\matr{D}_t$ shrink the product, and the bound of [Solution 9](#sol-jacobian-bound-part1b) does not rule out growth: it only limits it.
 
 > **NOTE:**
 >
@@ -406,7 +406,7 @@ print(z_py[:3].round(3))
 >
 > $$\norm{\derivf{\vhidval_T}{\vhidval_k}} \le \norm{\matr{W}_h}^{T-k},$$
 >
-> whatever the [input](https://morrison-lab.github.io/pds/expectation.html#def-input)s [\[5\]](#ref-bengio1994difficult), [\[6\]](#ref-pascanu2013difficulty). If $\norm{\matr{W}_h} < 1$, the gradient of a loss at step $T$ with respect to earlier states vanishes exponentially in $T - k$.
+> whatever the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)s [\[5\]](#ref-bengio1994difficult), [\[6\]](#ref-pascanu2013difficulty). If $\norm{\matr{W}_h} < 1$, the gradient of a loss at step $T$ with respect to earlier states vanishes exponentially in $T - k$.
 
 > **NOTE:**
 >
@@ -414,7 +414,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Example 1 (Gradient norms over thirty trading days)** Take four hidden units, with $\matr{W}_h = \rho \matr{Q}$ for a rotation matrix $\matr{Q}$, so that $\norm{\matr{W}_h} = \rho$ exactly. Drive the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with the $30$ [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) returns, with [input](https://morrison-lab.github.io/pds/expectation.html#def-input) [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $(0.5, -0.3, 0.4, 0.2)$ chosen for illustration. Compute $\norm{\derivf{\vhidval_m}{\vhidval_0}}$ for $m = 1, 5, 10, 20, 30$ and $\rho = 0.5, 0.9, 1, 1.5$, and compare it with the bound $\rho^m$.
+> **Example 1 (Gradient norms over thirty trading days)** Take four hidden units, with $\matr{W}_h = \rho \matr{Q}$ for a rotation matrix $\matr{Q}$, so that $\norm{\matr{W}_h} = \rho$ exactly. Drive the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with the $30$ [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) returns, with [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $(0.5, -0.3, 0.4, 0.2)$ chosen for illustration. Compute $\norm{\derivf{\vhidval_m}{\vhidval_0}}$ for $m = 1, 5, 10, 20, 30$ and $\rho = 0.5, 0.9, 1, 1.5$, and compare it with the bound $\rho^m$.
 >
 > ``` python
 > def rot(a):
@@ -497,7 +497,7 @@ print(z_py[:3].round(3))
 >   \qquad\text{that is,}\qquad
 >   \derivf{\loss}{\matr{W}_h} = \sum_{t=1}^{T} \vg_t\, \tp{\vhidval_{t-1}}.$$
 >
-> Each step contributes one [outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product), and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is their sum.
+> Each step contributes one [outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product), and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) is their sum.
 
 > **NOTE:**
 >
@@ -505,7 +505,7 @@ print(z_py[:3].round(3))
 >
 > $$\vg_t = \matr{D}_t\, \derivf{\loss}{\vhidval_t}, \qquad \derivf{\loss}{\vhidval_{t-1}} = \tp{\matr{W}_h}\, \vg_t,$$
 >
-> and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) for the [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) shared across steps is
+> and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) for the [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) shared across steps is
 >
 > $$\derivf{\loss}{\matr{W}_h} = \sum_{t=1}^{T} \vg_t\, \tp{\vhidval_{t-1}}.$$
 
@@ -515,7 +515,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Example 2 (Checking the backward recursion on a small layer)** Take a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $H = 2$ [unit](../chapters/feedforward-networks.llms.md#def-unit)s and $T = 3$ steps, [scalar](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar) [input](https://morrison-lab.github.io/pds/expectation.html#def-input)s, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \sum_i \hidvalof{T,i}$. Compute $\derivf{\loss}{\matr{W}_h}$ by the recursion of [Theorem 2](#thm-bptt), and compare it with a finite difference of the loss:
+> **Example 2 (Checking the backward recursion on a small layer)** Take a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $H = 2$ [unit](../chapters/feedforward-networks.llms.md#def-unit)s and $T = 3$ steps, [scalar](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar) [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)s, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \sum_i \hidvalof{T,i}$. Compute $\derivf{\loss}{\matr{W}_h}$ by the recursion of [Theorem 2](#thm-bptt), and compare it with a finite difference of the loss:
 >
 > ``` python
 > import numpy as np
@@ -549,15 +549,15 @@ print(z_py[:3].round(3))
 >
 >     4.551213572678847e-11
 >
-> The two [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) agree to the accuracy of the finite difference.
+> The two [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) agree to the accuracy of the finite difference.
 
 > **NOTE:**
 >
-> **Definition 1 (Backpropagation through time)** **Backpropagation through time** (BPTT) is [backpropagation](../chapters/backpropagation.llms.md#def-backpropagation) on the [unrolled](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-unrolling) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) [\[7\]](#ref-wikipedia_backpropagation_through_time). It runs the forward pass over all $T$ steps, storing the states, then passes $\derivf{\loss}{\vhidval_t}$ backwards from $t = T$ to $t = 1$ by the rules of [Theorem 2](#thm-bptt), and adds each step’s contribution to the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of the shared [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter). The cost grows linearly in $T$ in both time and memory. As an extension beyond [Theorem 2](#thm-bptt), which assumes the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) depends only on the last state, a loss that also depends on the states at earlier steps adds the direct term $\derivf{\loss_t}{\vhidval_t}$ to $\derivf{\loss}{\vhidval_t}$ at each step.
+> **Definition 1 (Backpropagation through time)** **Backpropagation through time** (BPTT) is [backpropagation](../chapters/backpropagation.llms.md#def-backpropagation) on the [unrolled](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-unrolling) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) [\[7\]](#ref-wikipedia_backpropagation_through_time). It runs the forward pass over all $T$ steps, storing the states, then passes $\derivf{\loss}{\vhidval_t}$ backwards from $t = T$ to $t = 1$ by the rules of [Theorem 2](#thm-bptt), and adds each step’s contribution to the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of the shared [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter). The cost grows linearly in $T$ in both time and memory. As an extension beyond [Theorem 2](#thm-bptt), which assumes the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) depends only on the last state, a loss that also depends on the states at earlier steps adds the direct term $\derivf{\loss_t}{\vhidval_t}$ to $\derivf{\loss}{\vhidval_t}$ at each step.
 
 > **NOTE:**
 >
-> **Example 3 (Checking BPTT against finite differences)** Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $10$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \hidvalof{10,1}$, the first coordinate of the last state. [Example 2](#exm-bptt-gradient-check) checked the recursion of [Theorem 2](#thm-bptt) on a random layer with three steps. This example runs the whole [algorithm](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-algorithm) of [Definition 1](#def-bptt) on real returns, over ten steps. Compute $\derivf{\loss}{\matr{W}_h}$ by BPTT, and compare it with a central finite difference in each of the four entries of $\matr{W}_h$.
+> **Example 3 (Checking BPTT against finite differences)** Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $10$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \hidvalof{10,1}$, the first coordinate of the last state. [Example 2](#exm-bptt-gradient-check) checked the recursion of [Theorem 2](#thm-bptt) on a random layer with three steps. This example runs the whole [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) of [Definition 1](#def-bptt) on real returns, over ten steps. Compute $\derivf{\loss}{\matr{W}_h}$ by BPTT, and compare it with a central finite difference in each of the four entries of $\matr{W}_h$.
 >
 > ``` python
 > def last_state(z, W_h, w_x):
@@ -607,7 +607,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Example 4 (Truncating BPTT on the stock-market returns)** Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $30$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \hidvalof{30,1}$, the first coordinate of the last state. Compute [Equation 1](#eq-truncated-bptt) by [truncated BPTT](#def-truncated-bptt) for several truncation lengths $k$, and compare each result with the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) $\derivf{\loss}{\matr{W}_h}$ that [BPTT](#def-bptt) computes, as in [Example 3](#exm-bptt).
+> **Example 4 (Truncating BPTT on the stock-market returns)** Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $30$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \hidvalof{30,1}$, the first coordinate of the last state. Compute [Equation 1](#eq-truncated-bptt) by [truncated BPTT](#def-truncated-bptt) for several truncation lengths $k$, and compare each result with the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) $\derivf{\loss}{\matr{W}_h}$ that [BPTT](#def-bptt) computes, as in [Example 3](#exm-bptt).
 >
 > Show code
 >
@@ -646,15 +646,15 @@ print(z_py[:3].round(3))
 > assert all(max_difference[str(k)] < w_h_norm ** k for k in k_values)
 > ```
 >
-> The largest absolute difference in an entry falls from 0.099 at $k = 1$ to 6.4e-05 at $k = 10$, and it is 0 at $k = 30$, where [truncated BPTT](#def-truncated-bptt) computes the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient). The dropped term for step $t \le T - k$ passes the gradient back through $m = T - t \ge k$ steps of the recurrence, and by [Theorem 1](#thm-jacobian-bound) the [Jacobian matrix](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-jacobian-matrix) of those $m$ steps has [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) at most $\norm{\matr{W}_h}^m$, where here $\norm{\matr{W}_h} = 0.72$. Since $\norm{\matr{W}_h} < 1$, the dropped terms add up to at most $c\, \norm{\matr{W}_h}^k$ for a number $c$ that does not depend on $k$, so the difference goes to $0$ at least geometrically in $k$. That bound holds whatever the [inputs](https://morrison-lab.github.io/pds/expectation.html#def-input). On these returns, each printed difference is also smaller than $\norm{\matr{W}_h}^k$, which the third column prints.
+> The largest absolute difference in an entry falls from 0.099 at $k = 1$ to 6.4e-05 at $k = 10$, and it is 0 at $k = 30$, where [truncated BPTT](#def-truncated-bptt) computes the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient). The dropped term for step $t \le T - k$ passes the gradient back through $m = T - t \ge k$ steps of the recurrence, and by [Theorem 1](#thm-jacobian-bound) the [Jacobian matrix](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-jacobian-matrix) of those $m$ steps has [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) at most $\norm{\matr{W}_h}^m$, where here $\norm{\matr{W}_h} = 0.72$. Since $\norm{\matr{W}_h} < 1$, the dropped terms add up to at most $c\, \norm{\matr{W}_h}^k$ for a number $c$ that does not depend on $k$, so the difference goes to $0$ at least geometrically in $k$. That bound holds whatever the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input). On these returns, each printed difference is also smaller than $\norm{\matr{W}_h}^k$, which the third column prints.
 
 > **NOTE:**
 >
-> *Remark 1* (Truncated BPTT on long sequences). [BPTT](#def-bptt) stores every state of the forward pass, so the computer memory it needs grows with the length $T$ of the [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence). [Truncated BPTT](#def-truncated-bptt) needs the states of only the last $k$ steps for each [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient), so a long sequence can be split into chunks of $k$ steps. The forward pass carries the state from one chunk into the next, and the backward pass stays inside each chunk [\[8\]](#ref-williams1990efficient). The price is that a gradient computed this way cannot reach an [input](https://morrison-lab.github.io/pds/expectation.html#def-input) more than $k$ steps before the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function), so [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) a [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with it gets no gradient signal from a dependency longer than $k$ steps.
+> *Remark 1* (Truncated BPTT on long sequences). [BPTT](#def-bptt) stores every state of the forward pass, so the computer memory it needs grows with the length $T$ of the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence). [Truncated BPTT](#def-truncated-bptt) needs the states of only the last $k$ steps for each [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient), so a long sequence can be split into chunks of $k$ steps. The forward pass carries the state from one chunk into the next, and the backward pass stays inside each chunk [\[8\]](#ref-williams1990efficient). The price is that a gradient computed this way cannot reach an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) more than $k$ steps before the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function), so [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) a [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with it gets no gradient signal from a dependency longer than $k$ steps.
 
 > **NOTE:**
 >
-> *Remark 2* (Repairs for exploding gradients). When the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) explodes, [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping) rescales it before the update. Clipping does not help a [vanishing gradient](../chapters/backpropagation.llms.md#def-vanishing-gradient), which is too small to rescale usefully. Initializing $\matr{W}_h$ near an orthogonal matrix keeps $\norm{\matr{W}_h}$ near $1$ at the start of training, as the initializations of [Training Deep Networks](../chapters/training-deep-networks.llms.md#def-he-initialization) do for [fully connected layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected). The more lasting fix changed the architecture, as the next section describes.
+> *Remark 2* (Repairs for exploding gradients). When the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) explodes, [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping) rescales it before the update. Clipping does not help a [vanishing gradient](../chapters/backpropagation.llms.md#def-vanishing-gradient), which is too small to rescale usefully. Initializing $\matr{W}_h$ near an orthogonal matrix keeps $\norm{\matr{W}_h}$ near $1$ at the start of training, as the initializations of [Training Deep Networks](../chapters/training-deep-networks.llms.md#def-he-initialization) do for [fully connected layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected). The more lasting fix changed the architecture, as the next section describes.
 
 # 5 Deep recurrent networks
 
@@ -679,17 +679,17 @@ print(v_h, v_x, sep="\n")
 
 > **NOTE:**
 >
-> **Exercise 16 (Other places to add depth)** A [stacked recurrent network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stacked-rnn) adds [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) by putting whole [recurrent layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) on top of one another. Inside one time step, a [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn) with a single recurrent layer is shallow: each [map](https://morrison-lab.github.io/mcs/functions.html#def-function) on the way from the [input](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector) $\vx_t$ to the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) is a single [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) of [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter).
+> **Exercise 16 (Other places to add depth)** A [stacked recurrent network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stacked-rnn) adds [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) by putting whole [recurrent layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) on top of one another. Inside one time step, a [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn) with a single recurrent layer is shallow: each [map](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) on the way from the [input](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector) $\vx_t$ to the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) is a single [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) of [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter).
 >
 > > **TIP:**
 > >
-> > Follow one step of the [recurrent layer’s update](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-recurrent-layer) from $\vx_t$ to the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction), and list each [map](https://morrison-lab.github.io/mcs/functions.html#def-function) along the way.
+> > Follow one step of the [recurrent layer’s update](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-recurrent-layer) from $\vx_t$ to the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction), and list each [map](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) along the way.
 >
-> Name three [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) in one time step of a [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn), from $\vx_t$ to the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction), that could each be given [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer).
+> Name three [maps](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in one time step of a [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn), from $\vx_t$ to the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction), that could each be given [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer).
 
 > **NOTE:**
 >
-> *Solution 16*. One time step passes through three [maps](https://morrison-lab.github.io/mcs/functions.html#def-function), and each can be given [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer) [\[9, Sec. 3.2\]](#ref-pascanu2014construct).
+> *Solution 16*. One time step passes through three [maps](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), and each can be given [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer) [\[9, Sec. 3.2\]](#ref-pascanu2014construct).
 >
 > The first place is before the recurrence. A [feedforward network](../chapters/feedforward-networks.llms.md#def-feedforward-network) with hidden layers can turn $\vx_t$ into new [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) before the [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) reads them.
 >
@@ -699,7 +699,7 @@ print(v_h, v_x, sep="\n")
 
 > **NOTE:**
 >
-> **Definition 3 (Deep input-to-hidden function (deep input))** A [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn) has a **deep input-to-hidden function**, or a **deep input**, when it passes each [input](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector) $\vx_t$ through one or more [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer), which together form a [map](https://morrison-lab.github.io/mcs/functions.html#def-function) $\phi$, and feeds the [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence)
+> **Definition 3 (Deep input-to-hidden function (deep input))** A [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn) has a **deep input-to-hidden function**, or a **deep input**, when it passes each [input](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector) $\vx_t$ through one or more [hidden layers](../chapters/feedforward-networks.llms.md#def-hidden-layer), which together form a [map](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\phi$, and feeds the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence)
 >
 > $$\phi\paren{\vx_1}, \dots, \phi\paren{\vx_T} \tag{3}$$
 >
@@ -794,11 +794,11 @@ print(v_h, v_x, sep="\n")
 >
 >     [ 0.593  0.627 -0.315]
 >
-> The predictions for the first three days are 0.593, 0.627 and -0.315. The recurrence is that of the toy [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer), so the states are those of the [DATA 471 notes’ hand computation](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#sol-recurrence-by-hand). Only the [map](https://morrison-lab.github.io/mcs/functions.html#def-function) from each state to its prediction has a hidden layer.
+> The predictions for the first three days are 0.593, 0.627 and -0.315. The recurrence is that of the toy [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer), so the states are those of the [DATA 471 notes’ hand computation](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#sol-recurrence-by-hand). Only the [map](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from each state to its prediction has a hidden layer.
 
 > **NOTE:**
 >
-> *Remark 3* (Names for deep recurrent networks). Pascanu et al. [\[9\]](#ref-pascanu2014construct) call the [stacked recurrent network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stacked-rnn) and the [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of [Definition 4](#def-deep-transition-rnn) and [Definition 5](#def-deep-output-rnn) [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) [RNNs](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn), and call one with both a deep transition and a deep output a DOT-RNN [\[9, Sec. 3.2.3\]](#ref-pascanu2014construct). Their sense of deep is wider than the linked one: they count a [map](https://morrison-lab.github.io/mcs/functions.html#def-function) with a single [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) as deep, while the DATA 471 notes call a whole network deep only when it has more than one hidden layer. Graves et al. [\[10\]](#ref-graves2013speech) use the name deep RNN for the stacked network alone. Stacking and a deep transition combine: each [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) of a stacked network can itself have a deep transition [\[9, Sec. 3.2.4\]](#ref-pascanu2014construct).
+> *Remark 3* (Names for deep recurrent networks). Pascanu et al. [\[9\]](#ref-pascanu2014construct) call the [stacked recurrent network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stacked-rnn) and the [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of [Definition 4](#def-deep-transition-rnn) and [Definition 5](#def-deep-output-rnn) [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) [RNNs](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn), and call one with both a deep transition and a deep output a DOT-RNN [\[9, Sec. 3.2.3\]](#ref-pascanu2014construct). Their sense of deep is wider than the linked one: they count a [map](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with a single [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) as deep, while the DATA 471 notes call a whole network deep only when it has more than one hidden layer. Graves et al. [\[10\]](#ref-graves2013speech) use the name deep RNN for the stacked network alone. Stacking and a deep transition combine: each [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) of a stacked network can itself have a deep transition [\[9, Sec. 3.2.4\]](#ref-pascanu2014construct).
 
 # 6 Gated layers
 
@@ -806,7 +806,7 @@ print(v_h, v_x, sep="\n")
 
 > **NOTE:**
 >
-> **Exercise 17 (An LSTM reading pixels)** `make_reader(nn.LSTM, 1)` reads the pixels with an [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) layer instead, with no clipping. Trained for 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch), does it classify more test digits correctly than the pixel reader of [Solution 5](#sol-clipped)?
+> **Exercise 17 (An LSTM reading pixels)** `make_reader(nn.LSTM, 1)` reads the pixels with an [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) layer instead, with no clipping. Trained for 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch), does it classify more test digits correctly than the pixel reader of [Solution 5](#sol-clipped)?
 
 > **NOTE:**
 >
@@ -830,7 +830,7 @@ print(v_h, v_x, sep="\n")
 > assert lstm_acc > max(clipped_acc, pixel_acc)
 > ```
 >
-> Yes. The [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) classifies 82.9% of the test digits correctly, against 64.5% for the clipped pixel reader. Its [cell state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) $\vecf{c}_t$ changes only by the [gates’](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-gate) products and sums, with no squashing activation between one step and the next. So a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) can pass back along the cell state through many steps when the [forget gate](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) stays near 1 [\[11, Sec. 10.10.1\]](#ref-goodfellow2016deep). The LSTM’s largest gradient [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) during training was 10.5, smaller than the largest norm of the pixel reader of [Solution 3](#sol-pixels), 96.
+> Yes. The [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) classifies 82.9% of the test digits correctly, against 64.5% for the clipped pixel reader. Its [cell state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) $\vecf{c}_t$ changes only by the [gates’](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-gate) products and sums, with no squashing activation between one step and the next. So a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) can pass back along the cell state through many steps when the [forget gate](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) stays near 1 [\[11, Sec. 10.10.1\]](#ref-goodfellow2016deep). The LSTM’s largest gradient [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) during training was 10.5, smaller than the largest norm of the pixel reader of [Solution 3](#sol-pixels), 96.
 
 ## 6.2 Two gates instead of three
 
@@ -871,7 +871,7 @@ print(v_h, v_x, sep="\n")
 
 > **NOTE:**
 >
-> **Exercise 18 (A GRU reading pixels)** Train `make_reader(nn.GRU, 1)` for 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch). Does the [GRU](#def-gru) reader classify more test digits correctly than the [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) reader of [Solution 17](#sol-lstm-pixels)?
+> **Exercise 18 (A GRU reading pixels)** Train `make_reader(nn.GRU, 1)` for 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). Does the [GRU](#def-gru) reader classify more test digits correctly than the [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) reader of [Solution 17](#sol-lstm-pixels)?
 
 > **NOTE:**
 >
@@ -896,7 +896,7 @@ print(v_h, v_x, sep="\n")
 > assert min(gru_acc, lstm_acc) > max(pixel_acc, clipped_acc)
 > ```
 >
-> | [Layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) reading the pixels | [Gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping) | [Test](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set) [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) |
+> | [Layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) reading the pixels | [Gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping) | [Test](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set) [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) |
 > |:---|:---|---:|
 > | `nn.RNN` | None | 61.3% |
 > | `nn.RNN` | To 1 | 64.5% |
@@ -911,7 +911,7 @@ print(v_h, v_x, sep="\n")
 
 > **NOTE:**
 >
-> **Exercise 19 (Multiplying a one-hot vector by a matrix)** A network that reads text needs each character as a vector. Number the 26 lowercase letters and the space from 0 to 26, so `"c"` is 2. Count vector entries and matrix rows from 0 as well. Let $\vecf{e}_2 \in \{0, 1\}^{27}$ be the [one-hot encoding](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-one-hot-encoding) of `"c"`, and let $\matr{E}$ be the $27 \times 4$ matrix printed below. What is $\tp{\vecf{e}_2} \matr{E}$?
+> **Exercise 19 (Multiplying a one-hot vector by a matrix)** A network that reads text needs each character as a vector. Number the 26 lowercase letters and the space from 0 to 26, so `"c"` is 2. Count vector entries and matrix rows from 0 as well. Let $\vecf{e}_2 \in \{0, 1\}^{27}$ be the [one-hot encoding](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-one-hot-encoding) of `"c"`, and let $\matr{E}$ be the $27 \times 4$ matrix printed below. What is $\tp{\vecf{e}_2} \matr{E}$?
 >
 > Show code
 >
@@ -941,11 +941,11 @@ print(v_h, v_x, sep="\n")
 >
 >     tensor([-0.9100,  0.3500, -0.5700, -0.2400]) tensor([-0.9100,  0.3500, -0.5700, -0.2400]) True
 >
-> Entry $j$ of $\tp{\vecf{e}_2} \matr{E}$ is $\sum_i (\vecf{e}_2)_i \matr{E}_{ij} = \matr{E}_{2j}$, since $(\vecf{e}_2)_i$ is 1 for $i = 2$ and 0 for every other $i$. So the product is row 2 of $\matr{E}$, the third row printed above. Multiplying by a [one-hot encoding](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-one-hot-encoding) only looks up a row. A network can skip multiplying by the 26 zeros and read the row directly.
+> Entry $j$ of $\tp{\vecf{e}_2} \matr{E}$ is $\sum_i (\vecf{e}_2)_i \matr{E}_{ij} = \matr{E}_{2j}$, since $(\vecf{e}_2)_i$ is 1 for $i = 2$ and 0 for every other $i$. So the product is row 2 of $\matr{E}$, the third row printed above. Multiplying by a [one-hot encoding](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-one-hot-encoding) only looks up a row. A network can skip multiplying by the 26 zeros and read the row directly.
 
 > **NOTE:**
 >
-> **Definition 7 (Embedding layer)** An **embedding layer** maps each of $K$ symbols, such as characters or words, to a vector in $\reals^d$. Symbol $k$ maps to row $k$ of a $K \times d$ matrix $\matr{E}$ of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), learned with the rest of the network [\[11, Sec. 12.4.2\]](#ref-goodfellow2016deep). Row $k$ is the vector that represents symbol $k$. The layer equals a linear layer with no bias applied to the [one-hot encoding](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-one-hot-encoding) of the symbol, computed by looking up the row.
+> **Definition 7 (Embedding layer)** An **embedding layer** maps each of $K$ symbols, such as characters or words, to a vector in $\reals^d$. Symbol $k$ maps to row $k$ of a $K \times d$ matrix $\matr{E}$ of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), learned with the rest of the network [\[11, Sec. 12.4.2\]](#ref-goodfellow2016deep). Row $k$ is the vector that represents symbol $k$. The layer equals a linear layer with no bias applied to the [one-hot encoding](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-one-hot-encoding) of the symbol, computed by looking up the row.
 
 > **NOTE:**
 >
