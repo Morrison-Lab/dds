@@ -1619,6 +1619,14 @@
   ],
   [
    "dds/backpropagation#def-backpropagation",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "dds/backpropagation#def-backpropagation",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "dds/backpropagation#def-backpropagation",
    "mds/calculus-derivatives#thm-chain-rule"
   ],
   [
