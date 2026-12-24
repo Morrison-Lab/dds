@@ -31,6 +31,8 @@
   details > summary, .breadcrumb-item.active, .breadcrumb-item.active a,
   .header-section-number, caption, .pagedtable-header-type, .pagedtable-info { color: $muted; }
   .observablehq--string { color: #17603c; }
+  // The "Hide code" button in a language tab keeps cosmo's blue: 4.4:1 on parchment.
+  .tabset-code-toggle { color: $link; }
   pre, pre.sourceCode, div.sourceCode { background-color: $code; }
   code:not(pre > code) { background-color: $code; }
   .navbar, #quarto-header .navbar { background-color: $nav !important; }

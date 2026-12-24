@@ -241,6 +241,38 @@ on a slide that a `{{< slidebreak >}}` started, which takes no classes. */
   padding: 0.5rem;
 }
 
+/* When a callout's title bar holds a link, qwx's a11y.js makes the chevron the
+button, and moves `aria-expanded` and `data-bs-toggle` from the bar to it.
+Quarto's own rules look for them on the bar, so a folded callout showed the
+same chevron as an open one. These repeat Quarto's rules for the new place. */
+.callout.callout-style-default > .callout-header:has(> .callout-btn-toggle[aria-expanded]) {
+  padding-top: 0;
+  margin-bottom: 0;
+  align-items: center;
+  cursor: pointer;
+}
+
+.callout.callout-style-default > .callout-header > .callout-btn-toggle[aria-expanded="false"] .callout-toggle::before {
+  transform: rotate(-90deg);
+}
+
+/* A link needs a cue besides its color (WCAG 1.4.1). In the decks a link's color
+is 1.7 to 2.7:1 against the text beside it, and 1:1 in a figure caption, so
+underline it. On the web pages, qwx's a11y.css underlines links in running
+text; function names that link to their help page inside a code block need the
+same here. */
+.reveal .slides :is(p, li, td, dd, figcaption, caption, .csl-entry) a,
+main pre.sourceCode code a {
+  text-decoration: underline;
+}
+
+/* A link in a slide's callout title sits on a tint, where the link color falls
+to 3.6:1. Use the title's own color, as qwx's a11y.css does on the web pages;
+the underline still marks it. */
+.reveal .slides :is(.callout-title, .callout-title-container) a {
+  color: inherit;
+}
+
 /* Asides and parenthetical references, written as `::: notes` divs. Quarto
 renders one as `<div class="notes">` in HTML and as `<aside class="notes">` in
 the slides, where Reveal shows it in speaker view only. Without a rule the
@@ -248,13 +280,13 @@ HTML div is indistinguishable from body text, so the aside AUTHORING.md
 describes does not happen. Scoped to the `div` so it can never match the
 slides' `aside` and unhide a speaker note. No background colour here:
 the two themes want opposite ones, which is why `.hl` above has to
-pin a dark text colour on pale mixes. A border and reduced opacity need neither. */
+pin a dark text colour on pale mixes. A border and smaller text need neither.
+No reduced opacity either: it took links to 4:1, below the 4.5:1 of WCAG AA. */
 div.notes {
   border-left: 3px solid #9aa0a6;
   padding: 0.1rem 0 0.1rem 0.9rem;
   margin: 1rem 0;
   font-size: 0.92em;
-  opacity: 0.85;
 }
 
 div.notes p:last-child {

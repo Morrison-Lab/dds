@@ -17,13 +17,17 @@ profile:
 filters:
   # Turns @mcs:def-function, a label on another of the lab's notes sites, into
   # a link to it. First, so later filters see links, not citations. Listed by
-  # path, since the qwx extension's other filters are not vendored. Fix it in
-  # Morrison-Lab/qwx, never here.
+  # path, since only this filter and a11y.lua of the qwx extension are vendored.
+  # Fix it in Morrison-Lab/qwx, never here.
   - _extensions/Morrison-Lab/qwx/cross-site-xrefs.lua
   - d-morrison/div-anchors
   - d-morrison/equation-anchors
   - d-morrison/code-language-labels
   - latex-macros/citations/numeric-citations.lua
+  # The lab's accessibility fixes, also from Morrison-Lab/qwx, for web pages: a
+  # folded callout opens from the keyboard, links in text are underlined, and
+  # page labels and breadcrumbs have enough contrast. Fix it in qwx, never here.
+  - _extensions/Morrison-Lab/qwx/a11y.lua
 
 # Embedded videos are cross-referenced as `@vid-...`, with their own "Video N"
 # counter, so a video never takes a number from the figures. Wrap the
