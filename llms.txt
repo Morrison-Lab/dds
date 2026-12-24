@@ -1,6 +1,6 @@
 # Deep Learning
 
-> Lecture materials for CSCI 481: Deep Learning
+> Lecture materials for CSCI 481/581: Deep Learning
 
 ## Pages
 
