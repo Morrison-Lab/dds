@@ -16,7 +16,7 @@ $$
 
 So the step approaches $\frac{\learnrate}{1 - \beta} \vg$:
 on a steady slope,
-[momentum](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-momentum) moves like plain [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) $\learnrate / (1 - \beta)$.
+[momentum](@vcods:def-momentum) moves like plain [gradient descent](@vcods:def-gradient-descent) with [learning rate](@lds:def-learning-rate) $\learnrate / (1 - \beta)$.
 With $\beta = 0.9$,
 that learning rate is `r 1 / (1 - 0.9)` times $\learnrate$.
 

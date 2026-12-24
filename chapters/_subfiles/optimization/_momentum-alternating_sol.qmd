@@ -1,7 +1,7 @@
 ::: {#sol-momentum-alternating}
 
 Unrolling the update as in @sol-momentum-long-run, <!-- check-term-links: allow: repeated substitution, not unrolling a recurrent network -->
-the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) from $k$ steps ago enters $\vv_t$ with factor $\beta^k$:
+the [gradient](@lds:def-gradient) from $k$ steps ago enters $\vv_t$ with factor $\beta^k$:
 
 $$
 \begin{aligned}
@@ -16,7 +16,7 @@ $$
 $$
 
 Since $(-\beta)^t \to 0$,
-the [size](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of $\vv_t$ approaches $\frac{1}{1 + \beta}$ times the size of $\vg$.
+the [size](@lads:def-norm) of $\vv_t$ approaches $\frac{1}{1 + \beta}$ times the size of $\vg$.
 
 ```{python}
 #| code-fold: show
@@ -59,16 +59,16 @@ ax.legend(loc="center right");
 plt.show()
 ```
 
-The velocity $\vv_t$ of [momentum](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-momentum) as a multiple of $\vg$, <!-- check-term-links: allow: momentum is linked in this line, and its velocity is part of that definition -->
+The velocity $\vv_t$ of [momentum](@vcods:def-momentum) as a multiple of $\vg$, <!-- check-term-links: allow: momentum is linked in this line, and its velocity is part of that definition -->
 for $\beta = 0.9$.
-The dotted line is the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $1 / (1 - \beta)$ of @sol-momentum-long-run. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+The dotted line is the [limit](@mds:def-sequence-limit) $1 / (1 - \beta)$ of @sol-momentum-long-run. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 :::
 
 With $\beta = 0.9$ that factor is `r sprintf("%.2f", py$alternating_limit)`,
-against `r sprintf("%.0f", py$steady_limit)` for a steady [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient).
-So for gradient parts of equal size, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-[momentum](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-momentum) steps `r sprintf("%.0f", py$steady_limit / py$alternating_limit)` times as far along the valley as across it,
-where plain [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) steps equally far in both directions. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+against `r sprintf("%.0f", py$steady_limit)` for a steady [gradient](@lds:def-gradient).
+So for gradient parts of equal size,
+[momentum](@vcods:def-momentum) steps `r sprintf("%.0f", py$steady_limit / py$alternating_limit)` times as far along the valley as across it,
+where plain [gradient descent](@vcods:def-gradient-descent) steps equally far in both directions. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 :::

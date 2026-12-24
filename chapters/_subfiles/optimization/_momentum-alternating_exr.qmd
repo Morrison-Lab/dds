@@ -3,15 +3,15 @@
 #### Momentum on a gradient that keeps changing sign
 
 On a cost shaped like a long, narrow valley,
-[gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) can jump from one wall to the other <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-([a picture of such a path](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#fig-momentum-paths)).
-The part of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) that points across the valley then changes sign at every step. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+[gradient descent](@vcods:def-gradient-descent) can jump from one wall to the other <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+([a picture of such a path](@lds:fig-momentum-paths)).
+The part of the [gradient](@lds:def-gradient) that points across the valley then changes sign at every step. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 As a model of that part, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 suppose the gradient at step $t$ is $\vg_t = (-1)^{t - 1} \vg$,
-and [momentum](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-momentum),
+and [momentum](@vcods:def-momentum),
 updated as in @rem-pytorch-momentum,
 starts from $\vv_0 = \vzero$.
-What does the [size](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of $\vv_t$ approach as $t$ grows,
+What does the [size](@lads:def-norm) of $\vv_t$ approach as $t$ grows,
 as a multiple of the size of $\vg$?
 
 :::

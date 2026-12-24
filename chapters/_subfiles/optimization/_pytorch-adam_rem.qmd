@@ -2,8 +2,8 @@
 
 #### Adam in PyTorch
 
-`torch.optim.Adam(params, lr=alpha)` takes the steps of [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam).
-It keeps running [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) $\vg_t$ and of its square, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+`torch.optim.Adam(params, lr=alpha)` takes the steps of [Adam](@vcods:def-adam).
+It keeps running [averages](@lads:def-mean) of the [gradient](@lds:def-gradient) $\vg_t$ and of its square, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 starting from $\vm_0 = \vu_0 = \vzero$:
 
 $$
@@ -29,6 +29,6 @@ The square, the square root and the division act on each entry separately. <!-- 
 PyTorch's defaults are $\beta_1 = 0.9$, $\beta_2 = 0.999$ and $\smallconst = 10^{-8}$ [@pytorch_adam].
 Kingma and Ba denote the average of the squares by $v_t$ [@kingma2015adam]; <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 these notes denote it by $\vu_t$, <!-- check-term-links: allow: naming a symbol, in the ordinary sense -->
-since $\vv_t$ is already [momentum](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-momentum)'s velocity. <!-- check-term-links: allow: the velocity is part of the linked definition of momentum -->
+since $\vv_t$ is already [momentum](@vcods:def-momentum)'s velocity. <!-- check-term-links: allow: the velocity is part of the linked definition of momentum -->
 
 :::

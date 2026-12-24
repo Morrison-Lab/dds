@@ -4,7 +4,7 @@
 
 Suppose the training images are pushed through 10 layers,
 each computing $\reluf{\matr{W} \vhidval}$
-with [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 256 and no bias.
+with [width](@lds:def-width) 256 and no bias.
 Every weight is drawn independently from a normal distribution
 with mean 0 and standard deviation $\sigma$.
 How does the standard deviation of the values change from layer to layer,

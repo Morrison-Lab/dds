@@ -43,22 +43,22 @@ ax.set_ylabel("learning rate");
 plt.show()
 ```
 
-[Learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) at each of 1,000 steps:
+[Learning rate](@lds:def-learning-rate) at each of 1,000 steps:
 [warmup](#def-warmup) to 0.1 over 100 steps,
-then [cosine decay](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-cosine-decay) to 0.
+then [cosine decay](@vcods:def-cosine-decay) to 0.
 
 :::
 
 `r sprintf("%.3f", py$rate_550)`.
 Step 550 is halfway through the cosine part,
 from step 100 to step 1,000,
-and halfway there [cosine decay](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-cosine-decay) gives half the base [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate),
+and halfway there [cosine decay](@vcods:def-cosine-decay) gives half the base [learning rate](@lds:def-learning-rate),
 since $\frac{1}{2}\paren{1 + \cosf{\frac{\pi}{2}}} = \frac{1}{2}$.
 The loop calls `scheduler.step()` after `sgd.step()`,
 the order PyTorch expects,
 and `train()` in @sol-minibatch-epochs does the same at every minibatch.
 Here `sgd.step()` changes nothing,
-since no [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) have been computed;
+since no [gradients](@lds:def-gradient) have been computed;
 it is there only to show the order.
 
 :::

@@ -54,12 +54,12 @@ ax.legend(title="sd of the weights");
 plt.show()
 ```
 
-[Standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of the values after each of 10 random [ReLU](feedforward-networks.qmd#def-relu) [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer), <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-for three standard deviations $\sigma$ of the starting [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
+[Standard deviation](@sds:def-sample-sd) of the values after each of 10 random [ReLU](feedforward-networks.qmd#def-relu) [layers](@lds:def-layer), <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+for three standard deviations $\sigma$ of the starting [weights](@lds:def-parameter).
 
 :::
 
-The pixels have [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) `r sprintf("%.2f", py$he_sds[[1]])`.
+The pixels have [standard deviation](@sds:def-sample-sd) `r sprintf("%.2f", py$he_sds[[1]])`.
 After 10 layers,
 $\sigma = 0.01$ leaves values with standard deviation about $10^{`r round(log10(py$small_sds[[11]]))`}$,
 $\sigma = 0.2$ gives about $10^{`r round(log10(py$large_sds[[11]]))`}$,
@@ -76,6 +76,6 @@ A constant factor per layer is a straight line on @fig-init-scale's log scale. <
 The factor is 1 for $\sigma^2 = 2 / n_{\text{in}}$,
 which is [He initialization](training-deep-networks.qmd#def-he-initialization) [@he2015delving].
 Since [backpropagation](backpropagation.qmd#def-backpropagation) multiplies by the same weight matrices on the way back,
-the [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) shrink or grow layer by layer in the same way.
+the [gradients](@lds:def-gradient) shrink or grow layer by layer in the same way.
 
 :::

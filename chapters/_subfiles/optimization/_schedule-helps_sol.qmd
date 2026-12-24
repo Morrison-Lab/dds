@@ -56,26 +56,26 @@ ax.legend();
 plt.show()
 ```
 
-[Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of the digits [MLP](feedforward-networks.qmd#def-feedforward-network) under three schedules of the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate),
-each averaged over the same 10 [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed).
+[Training](@lds:def-training) [loss](@pds:def-loss-function) of the digits [MLP](feedforward-networks.qmd#def-feedforward-network) under three schedules of the [learning rate](@lds:def-learning-rate),
+each averaged over the same 10 [random seeds](@sds:def-random-seed).
 
 :::
 
-Both schedules with [cosine decay](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-cosine-decay) end well below the constant [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate):
-the mean final [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is `r sprintf("%.3f", py$final_summary["mean", "cosine decay"])` with cosine decay alone
+Both schedules with [cosine decay](@vcods:def-cosine-decay) end well below the constant [learning rate](@lds:def-learning-rate):
+the mean final [loss](@pds:def-loss-function) is `r sprintf("%.3f", py$final_summary["mean", "cosine decay"])` with cosine decay alone
 and `r sprintf("%.3f", py$final_summary["mean", "warmup, then cosine decay"])` with [warmup](#def-warmup) first,
 against `r sprintf("%.3f", py$final_summary["mean", "constant"])` at the constant rate. <!-- check-term-links: allow: the learning rate, linked at the start of this passage -->
 The constant learning rate's final loss also varies most from run to run,
 from `r sprintf("%.3f", py$final_summary["min", "constant"])` to `r sprintf("%.3f", py$final_summary["max", "constant"])`.
-Each [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch)'s [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is a noisy [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) (@sol-gradient-noise),
+Each [minibatch](@lds:def-minibatch)'s [gradient](@lds:def-gradient) is a noisy [estimate](@sds:def-estimate) (@sol-gradient-noise),
 and a large learning rate turns that noise into large steps, <!-- check-term-links: allow: the noise of the gradient estimate, not the noise of an outcome -->
 so the loss keeps bouncing.
-Lowering the learning rate shrinks those steps near the end of [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training).
+Lowering the learning rate shrinks those steps near the end of [training](@lds:def-training).
 
-The [warmup](#def-warmup) costs this small [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) some progress in the first [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch),
+The [warmup](#def-warmup) costs this small [network](@lds:def-neural-network) some progress in the first [epoch](@lds:def-epoch),
 and the two schedules with cosine decay end close together.
 The reasons for warmup in @rem-why-warmup,
-large minibatches and [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam),
+large minibatches and [Adam](@vcods:def-adam),
 do not apply to these runs.
 
 :::

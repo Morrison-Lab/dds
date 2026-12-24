@@ -52,16 +52,16 @@ ax.legend();
 plt.show()
 ```
 
-[Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of the digits [MLP](feedforward-networks.qmd#def-feedforward-network) after each pass over the training images, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
-for two [batch sizes](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch).
+[Training](@lds:def-training) [loss](@pds:def-loss-function) of the digits [MLP](feedforward-networks.qmd#def-feedforward-network) after each pass over the training images, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+for two [batch sizes](@lds:def-minibatch).
 
 :::
 
 Minibatches win by far:
-after 10 [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch)s the training loss is `r sprintf("%.2f", py$mini_losses[[10]])` for minibatches of 32
+after 10 [epoch](@lds:def-epoch)s the training loss is `r sprintf("%.2f", py$mini_losses[[10]])` for minibatches of 32
 and `r sprintf("%.2f", py$full_losses[[10]])` for the full batch.
 An epoch costs about the same either way,
-since it computes the loss and its [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) once for each training image.
+since it computes the loss and its [gradient](@lds:def-gradient) once for each training image.
 Full-batch descent spends that cost on one step per epoch,
 while the minibatch version spends it on many smaller, noisier steps,
 each of which already points roughly downhill.

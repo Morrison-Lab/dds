@@ -1,7 +1,7 @@
 ::: {#sol-adam-first-step}
 
 With $\m_0 = u_0 = 0$,
-the first [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) are $\m_1 = (1 - \beta_1) g$ and $u_1 = (1 - \beta_2) g^2$.
+the first [averages](@lads:def-mean) are $\m_1 = (1 - \beta_1) g$ and $u_1 = (1 - \beta_2) g^2$.
 
 $$
 \begin{aligned}
@@ -15,7 +15,7 @@ $$
 \end{aligned}
 $$
 
-So the first step moves the [parameter](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) by exactly $\learnrate$,
+So the first step moves the [parameter](@lds:def-parameter) by exactly $\learnrate$,
 against the sign of $g$,
 whatever the size of $g$.
 
@@ -29,14 +29,14 @@ step = (1 - w.detach()).tolist()
 print(step)
 ```
 
-[Gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of 1,000 and 0.001 move their [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) by `r sprintf("%.7f", py$step[[1]])` and `r sprintf("%.7f", py$step[[2]])`,
-both close to the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate),
+[Gradients](@lds:def-gradient) of 1,000 and 0.001 move their [parameters](@lds:def-parameter) by `r sprintf("%.7f", py$step[[1]])` and `r sprintf("%.7f", py$step[[2]])`,
+both close to the [learning rate](@lds:def-learning-rate),
 `r py$adam$param_groups[[1]]$lr`.
 The small difference is the effect of $\smallconst$.
-So the learning rate of [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) sets the size of each step
-on the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter)' own scale.
+So the learning rate of [Adam](@vcods:def-adam) sets the size of each step
+on the [parameters](@lds:def-parameter)' own scale.
 Later steps are also bounded by about the learning rate [@kingma2015adam, section 2.1].
-A step of plain [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent)
-is instead the learning rate times the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient).
+A step of plain [gradient descent](@vcods:def-gradient-descent)
+is instead the learning rate times the [gradient](@lds:def-gradient).
 
 :::

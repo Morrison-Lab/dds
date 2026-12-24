@@ -64,23 +64,23 @@ ax.legend();
 plt.show()
 ```
 
-[Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of an [MLP](feedforward-networks.qmd#def-feedforward-network) with 10 [hidden layer](feedforward-networks.qmd#def-hidden-layer)s of 256 [unit](feedforward-networks.qmd#def-unit)s,
-from PyTorch's starting [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) and from [He initialization](training-deep-networks.qmd#def-he-initialization).
+[Training](@lds:def-training) [loss](@pds:def-loss-function) of an [MLP](feedforward-networks.qmd#def-feedforward-network) with 10 [hidden layer](feedforward-networks.qmd#def-hidden-layer)s of 256 [unit](feedforward-networks.qmd#def-unit)s,
+from PyTorch's starting [weights](@lds:def-parameter) and from [He initialization](training-deep-networks.qmd#def-he-initialization).
 
 :::
 
-The run from [He initialization](training-deep-networks.qmd#def-he-initialization) ends with the smaller [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function), `r sprintf("%.3f", py$he_losses[[10]])`,
-and `r sprintf("%.1f", 100 * py$he_acc)`% of the [test images](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set) [classified](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) correctly.
-The run from PyTorch's [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) never leaves loss `r sprintf("%.2f", py$default_losses[[10]])`,
+The run from [He initialization](training-deep-networks.qmd#def-he-initialization) ends with the smaller [loss](@pds:def-loss-function), `r sprintf("%.3f", py$he_losses[[10]])`,
+and `r sprintf("%.1f", 100 * py$he_acc)`% of the [test images](@lds:def-test-set) [classified](@lds:def-classification) correctly.
+The run from PyTorch's [weights](@lds:def-parameter) never leaves loss `r sprintf("%.2f", py$default_losses[[10]])`,
 which is $\logf{10}$,
-the loss of giving every digit [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\frac{1}{10}$ ([feedforward networks chapter](feedforward-networks.qmd#sol-loss-at-start)).
+the loss of giving every digit [probability](@pds:def-probability) $\frac{1}{10}$ ([feedforward networks chapter](feedforward-networks.qmd#sol-loss-at-start)).
 
 By @sol-default-init,
-each [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with PyTorch's weights shrinks the values that depend on the image. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
-Before [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training),
-one [unit](feedforward-networks.qmd#def-unit) of the last [hidden layer](feedforward-networks.qmd#def-hidden-layer) has a [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) over the training images of `r sprintf("%.0e", py$default_spread)` on average, <!-- check-term-links: allow: pictures, not images of a function -->
+each [layer](@lds:def-layer) with PyTorch's weights shrinks the values that depend on the image.
+Before [training](@lds:def-training),
+one [unit](feedforward-networks.qmd#def-unit) of the last [hidden layer](feedforward-networks.qmd#def-hidden-layer) has a [standard deviation](@sds:def-sample-sd) over the training images of `r sprintf("%.0e", py$default_spread)` on average,
 against `r sprintf("%.1f", py$he_spread)` from He initialization.
-So the [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer) starts with almost the same input for every image, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+So the [output layer](@lds:def-output-layer) starts with almost the same input for every image, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 and has almost nothing to tell the digits apart by.
 The two-layer [MLP](feedforward-networks.qmd#def-feedforward-network) of `make_mlp()` also starts from PyTorch's weights,
 but loses only one such factor.

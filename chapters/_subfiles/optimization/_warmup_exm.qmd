@@ -12,7 +12,7 @@ print(warmup_rates)
 ```
 
 With $T_w = 100$ and $\learnrate = 0.1$,
-[learning-rate warmup](#def-warmup) uses [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) `r py$warmup_rates[["0"]]` at step 0,
+[learning-rate warmup](#def-warmup) uses [learning rate](@lds:def-learning-rate) `r py$warmup_rates[["0"]]` at step 0,
 `r py$warmup_rates[["49"]]` at step 49,
 and `r py$warmup_rates[["99"]]` at step 99,
 the last step of the [warmup](#def-warmup).
