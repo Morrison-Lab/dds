@@ -1,0 +1,32 @@
+::: {#sol-step-back}
+
+Solve $\vx_t = \sqrt{1 - \gb_t} \, \vx_{t - 1} + \sqrt{\gb_t} \, \vnoise_t$ for $\vx_{t - 1}$,
+then put the mean of @sol-last-noise,
+with the guess $\est{\vnoise}$ for all the noise, <!-- check-term-links: allow: random draws that a diffusion process adds, not the noise of a regression model -->
+in place of the unknown $\vnoise_t$:
+
+$$
+\begin{aligned}
+\vx_{t - 1}
+&= \frac{1}{\sqrt{1 - \gb_t}} \paren{\vx_t - \sqrt{\gb_t} \, \vnoise_t} && \text{(solve for } \vx_{t - 1} \text{)} \\
+\est{\vx}_{t - 1}
+&= \frac{1}{\sqrt{1 - \gb_t}} \paren{\vx_t - \sqrt{\gb_t} \, \frac{\sqrt{\gb_t}}{\sqrt{1 - \cumkeep_t}} \, \est{\vnoise}} && \text{(put in the mean of } \vnoise_t \text{)} \\
+&= \frac{1}{\sqrt{1 - \gb_t}} \paren{\vx_t - \frac{\gb_t}{\sqrt{1 - \cumkeep_t}} \, \est{\vnoise}}. && \text{(} \sqrt{\gb_t} \sqrt{\gb_t} = \gb_t \text{)}
+\end{aligned}
+$$
+
+```{python}
+#| code-fold: show
+step_factors = betas / ((1 - betas).sqrt() * (1 - alpha_bars).sqrt())
+largest_step_factor = step_factors.max().item()
+print(largest_step_factor)
+```
+
+An error $\vecf{d}$ in the guess is multiplied by $\gb_t / \paren{\sqrt{1 - \gb_t} \sqrt{1 - \cumkeep_t}}$ here, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+which is at most `r sprintf("%.2f", py$largest_step_factor)` on the noise schedule of @exm-forward-process. <!-- check-term-links: allow: random draws that a diffusion process adds, not the noise of a regression model -->
+One step back is far less sensitive to the guess than the jump of @sol-guess-error.
+
+The real $\vx_{t - 1}$ varies around the estimate $\est{\vx}_{t - 1}$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+because $\vnoise_t$ varies around its mean.
+
+:::

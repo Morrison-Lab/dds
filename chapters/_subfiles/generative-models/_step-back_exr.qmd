@@ -1,0 +1,9 @@
+::: {#exr-step-back}
+
+#### One step back
+
+A [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) guesses that the noise in $\vx_t$ is $\est{\vnoise}$. <!-- check-term-links: allow: random draws that a diffusion process adds, not the noise of a regression model -->
+Use the definition of a [forward diffusion process](#def-forward-process) and @sol-last-noise
+to estimate $\vx_{t - 1}$ from $\vx_t$ and $\est{\vnoise}$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

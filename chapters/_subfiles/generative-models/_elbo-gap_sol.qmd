@@ -1,0 +1,49 @@
+:::: {.grad-only}
+
+::: {#sol-elbo-gap}
+
+By @thm-elbo, the bound is too low by the [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the code given $x$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+which is $\dNf{1 / 2, 1 / 2}$ at $x = 1$.
+So the second gap is 0.
+We compute both gaps to check @thm-elbo.
+
+```{python}
+#| code-fold: show
+def lower_bound(x_value, q):
+    # E[log p(x | Z)] - KL(q || p(z)), with p(x | z) = N(z, 1).
+    expected_square = (x_value - q.mean) ** 2 + q.variance
+    fit = -0.5 * math.log(2 * math.pi) - 0.5 * expected_square
+    return (fit - kl_divergence(q, Normal(0.0, 1.0))).item()
+
+
+x_value = 1.0
+log_p = Normal(0.0, math.sqrt(2)).log_prob(torch.tensor(x_value)).item()
+code_given_x = Normal(x_value / 2, math.sqrt(0.5))
+bounds = {}
+choices = {"N(0, 1/2)": Normal(0.0, math.sqrt(0.5)), "N(1/2, 1/2)": code_given_x}
+for name, q in choices.items():
+    bounds[name] = {
+        "bound": lower_bound(x_value, q),
+        "KL from p(z | x)": kl_divergence(q, code_given_x).item(),
+    }
+table = pd.DataFrame(bounds).T
+table["total"] = table.sum(axis=1)
+print(table.round(4).to_string())
+```
+
+```{python}
+#| include: false
+# Hidden: stops the render if the theorem's equation does not hold.
+for row in bounds.values():
+    assert abs(row["bound"] + row["KL from p(z | x)"] - log_p) < 1e-5
+```
+
+At $x = 1$, $\logf{\pf{x}} = `r sprintf("%.4f", py$log_p)`$.
+Each bound plus its [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) gives that value, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+as @thm-elbo says.
+The bound with $q = \dNf{0, 1 / 2}$ is too low by `r sprintf("%.2f", py$bounds[["N(0, 1/2)"]][["KL from p(z | x)"]])`, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and the bound with $q = \dNf{1 / 2, 1 / 2}$, the density of the code given $x$, is exact. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::
+
+::::

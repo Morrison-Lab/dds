@@ -1,0 +1,36 @@
+::: {#fig-receptive-field-stacks}
+
+```{python}
+#| code-fold: true
+#| fig-alt: "Three 9 by 9 grids of input pixels, for stacks of 1, 2 and 3 convolutional layers. The shaded pixels form a centered square 3, 5 and 7 pixels wide, and a dot marks the center pixel of each grid."
+def pixels_seen(n_layers, side=9):
+    # Which input pixels reach the center output of a stack of 3-by-3 layers.
+    # Every weight is 1, so that no two paths cancel.
+    layers = nn.Sequential(
+        *[nn.Conv2d(1, 1, 3, padding=1, bias=False) for _ in range(n_layers)]
+    )
+    for layer in layers:
+        _ = nn.init.ones_(layer.weight)
+    image = torch.zeros(1, 1, side, side, requires_grad=True)
+    layers(image)[0, 0, side // 2, side // 2].backward()
+    return (image.grad[0, 0] != 0).float()
+
+
+fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.5), layout="constrained")
+for n_layers, ax in zip([1, 2, 3], axes):
+    seen = pixels_seen(n_layers)
+    # Each layer adds 2 pixels to the width.
+    assert seen.sum().item() == (2 * n_layers + 1) ** 2
+    ax.pcolormesh(seen, cmap="Blues", vmin=0, vmax=2, edgecolors="gray", linewidth=0.5);
+    ax.plot(4.5, 4.5, "ko", markersize=4);
+    ax.set_title(f"{n_layers} layer" + ("s" if n_layers > 1 else ""));
+    ax.set_aspect("equal");
+    ax.set_xticks([]);
+    ax.set_yticks([]);
+plt.show()
+```
+
+The [receptive field](#def-receptive-field) of one [unit](feedforward-networks.qmd#def-unit) after 1, 2 and 3 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter).
+The dot marks the position of the unit.
+
+:::

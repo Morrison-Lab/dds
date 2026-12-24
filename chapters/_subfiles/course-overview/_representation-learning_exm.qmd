@@ -1,28 +1,29 @@
 ::: {#exm-representation-learning}
 
-#### Two learned features for the digits
+#### Principal component analysis on the digits
 
-[Principal component analysis](https://morrison-lab.github.io/lds/chapters/unsupervised-learning.html#sec-pca) (PCA) learns [features](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-feature) from data with no labels:
+[Principal component analysis](https://morrison-lab.github.io/lds/chapters/dimensionality-reduction.html#sec-pca) (PCA) learns [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) from data with no labels:
 it finds the directions in the 64-dimensional space of pixel vectors
 along which the images vary most,
-and an image's features are its coordinates along those directions
+and an image's features are its [coordinates](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates) along those directions,
+starting with the direction of most variation
 [@goodfellow2016deep, section 2.12].
-Give the classifier of @exr-two-features-ten-digits
-the first two of these coordinates in place of center ink and left ink:
 
 ```{python}
 #| code-fold: false
 centered = pixels - pixels.mean(axis=0)
-# The rows of vt are the directions of greatest variance, largest first.
+# Each row of vt is a direction, greatest variance first.
 _, _, vt = np.linalg.svd(centered, full_matrices=False)
-learned_features = centered @ vt[:2].T
-acc_learned = nearest_mean_accuracy(learned_features, labels)
-print(round(acc_learned, 3), round(acc_hand, 3))
+pca_features = centered @ vt.T
+print(pca_features.shape)
 ```
 
-The two learned features get `r sprintf("%.1f", 100 * py$acc_learned)`% of the images right,
-against `r sprintf("%.1f", 100 * py$acc_hand)`% for the two engineered ones,
-both measured on the images they were learned from,
-and nobody told PCA what a digit looks like.
+Each PCA feature is a [weighted sum](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum) of the 64 pixels,
+after each pixel's average is subtracted.
+Center ink and left ink are weighted sums of the pixels too.
+A person chose their [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight),
+and the data chose the weights of the PCA features.
+The [classifier](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) of @exr-two-features-ten-digits can turn either kind of feature into a digit,
+and it learns how from the data too, by computing the digit [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean).
 
 :::

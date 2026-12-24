@@ -1,0 +1,30 @@
+::: {#sol-one-by-one}
+
+`nn.Conv2d(16, 4, 1)` applies one linear [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer),
+with 16 [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) and 4 outputs,
+to the pixel's 16 [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel).
+
+```{python}
+#| code-fold: show
+pixel_conv = nn.Conv2d(16, 4, 1)
+same_linear = nn.Linear(16, 4)
+with torch.no_grad():
+    _ = same_linear.weight.copy_(pixel_conv.weight[:, :, 0, 0])
+    _ = same_linear.bias.copy_(pixel_conv.bias)
+    maps_16 = make_cnn()[:4](x_test)
+    by_conv = pixel_conv(maps_16)
+    # nn.Linear acts on the last dimension, so move the channels there and back.
+    by_linear = same_linear(maps_16.movedim(1, -1)).movedim(-1, 1)
+one_by_one_gap = (by_conv - by_linear).abs().max().item()
+print(by_conv.shape, one_by_one_gap)
+# The prose says the two agree; stop the render if they do not.
+assert one_by_one_gap < 1e-5
+```
+
+`same_linear` has the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) and [biases](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) of `pixel_conv`.
+Applied to every pixel of the [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) of the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images, <!-- check-term-links: allow: a picture, not the image of a function -->
+the two layers agree up to rounding error. <!-- check-term-links: allow: floating-point rounding, not an estimation error -->
+The layer mixes the [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) at a pixel,
+and never mixes one pixel with its neighbors.
+
+:::

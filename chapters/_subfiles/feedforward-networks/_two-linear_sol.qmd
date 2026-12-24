@@ -13,7 +13,7 @@ $$
 \end{aligned}
 $$
 
-So the stack is an [affine function](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-affine-function) of $\vx$,
+So the stack is an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of $\vx$,
 the same kind of function as one `nn.Linear(64, 10)`,
 with weight matrix $\matr{W}_2 \matr{W}_1$ and bias $\matr{W}_2 \vecf{b}_1 + \vecf{b}_2$.
 The 32 numbers in the middle add nothing that one layer could not compute.

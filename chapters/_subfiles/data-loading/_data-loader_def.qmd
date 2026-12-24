@@ -1,0 +1,9 @@
+::: {#def-data-loader}
+
+#### Data loader
+
+A **data loader** in PyTorch is an object of the class `DataLoader`. <!-- check-term-links: allow: a Python class -->
+A `for` loop over it requests the examples of a [dataset](#def-map-style-dataset)
+and gives them back in [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch).
+
+:::

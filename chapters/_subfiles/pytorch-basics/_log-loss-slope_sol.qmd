@@ -1,6 +1,6 @@
 ::: {#sol-log-loss-slope}
 
-Write $\obsloss{i}$ for image $i$'s [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-log-loss),
+Write $\obsloss{i}$ for image $i$'s [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss),
 $\obsloss{i} = -\outvar_i \log \hprob_i - (1 - \outvar_i) \log (1 - \hprob_i)$.
 Its derivative with respect to $\hprob_i$ is
 

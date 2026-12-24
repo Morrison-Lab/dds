@@ -29,11 +29,11 @@ Pages execute Python (PyTorch) through R's `reticulate`, inside knitr.
 | `Morrison-Lab/dlg` | Homework, exams, solutions --- whoever wrote them |
 | `Morrison-Lab/mlr` | Copyrighted material, large files, past offerings' originals |
 
-This repository is meant to be public, like the lab's other notes sites;
+This repository is public, like the lab's other notes sites;
 `dlg` and `mlr` stay private (Ezra, 2026-10-22).
 This repository is what students read,
 so **nothing that reveals an answer to a graded item belongs in it**.
-Before writing an exercise or solution, check it against the graded material in `dlg`.
+Before writing an exercise or solution, check it against all of `dlg`, not only the graded items.
 **Student records** (gradebooks, rosters, submissions) belong in none of these repositories.
 
 Brian Hutchinson's video lectures sit behind a login that his site asks not be shared,
@@ -67,10 +67,14 @@ so never link the videos or name the login here.
 - `filters/` --- Lua filters:
   `unlink-pages.lua` (PDF only) turns links to other pages into text, since each handout is shared on its own;
   `rule-table-rows.lua` (PDF only) rules the rows of a `.ruled-rows` table;
+  `unbox-nested-theorems.lua` (PDF only) drops the box of a theorem-type or proof-type environment,
+  such as an exercise or solution, inside another callout, which Quarto would otherwise head with a stray "Exr";
   `section-slide-break.lua` (`revealjs` only) gives each level 1 header its own slide;
   `strip-html-comments.lua` keeps HTML comments out of the served page;
   `watch-callouts.lua` gives the "Watch" and "Read" callouts their ids.
 - `_extensions/` --- vendored Quarto extensions; do not review or modify them here.
+  Of [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx), `_quarto.yml` runs `cross-site-xrefs.lua`,
+  which turns `[Adam](@vcods:def-adam)` into a link to that id on another of the lab's sites.
 - `latex-macros/` --- the [`Morrison-Lab/macros`](https://github.com/Morrison-Lab/macros) submodule,
   loaded on every page in every format.
   Prefer a macro wherever one names the concept.

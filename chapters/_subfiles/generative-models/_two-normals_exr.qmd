@@ -1,0 +1,9 @@
+::: {#exr-two-normals}
+
+#### The best discriminator between two normals
+
+Suppose that the data have one coordinate, with distribution $\dNf{0, 1}$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and that the generator's points have distribution $\dNf{3, 1}$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Where does the best discriminator call a point more likely real than made up? <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

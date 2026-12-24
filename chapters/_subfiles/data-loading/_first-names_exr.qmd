@@ -1,0 +1,9 @@
+::: {#exr-first-names}
+
+#### Three pairs at a time
+
+`DataLoader(pair_names, batch_size=3)` gathers the examples of `pair_names`,
+three at a time and in order, into [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch).
+What does a `for` loop over it give first?
+
+:::

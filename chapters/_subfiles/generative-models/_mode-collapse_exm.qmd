@@ -1,0 +1,52 @@
+::: {#exm-mode-collapse}
+
+#### A generator that gets ahead
+
+To look for [mode collapse](#def-mode-collapse),
+we let the generator of @exm-gan take several steps for each step of the discriminator.
+
+```{python}
+#| code-fold: show
+fast_g_steps = 10
+save_at = (300, 400, 500)
+_, _, collapsed = train_gan(
+    seed=0, n_steps=500, g_steps=fast_g_steps, save_at=save_at
+)
+collapsed_missed = [far_share(standardized, made) for made in collapsed]
+print(collapsed_missed)
+```
+
+```{python}
+#| include: false
+# Hidden: stops the render if the generator does not collapse, or stays in one place.
+assert min(collapsed_missed) > 0.5
+assert torch.pdist(torch.stack([made.mean(dim=0) for made in collapsed])).max() > 0.5
+```
+
+::: {#fig-mode-collapse}
+
+```{python}
+#| fig-alt: "Three scatter plots of the same generator after 300, 400 and 500 discriminator steps, drawn in blue on top of the real eruptions. In each, the 1,000 made-up points are bunched in a small part of the plot, in a different place each time, and most real eruptions are orange because no made-up point is near them."
+fig, axes = plt.subplots(1, 3, figsize=(8, 3), sharex=True, sharey=True)
+titles = [
+    f"step {step}, missed {m:.0%}" for step, m in zip(save_at, collapsed_missed)
+]
+plot_missed(axes, collapsed, titles);
+fig.tight_layout();
+plt.show()
+```
+
+A generator that takes `r py$fast_g_steps` steps for each step of the discriminator,
+at three times in one [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) run.
+The colors are those of @fig-missed-points.
+
+:::
+
+The 1,000 made-up points bunch together at each time, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and miss at least `r sprintf("%.0f%%", 100 * min(unlist(py$collapsed_missed)))` of the real eruptions. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+The bunch also moves during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training).
+As in @sol-fixed-detective,
+the generator gathers its points where the discriminator accepts them, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and the discriminator then learns to reject that place.
+
+:::

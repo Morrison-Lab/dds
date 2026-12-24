@@ -1,0 +1,41 @@
+::: {#sol-needs-step}
+
+No.
+
+```{python}
+#| code-fold: show
+class StepBlindPredictor(nn.Module):
+    # Predicts the noise in x_t from x_t alone; it ignores t.
+
+    def __init__(self):
+        super().__init__()
+        self.net = mlp(2, 128, 128, 2)
+
+    def forward(self, x, t):
+        return self.net(x)
+
+
+_ = torch.manual_seed(0)
+blind = StepBlindPredictor()
+blind_loss = train_noise_predictor(blind)
+gap_blind = gap_share(step_back_from_noise(blind)[0])
+print(blind_loss, predictor_loss, gap_blind, gap_0)
+```
+
+```{python}
+#| include: false
+# Hidden: stops the render if the network without t keeps up, since the prose says "no".
+assert blind_loss > 1.1 * predictor_loss
+assert gap_blind > 1.5 * gap_0
+```
+
+Without $t$,
+the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) ends at `r sprintf("%.2f", py$blind_loss)` instead of `r sprintf("%.2f", py$predictor_loss)`,
+and `r sprintf("%.0f%%", 100 * py$gap_blind)` of the eruptions it makes fall between the two clusters, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+against `r sprintf("%.0f%%", 100 * py$gap_0)` for `predictor`.
+The same point can be a real eruption with a trace of noise at step 1 <!-- check-term-links: allow: random draws that a diffusion process adds, not the noise of a regression model -->
+or almost all noise at step 100, <!-- check-term-links: allow: random draws that a diffusion process adds, not the noise of a regression model -->
+and the noise to remove differs. <!-- check-term-links: allow: random draws that a diffusion process adds, not the noise of a regression model -->
+A [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) that sees only the point has to give one answer for both. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

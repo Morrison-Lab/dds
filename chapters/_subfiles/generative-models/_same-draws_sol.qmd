@@ -1,0 +1,73 @@
+::: {#sol-same-draws}
+
+We count a decoded image as the digit of the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) image nearest to it. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+```{python}
+#| code-fold: show
+def digit_shares(decoder, draws):
+    # Share of the decoded draws whose nearest training image is each digit.
+    with torch.no_grad():
+        nearest = torch.cdist(decoder(draws), x_train).argmin(dim=1)
+    return (torch.bincount(y_train[nearest], minlength=10) / len(draws)).tolist()
+
+
+code_draws = torch.randn(1000, 2, generator=torch.Generator().manual_seed(4))
+ae_shares = digit_shares(autoencoder.decoder, code_draws)
+vae_shares = digit_shares(vae.decoder, code_draws)
+shares = pd.DataFrame({"autoencoder": ae_shares, "vae": vae_shares})
+print(shares.T.round(2).to_string())
+ae_rare = sum(share < 0.01 for share in ae_shares)
+vae_rare = sum(share < 0.01 for share in vae_shares)
+```
+
+```{python}
+#| code-fold: true
+# A circle of this radius holds 95% of draws from a 2-number standard normal.
+radius = math.sqrt(-2 * math.log(0.05))
+ae_inside = (ae_codes.norm(dim=1) < radius).float().mean().item()
+vae_inside = (vae_codes.norm(dim=1) < radius).float().mean().item()
+print(ae_inside, vae_inside)
+```
+
+```{python}
+#| include: false
+# Hidden: stops the render if the comparison does not come out as the prose says.
+assert ae_rare >= 2
+assert vae_rare <= 1
+assert ae_inside < 0.6
+assert vae_inside > 0.85
+```
+
+The plain [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)'s.
+Of the ten digits,
+`r py$ae_rare` come out of it less than 1% of the time,
+against `r py$vae_rare` for the [variational autoencoder](#def-vae)'s.
+
+::: {#fig-code-spread}
+
+```{python}
+#| fig-alt: "Two scatter plots side by side on the same axes, each of 1,200 codes coloured by digit, with a black circle centered at 0. On the left, the autoencoder's codes spread far beyond the circle, and most lie outside it. On the right, almost all of the variational autoencoder's codes lie inside the circle and fill it."
+fig, axes = plt.subplots(1, 2, figsize=(8, 4.2), sharex=True, sharey=True)
+titles = ["autoencoder", "variational autoencoder"]
+for ax, codes, title in zip(axes, [ae_codes, vae_codes], titles):
+    points = ax.scatter(codes[:, 0], codes[:, 1], c=y_train, cmap="tab10", s=5);
+    ax.add_patch(plt.Circle((0, 0), radius, fill=False, linewidth=1.5));
+    ax.set_aspect("equal");
+    ax.set_xlabel("code 1");
+    ax.set_title(title);
+axes[0].set_ylabel("code 2");
+fig.colorbar(points, ax=axes, label="digit");
+plt.show()
+```
+
+Codes of the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+The [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) holds 95% of the draws from $\dNf{\vzero, \idmat}$.
+
+:::
+
+The [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) in @fig-code-spread holds 95% of new draws,
+and `r sprintf("%.0f%%", 100 * py$vae_inside)` of the [variational autoencoder](#def-vae)'s codes,
+but only `r sprintf("%.0f%%", 100 * py$ae_inside)` of the [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)'s,
+so new draws rarely reach its outer clusters. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

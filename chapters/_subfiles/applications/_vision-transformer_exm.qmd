@@ -41,7 +41,7 @@ print(vit_count, vit_acc)
 `r format(py$vit_count, big.mark = ",")` [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) in all.
 It averages the block outputs over the sequence before its last linear layer,
 rather than reading a special extra vector as @dosovitskiy2021image do.
-Trained for 30 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) on the `r format(py$n_train, big.mark = ",")` training digits,
+Trained for 30 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) on the `r format(py$n_train, big.mark = ",")` training digits,
 it classifies `r sprintf("%.0f%%", 100 * py$vit_acc)` of the validation digits correctly.
 @dosovitskiy2021image [section 4.3] find that ResNets,
 convolutional networks,

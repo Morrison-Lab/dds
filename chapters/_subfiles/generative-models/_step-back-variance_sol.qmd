@@ -1,0 +1,29 @@
+:::: {.grad-only}
+
+::: {#sol-step-back-variance}
+
+The first line of @sol-step-back gives $x_{t - 1} = \paren{x_t - \sqrt{\gb_t} \, \noise_t} / \sqrt{1 - \gb_t}$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+where only $\noise_t$ is unknown.
+Its distribution given $\noise$ does not change when $x_t$ is known too, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+because the data point $x_0$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of all the noise. <!-- check-term-links: allow: an ordinary word here, not the defined term --> <!-- check-term-links: allow: random draws that a diffusion process adds, not the noise of a regression model -->
+By @sol-last-noise, $\rho^2 = \gb_t / (1 - \cumkeep_t)$.
+
+$$
+\begin{aligned}
+\Var{x_{t - 1} \given x_t, \noise}
+&= \frac{\gb_t}{1 - \gb_t} \Var{\noise_t \given \noise} && \text{(constants come out squared)} \\
+&= \frac{\gb_t}{1 - \gb_t} \paren{1 - \frac{\gb_t}{1 - \cumkeep_t}} && \text{(by the hint)} \\
+&= \frac{\gb_t}{1 - \gb_t} \cdot \frac{1 - \cumkeep_t - \gb_t}{1 - \cumkeep_t} && \text{(common denominator)} \\
+&= \frac{\gb_t}{1 - \gb_t} \cdot \frac{1 - (1 - \gb_t) \cumkeep_{t - 1} - \gb_t}{1 - \cumkeep_t} && \text{(} \cumkeep_t = (1 - \gb_t) \cumkeep_{t - 1} \text{)} \\
+&= \frac{\gb_t}{1 - \gb_t} \cdot \frac{(1 - \gb_t)(1 - \cumkeep_{t - 1})}{1 - \cumkeep_t} && \text{(factor out } 1 - \gb_t \text{)} \\
+&= \frac{1 - \cumkeep_{t - 1}}{1 - \cumkeep_t} \, \gb_t. && \text{(cancel } 1 - \gb_t \text{)}
+\end{aligned}
+$$
+
+This [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is smaller than $\gb_t$.
+@ho2020denoising [section 3.2] compare sampling with this variance to sampling with a larger one,
+and report similar results.
+
+:::
+
+::::

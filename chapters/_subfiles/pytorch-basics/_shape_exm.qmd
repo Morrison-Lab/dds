@@ -2,9 +2,11 @@
 
 #### The shapes of the digits
 
+<!-- no-figure: @fig-first-image shows the same matrix, vector and scalar -->
+
 ```{python}
 #| code-fold: show
-print(images.shape, images[0].shape, images[0, 3].shape, images[0, 3, 4].shape)
+print(images.shape, images[0].shape, images[0, 3].shape, images[0, 3, 2].shape)
 ```
 
 `images` has [shape](#def-shape) (`r py$n_images`, 8, 8):

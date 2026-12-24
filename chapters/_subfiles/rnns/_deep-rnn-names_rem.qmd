@@ -6,7 +6,7 @@
 and call one with both a deep transition and a deep output a DOT-RNN
 [@pascanu2014construct, section 3.2.3].
 Their sense of deep is wider than the linked one:
-they count a [map](https://morrison-lab.github.io/mcs/functions.html#def-function) with a single [hidden layer](feedforward-networks.qmd#def-hidden-layer) as deep,
+they count a [map](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with a single [hidden layer](feedforward-networks.qmd#def-hidden-layer) as deep,
 while the DATA 471 notes call a whole network deep
 only when it has more than one hidden layer.
 @graves2013speech use the name deep RNN for the stacked network alone.

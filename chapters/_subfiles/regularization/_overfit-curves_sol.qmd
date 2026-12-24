@@ -25,10 +25,10 @@ print(best_epoch, best_val_loss, final_row["train"], final_row["val"])
 ```
 
 The training loss falls the whole time,
-to `r sprintf("%.1e", py$final_row[["train"]])` after 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch).
+to `r sprintf("%.1e", py$final_row[["train"]])` after 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch).
 The validation loss falls to its lowest value,
 `r sprintf("%.3f", py$best_val_loss)`,
-at [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) `r py$best_epoch`,
+at [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) `r py$best_epoch`,
 marked by the dotted line,
 and then rises to `r sprintf("%.3f", py$final_row[["val"]])`.
 After epoch `r py$best_epoch` the network goes on fitting the training images

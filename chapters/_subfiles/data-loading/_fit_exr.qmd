@@ -1,0 +1,12 @@
+::: {#exr-fit}
+
+#### One training function
+
+Write a function `fit(net, loader, loss_fn, optimizer, n_epochs)`
+that goes through the [data loader](#def-data-loader) `loader` `n_epochs` times
+and takes one [training step](pytorch-basics.qmd#def-training-step) on each [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch).
+Each minibatch unpacks into `inputs` and `targets`.
+Assume that `net` returns one column with one number for each example, <!-- check-term-links: allow: a column of a tensor -->
+so that `net(inputs).squeeze(1)` has the same [shape](pytorch-basics.qmd#def-shape) as the [targets](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable).
+
+:::

@@ -1,0 +1,63 @@
+::: {#sol-column-broadcast}
+
+```{python}
+#| code-fold: show
+w_column = w.reshape(64, 1)
+ink_column = rows.float() @ w_column
+wrong_differences = ink_column - ink
+wrong_average = (wrong_differences**2).mean().item()
+right_average = ((ink_column[:, 0] - ink) ** 2).mean().item()
+print(ink_column.shape, ink.shape, wrong_differences.shape)
+print(wrong_average, right_average)
+```
+
+```{python}
+#| include: false
+# The prose and the alt text rest on these facts.
+assert wrong_average > 1 and right_average == 0
+assert (wrong_differences[:5, :5].diagonal() == 0).all()
+assert (wrong_differences[:5, :5] == 0).sum() == 5
+```
+
+The average of the squared differences is `r sprintf("%.1f", py$wrong_average)`, not 0.
+By @def-broadcasting,
+the [shapes](#def-shape) line up as 1 with `r py$n_images`, <!-- check-term-links: allow: an ordinary use of the word, a line in the figure or the verb -->
+and `r py$n_images` with a missing dimension. <!-- check-term-links: allow: a dimension of a tensor, linked through @def-broadcasting -->
+Both pairs of sizes are compatible, <!-- check-term-links: allow: "pairs" in its everyday sense; "sizes" in its everyday sense -->
+so the result has shape (`r py$n_images`, `r py$n_images`).
+Its entry in row $i$ and column $j$ is image $i$'s ink minus image $j$'s ink. <!-- check-term-links: allow: a row or column of the pixel grid, in the everyday sense -->
+
+::: {#fig-pairwise-differences}
+
+```{python}
+#| fig-alt: >-
+#|   A 5 by 5 grid of the differences between the center inks of the first five images.
+#|   The five entries on the diagonal, outlined in black, are 0,
+#|   and the other 20 are not.
+corner = wrong_differences[:5, :5]
+fig, ax = plt.subplots(figsize=(4, 3.6), layout="constrained")
+ax.imshow(corner, cmap="RdBu_r", vmin=-32, vmax=32);
+for i in range(5):
+    for j in range(5):
+        ax.text(j, i, f"{corner[i, j].item():.1f}", ha="center", va="center");
+    outline = Rectangle((i - 0.5, i - 0.5), 1, 1, fill=False, linewidth=2)
+    ax.add_patch(outline);
+ax.set_xlabel("image whose ink is subtracted (ink)");
+ax.set_ylabel("image it is subtracted from (ink_column)");
+plt.show()
+```
+
+The first five rows and columns of `ink_column - ink`. <!-- check-term-links: allow: a row or column of the pixel grid, in the everyday sense -->
+Only the outlined entries compare an image with itself. <!-- check-term-links: allow: one of the digit images -->
+
+:::
+
+PyTorch raises no error, <!-- check-term-links: allow: a Python error -->
+and the average is one number, whether the comparison was right or wrong.
+So a [mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse) computed from two [tensors](#def-tensor) of such [shapes](#def-shape) shows no sign of the mistake,
+though it compares each [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) with every image's label. <!-- check-term-links: allow: one of the digit images; the digit's label from the data file -->
+Taking the one column out, as `ink_column[:, 0]`, gives shape (`r py$n_images`,), <!-- check-term-links: allow: a column of an array, in the everyday sense -->
+and the average is then `r py$right_average`.
+Printing the shape of each difference catches this mistake.
+
+:::

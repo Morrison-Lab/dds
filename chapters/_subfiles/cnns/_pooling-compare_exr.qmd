@@ -1,0 +1,10 @@
+::: {#exr-pooling-compare}
+
+#### Max pooling and average pooling
+
+`nn.MaxPool2d(2)` and `nn.AvgPool2d(2)` are [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer).
+Each turns an $8 \times 8$ [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) digit into a $4 \times 4$ image. <!-- check-term-links: allow: a picture, not the image of a function -->
+A pixel is 0 where the paper is blank and 1 where the ink is darkest.
+Which of the two layers keeps the pen strokes darker?
+
+:::

@@ -4,7 +4,7 @@
 
 <!-- local-definition-ok: dds keeps the epoch with the lowest validation loss over a full run; lds halts after a patience window of evaluations without improvement -->
 
-**[Early stopping](https://morrison-lab.github.io/lds/chapters/ml-experimentation.html#def-early-stopping)** records the validation loss after every [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) of training,
+**[Early stopping](https://morrison-lab.github.io/lds/chapters/ml-experimentation.html#def-early-stopping)** records the validation loss after every [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of training,
 and returns the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) from the epoch with the lowest validation loss
 [@goodfellow2016deep, section 7.8].
 

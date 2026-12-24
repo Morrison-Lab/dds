@@ -1,0 +1,25 @@
+::: {#rem-make-tensors}
+
+#### Tensors made without data
+
+A [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model)'s starting numbers do not come from a file.
+PyTorch has [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that make a [tensor](#def-tensor) of a given [shape](#def-shape) from nothing:
+
+```{python}
+#| code-fold: show
+generator = torch.Generator().manual_seed(481)
+print(torch.zeros(2, 3))
+print(torch.arange(4))
+print(torch.rand(3, generator=generator))
+```
+
+- `torch.zeros(2, 3)` is a 2 by 3 [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) of zeros,
+  stored as 32-bit floating-point numbers.
+- `torch.arange(4)` counts from 0 and stops before 4.
+  Its [data type](#def-dtype) is `torch.int64`,
+  because it was given a whole number.
+- `torch.rand(3)` draws 3 [random](https://morrison-lab.github.io/pds/notation.html#def-random) numbers between 0 and 1.
+  Passing a generator with a fixed [seed](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed) makes it draw the same numbers
+  each time the code is run from the start.
+
+:::

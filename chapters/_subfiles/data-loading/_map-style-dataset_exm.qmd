@@ -1,0 +1,18 @@
+::: {#exm-map-style-dataset}
+
+#### A list and a set of car names
+
+```{python}
+#| code-fold: show
+names = auto["name"].tolist()
+print(len(names), names[0])
+```
+
+The Python list `names` is a [map-style dataset](#def-map-style-dataset),
+since it has a length and an element for each position. <!-- check-term-links: allow: the number of elements of a list -->
+The Python set `set(names)` is not one:
+it has a length, <!-- check-term-links: allow: the number of elements of a set -->
+but `set(names)[0]` is an error, <!-- check-term-links: allow: a Python error message -->
+because a set has no order.
+
+:::

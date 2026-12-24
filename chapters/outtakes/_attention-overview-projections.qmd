@@ -1,0 +1,11 @@
+<!-- Cut from the "Where are the trainable parameters?" section of chapters/attention-overview.qmd (2026-12-22, dds#69),
+because chapters/attention-transformers.qmd covers the same content. -->
+
+-   We fix the missing [parameters](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) by giving the query, key and value roles their own linear [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer):
+
+$$\matr{Q} = \mX \matr{W}^Q, \qquad \matr{K} = \mX \matr{W}^K, \qquad \matr{V} = \mX \matr{W}^V$$
+
+-   Together, the projections and the three steps form one
+    **[self-attention](attention-transformers.qmd#def-self-attention) block**. <!-- check-term-links: allow: a building block or a transformer block, linked where the page defines it -->
+    The block is "self" attention because the queries, keys and values all <!-- check-term-links: allow: a building block or a transformer block, linked where the page defines it -->
+    come from the same [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence)

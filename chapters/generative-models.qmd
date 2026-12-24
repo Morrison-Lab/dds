@@ -122,6 +122,34 @@ The exercises are new.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/generative-models/_no-penalty_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_no-penalty_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_elbo_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_elbo_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_elbo_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_elbo-gap_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_elbo-gap_sol.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/generative-models/_elbo_rem.qmd >}}
 
 ## Sampling
@@ -133,6 +161,32 @@ The exercises are new.
 {{< slidebreak >}}
 
 {{< include _subfiles/generative-models/_vae-samples_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_same-draws_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_same-draws_sol.qmd >}}
+
+## Why the new digits are blurry
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/generative-models/_shared-code_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_shared-code_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_blur_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_blur_sol.qmd >}}
 
 # Two networks against each other
 
@@ -152,6 +206,14 @@ The exercises are new.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/generative-models/_detective-loss_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_detective-loss_sol.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/generative-models/_gan_def.qmd >}}
 
 {{< slidebreak >}}
@@ -161,6 +223,42 @@ The exercises are new.
 {{< slidebreak >}}
 
 {{< include _subfiles/generative-models/_gan-loss_rem.qmd >}}
+
+## What the forger misses
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/generative-models/_gan-likelihood_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_gan-likelihood_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_missed-points_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_missed-points_sol.qmd >}}
+
+## When the forger gets ahead
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/generative-models/_fixed-detective_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_fixed-detective_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_mode-collapse_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_mode-collapse_exm.qmd >}}
 
 ## The best detective
 
@@ -178,13 +276,37 @@ The exercises are new.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/generative-models/_two-normals_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_two-normals_sol.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/generative-models/_best-discriminator_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_no-overlap_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_no-overlap_sol.qmd >}}
 
 # Adding and removing noise
 
 ## Adding noise
 
 <!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/generative-models/_keep-spread_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_keep-spread_sol.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/generative-models/_noise-twice_exr.qmd >}}
 
@@ -208,7 +330,7 @@ The exercises are new.
 
 {{< include _subfiles/generative-models/_forward-marginal_exm.qmd >}}
 
-## Removing noise
+## Removing noise in one jump
 
 <!-- heading shares the slide; do not re-flag -->
 
@@ -220,11 +342,73 @@ The exercises are new.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/generative-models/_guess-error_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_guess-error_sol.qmd >}}
+
+## Removing noise a step at a time
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/generative-models/_last-noise_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_last-noise_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_step-back_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_step-back_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_step-back-variance_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_step-back-variance_sol.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/generative-models/_diffusion-model_def.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/generative-models/_diffusion-model_exm.qmd >}}
+
+## Sampling from the model
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/generative-models/_diffusion-sample_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_diffusion-sample_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_sampling-path_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_one-jump_exm.qmd >}}
+
+## Telling the network the step
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/generative-models/_needs-step_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_needs-step_sol.qmd >}}
 
 ## Further reading
 

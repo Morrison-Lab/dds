@@ -1,0 +1,29 @@
+::: {#sol-three-cutoffs}
+
+```{python}
+#| code-fold: show
+three_cutoffs["mistakes"] = (
+    three_cutoffs["zeros_missed"] + three_cutoffs["ones_missed"]
+)
+three_cutoffs["risk"] = three_cutoffs["mistakes"] / len(ink_01)
+```
+
+The cutoff `r py$three_cutoffs$cutoff[2]`. <!-- check-term-links: allow: the cutoff on center ink, not a testing cutoff -->
+Its [empirical risk](https://morrison-lab.github.io/lds/chapters/first-model.html#def-empirical-risk) is its number of mistakes divided by the number of images: <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+`r py$three_cutoffs$mistakes[2]` / `r sum(py$is_01)` = `r sprintf("%.3f", py$three_cutoffs$risk[2])`,
+against `r sprintf("%.3f", py$three_cutoffs$risk[1])` for the cutoff `r py$three_cutoffs$cutoff[1]` <!-- check-term-links: allow: the cutoff on center ink, not a testing cutoff -->
+and `r sprintf("%.3f", py$three_cutoffs$risk[3])` for the cutoff `r py$three_cutoffs$cutoff[3]`. <!-- check-term-links: allow: the cutoff on center ink, not a testing cutoff -->
+So [empirical risk minimization](https://morrison-lab.github.io/lds/chapters/first-model.html#def-empirical-risk-minimization) over these three picks it.
+
+The low cutoff mislabels 0s whose center ink is above `r py$three_cutoffs$cutoff[1]`, <!-- check-term-links: allow: the cutoff on center ink, not a testing cutoff -->
+and the high cutoff mislabels 1s whose center ink is `r py$three_cutoffs$cutoff[3]` or less. <!-- check-term-links: allow: the cutoff on center ink, not a testing cutoff -->
+
+```{python}
+#| include: false
+# Stops the render if the comparison in the prose stops being true.
+assert three_cutoffs["risk"].idxmin() == 1, "the middle cutoff is not the best"
+assert three_cutoffs["ones_missed"][0] == 0, "the low cutoff misses 1s"
+assert three_cutoffs["zeros_missed"][2] == 0, "the high cutoff misses 0s"
+```
+
+:::

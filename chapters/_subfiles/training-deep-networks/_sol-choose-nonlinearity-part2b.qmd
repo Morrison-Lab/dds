@@ -5,7 +5,7 @@ so it keeps [learning](https://morrison-lab.github.io/lds/chapters/anatomy.html#
 slowly if it sits far out in the tail (@sol-choose-nonlinearity-part2).
 
 That difference between [saturated](#def-saturation) and nearly saturated matters for a unit negative on every example.
-The [ReLU unit](feedforward-networks.qmd#def-relu) is dead, with a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of $0$ that stays $0$ (@sol-relu-fix-part4b);
+The [ReLU unit](feedforward-networks.qmd#def-relu) is dead, with a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of $0$ that stays $0$ (@sol-relu-fix-part4b);
 the leaky one still receives $\leak$ of the gradient and can recover.
 
 :::

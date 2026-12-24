@@ -2,13 +2,17 @@
 
 #### The optimal discriminator
 
-For a fixed generator whose points have density $p_g$,
-and data with density $p$,
-the discriminator that maximizes $V(D, G)$ is
+For a fixed generator whose points have density $\gendens$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and data with density $\p$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+the discriminator that maximizes $\ganvalf{\disc}{\gen}$,
+among all [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with values from 0 to 1,
+is
 
 $$
-D^*(\vx) = \frac{p(\vx)}{p(\vx) + p_g(\vx)}
+\optdiscf{\vx} = \frac{\pf{\vx}}{\pf{\vx} + \gendensf{\vx}}
 $$
+
+wherever at least one of the two [densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is not 0.
 
 @goodfellow2014generative [section 4.1] prove it as their proposition 1.
 

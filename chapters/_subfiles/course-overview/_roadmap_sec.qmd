@@ -1,13 +1,28 @@
-These notes cover these topics, in this order;
-the [calendar](https://morrison-lab.github.io/csci481/chapters/calendar.html) says when each is taught.
+Six modules hold the lectures in these notes,
+and each module's page lists its lectures.
+The [calendar](https://morrison-lab.github.io/csci481/chapters/calendar.html) says when each lecture is taught.
 
-- Tensors and automatic differentiation in PyTorch
-- Feedforward networks, and backpropagation
-- Optimization for deep networks
-- Regularization, normalization and residual connections
-- Convolutional networks
-- Sequence models and language modeling
-- Attention and Transformers
-- Generative models: autoencoders, generative adversarial networks and diffusion
-- Running [deep learning](#def-deep-learning) experiments
-- Applications, large language models, and ethics
+1.  [Introduction and machine learning basics](module-basics.qmd):
+    this overview,
+    [a review of machine learning](ml-review.qmd),
+    and [tensors and automatic differentiation in PyTorch](pytorch-basics.qmd)
+2.  [Deep feedforward networks](module-feedforward.qmd):
+    [layers and activations](feedforward-networks.qmd),
+    [backpropagation](backpropagation.qmd),
+    and [training deep networks](training-deep-networks.qmd)
+3.  [Optimization and regularization](module-optimization.qmd):
+    [optimization](optimization.qmd),
+    [loading data in minibatches](data-loading.qmd),
+    [regularization](regularization.qmd),
+    and [normalization](normalization.qmd)
+4.  [Convolutional and recurrent networks](module-cnns-rnns.qmd):
+    [convolutional networks](cnns.qmd),
+    [recurrent networks](rnns.qmd),
+    and [language models](language-models.qmd)
+5.  [Practical methodology and applications](module-practice.qmd):
+    [running experiments](dl-experiments.qmd),
+    [attention and Transformers](attention-transformers.qmd),
+    [applications, including large language models](applications.qmd),
+    and [ethics](ethics.qmd)
+6.  [Deep generative models](module-generative.qmd):
+    [autoencoders, generative adversarial networks, and diffusion](generative-models.qmd)

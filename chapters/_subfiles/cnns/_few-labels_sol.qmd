@@ -13,7 +13,7 @@ print(np.round(scratch_accs, 3))
 
 Averaged over the `r py$n_draws` draws,
 the network classifies `r sprintf("%.1f%%", 100 * py$scratch_acc)` of the `r length(py$y_high_test)` test images correctly.
-Its [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) ranges from `r sprintf("%.1f%%", 100 * min(unlist(py$scratch_accs)))` to `r sprintf("%.1f%%", 100 * max(unlist(py$scratch_accs)))`,
+Its [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) ranges from `r sprintf("%.1f%%", 100 * min(unlist(py$scratch_accs)))` to `r sprintf("%.1f%%", 100 * max(unlist(py$scratch_accs)))`,
 depending on which 20 images it was given.
 
 :::

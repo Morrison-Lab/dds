@@ -1,0 +1,11 @@
+::: {#exr-no-overlap}
+
+#### A perfect detective
+
+Suppose that the real points are uniform on $[2, 3]$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+that the made-up points are uniform on $[0, 1]$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+and that the discriminator is the best one, $\optdisc$.
+The generator moves one made-up point $x$, with $0 < x < 1$, slightly to the right. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+How does $\logf{1 - \optdiscf{x}}$, its term of @eq-gan-value, change?
+
+:::

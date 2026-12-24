@@ -2,20 +2,46 @@
 
 ```{python}
 #| code-fold: show
-z = torch.tensor([2.0, 1.0, 0.0])
+with torch.no_grad():
+    z = lm(torch.tensor([[index[ch] for ch in prompt]]))[0][0, -1]
 divisors = [0.5, 1.0, 2.0]
 softened = [torch.softmax(z / d, dim=0) for d in divisors]
-first = [p[0].item() for p in softened]
-print(softened)
-# The prose below says dividing by 0.5 gives the first symbol the most.
-assert first[0] > first[1] > first[2]
+top = z.argsort(descending=True)[:10]
+top_p = [p[top[0]].item() for p in softened]
+print(repr(chars[top[0].item()]), top_p)
+# The prose and the alt text below say dividing by 0.5 gives the most likely
+# character the most probability, and dividing by 2 gives it the least.
+assert top_p[0] > top_p[1] > top_p[2]
 ```
 
-Dividing by 0.5 gives the first symbol probability `r sprintf("%.2f", py$first[[1]])`,
-against `r sprintf("%.2f", py$first[[2]])` for $\vz$ itself and `r sprintf("%.2f", py$first[[3]])` for $\vz / 2$.
+::: {#fig-sharpen}
+
+```{python}
+#| fig-alt: "Three bar charts of the probabilities of the ten most likely next characters, for the logits divided by 0.5, by 1 and by 2. The bars fall from left to right in each chart. The first bar is tallest for the division by 0.5 and shortest for the division by 2, where the bars are closest to level."
+top_labels = [repr(chars[i])[1:-1] for i in top.tolist()]
+spreads = [(p[top[0]] - p[top[-1]]).item() for p in softened]
+# The alt text says the bars are closest to level for the division by 2.
+assert spreads[2] < min(spreads[:2])
+fig, axes = plt.subplots(1, 3, figsize=(9, 3), sharey=True)
+for ax, p, d in zip(axes, softened, divisors):
+    ax.bar(range(10), p[top].numpy());
+    ax.set_xticks(range(10), top_labels);
+    ax.set_title(f"logits divided by {d:g}");
+    ax.set_xlabel("next character");
+axes[0].set_ylabel("probability");
+fig.tight_layout();
+plt.show()
+```
+
+The [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)'s ten most likely characters after `"MENENIUS:\n"`, with its [logits](feedforward-networks.qmd#def-logits) divided by three numbers.
+
+:::
+
+Dividing by 0.5 gives the most likely character [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) `r sprintf("%.2f", py$top_p[[1]])`,
+against `r sprintf("%.2f", py$top_p[[2]])` for $\vz$ itself and `r sprintf("%.2f", py$top_p[[3]])` for $\vz / 2$.
 Dividing by a number below 1 spreads the [logits](feedforward-networks.qmd#def-logits) apart,
 which moves probability to the largest;
 dividing by a number above 1 brings them together,
-which moves the probabilities toward $1/3$ each.
+which moves the probabilities toward $1 / `r py$n_chars`$ each.
 
 :::

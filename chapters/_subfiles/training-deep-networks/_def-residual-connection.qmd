@@ -2,7 +2,7 @@
 
 #### Residual connection (skip connection, shortcut connection)
 
-A **residual connection** around [hidden layer](feedforward-networks.qmd#def-hidden-layer) $k$ adds the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [input](https://morrison-lab.github.io/pds/expectation.html#def-input) to its output,
+A **residual connection** around [hidden layer](feedforward-networks.qmd#def-hidden-layer) $k$ adds the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) to its output,
 so that the layer computes
 
 $$\vhidval^{(k)} = \vhidval^{(k-1)} + f\paren{\va^{(k)}}

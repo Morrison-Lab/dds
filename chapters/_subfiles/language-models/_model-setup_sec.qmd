@@ -32,7 +32,9 @@ def train_lm(net, n_steps, seed=0):
     generator = torch.Generator().manual_seed(seed)
     net.train()
     for step in range(n_steps):
-        starts = torch.randint(0, n_train - seq_len - 1, (batch_size,), generator=generator)
+        starts = torch.randint(
+            0, n_train - seq_len - 1, (batch_size,), generator=generator
+        )
         x = torch.stack([train_ids[s:s + seq_len] for s in starts])
         y = torch.stack([train_ids[s + 1:s + seq_len + 1] for s in starts])
         logits, _ = net(x)

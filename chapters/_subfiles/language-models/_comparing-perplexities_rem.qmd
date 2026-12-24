@@ -1,0 +1,13 @@
+::: {#rem-comparing-perplexities}
+
+#### Comparing two perplexities
+
+A [perplexity](#def-perplexity) belongs to a [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) and a text together.
+Of two [language models](#def-language-model) that use the same symbols and are scored on the same text,
+the one with the lower perplexity gives that text the higher [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), <!-- check-term-links: allow: lower is an ordinary comparison of numbers here -->
+because the perplexity is that probability raised to the power $-1/n$. <!-- check-term-links: allow: an exponent, in the ordinary sense -->
+Perplexities are comparable only between models with the same set of possible symbols
+[@jurafsky2026slp, section 3.3].
+So the perplexity of a model of characters says nothing about whether it beats a model of words.
+
+:::

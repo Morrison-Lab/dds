@@ -47,14 +47,14 @@ fig.tight_layout();
 plt.show()
 ```
 
-Final validation [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) of each run in the sweep, and the mean over the three seeds at each [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate).
+Final validation [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) of each run in the sweep, and the mean over the three seeds at each [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate).
 
 :::
 
 [Width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 8 does best with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) `r py$best_rate_8`,
 and width 512 with `r py$best_rate_512`.
 At learning rate 0.1,
-width 512's mean [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) is higher by `r sprintf("%.3f", py$gap_at_01)`.
+width 512's mean [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) is higher by `r sprintf("%.3f", py$gap_at_01)`.
 With each width at its own best rate,
 width 512's mean accuracy is higher by `r sprintf("%.3f", py$gap_at_best)`,
 `r sprintf("%.0f", py$gap_at_best / py$seed_sd)` times the seed-to-seed standard deviation of @sol-seed-spread.

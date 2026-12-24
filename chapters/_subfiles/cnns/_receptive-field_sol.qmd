@@ -14,7 +14,7 @@ At $(4, 4)$, the second layer's output reads a $3 \times 3$ block of the first l
 rows and columns 3 to 5.
 Each of those 9 outputs of the first layer reads its own $3 \times 3$ block of the input,
 so together they read rows and columns 2 to 6.
-The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of that one output with respect to the input,
+The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of that one output with respect to the input,
 printed as 1 where it is not 0,
 is not 0 on a block of `r py$rows_seen` rows by `r py$cols_seen` columns.
 Every other pixel leaves the output unchanged.

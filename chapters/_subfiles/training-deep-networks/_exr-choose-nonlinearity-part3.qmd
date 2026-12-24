@@ -4,7 +4,7 @@
 
 Use the setup of @exr-choose-nonlinearity.
 
-Repeating @sec-vanishing-experiment with each function in turn gives the ratio of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $1$ to the gradient at the output, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Repeating @sec-vanishing-experiment with each function in turn gives the ratio of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $1$ to the gradient at the output, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 the root [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) square (RMS) of the hidden [units](feedforward-networks.qmd#def-unit)' [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 and the share of hidden units whose derivative is below $`r flat_cut`$:
 

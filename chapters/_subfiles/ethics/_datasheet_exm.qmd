@@ -19,7 +19,7 @@ from the description that comes with them [@alpaydin1998optdigits]:
 - **Cleaning:** each 32 by 32 image was cut into 4 by 4 blocks,
   and the number of on pixels in each block counted.
 - **Uses:** the authors kept the test writers apart from the training writers,
-  to measure [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy) on new writers.
+  to measure [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) on new writers.
 - **Distribution:** the UCI Machine Learning Repository, <!-- check-term-links: allow -->
   under a CC BY 4.0 license.
 

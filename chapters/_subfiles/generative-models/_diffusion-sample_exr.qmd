@@ -1,0 +1,9 @@
+::: {#exr-diffusion-sample}
+
+#### New eruptions from noise
+
+Write a function that starts from draws of $\dNf{\vzero, \idmat}$
+and takes the $T$ steps back of @def-diffusion-model with `predictor`.
+Use it to make 1,000 eruptions.
+
+:::

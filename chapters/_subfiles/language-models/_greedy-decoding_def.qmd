@@ -1,0 +1,11 @@
+::: {#def-greedy-decoding}
+
+#### Greedy decoding
+
+**Greedy decoding** generates text from a [language model](#def-language-model)
+by taking the most likely next symbol at every step
+[@jurafsky2026slp, section 7.6.1].
+It draws nothing [at random](https://morrison-lab.github.io/pds/notation.html#def-random),
+so one [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) and one prompt always give the same text.
+
+:::

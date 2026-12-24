@@ -1,0 +1,4 @@
+::: {.reading}
+PyTorch's tutorial [Datasets & DataLoaders](https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html) loads images from files. <!-- check-term-links: allow: pictures -->
+Raschka, Liu, and Mirjalili build [data loader](#def-data-loader)s from [tensors](pytorch-basics.qmd#def-tensor) and from local files [@raschka2022mlpytorch, chapter 12].
+:::

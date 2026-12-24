@@ -1,0 +1,20 @@
+::: {#sol-first-names}
+
+```{python}
+#| code-fold: show
+for batch in DataLoader(pair_names, batch_size=3):
+    print(type(batch))
+    print(*batch, sep="\n")
+    break
+```
+
+```{python}
+#| include: false
+assert batch == [pair_names[0], pair_names[1], pair_names[2]]
+```
+
+The first [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) is a list of the first three examples.
+The code leaves the loop there,
+so it never makes the examples of the later minibatches.
+
+:::

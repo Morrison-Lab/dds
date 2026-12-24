@@ -1,0 +1,9 @@
+::: {#exr-one-car}
+
+#### One car at a time
+
+PyTorch's `TensorDataset` wraps [tensors](pytorch-basics.qmd#def-tensor) whose first dimension has one position for each example. <!-- check-term-links: allow: a dimension of a tensor -->
+Suppose `cars = TensorDataset(x_train, mpg_train)` wraps the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) cars.
+What does `cars[0]` return?
+
+:::
