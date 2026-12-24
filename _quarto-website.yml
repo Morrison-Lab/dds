@@ -444,6 +444,8 @@ format:
       # fvextra wraps, and stops with "no open structure on the stack".
       # So the redefinition below tags each source line as one line of code, as
       # LaTeX does without fvextra, and pauses tagging while fvextra wraps it.
+      # The tagging commands here work in the LaTeX release of 2026-11-01;
+      # a much older one stops with an "undefined control sequence" error.
       - text: |
           \usepackage{fvextra}
           \makeatletter
