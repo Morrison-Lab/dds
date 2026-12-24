@@ -1,0 +1,18 @@
+::: {#exr-schedule-helps}
+
+#### Does the schedule help?
+
+The [MLP](feedforward-networks.qmd#def-feedforward-network) that `make_mlp()` builds is trained for 10 [epoch](@lds:def-epoch)s on [minibatches](@lds:def-minibatch) of 32,
+by `torch.optim.SGD` with [momentum](@vcods:def-momentum) 0.9 and [learning rate](@lds:def-learning-rate) 0.2,
+under three schedules:
+
+- the same learning rate at every step;
+- [cosine decay](@vcods:def-cosine-decay) to 0 at the end of [training](@lds:def-training);
+- [learning-rate warmup](#def-warmup) over the first epoch,
+  then cosine decay to 0 at the end of training.
+
+Each schedule is run 10 times,
+from 10 different draws of the starting [weights](@lds:def-parameter) and orders of the images. <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+Which schedule reaches the lowest training [loss](@pds:def-loss-function) on average?
+
+:::

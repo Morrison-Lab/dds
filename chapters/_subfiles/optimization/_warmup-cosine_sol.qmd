@@ -2,14 +2,7 @@
 
 ```{python}
 #| code-fold: show
-#| fig-alt: >-
-#|   Learning rate against step for 1,000 steps:
-#|   a straight ramp from near 0 to 0.1 over the first 100 steps,
-#|   then a half cosine curve down to 0 at step 1,000.
-n_warmup, n_steps = 100, 1000
-
-
-def warmup_cosine(step):
+def warmup_cosine(step, n_warmup=100, n_steps=1000):
     # The factor that multiplies the base learning rate at this step.
     if step < n_warmup:
         return (step + 1) / n_warmup
@@ -21,29 +14,51 @@ schedule_mlp = make_mlp()
 sgd = torch.optim.SGD(schedule_mlp.parameters(), lr=0.1)
 scheduler = torch.optim.lr_scheduler.LambdaLR(sgd, warmup_cosine)
 rates = []
-for step in range(n_steps):
+for step in range(1000):
     rates.append(sgd.param_groups[0]["lr"])
     sgd.step()
     scheduler.step()
+rate_550 = rates[550]
+print(f"{rate_550:.3f}")
+```
 
+```{python}
+#| include: false
+# The alt text and the prose describe this plot; stop the render if it does not fit.
+assert np.all(np.diff(rates[:100]) > 0) and np.all(np.diff(rates[100:]) < 0)
+assert rates[0] == 0.001 and max(rates) == 0.1 and rates[-1] < 1e-6
+```
+
+::: {#fig-warmup-cosine}
+
+```{python}
+#| fig-alt: >-
+#|   Learning rate against step for 1,000 steps:
+#|   a straight ramp from near 0 to 0.1 over the first 100 steps,
+#|   then a half cosine curve down to 0 at step 1,000.
 fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
 ax.plot(rates);
 ax.set_xlabel("step");
 ax.set_ylabel("learning rate");
 plt.show()
-rate_550 = rates[550]
 ```
+
+[Learning rate](@lds:def-learning-rate) at each of 1,000 steps:
+[warmup](#def-warmup) to 0.1 over 100 steps,
+then [cosine decay](@vcods:def-cosine-decay) to 0.
+
+:::
 
 `r sprintf("%.3f", py$rate_550)`.
 Step 550 is halfway through the cosine part,
 from step 100 to step 1,000,
-and halfway there [cosine decay](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-cosine-decay) gives half the base [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate),
+and halfway there [cosine decay](@vcods:def-cosine-decay) gives half the base [learning rate](@lds:def-learning-rate),
 since $\frac{1}{2}\paren{1 + \cosf{\frac{\pi}{2}}} = \frac{1}{2}$.
 The loop calls `scheduler.step()` after `sgd.step()`,
 the order PyTorch expects,
 and `train()` in @sol-minibatch-epochs does the same at every minibatch.
 Here `sgd.step()` changes nothing,
-since no [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) have been computed;
+since no [gradients](@lds:def-gradient) have been computed;
 it is there only to show the order.
 
 :::

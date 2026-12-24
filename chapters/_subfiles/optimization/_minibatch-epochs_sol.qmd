@@ -2,10 +2,6 @@
 
 ```{python}
 #| code-fold: show
-#| fig-alt: >-
-#|   Training loss after each of 10 epochs for full-batch gradient descent and for minibatches of 32.
-#|   The full-batch loss falls slowly;
-#|   the minibatch loss falls much faster and ends far lower.
 def train(mlp, optimizer, n_epochs, batch_size, scheduler=None, seed=0):
     # Minibatch training; returns the training loss after each epoch.
     shuffler = torch.Generator().manual_seed(seed)
@@ -25,10 +21,28 @@ def train(mlp, optimizer, n_epochs, batch_size, scheduler=None, seed=0):
 
 
 full_mlp = make_mlp()
-full_losses = train(full_mlp, torch.optim.SGD(full_mlp.parameters(), lr=0.5), 10, n_train)
+full_sgd = torch.optim.SGD(full_mlp.parameters(), lr=0.5)
+full_losses = train(full_mlp, full_sgd, 10, n_train)
 mini_mlp = make_mlp()
-mini_losses = train(mini_mlp, torch.optim.SGD(mini_mlp.parameters(), lr=0.1), 10, 32)
+mini_sgd = torch.optim.SGD(mini_mlp.parameters(), lr=0.1)
+mini_losses = train(mini_mlp, mini_sgd, 10, 32)
+print(f"full batch: {full_losses[-1]:.2f}, minibatches: {mini_losses[-1]:.2f}")
+```
 
+```{python}
+#| include: false
+# The alt text and the prose describe this plot; stop the render if it does not fit.
+assert all(m < f for m, f in zip(mini_losses, full_losses)) and mini_losses[-1] < full_losses[-1] / 4
+assert np.all(np.diff(full_losses) < 0) and full_losses[-1] > full_losses[0] / 2
+```
+
+::: {#fig-minibatch-epochs}
+
+```{python}
+#| fig-alt: >-
+#|   Training loss after each of 10 epochs for full-batch gradient descent and for minibatches of 32.
+#|   The full-batch loss falls slowly;
+#|   the minibatch loss falls much faster and ends far lower.
 fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
 ax.plot(range(1, 11), full_losses, marker="o", label="full batch");
 ax.plot(range(1, 11), mini_losses, marker="o", label="minibatches of 32");
@@ -38,11 +52,16 @@ ax.legend();
 plt.show()
 ```
 
+[Training](@lds:def-training) [loss](@pds:def-loss-function) of the digits [MLP](feedforward-networks.qmd#def-feedforward-network) after each pass over the training images, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
+for two [batch sizes](@lds:def-minibatch).
+
+:::
+
 Minibatches win by far:
-after 10 [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch)s the training loss is `r sprintf("%.2f", py$mini_losses[[10]])` for minibatches of 32
+after 10 [epoch](@lds:def-epoch)s the training loss is `r sprintf("%.2f", py$mini_losses[[10]])` for minibatches of 32
 and `r sprintf("%.2f", py$full_losses[[10]])` for the full batch.
 An epoch costs about the same either way,
-since it computes the loss and its [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) once for each training image.
+since it computes the loss and its [gradient](@lds:def-gradient) once for each training image.
 Full-batch descent spends that cost on one step per epoch,
 while the minibatch version spends it on many smaller, noisier steps,
 each of which already points roughly downhill.

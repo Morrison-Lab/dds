@@ -1,0 +1,74 @@
+::: {#sol-momentum-alternating}
+
+Unrolling the update as in @sol-momentum-long-run, <!-- check-term-links: allow: repeated substitution, not unrolling a recurrent network -->
+the [gradient](@lds:def-gradient) from $k$ steps ago enters $\vv_t$ with factor $\beta^k$:
+
+$$
+\begin{aligned}
+\vv_t
+&= \vg_t + \beta \vg_{t - 1} + \dots + \beta^{t - 1} \vg_1
+&& \text{(apply the update $t$ times)} \\
+&= (-1)^{t - 1} \paren{1 - \beta + \beta^2 - \dots + (-\beta)^{t - 1}} \vg
+&& \text{(since $\vg_{t - k} = (-1)^k \vg_t$)} \\
+&= (-1)^{t - 1} \frac{1 - (-\beta)^t}{1 + \beta} \vg
+&& \text{(geometric series)}
+\end{aligned}
+$$
+
+Since $(-\beta)^t \to 0$,
+the [size](@lads:def-norm) of $\vv_t$ approaches $\frac{1}{1 + \beta}$ times the size of $\vg$.
+
+```{python}
+#| code-fold: show
+beta, n_momentum_steps = 0.9, 40
+momentum_factors = {"steady gradient": [], "alternating gradient": []}
+for name, sign in [("steady gradient", 1), ("alternating gradient", -1)]:
+    v = 0.0
+    for t in range(1, n_momentum_steps + 1):
+        v = beta * v + sign ** (t - 1)
+        momentum_factors[name].append(v)
+steady_limit, alternating_limit = 1 / (1 - beta), 1 / (1 + beta)
+print(f"steady: {steady_limit:.2f}, alternating: {alternating_limit:.2f}")
+```
+
+```{python}
+#| include: false
+# The alt text and the prose describe this plot; stop the render if it does not fit.
+steady, alternating = (np.array(f) for f in momentum_factors.values())
+assert np.all(np.diff(steady) > 0) and 9.8 < steady[-1] < steady_limit
+assert np.all(alternating[:-1] * alternating[1:] < 0)
+assert np.abs(alternating).max() == 1 and abs(abs(alternating[-1]) - alternating_limit) < 0.01
+```
+
+::: {#fig-momentum-factors}
+
+```{python}
+#| fig-alt: >-
+#|   The multiple of g in the velocity against the step number, for 40 steps at beta 0.9.
+#|   With a steady gradient it climbs toward a dotted line at 10.
+#|   With an alternating gradient it switches sign at every step,
+#|   in a band around 0 that narrows from 1 to about 0.5 on either side.
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+steps = range(1, n_momentum_steps + 1)
+for (name, factors), marker in zip(momentum_factors.items(), ["o", "s"]):
+    ax.plot(steps, factors, marker=marker, markersize=3, label=name);
+ax.axhline(steady_limit, color="gray", linestyle=":");
+ax.set_xlabel("step");
+ax.set_ylabel("multiple of g in the velocity");
+ax.legend(loc="center right");
+plt.show()
+```
+
+The velocity $\vv_t$ of [momentum](@vcods:def-momentum) as a multiple of $\vg$, <!-- check-term-links: allow: momentum is linked in this line, and its velocity is part of that definition -->
+for $\beta = 0.9$.
+The dotted line is the [limit](@mds:def-sequence-limit) $1 / (1 - \beta)$ of @sol-momentum-long-run. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::
+
+With $\beta = 0.9$ that factor is `r sprintf("%.2f", py$alternating_limit)`,
+against `r sprintf("%.0f", py$steady_limit)` for a steady [gradient](@lds:def-gradient).
+So for gradient parts of equal size,
+[momentum](@vcods:def-momentum) steps `r sprintf("%.0f", py$steady_limit / py$alternating_limit)` times as far along the valley as across it,
+where plain [gradient descent](@vcods:def-gradient-descent) steps equally far in both directions. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

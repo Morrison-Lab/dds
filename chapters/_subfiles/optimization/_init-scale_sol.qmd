@@ -2,38 +2,80 @@
 
 ```{python}
 #| code-fold: show
-def last_layer_sd(scale, depth=10, width=256):
-    # scale(n_in) gives the standard deviation of the weights of a layer with n_in inputs.
+def layer_sds(scale, depth=10, width=256):
+    # The standard deviation of the pixels, then of the values after each layer.
+    # scale(n_in): the standard deviation of the weights, given n_in inputs.
     torch.manual_seed(0)
     h = x_train
+    sds = [h.std().item()]
     for layer in range(depth):
         n_in = h.shape[1]
         weight = scale(n_in) * torch.randn(width, n_in)
         h = torch.relu(h @ weight.T)
-    return h.std().item()
+        sds.append(h.std().item())
+    return sds
 
 
-init_sd = {
-    "small": last_layer_sd(lambda n_in: 0.01),
-    "he": last_layer_sd(lambda n_in: math.sqrt(2 / n_in)),
-    "large": last_layer_sd(lambda n_in: 0.2),
-    "pixels": x_train.std().item(),
+init_sds = {
+    "0.2": layer_sds(lambda n_in: 0.2),
+    "square root of 2 / n_in": layer_sds(lambda n_in: math.sqrt(2 / n_in)),
+    "0.01": layer_sds(lambda n_in: 0.01),
 }
-print(init_sd)
+large_sds, he_sds, small_sds = init_sds.values()
+for name, sds in init_sds.items():
+    print(f"{name}: {sds[0]:.2g} at the pixels, {sds[-1]:.2g} after 10 layers")
 ```
 
-The pixels have standard deviation `r sprintf("%.2f", py$init_sd[["pixels"]])`.
+```{python}
+#| include: false
+# The alt text and the prose describe this plot; stop the render if it does not fit.
+log_steps = {name: np.diff(np.log10(sds)) for name, sds in init_sds.items()}
+assert np.all(log_steps["0.01"] < -0.8) and np.all(log_steps["0.2"] > 0)
+assert -10.5 < np.log10(small_sds[-1] / small_sds[0]) < -9.5
+assert 2.5 < np.log10(large_sds[-1] / large_sds[0]) < 3.5
+assert 0.5 < min(he_sds) / he_sds[0] and max(he_sds) / he_sds[0] < 1.5
+```
+
+::: {#fig-init-scale}
+
+```{python}
+#| fig-alt: >-
+#|   Standard deviation of the values on a log scale against layer number, from the pixels at layer 0 to layer 10,
+#|   for three scales of the starting weights.
+#|   With standard deviation 0.01 the points fall along a nearly straight line, through ten orders of magnitude.
+#|   With standard deviation 0.2 they rise along a nearly straight line, through about three.
+#|   With the square root of 2 over the number of inputs they stay nearly level.
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+for (name, sds), marker in zip(init_sds.items(), ["^", "o", "s"]):
+    ax.semilogy(range(11), sds, marker=marker, label=name);
+ax.set_xlabel("layer (0 = pixels)");
+ax.set_ylabel("standard deviation of values");
+ax.legend(title="sd of the weights");
+plt.show()
+```
+
+[Standard deviation](@sds:def-sample-sd) of the values after each of 10 random [ReLU](feedforward-networks.qmd#def-relu) [layers](@lds:def-layer), <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+for three standard deviations $\sigma$ of the starting [weights](@lds:def-parameter).
+
+:::
+
+The pixels have [standard deviation](@sds:def-sample-sd) `r sprintf("%.2f", py$he_sds[[1]])`.
 After 10 layers,
-$\sigma = 0.01$ leaves values with standard deviation about $10^{`r round(log10(py$init_sd[["small"]]))`}$,
-$\sigma = 0.2$ gives about $10^{`r round(log10(py$init_sd[["large"]]))`}$,
-and $\sigma = \sqrt{2 / n_{\text{in}}}$ gives `r sprintf("%.2f", py$init_sd[["he"]])`,
+$\sigma = 0.01$ leaves values with standard deviation about $10^{`r round(log10(py$small_sds[[11]]))`}$,
+$\sigma = 0.2$ gives about $10^{`r round(log10(py$large_sds[[11]]))`}$,
+and $\sigma = \sqrt{2 / n_{\text{in}}}$ gives `r sprintf("%.2f", py$he_sds[[11]])`,
 close to where it started.
 Each layer multiplies the typical size of the values by about $\sigma \sqrt{n_{\text{in}} / 2}$:
 the weighted sum of $n_{\text{in}}$ values has variance proportional to $n_{\text{in}} \sigma^2$,
 and the [ReLU](feedforward-networks.qmd#def-relu) zeroes about half of the results.
-That factor is 1 for $\sigma^2 = 2 / n_{\text{in}}$,
+From the second layer on, $n_{\text{in}} = 256$,
+so that factor is about `r sprintf("%.2f", 0.01 * sqrt(256 / 2))` for $\sigma = 0.01$
+and `r sprintf("%.2f", 0.2 * sqrt(256 / 2))` for $\sigma = 0.2$,
+the same at every layer.
+A constant factor per layer is a straight line on @fig-init-scale's log scale. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+The factor is 1 for $\sigma^2 = 2 / n_{\text{in}}$,
 which is [He initialization](training-deep-networks.qmd#def-he-initialization) [@he2015delving].
 Since [backpropagation](backpropagation.qmd#def-backpropagation) multiplies by the same weight matrices on the way back,
-the [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) shrink or grow layer by layer in the same way.
+the [gradients](@lds:def-gradient) shrink or grow layer by layer in the same way.
 
 :::

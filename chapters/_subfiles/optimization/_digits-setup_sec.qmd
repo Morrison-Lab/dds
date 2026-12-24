@@ -30,7 +30,7 @@ print(make_mlp())
 
 The exercises use the `r format(nrow(py$digits), big.mark = ",")` digits of [`data/optdigits-test.csv`](data/optdigits-test.csv) [@alpaydin1998optdigits],
 split as in the [feedforward networks chapter](feedforward-networks.qmd),
-with `r format(py$n_train, big.mark = ",")` images in the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set).
+with `r format(py$n_train, big.mark = ",")` images in the [training set](@lds:def-training-set).
 `make_mlp()` builds that chapter's [MLP](feedforward-networks.qmd#def-feedforward-network),
 with the same starting weights each time,
 so that every method below starts from the same place.
