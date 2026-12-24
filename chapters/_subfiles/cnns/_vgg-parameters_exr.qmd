@@ -4,12 +4,12 @@
 
 VGG-16 reads photos of $224 \times 224$ pixels with 3 [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) [@simonyan2015vgg, section 2].
 Its 13 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) have $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter),
-and come in groups of 2, 2, 3, 3 and 3 [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). <!-- check-term-links: allow: groups in the ordinary sense, layers that follow one another -->
-The layers of the five groups return 64, 128, 256, 512 and 512 channels. <!-- check-term-links: allow: groups in the ordinary sense -->
+and come in groups of 2, 2, 3, 3, and 3 [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). <!-- check-term-links: allow: groups in the ordinary sense, layers that follow one another -->
+The layers of the five groups return 64, 128, 256, 512, and 512 channels. <!-- check-term-links: allow: groups in the ordinary sense -->
 A [max pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer follows each group, <!-- check-term-links: allow: groups in the ordinary sense -->
 and the last one returns 512 [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) of $7 \times 7$ pixels.
 Then come 3 [fully connected layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected),
-with 4,096, 4,096 and 1,000 outputs.
+with 4,096, 4,096, and 1,000 outputs.
 Which have more [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), the convolutional layers or the fully connected ones? <!-- check-term-links: allow: linked as a whole phrase earlier in this div -->
 
 ```{python}

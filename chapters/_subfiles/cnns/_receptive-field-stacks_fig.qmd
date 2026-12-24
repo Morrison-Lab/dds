@@ -2,7 +2,7 @@
 
 ```{python}
 #| code-fold: true
-#| fig-alt: "Three 9 by 9 grids of input pixels, for stacks of 1, 2 and 3 convolutional layers. The shaded pixels form a centered square 3, 5 and 7 pixels wide, and a dot marks the center pixel of each grid."
+#| fig-alt: "Three 9 by 9 grids of input pixels, for stacks of 1, 2, and 3 convolutional layers. The shaded pixels form a centered square 3, 5, and 7 pixels wide, and a dot marks the center pixel of each grid."
 def pixels_seen(n_layers, side=9):
     # Which input pixels reach the center output of a stack of 3-by-3 layers.
     # Every weight is 1, so that no two paths cancel.
@@ -30,7 +30,7 @@ for n_layers, ax in zip([1, 2, 3], axes):
 plt.show()
 ```
 
-The [receptive field](#def-receptive-field) of one [unit](feedforward-networks.qmd#def-unit) after 1, 2 and 3 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter).
+The [receptive field](#def-receptive-field) of one [unit](feedforward-networks.qmd#def-unit) after 1, 2, and 3 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter).
 The dot marks the position of the unit.
 
 :::
