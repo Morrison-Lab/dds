@@ -73,6 +73,8 @@ so never link the videos or name the login here.
   `strip-html-comments.lua` keeps HTML comments out of the served page;
   `watch-callouts.lua` gives the "Watch" and "Read" callouts their ids.
 - `_extensions/` --- vendored Quarto extensions; do not review or modify them here.
+  Of [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx), `_quarto.yml` runs `cross-site-xrefs.lua`,
+  which turns `[Adam](@vcods:def-adam)` into a link to that id on another of the lab's sites.
 - `latex-macros/` --- the [`Morrison-Lab/macros`](https://github.com/Morrison-Lab/macros) submodule,
   loaded on every page in every format.
   Prefer a macro wherever one names the concept.
