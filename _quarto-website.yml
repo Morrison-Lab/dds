@@ -61,7 +61,7 @@ project:
 website:
   title: "Deep Learning"
   site-url: &site-url https://morrison-lab.github.io/dds/
-  description: "Lecture materials for CSCI 481: Deep Learning"
+  description: "Lecture materials for CSCI 481/581: Deep Learning"
   # Adds "Edit this page" and "Report an issue" links to each web page.
   # https://quarto.org/docs/websites/website-navigation.html#github-links
   repo-url: https://github.com/Morrison-Lab/dds
@@ -348,7 +348,7 @@ format:
     html-math-method: mathjax
     number-sections: true
     number-depth: 3
-    subject: "CSCI 481"
+    subject: "CSCI 481/581"
   revealjs:
     df-print: paged
     # `revealjs-html-links` puts a `Webpage version` link in each deck's
