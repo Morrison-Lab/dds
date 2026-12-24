@@ -1,0 +1,12 @@
+::: {#rem-which-normalization}
+
+#### Which normalization to use
+
+- **[Batch normalization](#def-batch-norm)** suits [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) trained on large [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) of [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of one size. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+  The image networks of @he2016resnet use it. <!-- check-term-links: allow: a picture, not the image of a function -->
+- **[Layer normalization](#def-layer-norm)** never uses other examples,
+  so it also works for a minibatch of one
+  and for [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of different lengths [@ba2016layer]. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+  The Transformer of @vaswani2017attention uses it.
+
+:::

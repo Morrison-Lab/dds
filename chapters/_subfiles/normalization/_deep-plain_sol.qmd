@@ -4,16 +4,30 @@
 #| code-fold: show
 plain_grad = first_layer_grad(make_deep())
 plain_loss, plain_acc = train(make_deep())
-plain_std = last_block_std(make_deep())
-print(plain_grad, plain_loss, plain_acc, plain_std)
+plain_spread = image_spread(make_deep())
+print(plain_grad, plain_loss, plain_acc)
+print([f"{spread:.1e}" for spread in plain_spread])
+```
+
+```{python}
+#| include: false
+# The prose below says that the spread collapses; stop the render if it does not.
+assert plain_spread[-1] < 1e-4 * plain_spread[0]
+assert plain_grad < 1e-4
 ```
 
 `r if (py$plain_loss > 0.9 * py$chance_loss) "No" else "Yes"`.
-Its training loss after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) is `r sprintf("%.3f", py$plain_loss)`,
-against $\log 10 \approx `r sprintf("%.3f", py$chance_loss)`$ for probabilities of $\frac{1}{10}$.
+Its training loss after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) is `r sprintf("%.3f", py$plain_loss)`,
+against $\logf{10} \approx `r sprintf("%.3f", py$chance_loss)`$ for probabilities of $\frac{1}{10}$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 It classifies `r sprintf("%.1f", 100 * py$plain_acc)`% of the test images correctly.
-The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) that reaches its first layer has size `r sprintf("%.1e", py$plain_grad)`.
-The last block's output has standard deviation `r sprintf("%.1e", py$plain_std)`.
-`r if (py$plain_grad < 1e-4) "So the gradient vanishes before it reaches the first layer, as in the [backpropagation chapter](backpropagation.qmd#def-vanishing-gradient)." else ""`
+
+The spread shows why.
+A [unit](feedforward-networks.qmd#def-unit) of the first block has a [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of `r sprintf("%.1e", py$plain_spread[[1]])` across images, on average. <!-- check-term-links: allow: a building block of the network, not a block matrix -->
+By the last block that spread is `r sprintf("%.1e", py$plain_spread[[20]])`, <!-- check-term-links: allow: a building block of the network, not a block matrix -->
+so every image gives almost the same output,
+and the last [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) has nothing to tell the digits apart with.
+The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) shrinks on its way back too:
+at the first layer it has size `r sprintf("%.1e", py$plain_grad)`, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+the [vanishing gradient](backpropagation.qmd#def-vanishing-gradient) of the [backpropagation](backpropagation.qmd#def-backpropagation) chapter.
 
 :::

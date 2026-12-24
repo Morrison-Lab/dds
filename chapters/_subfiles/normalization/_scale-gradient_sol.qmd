@@ -1,0 +1,62 @@
+:::: {.grad-only}
+
+::: {#sol-scale-gradient}
+
+Multiplying $\matr{W}$ by $c$ divides the gradient by $c$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+By @sol-batch-norm-shift-scale with $d = 0$,
+the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) is the same at $c \matr{W}$ as at $\matr{W}$:
+
+$$
+\lossf{c \matr{W}} = \lossf{\matr{W}} \quad \text{for every } \matr{W}.
+$$
+
+Differentiate both sides with respect to $\matr{W}$.
+The chain rule gives a factor of $c$ on the left:
+
+$$
+\begin{aligned}
+c \, \grad \lossf{c \matr{W}} &= \grad \lossf{\matr{W}}
+&& \text{(chain rule)} \\
+\grad \lossf{c \matr{W}} &= \frac{1}{c} \grad \lossf{\matr{W}}
+&& \text{(divide by $c$)}.
+\end{aligned}
+$$
+
+```{python}
+#| code-fold: show
+_ = torch.manual_seed(2)
+scaled_net = nn.Sequential(
+    nn.Linear(64, 64, bias=False),
+    nn.BatchNorm1d(64, eps=1e-12),
+    nn.ReLU(),
+    nn.Linear(64, 10),
+)
+
+
+def weight_grad(net):
+    net.zero_grad()
+    loss_fn(net(x_train[:256]), y_train[:256]).backward()
+    return net[0].weight.grad.clone()
+
+
+grad_before = weight_grad(scaled_net)
+with torch.no_grad():
+    _ = scaled_net[0].weight.mul_(10)
+grad_after = weight_grad(scaled_net)
+grad_ratio = (grad_before.norm() / grad_after.norm()).item()
+print(grad_ratio)
+```
+
+```{python}
+#| include: false
+# Stop the render if the gradients stop differing by the factor of 10.
+assert torch.allclose(grad_after, grad_before / 10, atol=1e-6)
+```
+
+With the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) of a small [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) multiplied by 10,
+PyTorch's [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) is `r sprintf("%.2f", py$grad_ratio)` times smaller.
+So larger weights take smaller [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) steps [@ioffe2015batch, section 3.3].
+
+:::
+
+::::

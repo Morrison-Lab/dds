@@ -1,0 +1,13 @@
+::: {#rem-batch-norm-bias}
+
+#### The bias before batch normalization
+
+A linear [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) adds the same $d$ to a [pre-activation](feedforward-networks.qmd#def-pre-activation) for every example.
+In @sol-batch-norm-shift-scale, $d$ cancels when the mean is subtracted,
+so [batch normalization](#def-batch-norm) removes it whatever $\smallconst$ is,
+and $\beta_j$ does its job instead [@ioffe2015batch, section 3.2].
+So a linear layer that feeds batch normalization can be built with `nn.Linear(..., bias=False)`.
+`Block` keeps its bias,
+because the same class also runs without batch normalization. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+:::

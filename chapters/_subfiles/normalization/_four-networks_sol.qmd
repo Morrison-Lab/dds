@@ -2,26 +2,46 @@
 
 ```{python}
 #| code-fold: show
-settings = {
-    "no normalization or residual connections": {},
-    "batch normalization": {"make_norm": nn.BatchNorm1d},
-    "residual connections": {"residual": True},
-    "batch normalization and residual connections": {"make_norm": nn.BatchNorm1d, "residual": True},
+# batch_runs holds the ten runs with batch normalization from the layer normalization solution.
+four_runs = {
+    "no normalization or residual connections": train_seeds(),
+    "batch normalization": batch_runs,
+    "residual connections": train_seeds(residual=True),
+    "batch normalization and residual connections": train_seeds(
+        make_norm=nn.BatchNorm1d, residual=True
+    ),
 }
-four_rows = []
-for name, options in settings.items():
-    loss, acc = train(make_deep(**options))
-    four_rows.append({"network": name, "train_loss": loss, "test_accuracy": acc})
-four_table = pd.DataFrame(four_rows)
-best_network = four_table.loc[four_table["train_loss"].idxmin()]
-residual_only_loss = four_table.set_index("network").loc["residual connections", "train_loss"]
+four_losses = pd.DataFrame({name: runs["train_loss"] for name, runs in four_runs.items()})
+four_accuracies = pd.DataFrame({name: runs["test_accuracy"] for name, runs in four_runs.items()})
+four_table = pd.DataFrame({
+    "mean_loss": four_losses.mean(),
+    "mean_accuracy": four_accuracies.mean(),
+})
+best_name = four_table["mean_loss"].idxmin()
+best_wins = int((four_losses.idxmin(axis=1) == best_name).sum())
+batch_wins = int(
+    (four_losses["batch normalization"] < four_losses["residual connections"]).sum()
+)
 print(four_table.round(3))
+print(best_wins, batch_wins)
 ```
 
-The network with `r py$best_network[["network"]]` reaches the lowest training loss,
-`r sprintf("%.3f", py$best_network[["train_loss"]])`,
-and classifies `r sprintf("%.1f", 100 * py$best_network[["test_accuracy"]])`% of the test images correctly.
-The residual network without [batch normalization](#def-batch-norm) reaches `r sprintf("%.3f", py$residual_only_loss)`.
+```{python}
+#| include: false
+# Stop the render if the prose below stops being true.
+assert best_name == "batch normalization and residual connections"
+assert best_wins > 5
+assert 0 < batch_wins < 10
+```
+
+The [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with `r py$best_name` reaches the lowest mean [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function),
+`r sprintf("%.3f", py$four_table[py$best_name, "mean_loss"])`.
+It has the lowest loss of the four in `r py$best_wins` of the 10 runs,
+and classifies `r sprintf("%.1f", 100 * py$four_table[py$best_name, "mean_accuracy"])`% of the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images correctly on average. <!-- check-term-links: allow: pictures, not images of a function -->
+
+These runs do not settle whether [batch normalization](#def-batch-norm) alone or [residual connections](training-deep-networks.qmd#def-residual-connection) alone works better.
+Batch normalization reaches the smaller loss in `r py$batch_wins` of the 10 runs,
+and residual connections in the other `r 10 - py$batch_wins`.
 The residual networks of @he2016resnet also put batch normalization inside each block.
 
 :::

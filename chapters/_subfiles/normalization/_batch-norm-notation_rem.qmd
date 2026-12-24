@@ -1,0 +1,14 @@
+::: {#rem-batch-norm-notation}
+
+#### Other notation for batch normalization
+
+In @def-batch-norm,
+$j$ names a [unit](feedforward-networks.qmd#def-unit) and $i$ an example.
+Other sources [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the mean $\smean{z}_j$ and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma_j\sq$ differently:
+
+- @ioffe2015batch drop the unit's index,
+  and denote the two by $\mu_{\mathcal{B}}$ and $\sigma_{\mathcal{B}}\sq$ for a [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) $\mathcal{B}$;
+- PyTorch's documentation denotes them by $\mathrm{E}[x]$ and $\mathrm{Var}[x]$,
+  with $x$ for the [pre-activation](feedforward-networks.qmd#def-pre-activation) [@pytorch_batchnorm1d].
+
+:::

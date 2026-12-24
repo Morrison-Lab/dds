@@ -1,4 +1,4 @@
-The [backpropagation chapter](backpropagation.qmd#sol-deep-grad-norms) found that the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) of a deep [MLP](feedforward-networks.qmd#def-feedforward-network) can shrink layer by layer,
+The [backpropagation chapter](backpropagation.qmd#sol-deep-grad-norms) found that the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of a deep [MLP](feedforward-networks.qmd#def-feedforward-network) can shrink layer by layer,
 and the [optimization chapter](optimization.qmd#sol-init-scale) chose starting weights to keep each layer's values at a steady size.
 This lecture tries two more ways to train a network of 20 such layers:
 

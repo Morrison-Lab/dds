@@ -1,7 +1,7 @@
 ::: {#sol-batch-of-one}
 
-A minibatch of one image has $\mu_j = z_{1j}$
-and $\sigma_j^2 = 0$,
+A [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) of one image has $\smean{z}_j = z_{1j}$ <!-- check-term-links: allow: a picture, not the image of a function -->
+and $\sigma_j\sq = 0$,
 so every normalized [pre-activation](feedforward-networks.qmd#def-pre-activation) would be 0,
 whatever the image.
 The prediction would not depend on the image at all.
@@ -24,11 +24,11 @@ print(one_image_output.shape)
   It refuses the minibatch:
   "`r py$batch_of_one_error`".
 - **Evaluation mode.**
-  It uses its running averages instead,
+  It uses its stored [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) instead,
   so it accepts a single image.
 
-Evaluation mode is what makes predictions use the running averages.
+Evaluation mode is what makes predictions use the stored averages.
 That is why `train()` calls `net.eval()`
-before it computes the test [accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-accuracy).
+before it computes the test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy).
 
 :::

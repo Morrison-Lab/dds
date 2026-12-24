@@ -1,0 +1,11 @@
+::: {#exr-batch-norm-shift-scale}
+
+#### Shifting and scaling a pre-activation
+
+Suppose [pre-activation](feedforward-networks.qmd#def-pre-activation) $j$ changes from $z_{ij}$ to $z'_{ij} = c z_{ij} + d$
+for every example $i$ of a [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch),
+with $c > 0$ and any $d$.
+Take $\smallconst = 0$.
+How does its [batch normalization](#def-batch-norm) output change?
+
+:::

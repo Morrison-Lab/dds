@@ -1,0 +1,4 @@
+[Batch normalization](#def-batch-norm) needs other images to compute a mean and a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). <!-- check-term-links: allow: pictures, not images of a function -->
+One image has no others to average over, <!-- check-term-links: allow: a picture, not the image of a function -->
+but it has one [pre-activation](feedforward-networks.qmd#def-pre-activation) for each [unit](feedforward-networks.qmd#def-unit) of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer).
+The layer can compute a mean and a variance from those pre-activations.

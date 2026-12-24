@@ -2,6 +2,8 @@
 
 #### Layer normalization in the 20-block network
 
-Does `make_deep(make_norm=nn.LayerNorm)` learn in the 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) of `train()`?
+Does `make_deep(make_norm=nn.LayerNorm)` learn as much as `make_deep(make_norm=nn.BatchNorm1d)`
+in the 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of `train()`,
+on average over 10 [random seed](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed)s?
 
 :::

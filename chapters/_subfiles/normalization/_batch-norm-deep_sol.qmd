@@ -2,28 +2,51 @@
 
 ```{python}
 #| code-fold: show
+batch_net = make_deep(make_norm=nn.BatchNorm1d)
+batch_loss, batch_acc = train(batch_net)
 batch_grad = first_layer_grad(make_deep(make_norm=nn.BatchNorm1d))
-batch_loss, batch_acc = train(make_deep(make_norm=nn.BatchNorm1d))
-batch_std = last_block_std(make_deep(make_norm=nn.BatchNorm1d))
-print(batch_grad, batch_loss, batch_acc, batch_std)
+batch_spread = image_spread(make_deep(make_norm=nn.BatchNorm1d))
+print(batch_loss, batch_acc, batch_grad)
 ```
 
 ```{python}
 #| include: false
-# The prose below says batch normalization keeps the last block's output
-# from shrinking; stop the render if a change of seed or version breaks that.
-assert batch_std > plain_std
+# Stop the render if the prose or the figure's alt text stops being true.
+assert min(batch_spread) > 0.4 and max(batch_spread) < 0.8
+assert plain_spread[0] < 0.1 and plain_spread[-1] < 1e-7
+assert all(later < earlier for earlier, later in zip(plain_spread, plain_spread[1:]))
 ```
 
 `r if (py$batch_loss < 0.9 * py$chance_loss) "Yes" else "No"`.
 With [batch normalization](#def-batch-norm) in every block,
-the training loss after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-epoch) is `r sprintf("%.3f", py$batch_loss)`.
-The network classifies `r sprintf("%.1f", 100 * py$batch_acc)`% of the test images correctly.
-The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) at the first layer has size `r sprintf("%.1e", py$batch_grad)`,
+the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) is `r sprintf("%.3f", py$batch_loss)`,
+and the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) classifies `r sprintf("%.1f", 100 * py$batch_acc)`% of the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images correctly. <!-- check-term-links: allow: pictures, not images of a function -->
+The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at the first layer has size `r sprintf("%.1e", py$batch_grad)`,
 against `r sprintf("%.1e", py$plain_grad)` without it.
-Each block rescales its [pre-activation](feedforward-networks.qmd#def-pre-activation)s to standard deviation 1 before the [ReLU](feedforward-networks.qmd#def-relu),
-so the values cannot shrink from block to block:
-the last block's output has standard deviation `r sprintf("%.3f", py$batch_std)`,
-against `r sprintf("%.1e", py$plain_std)` without batch normalization.
+The larger gradient lets the first layer learn.
+
+::: {#fig-image-spread}
+
+```{python}
+#| code-fold: true
+#| fig-alt: "Spread across images against block number, 1 to 20, on a logarithmic axis. Without normalization the line falls at every block, from below 0.1 to below 1e-7. With batch normalization the line stays level, between 0.4 and 0.8."
+fig, ax = plt.subplots(figsize=(6, 3.4), layout="constrained")
+blocks = range(1, 21)
+ax.semilogy(blocks, batch_spread, "s-", markersize=4, label="batch normalization");
+ax.semilogy(blocks, plain_spread, "o-", markersize=4, label="no normalization");
+ax.set_xticks(range(2, 21, 2));
+ax.set_xlabel("block");
+ax.set_ylabel("spread across images");
+ax.legend();
+plt.show()
+```
+
+`image_spread()` of the 20-block [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) before [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training),
+with and without [batch normalization](#def-batch-norm).
+
+:::
+
+Each block brings every [pre-activation](feedforward-networks.qmd#def-pre-activation) back to [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) 1 across the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) before the [ReLU](feedforward-networks.qmd#def-relu),
+so the images stay as far apart at the last block as at the first. <!-- check-term-links: allow: pictures, not images of a function -->
 
 :::
