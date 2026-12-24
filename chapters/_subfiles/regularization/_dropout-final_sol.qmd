@@ -1,9 +1,35 @@
 ::: {#sol-dropout-final}
 
-`r if (py$drop_final_val < py$final_row[["val"]]) "Yes" else "No"`.
+```{python}
+#| code-fold: show
+# One run can favor either network, so compare them on several random seeds.
+# The two runs above used seed 1, so train only seeds 2 to 5 here.
+final_rows = [
+    {"seed": 1, "network": "plain", "val": final_row["val"]},
+    {"seed": 1, "network": "dropout", "val": drop_final_val},
+]
+for seed in range(2, 6):
+    for name, net in [("plain", make_net(seed)), ("dropout", make_dropout_net(seed=seed))]:
+        history, _ = fit(net)
+        final_rows.append({"seed": seed, "network": name, "val": history["val"].iloc[-1]})
+final_runs = pd.DataFrame(final_rows).pivot(index="seed", columns="network", values="val")
+n_drop_lower = int((final_runs["dropout"] < final_runs["plain"]).sum())
+print(final_runs.round(4))
+```
+
+`r if (py$drop_final_val < py$final_row[["val"]]) "In this run, yes" else "In this run, no"`.
 After 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) its validation loss is `r sprintf("%.3f", py$drop_final_val)`,
 against `r sprintf("%.3f", py$final_row[["val"]])` without [dropout](#def-dropout).
-With dropout the validation loss still `r if (py$drop_final_val > py$drop_best_val) "rises" else "does not rise"` after its lowest point,
-so on these digits dropout `r if (py$drop_final_val > py$drop_best_val) "does not replace" else "can replace"` [early stopping](#def-early-stopping).
+Each of the [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed) 1 to 5
+sets both the starting [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter)
+and the dropped [units](feedforward-networks.qmd#def-unit).
+Over those five pairs of runs, <!-- check-term-links: allow: "pairs" is the everyday word, not an ordered pair -->
+the loss with dropout is the smaller one on `r py$n_drop_lower` of the 5.
+The mean loss is `r sprintf("%.3f", mean(unlist(py$final_runs[["dropout"]])))` with dropout
+and `r sprintf("%.3f", mean(unlist(py$final_runs[["plain"]])))` without it.
+[Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) results differ between computers,
+so your losses may differ from the ones above.
+In the first run, the validation loss with dropout still `r if (py$drop_final_val > py$drop_best_val) "rises" else "does not rise"` after reaching its lowest value,
+so in that run dropout `r if (py$drop_final_val > py$drop_best_val) "does not replace" else "can replace"` [early stopping](#def-early-stopping).
 
 :::
