@@ -6,6 +6,8 @@
 -- `::: {#fig-...}` div instead, so their alt text was dropped, and the PDF gave
 -- a screen reader the image's file name.
 -- An image that already has an `alt` keeps it.
+-- Pandoc writes a straight apostrophe as a LaTeX command that ends up in the
+-- alt text as code, so it becomes a curly one, which Pandoc writes as `'`.
 
 if not quarto.doc.is_format("pdf") then
   return {}
@@ -14,9 +16,9 @@ end
 return {
   {
     Image = function(img)
-      local text = img.attributes["fig-alt"]
-      if text and text ~= "" and not img.attributes["alt"] then
-        img.attributes["alt"] = text
+      local text = img.attributes["alt"] or img.attributes["fig-alt"]
+      if text and text ~= "" then
+        img.attributes["alt"] = text:gsub("'", "\u{2019}")
         return img
       end
     end,
