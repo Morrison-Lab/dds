@@ -9,8 +9,11 @@ computes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regre
 such as a loss,
 with respect to every node of a [computational graph](#def-computational-graph):
 it visits the nodes in the reverse of the order the forward computation made them,
-and at each node applies the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule),
-combining the gradient with respect to the node's output with the derivative of the node's own operation
+and at each node applies the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule).
+Each arrow out of the node leads into an operation,
+and contributes that operation's [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative)
+combined with the gradient with respect to that operation's output.
+The gradient with respect to the node is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the contributions of all its arrows
 [@rumelhart1986learning; @goodfellow2016deep, section 6.5].
 
 Backpropagation is reverse-mode [automatic differentiation](pytorch-basics.qmd#def-automatic-differentiation) applied to a network's loss,

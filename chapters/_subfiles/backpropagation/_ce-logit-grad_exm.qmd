@@ -2,6 +2,8 @@
 
 #### Checking the gradient at the logits
 
+<!-- no-figure: the ten printed numbers are the whole comparison -->
+
 ```{python}
 #| code-fold: show
 logits = mlp(x_train[:1]).detach().requires_grad_()
@@ -12,6 +14,13 @@ logit_grad_gap = (logits.grad - by_theorem).abs().max().item()
 print(y_train[0].item())
 print(logits.grad.numpy().round(3))
 print(logit_grad_gap)
+```
+
+```{python}
+#| include: false
+# The prose says every probability is near one tenth; stop the render if one is not.
+start_probs = torch.softmax(logits, dim=1)
+assert 0.05 < start_probs.min().item() and start_probs.max().item() < 0.15
 ```
 
 For the first training image, a `r py$y_train[0]$item()`,

@@ -1,0 +1,28 @@
+::: {#exr-chain-order}
+
+#### Which end to start from
+
+For one image, <!-- check-term-links: allow: a picture of a digit, not the image of a function -->
+the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) gives the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) with respect to the pixels,
+written as a [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row),
+as a [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult):
+
+$$
+\tp{\paren{\gradwrt{\vx} \loss}}
+= \underbrace{\tp{\paren{\gradwrt{\vz_2} \loss}}}_{1 \times 10}
+\underbrace{\matr{W}_2}_{10 \times 32}
+\underbrace{\matr{D}}_{32 \times 32}
+\underbrace{\matr{W}_1}_{32 \times 64},
+$$
+
+where $\matr{D}$ is the [diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) with $\indicf{z_{1k} > 0}$ as entry $k$ of its diagonal.
+Every order of multiplying gives the same answer. <!-- check-term-links: allow: ordinary multiplication of numbers -->
+Does multiplying from the left, the loss end, or from the right, the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) end, take fewer multiplications of numbers? <!-- check-term-links: allow: ordinary multiplication of numbers -->
+
+::: {.callout-tip}
+#### Hint
+A $p \times q$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) times a $q \times r$ matrix takes $p q r$ multiplications.
+Multiplying by the [diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) $\matr{D}$ takes only one for each entry of the other matrix. <!-- check-term-links: allow: ordinary multiplication of numbers -->
+:::
+
+:::

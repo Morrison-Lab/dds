@@ -1,33 +1,69 @@
 ::: {#exm-computational-graph}
 
-#### The graph PyTorch records
+#### The graph of one image's loss
+
+@fig-computational-graph draws the [computational graph](#def-computational-graph) of the four steps of @sol-loss-operations.
+Each node with no arrow into it is given: the image, its digit and the four [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter). <!-- check-term-links: allow: a picture of a digit, not the image of a function -->
+Every other node is computed from the nodes whose arrows point to it. <!-- check-term-links: allow: the verb -->
 
 ```{python}
-#| code-fold: show
-loss = loss_fn(mlp(x_train[:1]), y_train[:1])
-node = loss.grad_fn
-recorded = []
-while node is not None:
-    recorded.append(type(node).__name__)
-    # Follow the first input that is not a leaf parameter.
-    earlier = [f for f, _ in node.next_functions
-               if f is not None and type(f).__name__ != "AccumulateGrad"]
-    node = earlier[0] if earlier else None
-print(*recorded, sep="\n")
+def draw_graph(ax, nodes, arrows, color="black", labels=None, gray=()):
+    # nodes: {name: (x, y, text)}; arrows: [(from, to)];
+    # labels: {name: text beside the node}.
+    boxes = {}
+    for name, (x_at, y_at, text) in nodes.items():
+        ink = "gray" if name in gray else "black"
+        frame = dict(boxstyle="round,pad=0.45", facecolor="white", edgecolor=ink)
+        boxes[name] = ax.text(x_at, y_at, text, ha="center", va="center",
+                              fontsize=12, color=ink, bbox=frame)
+        if labels and name in labels:
+            # Above a node in the top row, below any other.
+            y_label = y_at + 0.36 if y_at > 0 else y_at - 0.36
+            _ = ax.text(x_at, y_label, labels[name], ha="center", va="center",
+                        fontsize=9, color=color)
+    for start, end in arrows:
+        _ = ax.annotate("", xy=nodes[end][:2], xytext=nodes[start][:2],
+                        arrowprops=dict(arrowstyle="-|>", color=color, lw=1.5,
+                                        shrinkA=3, shrinkB=3,
+                                        patchA=boxes[start].get_bbox_patch(),
+                                        patchB=boxes[end].get_bbox_patch()))
+    x_all, y_all = zip(*[node[:2] for node in nodes.values()])
+    _ = ax.set_xlim(min(x_all) - 0.5, max(x_all) + 0.5)
+    _ = ax.set_ylim(min(y_all) - 0.5, max(y_all) + 0.5)
+    ax.axis("off");
+
+
+mlp_nodes = {
+    "x": (0, 0, r"$\underset{\sim}{x}$"),
+    "W1": (0.6, 1, r"$\mathbf{W}_1$"),
+    "b1": (1.4, 1, r"$\underset{\sim}{b}_1$"),
+    "z1": (1, 0, r"$\underset{\sim}{z}_1$"),
+    "h": (2, 0, r"$\underset{\sim}{h}$"),
+    "W2": (2.6, 1, r"$\mathbf{W}_2$"),
+    "b2": (3.4, 1, r"$\underset{\sim}{b}_2$"),
+    "z2": (3, 0, r"$\underset{\sim}{z}_2$"),
+    "y": (4, 1, "$y$"), "loss": (4, 0, "$L$"),
+}
+mlp_arrows = [("x", "z1"), ("W1", "z1"), ("b1", "z1"), ("z1", "h"),
+              ("h", "z2"), ("W2", "z2"), ("b2", "z2"),
+              ("z2", "loss"), ("y", "loss")]
 ```
 
-For the first training image,
-PyTorch's [computational graph](#def-computational-graph) holds the four steps of @sol-loss-operations,
-read from the loss back to the input.
-Each `grad_fn` names the operation that made a [tensor](pytorch-basics.qmd#def-tensor):
+::: {#fig-computational-graph}
 
-- `NllLossBackward0` and `LogSoftmaxBackward0` are step 4,
-  which `nn.CrossEntropyLoss` computes as a log softmax followed by picking out entry $y$;
-- `AddmmBackward0` ("add matrix multiply") is each affine step, 3 and then 1;
-- `ReluBackward0` is step 2;
-- `TBackward0` is the transpose of $\matr{W}_1$ in `x @ weight.T`.
+```{python}
+#| fig-alt: >-
+#|   Ten boxes joined by nine arrows.
+#|   Along the bottom, arrows lead from x to z1, h, z2 and the loss L.
+#|   From above, W1 and b1 point to z1, W2 and b2 point to z2, and y points to L.
+fig, ax = plt.subplots(figsize=(6.5, 2.5), layout="constrained")
+draw_graph(ax, mlp_nodes, mlp_arrows)
+plt.show()
+```
 
-The chain stops at the transpose,
-since the image itself was not made with `requires_grad=True`.
+The [computational graph](#def-computational-graph) of the [MLP](feedforward-networks.qmd#def-feedforward-network)'s [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) on one image. <!-- check-term-links: allow: a picture of a digit, not the image of a function -->
+Each arrow points from a node to a node computed from it. <!-- check-term-links: allow: the verb -->
+
+:::
 
 :::

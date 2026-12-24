@@ -35,12 +35,32 @@ fd_gap = (estimate - second.weight.grad).abs().max().item()
 print(backprop_seconds, difference_seconds, fd_gap)
 ```
 
+```{python}
+#| include: false
+# The prose blames rounding: with twice the digits and the same step, the gap must mostly vanish.
+import copy
+precise = copy.deepcopy(mlp).double()
+x_precise = x_train.double()
+with torch.no_grad():
+    base_precise = loss_fn(precise(x_precise), y_train)
+    w_precise = precise[2].weight
+    estimate_precise = torch.zeros_like(w_precise)
+    for j in range(w_precise.shape[0]):
+        for k in range(w_precise.shape[1]):
+            w_precise[j, k] += 1e-3
+            estimate_precise[j, k] = (loss_fn(precise(x_precise), y_train) - base_precise) / 1e-3
+            w_precise[j, k] -= 1e-3
+precise.zero_grad()
+loss_fn(precise(x_precise), y_train).backward()
+assert (estimate_precise - w_precise.grad).abs().max().item() < fd_gap / 5
+```
+
 One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took `r sprintf("%.2f", 1000 * py$backprop_seconds)` milliseconds,
 for every parameter of the [MLP](feedforward-networks.qmd#def-feedforward-network).
 Finite differences for only the `r py$second$weight$numel()` entries of $\matr{W}_2$ took `r sprintf("%.0f", 1000 * py$difference_seconds)` milliseconds,
 `r sprintf("%.0f", py$difference_seconds / py$backprop_seconds)` times as long,
 and agree with backpropagation only to within `r format(py$fd_gap, digits = 2)`,
-since a finite difference is an approximation.
+mostly because rounding error in the loss is divided by the small step. <!-- check-term-links: allow: numerical rounding, not a model's error -->
 Timings vary from run to run;
 the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
 

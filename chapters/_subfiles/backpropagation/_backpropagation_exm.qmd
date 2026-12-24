@@ -3,10 +3,36 @@
 #### Backpropagation through the MLP
 
 @sol-manual-backward is [backpropagation](#def-backpropagation) through the four steps of @sol-loss-operations.
-It visits them in reverse order:
+It visits them in reverse order,
+as @fig-backward-graph shows:
 the loss gives the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at the [logits](feedforward-networks.qmd#def-logits) `g2`;
 the second affine step gives the [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of $\matr{W}_2$, $\vecf{b}_2$ and the [hidden layer](feedforward-networks.qmd#def-hidden-layer);
 the [ReLU](feedforward-networks.qmd#def-relu) gives the gradient at $\vz_1$;
 and the first affine step gives the gradients of $\matr{W}_1$ and $\vecf{b}_1$.
+
+::: {#fig-backward-graph}
+
+```{python}
+#| fig-alt: >-
+#|   The boxes of the forward graph with the arrows reversed.
+#|   Arrows lead from the loss L back to z2, from z2 to W2, b2 and h, from h to z1, and from z1 to W1 and b1.
+#|   Beside each box they reach, above it in the top row and below it in the bottom row, is the name of its gradient in the code.
+#|   The boxes for the image x and the digit y are gray, and no arrow reaches them.
+given = {"x", "y"}
+backward_arrows = [(end, start) for start, end in mlp_arrows if start not in given]
+grad_names = {"z2": "g2", "W2": "grad_W2", "b2": "grad_b2", "h": "grad_h",
+              "z1": "grad_z1", "W1": "grad_W1", "b1": "grad_b1"}
+fig, ax = plt.subplots(figsize=(6.5, 2.5), layout="constrained")
+draw_graph(ax, mlp_nodes, backward_arrows, color="teal",
+           labels=grad_names, gray=given)
+plt.show()
+```
+
+[Backpropagation](#def-backpropagation) on the [computational graph](#def-computational-graph) of @fig-computational-graph,
+with the name @sol-manual-backward's code gives the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at each node.
+The image and its digit are gray <!-- check-term-links: allow: a picture of a digit, not the image of a function -->
+because [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) needs no gradient with respect to them.
+
+:::
 
 :::

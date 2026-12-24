@@ -1,0 +1,14 @@
+::: {#rem-linear-bias-grad}
+
+#### The gradient for the bias
+
+[Bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) $b_j$ in @sol-linear-param-grad affects $\loss$ only through $z_j$,
+and the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\derivf{z_j}{b_j}$ is 1.
+So $\derivf{\loss}{b_j} = \backerr_j \cdot 1 = \backerr_j$,
+and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) with respect to the whole bias [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) is
+
+$$
+\gradwrt{\vecf{b}} \loss = \vbackerr.
+$$
+
+:::

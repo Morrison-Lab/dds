@@ -56,6 +56,10 @@ Recording a computation and running it backward follow *Deep Learning*, Section 
 
 {{< include _subfiles/backpropagation/_computational-graph_exm.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/backpropagation/_recorded-graph_exm.qmd >}}
+
 # The backward pass
 
 ## The gradient at the logits
@@ -88,11 +92,7 @@ Recording a computation and running it backward follow *Deep Learning*, Section 
 
 {{< slidebreak >}}
 
-{{< include _subfiles/backpropagation/_linear-bias-grad_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/backpropagation/_linear-bias-grad_sol.qmd >}}
+{{< include _subfiles/backpropagation/_linear-bias-grad_rem.qmd >}}
 
 {{< slidebreak >}}
 
@@ -130,6 +130,10 @@ Recording a computation and running it backward follow *Deep Learning*, Section 
 
 {{< include _subfiles/backpropagation/_backpropagation_exm.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/backpropagation/_two-arrows_exm.qmd >}}
+
 # Cost
 
 ## Backpropagation against finite differences
@@ -145,6 +149,16 @@ Recording a computation and running it backward follow *Deep Learning*, Section 
 {{< slidebreak >}}
 
 {{< include _subfiles/backpropagation/_backprop-memory_rem.qmd >}}
+
+## Starting from the loss
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/backpropagation/_chain-order_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/backpropagation/_chain-order_sol.qmd >}}
 
 # Gradients in deep networks
 
@@ -167,6 +181,18 @@ Recording a computation and running it backward follow *Deep Learning*, Section 
 {{< slidebreak >}}
 
 {{< include _subfiles/backpropagation/_why-shrink_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/backpropagation/_layer-factor_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/backpropagation/_relu-factor_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/backpropagation/_weight-grad-level_rem.qmd >}}
 
 {{< slidebreak >}}
 
