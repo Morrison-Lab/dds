@@ -45,7 +45,7 @@ assert np.all(np.diff(full_losses) < 0) and full_losses[-1] > full_losses[0] / 2
 #|   the minibatch loss falls much faster and ends far lower.
 fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
 ax.plot(range(1, 11), full_losses, marker="o", label="full batch");
-ax.plot(range(1, 11), mini_losses, marker="o", label="minibatches of 32");
+ax.plot(range(1, 11), mini_losses, "--", marker="s", label="minibatches of 32");
 ax.set_xlabel("epoch");
 ax.set_ylabel("training loss");
 ax.legend();

@@ -26,7 +26,7 @@ assert torch.pdist(torch.stack([made.mean(dim=0) for made in collapsed])).max() 
 ::: {#fig-mode-collapse}
 
 ```{python}
-#| fig-alt: "Three scatter plots of the same generator after 300, 400 and 500 discriminator steps, drawn in blue on top of the real eruptions. In each, the 1,000 made-up points are bunched in a small part of the plot, in a different place each time, and most real eruptions are orange because no made-up point is near them."
+#| fig-alt: "Three scatter plots of the same generator after 300, 400 and 500 discriminator steps, drawn in blue on top of the real eruptions. In each, the 1,000 made-up points are bunched in a small part of the plot, in a different place each time, and most real eruptions are orange crosses because no made-up point is near them."
 fig, axes = plt.subplots(1, 3, figsize=(8, 3), sharex=True, sharey=True)
 titles = [
     f"step {step}, missed {m:.0%}" for step, m in zip(save_at, collapsed_missed)
@@ -38,7 +38,7 @@ plt.show()
 
 A generator that takes `r py$fast_g_steps` steps for each step of the discriminator,
 at three times in one [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) run.
-The colors are those of @fig-missed-points.
+The colors and markers are those of @fig-missed-points.
 
 :::
 

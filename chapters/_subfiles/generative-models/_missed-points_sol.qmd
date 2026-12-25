@@ -31,12 +31,12 @@ assert max(missed) > 2 * min(missed)
 ::: {#fig-missed-points}
 
 ```{python}
-#| fig-alt: "Four scatter plots, one per training run, of 1,000 made-up eruptions in blue on top of the real ones, which are grey. Real eruptions with no made-up point near them are orange. The made-up points lie in the two real clusters in every run, and the number of orange points differs from run to run."
+#| fig-alt: "Four scatter plots, one per training run, of 1,000 made-up eruptions in blue on top of the real ones, which are grey. Real eruptions with no made-up point near them are orange crosses. The made-up points lie in the two real clusters in every run, and the number of crosses differs from run to run."
 def plot_missed(axes, runs, titles):
     for ax, made, title in zip(axes, runs, titles):
         gap = torch.cdist(standardized, made).min(dim=1).values
         ax.scatter(*standardized[gap <= 0.3].T, s=14, color="lightgrey");
-        ax.scatter(*standardized[gap > 0.3].T, s=14, color="tab:orange");
+        ax.scatter(*standardized[gap > 0.3].T, s=20, marker="x", color="tab:orange");
         ax.scatter(made[:, 0], made[:, 1], s=2, color="tab:blue");
         ax.set_xlabel("eruption");
         ax.set_title(title);
@@ -53,7 +53,7 @@ plt.show()
 Four [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) runs of the [GAN](#def-gan) of @exm-gan that differ only in the [random seed](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed).
 The made-up eruptions are blue,
 and the real ones are grey, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-or orange if no made-up point lies within a distance of 0.3. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+or orange crosses if no made-up point lies within a distance of 0.3. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 Both axes are standardized. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 :::

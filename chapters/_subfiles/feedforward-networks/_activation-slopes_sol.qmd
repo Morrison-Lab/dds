@@ -31,10 +31,10 @@ assert (slopes["ReLU"][:200] == 0).all() and (slopes["ReLU"][201:] == 1).all()
 #|   The logistic and tanh derivatives peak at z = 0 and fall toward 0 on both sides;
 #|   the ReLU derivative is 0 for negative z and 1 for positive z.
 fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
-for name, slope in slopes.items():
+for (name, slope), style in zip(slopes.items(), ["-", "--", ":"]):
     # The ReLU's derivative jumps at 0, so its two sides are drawn apart.
     height = slope.where(z.abs() > 1e-6, torch.nan) if name == "ReLU" else slope
-    ax.plot(z.detach(), height.detach(), label=name);
+    ax.plot(z.detach(), height.detach(), style, label=name);
 ax.set_xlabel("z");
 ax.set_ylabel("g'(z)");
 ax.legend();

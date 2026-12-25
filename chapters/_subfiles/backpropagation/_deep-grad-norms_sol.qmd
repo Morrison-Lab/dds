@@ -41,8 +41,8 @@ assert max(relu_norms[:4]) / min(relu_norms[:4]) < 5 < relu_norms[-1] / relu_nor
 #|   For the logistic network it falls at every layer from the last to the first, by more than six orders of magnitude.
 #|   For the ReLU network it falls over the last layers by far less, and is nearly level over the first four.
 fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
-for name, norms in grad_norms.items():
-    ax.semilogy(range(1, len(norms) + 1), norms, marker="o", label=name);
+for (name, norms), marker in zip(grad_norms.items(), ["o", "s"]):
+    ax.semilogy(range(1, len(norms) + 1), norms, marker=marker, label=name);
 ax.set_xlabel("layer (1 = first)");
 ax.set_ylabel("size of weight gradient");
 ax.legend();

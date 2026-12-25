@@ -45,7 +45,7 @@ not at `r sprintf("%.4f", py$theta_module)`.
 fig, ax = plt.subplots(figsize=(6, 3.2), layout="constrained")
 ax.axhline(theta_module, color="gray", linestyle=":");
 ax.plot(descent_path, label="with zero_grad");
-ax.plot(stale_cutoffs, label="without zero_grad");
+ax.plot(stale_cutoffs, "--", label="without zero_grad");
 ax.set_xlabel("step");
 ax.set_ylabel(r"cutoff $\theta$");
 ax.set_ylim(-1, 20);
