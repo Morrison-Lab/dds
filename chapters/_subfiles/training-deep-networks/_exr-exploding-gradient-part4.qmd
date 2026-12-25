@@ -4,8 +4,8 @@
 
 Use the setup of @exr-exploding-gradient.
 
-At $s = 2$, $\norm{\matr{W}^{(1)}}$ [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) $`r sig3(mean(scaled$two$first_weights))`$.
- [Gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) $\learnrate = `r eta_example`$ would move $\matr{W}^{(1)}$ by $\learnrate\norm{\derivf{\loss}{\matr{W}^{(1)}}}$ on its first step.
+At $s = 2$, $\norm{\mnnwtof{1}}$ [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) $`r sig3(mean(scaled$two$first_weights))`$.
+ [Gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) $\learnrate = `r eta_example`$ would move $\mnnwtof{1}$ by $\learnrate\norm{\derivf{\loss}{\mnnwtof{1}}}$ on its first step.
 Compare the two.
 
 :::

@@ -7,11 +7,11 @@ sets each [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.ht
 independently with probability $p$ at each [training step](pytorch-basics.qmd#def-training-step),
 when it computes the layer's [pre-activations](feedforward-networks.qmd#def-pre-activation)
 [@wan2013regularization, section 2.2; @wan2013regularization, section 3.1].
-With weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{W}$, bias $\vecf{b}$ and [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vx$,
+With weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt$, bias $\vnnint$ and [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vx$,
 the pre-activations during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) are
 
 $$
-(\matr{M} \odot \matr{W}) \vx + \vecf{m} \odot \vecf{b},
+(\matr{M} \odot \mnnwt) \vx + \vecf{m} \odot \vnnint,
 $$ {#eq-dropconnect}
 
 where every entry of the keep masks $\matr{M}$ and $\vecf{m}$ is drawn from $\dBernf{1 - p}$,

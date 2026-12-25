@@ -1,7 +1,7 @@
 ::: {#sol-exploding-gradient-part3c}
 
 In the [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of @sol-exploding-gradient-part3, the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $k$ is
-$\derivf{\loss}{\matr{W}^{(k)}} = [1;\, \vhidval^{(k-1)}]
+$\derivf{\loss}{\mnnwtof{k}} = [1;\, \vhidval^{(k-1)}]
 \pt{\vbackerr^{(k)}}$.
 Going forward, $\vhidval$ gains a factor of $g = s/\sqrt 2$ per layer (@sol-exploding-gradient-part1c);
 going backward, $\vbackerr$ gains the same $g$ per layer (@sol-exploding-gradient-part1d).

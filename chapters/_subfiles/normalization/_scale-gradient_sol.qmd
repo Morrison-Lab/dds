@@ -2,22 +2,22 @@
 
 ::: {#sol-scale-gradient}
 
-Multiplying $\matr{W}$ by $c$ divides the gradient by $c$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Multiplying $\mnnwt$ by $c$ divides the gradient by $c$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 By @sol-batch-norm-shift-scale with $d = 0$,
-the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) is the same at $c \matr{W}$ as at $\matr{W}$:
+the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) is the same at $c \mnnwt$ as at $\mnnwt$:
 
 $$
-\lossf{c \matr{W}} = \lossf{\matr{W}} \quad \text{for every } \matr{W}.
+\lossf{c \mnnwt} = \lossf{\mnnwt} \quad \text{for every } \mnnwt.
 $$
 
-Differentiate both sides with respect to $\matr{W}$.
+Differentiate both sides with respect to $\mnnwt$.
 The chain rule gives a factor of $c$ on the left:
 
 $$
 \begin{aligned}
-c \, \grad \lossf{c \matr{W}} &= \grad \lossf{\matr{W}}
+c \, \grad \lossf{c \mnnwt} &= \grad \lossf{\mnnwt}
 && \text{(chain rule)} \\
-\grad \lossf{c \matr{W}} &= \frac{1}{c} \grad \lossf{\matr{W}}
+\grad \lossf{c \mnnwt} &= \frac{1}{c} \grad \lossf{\mnnwt}
 && \text{(divide by $c$)}.
 \end{aligned}
 $$

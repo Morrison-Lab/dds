@@ -36,6 +36,14 @@ from the output down.
 This chapter asks what that recursion does to the gradient in a [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) network,
 and works through the fixes.
 
+This chapter keeps the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [shape](pytorch-basics.qmd#def-shape) of those notes,
+so that its formulas match the ones they derive: <!-- check-term-links: allow: ordinary sense, not logical formulas -->
+$\mnnwtof{k}$ has one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) per [unit](feedforward-networks.qmd#def-unit) of layer $k$,
+one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) to the layer,
+and a first row that holds the [biases](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset).
+The remark [Writing a layer](feedforward-networks.qmd#rem-layer-notation) gives the other shape,
+which the other chapters use for a layer.
+
 # What depth costs {#sec-depth-cost}
 
 The arithmetic stays linear in the [parameter](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) count however [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) is,
@@ -57,7 +65,7 @@ Whether it matters in practice is a question about real initialized [networks](h
 so we measure it on $200$ [sigmoid](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) networks with $10$ [hidden layers](feedforward-networks.qmd#def-hidden-layer) of $20$ [units](feedforward-networks.qmd#def-unit), $20$ [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) and $3$ [classes](https://morrison-lab.github.io/sds/classification.html#def-class), <!-- check-term-links: allow: a verb here -->
 each [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) drawn from $\ndist{0, 1/(\text{fan-in} + 1)}$,
 each fed one standard [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) input against one uniformly chosen one-hot [target](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable) under [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) and [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-We report the [Frobenius norm](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-frobenius-norm) of $\derivf{\loss}{W^{(k)}}$, averaged over the $200$ networks,
+We report the [Frobenius norm](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-frobenius-norm) of $\derivf{\loss}{\mnnwtof{k}}$, averaged over the $200$ networks,
 together with the geometric [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the ratios between consecutive [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 Replacing the sigmoid with $\max(a, 0)$ gives the [ReLU](feedforward-networks.qmd#def-relu) figures of @exr-relu-fix.
@@ -1056,11 +1064,11 @@ res_stream <- py$res_stream
 
 Back-propagation differentiates the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) with respect to the *[weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter)*,
 but the chain rule works for any variable it is applied to.
-Run the same backward sweep one step further, across $W$,
+Run the same backward sweep one step further, across $\mnnwt$,
 and it returns the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) with respect to the **[input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)**:
 
 $$\derivf{\loss}{\vx_{1:\ninputvars}}
-  = W_{1:\ninputvars,\,:}\;\vbackerr^{\,a}.$$
+  = \mnnwt_{1:\ninputvars,\,:}\;\vbackerr^{\,a}.$$
 
 That crossing is the one the
 [hidden-gradient exercise](https://morrison-lab.github.io/lds/chapters/backpropagation.html#exr-hidden-gradient)
