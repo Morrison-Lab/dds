@@ -7,6 +7,10 @@ n_vgg_dense = n_params(vgg_dense)
 n_vgg = n_vgg_convs + n_vgg_dense
 n_vgg_first = n_params(vgg_dense[1])
 print(n_vgg_convs, n_vgg_dense, n_vgg_first)
+```
+
+```{python}
+#| include: false
 # The prose names the larger part; stop the render if it is the other one.
 assert n_vgg_dense > n_vgg_convs
 ```

@@ -15,6 +15,10 @@ glorot_sd <- sqrt(glorot_var)
 glorot_bound <- sqrt(6 / (n_in + n_out))
 # The variance He initialization would use, which counts only the inputs.
 he_var <- 2 / n_in
+```
+
+```{r}
+#| include: false
 # A uniform distribution on (-a, a) has variance a^2 / 3,
 # so this equals glorot_var; it confirms the two versions match.
 stopifnot(isTRUE(all.equal(glorot_bound^2 / 3, glorot_var)))

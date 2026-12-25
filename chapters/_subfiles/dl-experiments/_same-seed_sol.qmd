@@ -5,6 +5,11 @@
 first, second = train_and_score(64, 0.1, 0), train_and_score(64, 0.1, 0)
 print(first == second, first[-1])
 print(torch.__version__)
+```
+
+```{python}
+#| include: false
+# Stops the render if the text on this page no longer matches the numbers.
 assert first == second
 ```
 

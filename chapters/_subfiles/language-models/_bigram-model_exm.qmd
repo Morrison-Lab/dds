@@ -24,12 +24,6 @@ print(repr(top_after_t), p_top_after_t, p_u_after_q)
 shown = " abcdefghijklmnopqrstuvwxyz"
 shown_ids = [index[ch] for ch in shown]
 shown_p = counted[shown_ids][:, shown_ids]
-# The alt text says most cells are near 0, and names the two brightest.
-assert (shown_p < 0.05).float().mean() > 0.5
-brightest = shown_p.flatten().topk(2)
-assert brightest.values.min() > 0.95
-bright_pairs = {shown[i // 27] + shown[i % 27] for i in brightest.indices.tolist()}
-assert bright_pairs == {"qu", "ze"}
 fig, ax = plt.subplots(figsize=(5.5, 5))
 image = ax.imshow(shown_p, cmap="viridis", vmin=0, vmax=1);
 labels = ["space"] + list(shown[1:])
@@ -41,6 +35,16 @@ ax.set_ylabel("character before it");
 fig.colorbar(image, ax=ax, label="probability");
 fig.tight_layout();
 plt.show()
+```
+
+```{python}
+#| include: false
+# The alt text says most cells are near 0, and names the two brightest.
+assert (shown_p < 0.05).float().mean() > 0.5
+brightest = shown_p.flatten().topk(2)
+assert brightest.values.min() > 0.95
+bright_pairs = {shown[i // 27] + shown[i % 27] for i in brightest.indices.tolist()}
+assert bright_pairs == {"qu", "ze"}
 ```
 
 The [bigram model](#def-bigram-model)'s [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each next character, for the space and the lowercase letters. <!-- check-term-links: allow: the space character, not a mathematical space -->

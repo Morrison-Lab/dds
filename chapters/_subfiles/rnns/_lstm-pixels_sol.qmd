@@ -6,6 +6,10 @@ pixel_lstm = make_reader(nn.LSTM, 1)
 lstm_norms = train(pixel_lstm, n_epochs=20)
 lstm_acc = accuracy(pixel_lstm)
 print(lstm_acc, max(lstm_norms))
+```
+
+```{python}
+#| include: false
 # The prose below says the LSTM does better; stop the render if it does not.
 assert lstm_acc > max(clipped_acc, pixel_acc)
 ```

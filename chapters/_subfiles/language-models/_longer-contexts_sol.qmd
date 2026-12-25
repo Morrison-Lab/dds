@@ -29,6 +29,10 @@ run_ppls, unseen_shares = zip(*[score_runs(m) for m in run_lengths])
 best_m = run_ppls.index(min(run_ppls))
 print([round(ppl, 2) for ppl in run_ppls])
 print([round(share, 4) for share in unseen_shares])
+```
+
+```{python}
+#| include: false
 # With m = 1 this is the smoothed bigram model.
 assert abs(run_ppls[1] - bigram_ppl) < 0.001
 # The prose and the alt text below say the perplexity falls to m = 2, then rises.

@@ -13,6 +13,10 @@ with torch.no_grad():
     conv_pool_diff = quarter_conv(x_test) - nn.AvgPool2d(2)(x_test)
 conv_pool_gap = conv_pool_diff.abs().max().item()
 print(conv_pool_gap)
+```
+
+```{python}
+#| include: false
 # The prose says the two agree; stop the render if they do not.
 assert conv_pool_gap < 1e-6
 ```

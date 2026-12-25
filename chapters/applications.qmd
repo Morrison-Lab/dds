@@ -12,6 +12,7 @@ resources:
 ---
 
 ```{r}
+#| include: false
 # The Python chunks on this page import these; reticulate provisions them.
 # Attaching reticulate gives the inline R its `py` object.
 library(reticulate)

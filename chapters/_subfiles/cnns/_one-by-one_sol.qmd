@@ -17,6 +17,10 @@ with torch.no_grad():
     by_linear = same_linear(maps_16.movedim(1, -1)).movedim(-1, 1)
 one_by_one_gap = (by_conv - by_linear).abs().max().item()
 print(by_conv.shape, one_by_one_gap)
+```
+
+```{python}
+#| include: false
 # The prose says the two agree; stop the render if they do not.
 assert one_by_one_gap < 1e-5
 ```

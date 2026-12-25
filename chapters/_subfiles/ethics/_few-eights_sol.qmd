@@ -13,6 +13,10 @@ few_eights = digit_accuracy(few_net, val_idx)[8]
 n_eights_train = len(eights)
 n_eights_val = (y[val_idx] == 8).sum().item()
 print(full_acc, few_acc, full_eights, few_eights)
+```
+
+```{python}
+#| include: false
 # Stop the render if the prose below stops being true.
 assert full_acc - few_acc < 0.03
 assert full_eights - few_eights > 0.15

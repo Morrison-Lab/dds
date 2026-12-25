@@ -11,6 +11,7 @@ engine: knitr
 ---
 
 ```{r}
+#| include: false
 # The Python chunks on this page import numpy; reticulate provisions it.
 library(reticulate)
 py_require("numpy")

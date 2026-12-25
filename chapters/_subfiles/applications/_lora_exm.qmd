@@ -42,6 +42,10 @@ fit(fresh_net, fresh_net.parameters(), mirrored[adapt_idx], y[adapt_idx])
 fresh_acc = accuracy(fresh_net, mirrored[val_idx], y[val_idx])
 print(base_acc, base_mirrored_acc)
 print(lora_count, lora_acc, full_count_digits, full_acc, fresh_acc)
+```
+
+```{python}
+#| include: false
 # Stop the render if the prose below stops being true.
 assert lora_acc - base_mirrored_acc > 0.3
 assert abs(full_acc - lora_acc) < 0.05

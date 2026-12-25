@@ -14,6 +14,10 @@ flagged_outsiders = (outsider_loss <= threshold).sum().item()
 attack_acc = (flagged_members + n_members - flagged_outsiders) / (2 * n_members)
 flagged_share_members = flagged_members / (flagged_members + flagged_outsiders)
 print(threshold.item(), flagged_members, flagged_outsiders, attack_acc, flagged_share_members)
+```
+
+```{python}
+#| include: false
 # Stop the render if the prose below stops being true.
 assert 0.6 < attack_acc < 0.8
 ```

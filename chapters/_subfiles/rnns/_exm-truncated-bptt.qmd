@@ -32,8 +32,7 @@ for k in k_values:
 ```
 
 ```{python}
-#| code-fold: true
-#| code-summary: "Code: check the comparison the prose makes"
+#| include: false
 # The prose below says each difference is below ||W_h||^k; stop the render if not.
 assert all(max_difference[str(k)] < w_h_norm ** k for k in k_values)
 ```

@@ -9,6 +9,10 @@ cnn_shift_acc = accuracy(cnn, shift_right(x_test), y_test)
 mlp_acc = accuracy(mlp, x_test, y_test)
 mlp_shift_acc = accuracy(mlp, shift_right(x_test), y_test)
 print(cnn_acc, cnn_shift_acc, mlp_acc, mlp_shift_acc)
+```
+
+```{python}
+#| include: false
 # The prose below says the MLP loses more; stop the render if it does not.
 assert mlp_acc - mlp_shift_acc > cnn_acc - cnn_shift_acc
 ```

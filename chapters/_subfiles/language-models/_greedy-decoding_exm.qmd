@@ -9,6 +9,10 @@ for _ in range(20):
     greedy_bigram += chars[counted[index[greedy_bigram[-1]]].argmax().item()]
 bigram_loop = loop_length(greedy_bigram)
 print(repr(greedy_bigram))
+```
+
+```{python}
+#| include: false
 # The prose below says the text loops.
 assert bigram_loop <= 10
 ```

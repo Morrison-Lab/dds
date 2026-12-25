@@ -27,7 +27,7 @@ def sample(net, prompt, n, temperature=1.0, seed=0):
 print(sample(make_lm(), "MENENIUS:\n", 40))
 ```
 
-`sample()` draws each character from the network's distribution over the next character,
+`sample` draws each character from the network's [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) over the next character,
 given the prompt and the characters drawn so far;
 the untrained network above draws characters close to at random.
 

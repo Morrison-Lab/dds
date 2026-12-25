@@ -14,6 +14,7 @@ resources:
 
 
 ```{r}
+#| include: false
 # The Python chunks on this page import numpy, pandas, matplotlib and scikit-learn; reticulate provisions them.
 library(reticulate)
 py_require(c("numpy", "pandas", "matplotlib", "scikit-learn"))
@@ -144,6 +145,7 @@ relu_norms = measure(lambda a: np.maximum(a, 0), lambda h: (h > 0) * 1.0)
 ```
 
 ```{r}
+#| include: false
 # Figures quoted by the two exercises below and their solutions,
 # from the Python measurements.
 stopifnot(isTRUE(all.equal(py$sigmoid_norms, py$norms)))

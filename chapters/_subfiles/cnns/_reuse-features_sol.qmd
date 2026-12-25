@@ -12,6 +12,10 @@ frozen_acc = np.mean(frozen_accs)
 n_wins = sum(f > s for f, s in zip(frozen_accs, scratch_accs))
 n_head = n_params(net[-1])
 print(np.round(frozen_accs, 3))
+```
+
+```{python}
+#| include: false
 # The prose below says the reused layers help; stop the render if they do not.
 assert frozen_acc > scratch_acc
 ```

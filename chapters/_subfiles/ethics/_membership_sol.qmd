@@ -26,6 +26,10 @@ member_log = member_loss.clamp(min=1e-8).log10()
 outsider_log = outsider_loss.clamp(min=1e-8).log10()
 n_members_floor = (member_log == -8).sum().item()
 print(member_loss.median().item(), outsider_loss.median().item(), member_acc, outsider_acc)
+```
+
+```{python}
+#| include: false
 # Stop the render if the figure's alt text stops being true.
 assert -3.5 < member_log.max().item() < -2.5
 assert n_members_floor > 0 and (member_log[member_log > -8] > -7.5).all()

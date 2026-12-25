@@ -15,6 +15,10 @@ with torch.no_grad():
     except RuntimeError as error:
         size_error = str(error)
 print(size_error)
+```
+
+```{python}
+#| include: false
 # The prose says that the network stops; stop the render if it runs.
 assert size_error is not None
 ```

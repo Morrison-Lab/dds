@@ -18,6 +18,10 @@ previous_share = [head_weights[i].diagonal(-1).mean().item() for i in range(4)]
 previous_text = ", ".join(f"{share:.2f}" for share in previous_share)
 n_previous_heads = sum(share > 0.9 for share in previous_share)
 print(previous_share)
+```
+
+```{python}
+#| include: false
 # The prose below says at least one head looks at the previous character.
 assert n_previous_heads >= 1
 ```

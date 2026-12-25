@@ -7,6 +7,10 @@ train_lm(gru_lm, 1500, lr=0.005)
 transformer_ppl = val_perplexity(transformer)
 gru_ppl = val_perplexity(gru_lm)
 print(transformer_ppl, gru_ppl)
+```
+
+```{python}
+#| include: false
 # The prose below says the Transformer wins; stop the render if not.
 assert transformer_ppl < gru_ppl
 ```

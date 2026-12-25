@@ -19,12 +19,21 @@ x_rc = np.array([1, -0.5, 0.25, 2])
 
 h_plain_rc = h_resid_rc = x_rc
 for W in Ws_rc:
-    prev_rc = np.linalg.norm(h_plain_rc)
     h_plain_rc = np.tanh(W @ h_plain_rc)               # replaces the input
     h_resid_rc = h_resid_rc + np.tanh(W @ h_resid_rc)  # adds a change to the input
-    assert np.linalg.norm(h_plain_rc) < prev_rc        # each plain layer shrinks the signal
-assert np.linalg.norm(h_resid_rc) > 0.5 * np.linalg.norm(x_rc)  # the residual stack keeps it
 print(np.linalg.norm(x_rc), np.linalg.norm(h_plain_rc), np.linalg.norm(h_resid_rc))
+```
+
+```{python}
+#| include: false
+# The prose below says each plain layer shrank the signal
+# and the residual stack kept it; stop the render if not.
+h_check = x_rc
+for W in Ws_rc:
+    h_next = np.tanh(W @ h_check)
+    assert np.linalg.norm(h_next) < np.linalg.norm(h_check)
+    h_check = h_next
+assert np.linalg.norm(h_resid_rc) > 0.5 * np.linalg.norm(x_rc)
 ```
 
 The [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) has [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) `r sprintf("%.2f", sqrt(sum(py$x_rc^2)))`.
