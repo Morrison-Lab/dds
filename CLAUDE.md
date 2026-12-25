@@ -54,8 +54,8 @@ so never link the videos or name the login here.
   their self-tests in `tools/tests/`,
   and the `pre-render` scripts:
   `install-extensions.py` fetches the unlicensed `custom-callout` extension at a pinned commit,
-  `skip-pdf-in-previews.py` drops the PDF format from a pull request's preview,
-  and links each page to its handout, which Quarto stops doing once the format is gone,
+  `skip-pdf-in-previews.py` drops the PDF format from a pull request's preview
+  and links each page to its handout (Quarto stops linking it once the format is gone),
   `set-mtimes-from-git.py` makes `date: last-modified` show a page's last commit,
   `build_math_macros.py` turns the shared math macros into header files,
   and `provision-python.R` has reticulate fetch Python before any page loads.
