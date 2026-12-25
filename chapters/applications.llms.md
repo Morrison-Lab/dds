@@ -259,7 +259,7 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 > print(lora_count, lora_acc, full_count_digits, full_acc, fresh_acc)
 > ```
 >
->     2560 0.8911222815513611 19210 0.9045225977897644 0.9195979833602905
+>     2560 0.8944723606109619 19210 0.9045225977897644 0.9195979833602905
 >
 > `base` is an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 256 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit), trained on the 1,000 training digits. It classifies 96% of the validation digits correctly, but only 44% of the same digits mirrored left to right. [LoRA](#def-lora) with [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) 8 on its first layer trains 2,560 numbers on 200 mirrored digits, and raises the [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) on the mirrored validation digits to 89%. [Fine-tuning](../chapters/cnns.llms.md#def-fine-tuning) all 19,210 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) on the same images reaches 90%. A new network trained on the 200 mirrored digits alone reaches 92%, so in this run the first training gains this small network nothing. LoRA pays off where a [pretrained](../chapters/attention-transformers.llms.md#def-pretraining) model is too large to copy and train for each task: Hu et al. [\[7\]](#ref-hu2022lora) report that, for GPT-3, it cuts the trainable parameters by a factor of 10,000.
 
@@ -415,9 +415,9 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 > print(vit_count, vit_acc)
 > ```
 >
->     18090 0.9179229736328125
+>     18090 0.9313232898712158
 >
-> `TinyViT` is a [vision Transformer](#def-vision-transformer) with 2 [Transformer block](../chapters/attention-transformers.llms.md#def-transformer-block)s of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 32, 18,090 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) in all. It averages the block outputs over the sequence before its last linear layer, rather than reading a special extra vector as Dosovitskiy et al. [\[11\]](#ref-dosovitskiy2021image) do. Trained for 30 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) on the 1,000 training digits, it classifies 92% of the validation digits correctly. Dosovitskiy et al. [\[11, Sec. 4.3\]](#ref-dosovitskiy2021image) find that ResNets, convolutional networks, do better than [ViT](#def-vision-transformer)s when both are first trained on small sets of labelled images, and ViTs do better after first training on the 303 million labelled images of JFT-300M.
+> `TinyViT` is a [vision Transformer](#def-vision-transformer) with 2 [Transformer block](../chapters/attention-transformers.llms.md#def-transformer-block)s of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 32, 18,090 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) in all. It averages the block outputs over the sequence before its last linear layer, rather than reading a special extra vector as Dosovitskiy et al. [\[11\]](#ref-dosovitskiy2021image) do. Trained for 30 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) on the 1,000 training digits, it classifies 93% of the validation digits correctly. Dosovitskiy et al. [\[11, Sec. 4.3\]](#ref-dosovitskiy2021image) find that ResNets, convolutional networks, do better than [ViT](#def-vision-transformer)s when both are first trained on small sets of labelled images, and ViTs do better after first training on the 303 million labelled images of JFT-300M.
 
 ## 5.2 Further reading
 

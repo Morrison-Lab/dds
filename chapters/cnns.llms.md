@@ -430,7 +430,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 > print(relu_gap, pool_shape, pool_gap, pool_shift_gap)
 > ```
 >
->     0.0 [4, 4] 0.4551493525505066 0.5029639601707458
+>     0.0 [4, 4] 0.45514941215515137 0.5029639601707458
 >
 > A [ReLU](../chapters/feedforward-networks.llms.md#def-relu) acts on each pixel separately. So a ReLU is [translation equivariant](#def-equivariance) with no edge effect. On the [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) of `conv` for a test digit, `relu(shift_right(maps))` and `shift_right(relu(maps))` agree exactly. A $2 \times 2$ max [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer is not translation equivariant. Its output is 4 by 4. A shift of one input pixel is half an output pixel, and no whole-pixel shift of the pooled maps matches a half-pixel shift. The pooled maps of the shifted input differ by up to 0.46 from those of the unshifted input, and by up to 0.50 from those maps shifted one pixel right.
 
@@ -478,14 +478,14 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 > print(cnn_acc, cnn_shift_acc, mlp_acc, mlp_shift_acc)
 > ```
 >
->     0.9882746934890747 0.8107202649116516 0.9614740610122681 0.4438861012458801
+>     0.9899497628211975 0.8073701858520508 0.9614740610122681 0.4438861012458801
 >
 > | Network | Test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) | Shifted test accuracy |
 > |:---|---:|---:|
-> | Convolutional | 98.8% | 81.1% |
+> | Convolutional | 99.0% | 80.7% |
 > | [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) | 96.1% | 44.4% |
 >
-> The MLP loses more: 51.8 percentage points, against 17.8 for the convolutional network. The MLP has a separate weight for each pixel. A stroke that moves to a new column meets weights trained on other strokes. The [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) are [translation equivariant](#def-equivariance). They find the same strokes one column over. The [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer is not translation equivariant ([Example 2](#exm-equivariance)). The last linear layer has a separate weight for each pooled position, as the MLP has for each pixel.
+> The MLP loses more: 51.8 percentage points, against 18.3 for the convolutional network. The MLP has a separate weight for each pixel. A stroke that moves to a new column meets weights trained on other strokes. The [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) are [translation equivariant](#def-equivariance). They find the same strokes one column over. The [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer is not translation equivariant ([Example 2](#exm-equivariance)). The last linear layer has a separate weight for each pooled position, as the MLP has for each pixel.
 
 # 5 Architectures
 

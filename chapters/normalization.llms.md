@@ -150,7 +150,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 > print(plain_grad, plain_loss, plain_acc)
 > ```
 >
->     1.9277410778784088e-09 2.3031463623046875 0.1072026789188385
+>     1.927740855833804e-09 2.3031463623046875 0.1072026789188385
 >
 > Show code
 >
@@ -477,9 +477,9 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 > print(batch_loss, batch_acc, batch_grad)
 > ```
 >
->     1.172275424003601 0.7085427045822144 20.24469757080078
+>     1.1181384325027466 0.7386934757232666 20.3425235748291
 >
-> Yes. With [batch normalization](#def-batch-norm) in every block, the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) is 1.172, and the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) classifies 70.9% of the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images correctly. The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at the first layer has size 2.0e+01, against 1.9e-09 without it. The larger gradient lets the first layer learn.
+> Yes. With [batch normalization](#def-batch-norm) in every block, the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) is 1.118, and the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) classifies 73.9% of the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images correctly. The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at the first layer has size 2.0e+01, against 1.9e-09 without it. The larger gradient lets the first layer learn.
 >
 > > **NOTE:**
 > >
@@ -538,9 +538,9 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 > print(eval_change, train_change)
 > ```
 >
->     0.0 0.19383934140205383
+>     0.0 0.15065139532089233
 >
-> The predictions depend on the other 31 images only in [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) mode. There the [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) and [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) come from the whole [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch), so changing the other 31 images moves one of the 10 [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) by 0.194. In evaluation mode the largest change is 0, up to rounding, because the [running averages](#def-running-average) do not depend on the minibatch. A [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) left in training mode makes predictions that depend on how the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images are grouped, and it raises no error.
+> The predictions depend on the other 31 images only in [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) mode. There the [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) and [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) come from the whole [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch), so changing the other 31 images moves one of the 10 [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) by 0.151. In evaluation mode the largest change is 0, up to rounding, because the [running averages](#def-running-average) do not depend on the minibatch. A [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) left in training mode makes predictions that depend on how the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images are grouped, and it raises no error.
 
 # 4 Layer normalization
 
@@ -631,9 +631,9 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 >
 >     layer normalization
 >           train_loss  test_accuracy
->     mean       1.715          0.369
->     min        1.320          0.181
->     max        2.048          0.571
+>     mean       2.000          0.269
+>     min        1.639          0.099
+>     max        2.845          0.432
 >
 > Show code
 >
@@ -643,9 +643,9 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 >
 >     batch normalization
 >           train_loss  test_accuracy
->     mean       1.265          0.679
->     min        1.121          0.640
->     max        1.440          0.732
+>     mean       1.306          0.659
+>     min        1.175          0.590
+>     max        1.531          0.729
 >
 > Show code
 >
@@ -653,9 +653,9 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 > print(layer_grad, layer_spread[0], layer_spread[-1])
 > ```
 >
->     0.39439767599105835 0.21284210681915283 0.08201524615287781
+>     0.39439770579338074 0.21284210681915283 0.08201524615287781
 >
-> No. With [layer normalization](#def-layer-norm), the mean [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) is 1.715, and the mean [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) is 36.9%, against 1.265 and 67.9% with [batch normalization](#def-batch-norm). One run would say little about layer normalization here: its training loss goes from 1.320 to 2.048, depending on the [seed](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed). The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at the first layer has size 3.9e-01.
+> No. With [layer normalization](#def-layer-norm), the mean [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) after 5 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) is 2.000, and the mean [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) is 26.9%, against 1.306 and 65.9% with [batch normalization](#def-batch-norm). One run would say little about layer normalization here: its training loss goes from 1.639 to 2.845, depending on the [seed](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed). The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at the first layer has size 3.9e-01.
 >
 > Layer normalization fixes the spread over the [unit](../chapters/feedforward-networks.llms.md#def-unit)s of each image, not the spread across images. Before training, the spread across images falls from 0.21 at the first block to 0.08 at the last, where batch normalization holds it at 0.60.
 
@@ -691,7 +691,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 > print(residual_grad, plain_grad)
 > ```
 >
->     25.320859909057617 1.9277410778784088e-09
+>     25.320859909057617 1.927740855833804e-09
 >
 > The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) has size 2.5e+01, against 1.9e-09 without [residual connections](../chapters/training-deep-networks.llms.md#def-residual-connection). A block computes $\vhidval + f(\vhidval)$, with $f(\vhidval) = \reluf{\matr{W} \vhidval + \vecf{b}}$ from [Remark 5](#rem-residual-block), so its derivative with respect to $\vhidval$ is the identity matrix plus the derivative of $f$. Going back through a block, the gradient keeps a copy of itself through the identity. It keeps that copy however small the derivative of $f$ is. Without the [residual connection](../chapters/training-deep-networks.llms.md#def-residual-connection), the gradient passes only through the derivative of $f$, and shrinks when that derivative is small. Across 20 blocks these derivatives multiply. So when each factor is below 1 in size, the gradient shrinks geometrically.
 
@@ -733,9 +733,9 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 >
 >                                                   mean_loss  mean_accuracy
 >     no normalization or residual connections          2.304          0.100
->     batch normalization                               1.265          0.679
->     residual connections                              1.227          0.604
->     batch normalization and residual connections      0.161          0.931
+>     batch normalization                               1.306          0.659
+>     residual connections                              1.227          0.605
+>     batch normalization and residual connections      0.129          0.931
 >
 > Show code
 >
@@ -745,7 +745,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 >
 >     10 4
 >
-> The [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with batch normalization and residual connections reaches the lowest mean [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function), 0.161. It has the lowest loss of the four in 10 of the 10 runs, and classifies 93.1% of the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images correctly on average.
+> The [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with batch normalization and residual connections reaches the lowest mean [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function), 0.129. It has the lowest loss of the four in 10 of the 10 runs, and classifies 93.1% of the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images correctly on average.
 >
 > These runs do not settle whether [batch normalization](#def-batch-norm) alone or [residual connections](../chapters/training-deep-networks.llms.md#def-residual-connection) alone works better. Batch normalization reaches the smaller loss in 4 of the 10 runs, and residual connections in the other 6. The residual networks of He et al. [\[7\]](#ref-he2016resnet) also put batch normalization inside each block.
 
