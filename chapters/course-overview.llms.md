@@ -159,7 +159,11 @@ zerosOnes = digitRows
 > Show code
 >
 > ``` js
-> viewof cutoff = Inputs.range([0, 16], {step: 0.5, value: 8, label: "Cutoff"})
+> viewof cutoff = {
+>   const input = Inputs.range([0, 16], {step: 0.5, value: 8, label: "Cutoff"});
+>   input.querySelector("input[type=range]").setAttribute("aria-label", "Cutoff");
+>   return input;
+> }
 >
 > mistakes = zerosOnes.filter(d => (d.ink > cutoff) !== (d.digit === "1")).length
 >

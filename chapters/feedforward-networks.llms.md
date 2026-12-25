@@ -244,8 +244,8 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > >
 > > ``` python
 > > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
-> > for name, value in activations.items():
-> >     ax.plot(z, value, label=name);
+> > for (name, value), style in zip(activations.items(), ["-", "--", ":"]):
+> >     ax.plot(z, value, style, label=name);
 > > ax.axhline(0, color="gray", linewidth=0.5);
 > > ax.set_xlabel("z");
 > > ax.set_ylabel("g(z)");
@@ -317,10 +317,10 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > >
 > > ``` python
 > > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
-> > for name, slope in slopes.items():
+> > for (name, slope), style in zip(slopes.items(), ["-", "--", ":"]):
 > >     # The ReLU's derivative jumps at 0, so its two sides are drawn apart.
 > >     height = slope.where(z.abs() > 1e-6, torch.nan) if name == "ReLU" else slope
-> >     ax.plot(z.detach(), height.detach(), label=name);
+> >     ax.plot(z.detach(), height.detach(), style, label=name);
 > > ax.set_xlabel("z");
 > > ax.set_ylabel("g'(z)");
 > > ax.legend();
@@ -1085,10 +1085,10 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > > grid = torch.linspace(hp.min().item(), hp.max().item(), 300)
 > > fig, (left, right) = plt.subplots(1, 2, figsize=(7, 3.2), layout="constrained")
 > > left.scatter(hp, mpg, s=6, color="gray", alpha=0.6);
-> > for k, width in enumerate(widths):
+> > for k, (width, style) in enumerate(zip(widths, ["-", "--", ":"])):
 > >     best = auto_mse[width].argmin()
 > >     curve = predict(fits[width], (grid - hp.mean()) / hp.std())[best]
-> >     left.plot(grid, curve, label=f"width {width}");
+> >     left.plot(grid, curve, style, linewidth=2, label=f"width {width}");
 > >     right.scatter([k] * n_runs, auto_mse[width], alpha=0.5);
 > > left.set_xlabel("horsepower");
 > > left.set_ylabel("miles per gallon");

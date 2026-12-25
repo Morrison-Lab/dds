@@ -595,20 +595,20 @@ The diagnosis names the cause precisely enough to suggest a remedy: if $\max_a f
 >
 > **Exercise 34 (Turn the weights up (part 3))** Use the setup of [Exercise 27](#exr-exploding-gradient).
 >
-> Repeating [Section 2](#sec-vanishing-experiment) with [ReLU units](../chapters/feedforward-networks.llms.md#def-relu) at those three values of $s$ gives these [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) over the same $200$ [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network):
+> Repeating [Section 2](#sec-vanishing-experiment) with [ReLU units](../chapters/feedforward-networks.llms.md#def-relu) at those three values of $s$ gives these results:
 >
 > > **NOTE:**
 > >
-> > |                                           | $s = 1$  | $s = \sqrt 2$ | $s = 2$ |
-> > |-------------------------------------------|----------|---------------|---------|
-> > | $\norm{\vx}$                              | $4.44$   | $4.44$        | $4.44$  |
-> > | $\norm{\vhidval^{(K)}}$                   | $0.925$  | $3.80$        | $87.1$  |
-> > | $\norm{\derivf{\loss}{\matr{W}^{(1)}}}$   | $0.0629$ | $2.21$        | $91.7$  |
-> > | $\norm{\derivf{\loss}{\matr{W}^{(K+1)}}}$ | $1.13$   | $3.59$        | $91.6$  |
+> > | quantity | ${s = 1}$ | ${s = \sqrt 2}$ | ${s = 2}$ |
+> > |----|----|----|----|
+> > | $\norm{\vx}$ | $4.44$ | $4.44$ | $4.44$ |
+> > | $\norm{\vhidval^{(K)}}\rule[-1.4ex]{0pt}{4ex}$ | $0.925$ | $3.80$ | $87.1$ |
+> > | $\norm{\derivf{\loss}{\matr{W}^{(1)}}}\rule[-1.4ex]{0pt}{4ex}$ | $0.0629$ | $2.21$ | $91.7$ |
+> > | $\norm{\derivf{\loss}{\matr{W}^{(K+1)}}}\rule[-1.4ex]{0pt}{4ex}$ | $1.13$ | $3.59$ | $91.6$ |
 > >
 > > Table 3: Averages of four quantities at three values of the scale $s$.
 >
-> Compare the second [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) with [Exercise 33](#exr-exploding-gradient-part2).
+> Each number is an [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) over the same $200$ [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network). Compare the second [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) with [Exercise 33](#exr-exploding-gradient-part2).
 
 > **NOTE:**
 >
@@ -936,12 +936,14 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 >
 > A [unit](../chapters/feedforward-networks.llms.md#def-unit) is [saturated](#def-saturation) when its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is close to $0$, so that almost no [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) passes through it. The derivatives at $a = 0$, $2$ and $5$ are:
 >
-> |                | $a = 0$ | $a = 2$  | $a = 5$    |
-> |----------------|---------|----------|------------|
-> | $\sigmoid'(a)$ | $0.250$ | $0.105$  | $0.00665$  |
-> | $\tanh'(a)$    | $1.00$  | $0.0707$ | $0.000182$ |
->
-> How steep $\sigmoid$ and $\tanh$ are at three points. {#tbl-nonlinearity-slopes} {.caption-top .table}
+> > **NOTE:**
+> >
+> > | derivative     | $a = 0$ | $a = 2$  | $a = 5$    |
+> > |----------------|---------|----------|------------|
+> > | $\sigmoid'(a)$ | $0.250$ | $0.105$  | $0.00665$  |
+> > | $\tanh'(a)$    | $1.00$  | $0.0707$ | $0.000182$ |
+> >
+> > Table 4: How steep $\sigmoid$ and $\tanh$ are at three points.
 >
 > For each of the four [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), say for which $a$ a unit is saturated.
 
@@ -967,17 +969,19 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 >
 > **Exercise 50 (Compare four non-linearities (part 3))** Use the setup of [Exercise 45](#exr-choose-nonlinearity).
 >
-> Repeating [Section 2](#sec-vanishing-experiment) with each function in turn gives the ratio of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $1$ to the gradient at the output, the root [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) square (RMS) of the hidden [units](../chapters/feedforward-networks.llms.md#def-unit)’ [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), and the share of hidden units whose derivative is below $0.1$:
+> Repeating [Section 2](#sec-vanishing-experiment) with each function in turn gives these measurements:
 >
 > > **NOTE:**
 > >
-> > |  | $\sigmoid$ | $\tanh$ | [ReLU](../chapters/feedforward-networks.llms.md#def-relu) | [leaky ReLU](#def-leaky-relu) |
+> > | measurement | $\sigmoid$ | $\tanh$ | [ReLU](../chapters/feedforward-networks.llms.md#def-relu) | [leaky ReLU](#def-leaky-relu) |
 > > |----|----|----|----|----|
 > > | layer $1$ / output | $5.2 \times 10^{-7}$ | $0.269$ | $0.0557$ | $0.0551$ |
 > > | RMS derivative | $0.232$ | $0.846$ | $0.708$ | $0.708$ |
 > > | below $0.1$ | $0.4$% | $0.7$% | $49.8$% | $49.9$% |
 > >
-> > Table 4: Layer 1 against the output, the RMS derivative and the share of units below the cutoff, for each of the four curves.
+> > Table 5: Layer 1 against the output, the RMS derivative and the share of units below the cutoff, for each of the four curves.
+>
+> The first [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) divides the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $1$ by the gradient at the output. The other two describe the hidden [units](../chapters/feedforward-networks.llms.md#def-unit)’ [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative): their root [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) square (RMS), and the share of units with one below $0.1$.
 >
 > Explain why $\tanh$ keeps far more of the gradient than $\sigmoid$, although both can [saturate](#def-saturation).
 

@@ -130,7 +130,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > final_row = plain_history.iloc[-1]
 > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
 > ax.plot(plain_history["epoch"], plain_history["train"], label="training");
-> ax.plot(plain_history["epoch"], plain_history["val"], label="validation");
+> ax.plot(plain_history["epoch"], plain_history["val"], "--", label="validation");
 > ax.axvline(best_epoch, color="gray", linestyle=":");
 > ax.set_yscale("log");
 > ax.set_xlabel("epoch");

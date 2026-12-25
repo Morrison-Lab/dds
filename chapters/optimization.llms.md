@@ -124,7 +124,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > > ``` python
 > > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
 > > ax.plot(range(1, 11), full_losses, marker="o", label="full batch");
-> > ax.plot(range(1, 11), mini_losses, marker="o", label="minibatches of 32");
+> > ax.plot(range(1, 11), mini_losses, "--", marker="s", label="minibatches of 32");
 > > ax.set_xlabel("epoch");
 > > ax.set_ylabel("training loss");
 > > ax.legend();
@@ -513,7 +513,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > ```
 >
 >           constant  cosine decay  warmup, then cosine decay
->     mean     0.059         0.021                      0.019
+>     mean     0.058         0.021                      0.019
 >     min      0.015         0.017                      0.016
 >     max      0.271         0.024                      0.022
 >
@@ -536,7 +536,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > >
 > > Figure 5: [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of the digits [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) under three schedules of the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate), each averaged over the same 10 [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed).
 >
-> Both schedules with [cosine decay](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-cosine-decay) end well below the constant [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate): the mean final [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is 0.021 with cosine decay alone and 0.019 with [warmup](#def-warmup) first, against 0.059 at the constant rate. The constant learning rate’s final loss also varies most from run to run, from 0.015 to 0.271. Each [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch)’s [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) is a noisy [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ([Solution 2](#sol-gradient-noise)), and a large learning rate turns that noise into large steps, so the loss keeps bouncing. Lowering the learning rate shrinks those steps near the end of [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training).
+> Both schedules with [cosine decay](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-cosine-decay) end well below the constant [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate): the mean final [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is 0.021 with cosine decay alone and 0.019 with [warmup](#def-warmup) first, against 0.058 at the constant rate. The constant learning rate’s final loss also varies most from run to run, from 0.015 to 0.271. Each [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch)’s [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) is a noisy [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ([Solution 2](#sol-gradient-noise)), and a large learning rate turns that noise into large steps, so the loss keeps bouncing. Lowering the learning rate shrinks those steps near the end of [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training).
 >
 > The [warmup](#def-warmup) costs this small [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) some progress in the first [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch), and the two schedules with cosine decay end close together. The reasons for warmup in [Remark 3](#rem-why-warmup), large minibatches and [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam), do not apply to these runs.
 
@@ -692,7 +692,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 >
 >                          loss test accuracy spread at the start
 >     PyTorch's default     2.3          0.09             2.1e-05
->     He initialization  0.0039          0.98                 0.1
+>     He initialization  0.0029          0.98                 0.1
 >
 > > **NOTE:**
 > >
@@ -712,7 +712,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > >
 > > Figure 7: [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with 10 [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer)s of 256 [unit](../chapters/feedforward-networks.llms.md#def-unit)s, from PyTorch’s starting [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) and from [He initialization](../chapters/training-deep-networks.llms.md#def-he-initialization).
 >
-> The run from [He initialization](../chapters/training-deep-networks.llms.md#def-he-initialization) ends with the smaller [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function), 0.004, and 97.7% of the [test images](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) [classified](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) correctly. The run from PyTorch’s [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) never leaves loss 2.30, which is $\logf{10}$, the loss of giving every digit [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\frac{1}{10}$ ([feedforward networks chapter](../chapters/feedforward-networks.llms.md#sol-loss-at-start)).
+> The run from [He initialization](../chapters/training-deep-networks.llms.md#def-he-initialization) ends with the smaller [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function), 0.003, and 97.7% of the [test images](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) [classified](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) correctly. The run from PyTorch’s [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) never leaves loss 2.30, which is $\logf{10}$, the loss of giving every digit [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\frac{1}{10}$ ([feedforward networks chapter](../chapters/feedforward-networks.llms.md#sol-loss-at-start)).
 >
 > By [Solution 10](#sol-default-init), each [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with PyTorch’s weights shrinks the values that depend on the image. Before [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training), one [unit](../chapters/feedforward-networks.llms.md#def-unit) of the last [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) has a [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) over the training images of 2e-05 on average, against 0.1 from He initialization. So the [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer) starts with almost the same input for every image, and has almost nothing to tell the digits apart by. The two-layer [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) of `make_mlp()` also starts from PyTorch’s weights, but loses only one such factor.
 
@@ -741,9 +741,9 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(largest_row_gap, constant_acc)
 > ```
 >
->     0.0 0.09380234777927399
+>     1.043081283569336e-07 0.09380234777927399
 >
-> They stay identical: after training, the largest difference between any row of the first layer’s weight matrix and the first row is 0, so all 32 [unit](../chapters/feedforward-networks.llms.md#def-unit)s compute the same function of the pixels, and the network classifies only 9.4% of the test images correctly. [Unit](../chapters/feedforward-networks.llms.md#def-unit)s that start equal receive equal [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient), since each enters the output in the same way, so every step changes them equally. The network has, in effect, one hidden [unit](../chapters/feedforward-networks.llms.md#def-unit).
+> They stay identical: after training, the largest difference between any row of the first layer’s weight matrix and the first row is 1e-07, so all 32 [unit](../chapters/feedforward-networks.llms.md#def-unit)s compute the same function of the pixels, and the network classifies only 9.4% of the test images correctly. [Unit](../chapters/feedforward-networks.llms.md#def-unit)s that start equal receive equal [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient), since each enters the output in the same way, so every step changes them equally. The network has, in effect, one hidden [unit](../chapters/feedforward-networks.llms.md#def-unit).
 
 > **NOTE:**
 >

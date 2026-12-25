@@ -810,10 +810,10 @@ where $\outvar_i$ is 1 if image $i$ is a 1 and 0 if it is a 0.
 > > ``` python
 > > fig, ax = plt.subplots(figsize=(6, 3.2), layout="constrained")
 > > ax.plot(cutoffs, grid_loss, color="gray");
-> > for c, height, slope_c in zip(three_cutoffs, three_losses, three_slopes):
+> > for c, height, slope_c, style in zip(three_cutoffs, three_losses, three_slopes, ["-", "--", ":"]):
 > >     ends = np.array([c - 1.5, c + 1.5])
 > >     line = height + slope_c * (ends - c)
-> >     ax.plot(ends, line, linewidth=2.5, label=f"slope {slope_c:.2f}");
+> >     ax.plot(ends, line, style, linewidth=2.5, label=f"slope {slope_c:.2f}");
 > >     ax.plot(c, height, "o", color="black", markersize=4);
 > > ax.set_xlabel(r"cutoff $\theta$");
 > > ax.set_ylabel("mean log loss");
@@ -1060,7 +1060,7 @@ where $\outvar_i$ is 1 if image $i$ is a 1 and 0 if it is a 0.
 > > fig, ax = plt.subplots(figsize=(6, 3.2), layout="constrained")
 > > ax.axhline(theta_module, color="gray", linestyle=":");
 > > ax.plot(descent_path, label="with zero_grad");
-> > ax.plot(stale_cutoffs, label="without zero_grad");
+> > ax.plot(stale_cutoffs, "--", label="without zero_grad");
 > > ax.set_xlabel("step");
 > > ax.set_ylabel(r"cutoff $\theta$");
 > > ax.set_ylim(-1, 20);

@@ -192,18 +192,25 @@ print(autoencoder)
 > > Show code
 > >
 > > ``` python
-> > fig, ax = plt.subplots(figsize=(5, 4))
-> > points = ax.scatter(ae_codes[:, 0], ae_codes[:, 1], c=y_train, cmap="tab10", s=6);
-> > fig.colorbar(points, ax=ax, label="digit");
+> > def plot_digits(ax, codes):
+> >     # Draw each image's code as its digit, so that color is not the only cue.
+> >     for digit in range(10):
+> >         rows = y_train == digit
+> >         ax.scatter(codes[rows, 0], codes[rows, 1], marker=f"${digit}$",
+> >                    color=f"C{digit}", s=22, linewidth=0.2);
+> >
+> >
+> > fig, ax = plt.subplots(figsize=(5.5, 4.4))
+> > plot_digits(ax, ae_codes);
 > > ax.set_xlabel("code 1");
 > > ax.set_ylabel("code 2");
 > > fig.tight_layout();
 > > plt.show()
 > > ```
 > >
-> > [![A scatter plot of 1,200 points in the plane, coloured by digit from 0 to 9. Points of the same digit cluster together. Some clusters stand apart and others overlap.](generative-models_files/figure-html/unnamed-chunk-5-1.png)](generative-models_files/figure-html/unnamed-chunk-5-1.png "Figure 1: The autoencoder’s 2-number codes of the training images.")
+> > [![A scatter plot of 1,200 points in the plane, each drawn as the digit of its image, from 0 to 9. Points of the same digit cluster together. Some clusters stand apart and others overlap.](generative-models_files/figure-html/unnamed-chunk-5-1.png)](generative-models_files/figure-html/unnamed-chunk-5-1.png "Figure 1: The autoencoder’s 2-number codes of the training images,  each drawn as the digit it shows.")
 > >
-> > Figure 1: The [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)’s 2-number codes of the training images.
+> > Figure 1: The [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)’s 2-number codes of the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images, each drawn as the digit it shows.
 >
 > Show code
 >
@@ -633,19 +640,19 @@ print(autoencoder)
 > > fig, axes = plt.subplots(1, 2, figsize=(8, 4.2), sharex=True, sharey=True)
 > > titles = ["autoencoder", "variational autoencoder"]
 > > for ax, codes, title in zip(axes, [ae_codes, vae_codes], titles):
-> >     points = ax.scatter(codes[:, 0], codes[:, 1], c=y_train, cmap="tab10", s=5);
+> >     plot_digits(ax, codes);
 > >     ax.add_patch(plt.Circle((0, 0), radius, fill=False, linewidth=1.5));
 > >     ax.set_aspect("equal");
 > >     ax.set_xlabel("code 1");
 > >     ax.set_title(title);
 > > axes[0].set_ylabel("code 2");
-> > fig.colorbar(points, ax=axes, label="digit");
+> > fig.tight_layout();
 > > plt.show()
 > > ```
 > >
-> > [![Two scatter plots side by side on the same axes, each of 1,200 codes coloured by digit, with a black circle centered at 0. On the left, the autoencoder's codes spread far beyond the circle, and most lie outside it. On the right, almost all of the variational autoencoder's codes lie inside the circle and fill it.](generative-models_files/figure-html/unnamed-chunk-19-5.png)](generative-models_files/figure-html/unnamed-chunk-19-5.png "Figure 3: Codes of the training images.  The circle holds 95% of the draws from \dNf{\vzero, \idmat}.")
+> > [![Two scatter plots side by side on the same axes, each of 1,200 codes drawn as the digits of their images, with a black circle centered at 0. On the left, the autoencoder's codes spread far beyond the circle, and most lie outside it. On the right, almost all of the variational autoencoder's codes lie inside the circle and fill it.](generative-models_files/figure-html/unnamed-chunk-19-5.png)](generative-models_files/figure-html/unnamed-chunk-19-5.png "Figure 3: Codes of the training images, each drawn as its digit.  The circle holds 95% of the draws from \dNf{\vzero, \idmat}.")
 > >
-> > Figure 3: Codes of the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images. The [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) holds 95% of the draws from $\dNf{\vzero, \idmat}$.
+> > Figure 3: Codes of the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images, each drawn as its digit. The [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) holds 95% of the draws from $\dNf{\vzero, \idmat}$.
 >
 > The [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) in [Figure 3](#fig-code-spread) holds 95% of new draws, and 98% of the [variational autoencoder](#def-vae)’s codes, but only 37% of the [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)’s, so new draws rarely reach its outer clusters.
 
@@ -996,7 +1003,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > >     for ax, made, title in zip(axes, runs, titles):
 > >         gap = torch.cdist(standardized, made).min(dim=1).values
 > >         ax.scatter(*standardized[gap <= 0.3].T, s=14, color="lightgrey");
-> >         ax.scatter(*standardized[gap > 0.3].T, s=14, color="tab:orange");
+> >         ax.scatter(*standardized[gap > 0.3].T, s=20, marker="x", color="tab:orange");
 > >         ax.scatter(made[:, 0], made[:, 1], s=2, color="tab:blue");
 > >         ax.set_xlabel("eruption");
 > >         ax.set_title(title);
@@ -1010,9 +1017,9 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > > plt.show()
 > > ```
 > >
-> > [![Four scatter plots, one per training run, of 1,000 made-up eruptions in blue on top of the real ones, which are grey. Real eruptions with no made-up point near them are orange. The made-up points lie in the two real clusters in every run, and the number of orange points differs from run to run.](generative-models_files/figure-html/unnamed-chunk-30-13.png)](generative-models_files/figure-html/unnamed-chunk-30-13.png "Figure 7: Four training runs of the GAN of Example 4 that differ only in the random seed. The made-up eruptions are blue, and the real ones are grey,  or orange if no made-up point lies within a distance of 0.3.  Both axes are standardized. ")
+> > [![Four scatter plots, one per training run, of 1,000 made-up eruptions in blue on top of the real ones, which are grey. Real eruptions with no made-up point near them are orange crosses. The made-up points lie in the two real clusters in every run, and the number of crosses differs from run to run.](generative-models_files/figure-html/unnamed-chunk-30-13.png)](generative-models_files/figure-html/unnamed-chunk-30-13.png "Figure 7: Four training runs of the GAN of Example 4 that differ only in the random seed. The made-up eruptions are blue, and the real ones are grey,  or orange crosses if no made-up point lies within a distance of 0.3.  Both axes are standardized. ")
 > >
-> > Figure 7: Four [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) runs of the [GAN](#def-gan) of [Example 4](#exm-gan) that differ only in the [random seed](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed). The made-up eruptions are blue, and the real ones are grey, or orange if no made-up point lies within a distance of 0.3. Both axes are standardized.
+> > Figure 7: Four [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) runs of the [GAN](#def-gan) of [Example 4](#exm-gan) that differ only in the [random seed](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed). The made-up eruptions are blue, and the real ones are grey, or orange crosses if no made-up point lies within a distance of 0.3. Both axes are standardized.
 >
 > `stray` is the share of made-up points far from every real eruption, and `missed` is the share of real eruptions far from every made-up point. Both use the `standardized` eruptions. At most 2.7% of the points are stray in any run, but the missed share runs from 3% to 38%. So one run of a [GAN](#def-gan) says little about the next. Kynkäänniemi et al. [\[8, Sec. 1\]](#ref-kynkaanniemi2019improved) separate the same two questions for made-up images, as the precision and the recall of a generator.
 
@@ -1068,9 +1075,9 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > > plt.show()
 > > ```
 > >
-> > [![Three scatter plots of the same generator after 300, 400 and 500 discriminator steps, drawn in blue on top of the real eruptions. In each, the 1,000 made-up points are bunched in a small part of the plot, in a different place each time, and most real eruptions are orange because no made-up point is near them.](generative-models_files/figure-html/unnamed-chunk-33-15.png)](generative-models_files/figure-html/unnamed-chunk-33-15.png "Figure 8: A generator that takes 10 steps for each step of the discriminator, at three times in one training run. The colors are those of Figure 7.")
+> > [![Three scatter plots of the same generator after 300, 400 and 500 discriminator steps, drawn in blue on top of the real eruptions. In each, the 1,000 made-up points are bunched in a small part of the plot, in a different place each time, and most real eruptions are orange crosses because no made-up point is near them.](generative-models_files/figure-html/unnamed-chunk-33-15.png)](generative-models_files/figure-html/unnamed-chunk-33-15.png "Figure 8: A generator that takes 10 steps for each step of the discriminator, at three times in one training run. The colors and markers are those of Figure 7.")
 > >
-> > Figure 8: A generator that takes 10 steps for each step of the discriminator, at three times in one [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) run. The colors are those of [Figure 7](#fig-missed-points).
+> > Figure 8: A generator that takes 10 steps for each step of the discriminator, at three times in one [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) run. The colors and markers are those of [Figure 7](#fig-missed-points).
 >
 > The 1,000 made-up points bunch together at each time, and miss at least 75% of the real eruptions. The bunch also moves during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training). As in [Solution 17](#sol-fixed-detective), the generator gathers its points where the discriminator accepts them, and the discriminator then learns to reject that place.
 
