@@ -2,7 +2,7 @@
 
 #### Pre-activation
 
-<!-- local-definition-ok: dds defines the pre-activation of a whole layer, the vector Wx + b; lds defines it for one unit, its weighted sum minus a threshold -->
+<!-- local-definition-ok: dds defines the pre-activation of a whole layer, the vector Omega x + omega_0; lds defines it for one unit, its weighted sum minus a threshold -->
 
 The **[pre-activation](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-pre-activation)** of a [hidden layer](#def-hidden-layer) $\vhidval = g\paren{\mnnwt \vx + \vnnint}$
 is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mnnwt \vx + \vnnint$ that goes into its [activation function](#def-activation-function) $g$.

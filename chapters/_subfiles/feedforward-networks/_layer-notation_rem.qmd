@@ -11,7 +11,7 @@ and $\nnintof{j}$ is its entry $j$.
 A superscript in parentheses names the layer, as in $\mnnwtof{2}$.
 Other sources write a layer differently:
 
-- Most books and papers call the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $W$ and the bias $b$,
+- Many papers, such as @glorot2010understanding, call the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $W$ and the bias $b$,
   and PyTorch calls them `weight` and `bias`.
 - PyTorch's `nn.Linear` stores the weights in the same orientation as $\mnnwt$,
   but takes a batch of inputs with one row per example,
@@ -19,7 +19,8 @@ Other sources write a layer differently:
 - *Deep Learning* writes $g\paren{\tp{\matr{W}} \vx + \vecf{c}}$, <!-- check-term-links: allow -->
   with one column of $\matr{W}$ per output [@goodfellow2016deep, section 6.1].
 - [lds](https://morrison-lab.github.io/lds/chapters/neural-nets.html#sec-learning-the-features) puts a 1 at the start of $\vx$
-  and puts the biases into $\mnnwt$ as its first row,
-  with one column per output.
+  and writes $\mnnwt$ the other way round,
+  with one column per output and one row per entry of that longer $\vx$,
+  so the biases are its first row.
 
 :::
