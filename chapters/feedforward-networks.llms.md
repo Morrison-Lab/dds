@@ -7,17 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23
-
-Show code
-
-``` downlit
-# The Python chunks on this page import these; reticulate provisions them.
-# Attaching reticulate gives the inline R its `py` object.
-library(reticulate)
-source("../tools/use-torch.R")
-use_torch(c("numpy", "pandas", "matplotlib"))
-```
+Last modified: 2026-12-25
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; this page covers the layered networks of his module on [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) fundamentals. The exercises are new. The output units and universal approximation follow *Deep Learning*, Chapter 6 [\[1\]](#ref-goodfellow2016deep).
 

@@ -7,17 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24
-
-Show code
-
-``` downlit
-# The Python chunks on this page import these; reticulate provisions them.
-# Attaching reticulate gives the inline R its `py` object.
-library(reticulate)
-source("../tools/use-torch.R")
-use_torch(c("numpy", "pandas", "matplotlib"))
-```
+Last modified: 2026-12-25
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; this page covers the lecture on computing [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) in his module on [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) fundamentals. The exercises are new. Recording a computation and running it backward follow *Deep Learning*, Section 6.5 [\[1\]](#ref-goodfellow2016deep).
 
@@ -487,9 +477,9 @@ The exercises use the same digits, split and network as the [feedforward network
 > print(backprop_seconds, difference_seconds, fd_gap)
 > ```
 >
->     0.0006092063999972197 0.037351992000139944 0.0004717642441391945
+>     0.0006844116500019481 0.044168272999968394 0.0004717642441391945
 >
-> One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took 0.61 milliseconds, for every parameter of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network). Finite differences for only the 320 entries of $\matr{W}_2$ took 37 milliseconds, 61 times as long, and agree with backpropagation only to within 0.00047, mostly because rounding error in the loss is divided by the small step. Timings vary from run to run; the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
+> One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took 0.68 milliseconds, for every parameter of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network). Finite differences for only the 320 entries of $\matr{W}_2$ took 44 milliseconds, 65 times as long, and agree with backpropagation only to within 0.00047, mostly because rounding error in the loss is divided by the small step. Timings vary from run to run; the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
 
 > **NOTE:**
 >

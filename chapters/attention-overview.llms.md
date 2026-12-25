@@ -7,15 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24
-
-Show code
-
-``` downlit
-# The Python chunks on this page import numpy; reticulate provisions it.
-library(reticulate)
-py_require("numpy")
-```
+Last modified: 2026-12-25
 
 This page is a reading overview of the [Attention and Transformers](../chapters/attention-transformers.llms.md) lecture, not a lecture of its own. That lecture defines [scaled dot-product attention](../chapters/attention-transformers.llms.md#def-attention), [multi-head attention](../chapters/attention-transformers.llms.md#def-multi-head-attention) and [positional encoding](../chapters/attention-transformers.llms.md#def-positional-encoding), and holds an exercise and its solution for each step, so this page links to them rather than repeating them.
 

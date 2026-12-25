@@ -7,17 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-11-04
-
-Show code
-
-``` downlit
-# The Python chunks on this page import these; reticulate provisions them.
-# Attaching reticulate gives the inline R its `py` object.
-library(reticulate)
-source("../tools/use-torch.R")
-use_torch(c("numpy", "pandas", "matplotlib"))
-```
+Last modified: 2026-12-25
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission. His course has no module on ethics, so this page is new, exercises included.
 
@@ -118,14 +108,6 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 >
 >     0.9598494172096252 0.942283570766449 0.9054054 0.6891892
 >
-> Show code
->
-> ``` python
-> # Stop the render if the prose below stops being true.
-> assert full_acc - few_acc < 0.03
-> assert full_eights - few_eights > 0.15
-> ```
->
 > Hardly. The [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) holds 100 eights. Trained on all of them, the network classifies 96.0% of the validation digits correctly; trained on 10 of them, 94.2%. On the 74 eights of the [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set) alone, its [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) falls from 91% to 69%. Eights are only 9% of the validation set, so a large drop on them is a small drop overall.
 
 > **NOTE:**
@@ -222,16 +204,6 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 >
 >     2.47952248173533e-05 0.00013982271775603294 1.0 0.9200000166893005
 >
-> Show code
->
-> ``` python
-> # Stop the render if the figure's alt text stops being true.
-> assert -3.5 < member_log.max().item() < -2.5
-> assert n_members_floor > 0 and (member_log[member_log > -8] > -7.5).all()
-> assert 0.3 < outsiders_above < 0.5
-> assert outsider_log.max().item() < 2
-> ```
->
 > > **NOTE:**
 > >
 > > Show code
@@ -248,7 +220,7 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 > > plt.show()
 > > ```
 > >
-> > [![Two overlapping histograms of the base-10 logarithm of the loss, on an axis from minus 8 to 2. The losses on the 100 digits the network was trained on all lie below about minus 3, a few at minus 8 and the rest between about minus 7 and minus 3. The losses on the 100 other digits spread from minus 8 to about 1; most of them overlap the first histogram, and about two fifths lie to its right, above minus 3.](ethics_files/figure-html/unnamed-chunk-7-1.png)](ethics_files/figure-html/unnamed-chunk-7-1.png "Figure 1: The loss of one network on the 100 digits it was trained on and on 100 digits it was not. Losses below 10^{-8} are drawn at -8.")
+> > [![Two overlapping histograms of the base-10 logarithm of the loss, on an axis from minus 8 to 2. The losses on the 100 digits the network was trained on all lie below about minus 3, a few at minus 8 and the rest between about minus 7 and minus 3. The losses on the 100 other digits spread from minus 8 to about 1; most of them overlap the first histogram, and about two fifths lie to its right, above minus 3.](ethics_files/figure-html/unnamed-chunk-9-1.png)](ethics_files/figure-html/unnamed-chunk-9-1.png "Figure 1: The loss of one network on the 100 digits it was trained on and on 100 digits it was not. Losses below 10^{-8} are drawn at -8.")
 > >
 > > Figure 1: The [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) of one network on the 100 digits it was trained on and on 100 digits it was not. Losses below $10^{-8}$ are drawn at $-8$.
 >
@@ -284,13 +256,6 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 > ```
 >
 >     0.0010065733222290874 100 63 0.685 0.6134969325153374
->
-> Show code
->
-> ``` python
-> # Stop the render if the prose below stops being true.
-> assert 0.6 < attack_acc < 0.8
-> ```
 >
 > This [membership inference attack](#def-membership-inference) flags 100 of the target’s 100 training digits and 63 of the 100 others. On the 200 digits together it guesses right 68% of the time, where a coin would guess right 50% of the time, but only 61% of the digits it flags were in the training set. It works because the target [overfits](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-overfitting): it was trained on only 100 digits, is right on 100% of them and on 92% of the others, and the attacker knew how it was trained and had digits from the same 13 writers. Shokri et al. [\[4\]](#ref-shokri2017membership) train many shadow models and a classifier on their outputs, and Yeom et al. [\[5\]](#ref-yeom2018privacy) guess from the loss alone; this solution joins the two ideas in the simplest way.
 

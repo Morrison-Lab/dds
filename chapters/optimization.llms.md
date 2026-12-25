@@ -7,17 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24
-
-Show code
-
-``` downlit
-# The Python chunks on this page import these; reticulate provisions them.
-# Attaching reticulate gives the inline R its `py` object.
-library(reticulate)
-source("../tools/use-torch.R")
-use_torch(c("numpy", "pandas", "matplotlib"))
-```
+Last modified: 2026-12-25
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; this page covers the training algorithms and starting weights of his module on optimization and [regularization](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization). The exercises are new. Minibatches, momentum, Adam and starting weights follow *Deep Learning*, Chapter 8 [\[1\]](#ref-goodfellow2016deep).
 

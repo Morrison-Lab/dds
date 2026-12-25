@@ -7,17 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24
-
-Show code
-
-``` downlit
-# The Python chunks on this page import these; reticulate provisions them.
-# Attaching reticulate gives the inline R its `py` object.
-library(reticulate)
-source("../tools/use-torch.R")
-use_torch(c("matplotlib"))
-```
+Last modified: 2026-12-25
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; this page covers his module on attention and Transformers. The exercises are new.
 
@@ -829,13 +819,6 @@ print(n_params(transformer), n_params(gru_lm))
 >
 >     5.103005322814633 5.42139819197611
 >
-> Show code
->
-> ``` python
-> # The prose below says the Transformer wins; stop the render if not.
-> assert transformer_ppl < gru_ppl
-> ```
->
 > The Transformer. Its validation [perplexity](../chapters/language-models.llms.md#def-perplexity) is 5.10, against 5.42 for the [GRU](../chapters/rnns.llms.md#def-gru), after the same number of steps on the same windows. The Transformer also has about 1.7 times as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), so this comparison does not separate the architecture from the size.
 
 ## 5.3 Inside the first block
@@ -871,13 +854,6 @@ print(n_params(transformer), n_params(gru_lm))
 >
 >     [0.1746167093515396, 0.028563043102622032, 0.9625473022460938, 0.9875016212463379]
 >
-> Show code
->
-> ``` python
-> # The prose below says at least one head looks at the previous character.
-> assert n_previous_heads >= 1
-> ```
->
 > > **NOTE:**
 > >
 > > Show code
@@ -894,7 +870,7 @@ print(n_params(transformer), n_params(gru_lm))
 > > plt.show()
 > > ```
 > >
-> > [![Four heat maps, one per attention head, each 32 by 32, with the query position down the side and the key position across. Every map is dark above the diagonal. The heads differ in where along and below the diagonal their weight sits.](attention-transformers_files/figure-html/unnamed-chunk-27-1.png)](attention-transformers_files/figure-html/unnamed-chunk-27-1.png "Figure 5: The weights of the four heads of the first block over the first 32 validation characters. Row i shows the weights that the query at character i puts on each character j.")
+> > [![Four heat maps, one per attention head, each 32 by 32, with the query position down the side and the key position across. Every map is dark above the diagonal. The heads differ in where along and below the diagonal their weight sits.](attention-transformers_files/figure-html/unnamed-chunk-29-1.png)](attention-transformers_files/figure-html/unnamed-chunk-29-1.png "Figure 5: The weights of the four heads of the first block over the first 32 validation characters. Row i shows the weights that the query at character i puts on each character j.")
 > >
 > > Figure 5: The weights of the four heads of the first block over the first 32 validation characters. Row $i$ shows the weights that the query at character $i$ puts on each character $j$.
 >

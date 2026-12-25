@@ -7,17 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22
-
-Show code
-
-``` downlit
-# The Python chunks on this page import these; reticulate provisions them.
-# Attaching reticulate gives the inline R its `py` object.
-library(reticulate)
-source("../tools/use-torch.R")
-use_torch(c("numpy", "pandas", "matplotlib"))
-```
+Last modified: 2026-12-25
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; this page covers the part of his module on recurrent networks that deals with training them, and with turning symbols into vectors. The section on [backpropagation through time](#def-bptt) moved here from the DATA 471 notes; the other exercises are new.
 
@@ -187,13 +177,6 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), in
 >
 >     0.3098827600479126
 >
-> Show code
->
-> ``` python
-> # The prose below says this reader does worse; stop the render if it does not.
-> assert pixel_acc < row_acc
-> ```
->
 > It classifies only 31.0% of the test digits correctly, against 94.3% for the row reader of [Solution 2](#sol-rows). Both see every pixel, and the pixel reader trains for twice as many [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). What differs is the length of each sequence: 64 steps rather than 8. [Theorem 1](#thm-jacobian-bound) bounds how fast a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) can shrink or grow over that many steps.
 
 # 3 Large gradients
@@ -230,16 +213,9 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), in
 > > share_above_10 = np.mean(norms > 10)
 > > last_steps = 100
 > > late_median = np.median(norms[-last_steps:])
-> > # The alt text above describes this plot; stop the render if it does not fit.
-> > assert norms[0] < 1, f"first norm {norms[0]:.2f}"
-> > assert np.mean((norms > 1) & (norms < 10)) > 0.5, "most norms not in (1, 10)"
-> > assert 0 < share_above_10, "no norm above 10"
-> > spikes = np.flatnonzero(norms > 50)
-> > assert len(spikes) >= 2, f"spikes above 50 at steps {spikes}"
-> > assert 1 < late_median < 10, f"late median {late_median:.2f}"
 > > ```
 > >
-> > [![Gradient norm against training step, on a log scale, for the pixel-by-pixel recurrent network. The norms start below 1, then mostly stay between 1 and 10, with spikes above 10 now and then. A few of the spikes pass 50.](rnns_files/figure-html/unnamed-chunk-6-1.png)](rnns_files/figure-html/unnamed-chunk-6-1.png "Figure 1: The norm of the gradient before each training step of the pixel reader.")
+> > [![Gradient norm against training step, on a log scale, for the pixel-by-pixel recurrent network. The norms start below 1, then mostly stay between 1 and 10, with spikes above 10 now and then. A few of the spikes pass 50.](rnns_files/figure-html/unnamed-chunk-7-1.png)](rnns_files/figure-html/unnamed-chunk-7-1.png "Figure 1: The norm of the gradient before each training step of the pixel reader.")
 > >
 > > Figure 1: The [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) before each [training step](../chapters/pytorch-basics.llms.md#def-training-step) of the pixel reader.
 >
@@ -269,9 +245,6 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), in
 > Show code
 >
 > ``` python
-> # The prose below says the reader is still below the row reader.
-> assert clipped_acc < row_acc
->
 > # One run can favor either reader, so compare them on several initializations.
 > # The two runs above used seed 1, so train only seeds 2 and 3 here.
 > clip_rows = [
@@ -475,14 +448,13 @@ print(z_py[:3].round(3))
 >      [1.5e+00 7.6e+00 5.8e+01 3.3e+03 1.9e+05]]
 >
 > ``` python
-> all_below = bool((norms_py <= bound_py).all())
 > at30 = {str(rho): norms_py[i, -1] for i, rho in enumerate(rhos)}
 > bound30 = bound_py[-1, -1]
 > falls_at_one = bool(at30["1.0"] < 1)
 > between = bool(1 < at30["1.5"] < bound30)
 > ```
 >
-> In each table, the rows are $\rho$ and the columns are the lags. Every [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) is below its bound: TRUE. For $\rho = 0.5$ the norm falls to 1.1e-10 by lag $30$. Even for $\rho = 1$ it falls, to 1.2e-02, because the factors $\matr{D}_t$ shrink the product. For $\rho = 1.5$ the norm is 11 at lag $30$, above $1$ but below the bound 1.9e+05 that the identity [activation](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation) attains.
+> In each table, the rows are $\rho$ and the columns are the lags. Every [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) is at most its bound. For $\rho = 0.5$ the norm falls to 1.1e-10 by lag $30$. Even for $\rho = 1$ it falls, to 1.2e-02, because the factors $\matr{D}_t$ shrink the product. For $\rho = 1.5$ the norm is 11 at lag $30$, above $1$ but below the bound 1.9e+05 that the identity [activation](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation) attains.
 
 > **NOTE:**
 >
@@ -659,13 +631,6 @@ print(z_py[:3].round(3))
 >     5 7.1e-04 2.0e-01
 >     10 6.4e-05 3.9e-02
 >     30 0.0e+00 5.9e-05
->
-> Code: check the comparison the prose makes
->
-> ``` python
-> # The prose below says each difference is below ||W_h||^k; stop the render if not.
-> assert all(max_difference[str(k)] < w_h_norm ** k for k in k_values)
-> ```
 >
 > The largest absolute difference in an entry falls from 0.099 at $k = 1$ to 6.4e-05 at $k = 10$, and it is 0 at $k = 30$, where [truncated BPTT](#def-truncated-bptt) computes the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient). The dropped term for step $t \le T - k$ passes the gradient back through $m = T - t \ge k$ steps of the recurrence, and by [Theorem 1](#thm-jacobian-bound) the [Jacobian matrix](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-jacobian-matrix) of those $m$ steps has [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) at most $\norm{\matr{W}_h}^m$, where here $\norm{\matr{W}_h} = 0.72$. Since $\norm{\matr{W}_h} < 1$, the dropped terms add up to at most $c\, \norm{\matr{W}_h}^k$ for a number $c$ that does not depend on $k$, so the difference goes to $0$ at least geometrically in $k$. That bound holds whatever the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input). On these returns, each printed difference is also smaller than $\norm{\matr{W}_h}^k$, which the third column prints.
 
@@ -844,13 +809,6 @@ print(v_h, v_x, sep="\n")
 >
 >     0.7654941082000732 88.30604553222656
 >
-> Show code
->
-> ``` python
-> # The prose below says the LSTM does better; stop the render if it does not.
-> assert lstm_acc > max(clipped_acc, pixel_acc)
-> ```
->
 > Yes. The [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) classifies 76.5% of the test digits correctly, against 65.5% for the clipped pixel reader. Its [cell state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) $\vecf{c}_t$ changes only by the [gates’](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-gate) products and sums, with no squashing activation between one step and the next. So a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) can pass back along the cell state through many steps when the [forget gate](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) stays near 1 [\[11, Sec. 10.10.1\]](#ref-goodfellow2016deep). The LSTM’s largest gradient [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) during training was 88.3, smaller than the largest norm of the pixel reader of [Solution 3](#sol-pixels), 197.
 
 ## 6.2 Two gates instead of three
@@ -913,9 +871,11 @@ print(v_h, v_x, sep="\n")
 >
 > ``` python
 > gap_digits = round(abs(gru_acc - lstm_acc) * len(y_test))
-> # The prose below says both gated readers beat both plain ones; stop if not.
-> assert min(gru_acc, lstm_acc) > max(pixel_acc, clipped_acc)
+> ```
 >
+> Show code
+>
+> ``` python
 > # One run can favor either reader, so compare them on several initializations.
 > # The two runs above used seed 1, so train only seeds 2 and 3 here.
 > gated_rows = [

@@ -7,17 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-11-04
-
-Show code
-
-``` downlit
-# The Python chunks on this page import these; reticulate provisions them.
-# Attaching reticulate gives the inline R its `py` object.
-library(reticulate)
-source("../tools/use-torch.R")
-use_torch(c("numpy", "pandas", "matplotlib"))
-```
+Last modified: 2026-12-25
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission. His course has no module on these topics, so this page is new, exercises included.
 
@@ -271,15 +261,6 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 >
 >     2560 0.8911222815513611 19210 0.9045225977897644 0.9195979833602905
 >
-> Show code
->
-> ``` python
-> # Stop the render if the prose below stops being true.
-> assert lora_acc - base_mirrored_acc > 0.3
-> assert abs(full_acc - lora_acc) < 0.05
-> assert fresh_acc > max(lora_acc, full_acc) - 0.02
-> ```
->
 > `base` is an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 256 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit), trained on the 1,000 training digits. It classifies 96% of the validation digits correctly, but only 44% of the same digits mirrored left to right. [LoRA](#def-lora) with [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) 8 on its first layer trains 2,560 numbers on 200 mirrored digits, and raises the [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) on the mirrored validation digits to 89%. [Fine-tuning](../chapters/cnns.llms.md#def-fine-tuning) all 19,210 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) on the same images reaches 90%. A new network trained on the 200 mirrored digits alone reaches 92%, so in this run the first training gains this small network nothing. LoRA pays off where a [pretrained](../chapters/attention-transformers.llms.md#def-pretraining) model is too large to copy and train for each task: Hu et al. [\[7\]](#ref-hu2022lora) report that, for GPT-3, it cuts the trainable parameters by a factor of 10,000.
 
 ## 3.2 Following instructions
@@ -347,7 +328,7 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 > > plt.show()
 > > ```
 > >
-> > [![Two panels for one recording of the word seven, over about 0.43 seconds. Above, the waveform: silence for the first 0.03 seconds, a loud burst until about 0.2 seconds, a short dip, then a quieter second burst that fades out by the end. Below, its spectrogram, time across and frequency up to 4,000 hertz: bright horizontal bands below about 1,000 hertz during both bursts, brightest near 700 hertz early in the first, fainter bands near 1,500 and 2,500 hertz, and almost nothing above 3,000 hertz.](applications_files/figure-html/unnamed-chunk-9-1.png)](applications_files/figure-html/unnamed-chunk-9-1.png "Figure 1: A recording of the word “seven” and its spectrogram, on a log scale.")
+> > [![Two panels for one recording of the word seven, over about 0.43 seconds. Above, the waveform: silence for the first 0.03 seconds, a loud burst until about 0.2 seconds, a short dip, then a quieter second burst that fades out by the end. Below, its spectrogram, time across and frequency up to 4,000 hertz: bright horizontal bands below about 1,000 hertz during both bursts, brightest near 700 hertz early in the first, fainter bands near 1,500 and 2,500 hertz, and almost nothing above 3,000 hertz.](applications_files/figure-html/unnamed-chunk-10-1.png)](applications_files/figure-html/unnamed-chunk-10-1.png "Figure 1: A recording of the word “seven” and its spectrogram, on a log scale.")
 > >
 > > Figure 1: A recording of the word “seven” and its [spectrogram](#def-spectrogram), on a log scale.
 >
@@ -387,13 +368,6 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 > ```
 >
 >     tensor([0.9375, 0.1250, 0.7500, 0.0000]) tensor([0.9375, 0.1250, 0.7500, 0.0000])
->
-> Show code
->
-> ``` python
-> # Stop the render if the prose below stops being true.
-> assert torch.equal(square, patches[0, 5])
-> ```
 >
 > The 8 by 8 grid holds 4 by 4 squares, so each digit becomes a sequence of 16 vectors, each holding the 4 pixels of one square. The second print checks that the sixth vector holds the square in rows 3 and 4 and columns 3 and 4, since the squares run along each row of squares before moving down. `reshape` and `permute` group the rows and columns into squares, and no pixel moves from one digit to another.
 

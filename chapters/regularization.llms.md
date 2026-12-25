@@ -7,17 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-11-28
-
-Show code
-
-``` downlit
-# The Python chunks on this page import these; reticulate provisions them.
-# Attaching reticulate gives the inline R its `py` object.
-library(reticulate)
-source("../tools/use-torch.R")
-use_torch(c("numpy", "pandas", "matplotlib"))
-```
+Last modified: 2026-12-25
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; this page covers the [regularization](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-regularization) part of his module on optimization and regularization. The exercises are new. This page’s methods follow *Deep Learning*, Chapter 7 [\[1\]](#ref-goodfellow2016deep).
 

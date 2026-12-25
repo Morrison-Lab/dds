@@ -7,17 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23
-
-Show code
-
-``` downlit
-# The Python chunks on this page import these; reticulate provisions them.
-# Attaching reticulate gives the inline R its `py` object.
-library(reticulate)
-source("../tools/use-torch.R")
-use_torch(c("numpy", "pandas", "matplotlib"))
-```
+Last modified: 2026-12-25
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; this page covers his module on convolutional networks. The exercises are new.
 
@@ -176,8 +166,6 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 > > one_digit = x_test[:1]
 > > max_pooled = nn.MaxPool2d(2)(one_digit)
 > > avg_pooled = nn.AvgPool2d(2)(one_digit)
-> > # The prose and the alt text say this; stop the render if it is false.
-> > assert (max_pooled >= avg_pooled).all()
 > > n_darker = (max_pooled > avg_pooled).sum().item()
 > > n_pooled = max_pooled.numel()
 > >
@@ -223,13 +211,6 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 > ```
 >
 >     0.0
->
-> Show code
->
-> ``` python
-> # The prose says the two agree; stop the render if they do not.
-> assert conv_pool_gap < 1e-6
-> ```
 >
 > The printed number is the largest gap between the outputs of the two layers on the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images. On one [channel](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel), [average pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) is therefore a [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) whose weights are fixed. A layer with [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 2 that learns its weights shrinks the image too. ResNets do most of their shrinking with such layers [\[3, Sec. 3.3\]](#ref-he2016resnet).
 
@@ -334,8 +315,6 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 > fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.5), layout="constrained")
 > for n_layers, ax in zip([1, 2, 3], axes):
 >     seen = pixels_seen(n_layers)
->     # Each layer adds 2 pixels to the width.
->     assert seen.sum().item() == (2 * n_layers + 1) ** 2
 >     ax.pcolormesh(seen, cmap="Blues", vmin=0, vmax=2, edgecolors="gray", linewidth=0.5);
 >     ax.plot(4.5, 4.5, "ko", markersize=4);
 >     ax.set_title(f"{n_layers} layer" + ("s" if n_layers > 1 else ""));
@@ -345,7 +324,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 > plt.show()
 > ```
 >
-> [![Three 9 by 9 grids of input pixels, for stacks of 1, 2, and 3 convolutional layers. The shaded pixels form a centered square 3, 5, and 7 pixels wide, and a dot marks the center pixel of each grid.](cnns_files/figure-html/unnamed-chunk-10-5.png)](cnns_files/figure-html/unnamed-chunk-10-5.png "Figure 3: The receptive field of one unit after 1, 2, and 3 convolutional layers with 3 \times 3 filters. The dot marks the position of the unit.")
+> [![Three 9 by 9 grids of input pixels, for stacks of 1, 2, and 3 convolutional layers. The shaded pixels form a centered square 3, 5, and 7 pixels wide, and a dot marks the center pixel of each grid.](cnns_files/figure-html/unnamed-chunk-12-5.png)](cnns_files/figure-html/unnamed-chunk-12-5.png "Figure 3: The receptive field of one unit after 1, 2, and 3 convolutional layers with 3 \times 3 filters. The dot marks the position of the unit.")
 >
 > Figure 3: The [receptive field](#def-receptive-field) of one [unit](../chapters/feedforward-networks.llms.md#def-unit) after 1, 2, and 3 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter). The dot marks the position of the unit.
 
@@ -501,13 +480,6 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 >
 >     0.9882746934890747 0.8107202649116516 0.9614740610122681 0.4438861012458801
 >
-> Show code
->
-> ``` python
-> # The prose below says the MLP loses more; stop the render if it does not.
-> assert mlp_acc - mlp_shift_acc > cnn_acc - cnn_shift_acc
-> ```
->
 > | Network | Test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) | Shifted test accuracy |
 > |:---|---:|---:|
 > | Convolutional | 98.8% | 81.1% |
@@ -579,13 +551,6 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 >
 >     14714688 123642856 102764544
 >
-> Show code
->
-> ``` python
-> # The prose names the larger part; stop the render if it is the other one.
-> assert n_vgg_dense > n_vgg_convs
-> ```
->
 > The 3 [fully connected layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected) have more, with 123.6 million of the 138.4 million [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), or 89%. The 13 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) share the other 14.7 million. The first [fully connected layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected) alone has 102.8 million, because it has a separate weight for each pixel of each [feature map](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) and each of its 4,096 outputs.
 
 ## 5.3 Images of another size
@@ -622,13 +587,6 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 > ```
 >
 >     addmm: mat1 and mat2 shapes cannot be multiplied (1x576 and 256x10)
->
-> Show code
->
-> ``` python
-> # The prose says that the network stops; stop the render if it runs.
-> assert size_error is not None
-> ```
 >
 > `large_digit` is a [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) digit with a border of 2 blank pixels. The [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) and the [max pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) move the same small window over an image of any size, so they accept the larger digit and return larger [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map). `nn.Linear` has one [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) for each [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), so it accepts only the number of inputs it was built for. A layer that turned each [feature map](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) into one number, such as its [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean), would give `nn.Linear` the same number of inputs for every image size.
 
@@ -694,13 +652,6 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 > ```
 >
 >     torch.Size([597, 4, 8, 8]) 5.960464477539063e-08
->
-> Show code
->
-> ``` python
-> # The prose says the two agree; stop the render if they do not.
-> assert one_by_one_gap < 1e-5
-> ```
 >
 > `same_linear` has the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) and [biases](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) of `pixel_conv`. Applied to every pixel of the [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) of the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images, the two layers agree up to rounding error. The layer mixes the [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) at a pixel, and never mixes one pixel with its neighbors.
 
@@ -837,13 +788,6 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 >
 >     [0.867 0.837 0.857 0.881 0.779 0.864 0.867 0.888 0.752 0.864]
 >
-> Show code
->
-> ``` python
-> # The prose below says the reused layers help; stop the render if they do not.
-> assert frozen_acc > scratch_acc
-> ```
->
 > `low_net` classifies 99.3% of the test images of the digits 0 to 4 correctly. With its [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) kept fixed and a new last layer, the network classifies 84.6% of the digits 5 to 9 correctly, averaged over the 10 draws, against 80.9% for the networks trained from random weights. So it is more accurate on average, by 3.7 percentage points, and on 7 of the 10 draws. The new layer has only 1,285 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) to fit to the 20 images.
 
 > **NOTE:**
@@ -892,13 +836,6 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 > ```
 >
 >     [0.895 0.871 0.816 0.871 0.782 0.881 0.837 0.864 0.823 0.83 ]
->
-> Show code
->
-> ``` python
-> # The prose below says this beats random starting weights; stop the render if not.
-> assert tuned_acc > scratch_acc
-> ```
 >
 > | Starting weights of the [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) | Layers trained | Mean test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) |
 > |:---|:---|---:|

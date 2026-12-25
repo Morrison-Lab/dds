@@ -287,6 +287,59 @@
     content: '\f144' !important;
     background-image: none;
   }
+  .reveal div.callout-grad-only.callout {
+    border-left-color: #8D6E00;
+  }
+  .reveal div.callout-grad-only.callout-style-default .callout-title {
+    background-color: rgba(141, 110, 0, 0.13);
+  }
+  .reveal div.callout-grad-only.callout-style-default .callout-icon::before, .reveal div.callout-grad-only.callout-titled .callout-icon::before {
+    font-family: 'Font Awesome 7 Free';
+    font-weight: 900;
+    font-style: normal;
+    content: '\f19d' !important;
+    background-image: none;
+  }
+  .reveal div.callout-cnj.callout {
+    border-left-color: #558B2F;
+  }
+  .reveal div.callout-cnj.callout-style-default .callout-title {
+    background-color: rgba(85, 139, 47, 0.13);
+  }
+  .reveal div.callout-cnj.callout-style-default .callout-icon::before, .reveal div.callout-cnj.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  }
+  .reveal div.callout-reading.callout {
+    border-left-color: #00695C;
+  }
+  .reveal div.callout-reading.callout-style-default .callout-title {
+    background-color: rgba(0, 105, 92, 0.13);
+  }
+  .reveal div.callout-reading.callout-style-default .callout-icon::before, .reveal div.callout-reading.callout-titled .callout-icon::before {
+    font-family: 'Font Awesome 7 Free';
+    font-weight: 900;
+    font-style: normal;
+    content: '\f518' !important;
+    background-image: none;
+  }
+  .reveal div.callout-remark.callout {
+    border-left-color: #AD1457;
+  }
+  .reveal div.callout-remark.callout-style-default .callout-title {
+    background-color: rgba(173, 20, 87, 0.13);
+  }
+  .reveal div.callout-remark.callout-style-default .callout-icon::before, .reveal div.callout-remark.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  }
+  .reveal div.callout-exm.callout {
+    border-left-color: #6A1B9A;
+  }
+  .reveal div.callout-exm.callout-style-default .callout-title {
+    background-color: rgba(106, 27, 154, 0.13);
+  }
+  .reveal div.callout-exm.callout-style-default .callout-icon::before, .reveal div.callout-exm.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  }
   .reveal div.callout-cor.callout {
     border-left-color: #00838F;
   }
@@ -305,36 +358,14 @@
   .reveal div.callout-lem.callout-style-default .callout-icon::before, .reveal div.callout-lem.callout-titled .callout-icon::before {
     background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
   }
-  .reveal div.callout-reading.callout {
-    border-left-color: #00695C;
+  .reveal div.callout-def.callout {
+    border-left-color: #1B5E20;
   }
-  .reveal div.callout-reading.callout-style-default .callout-title {
-    background-color: rgba(0, 105, 92, 0.13);
+  .reveal div.callout-def.callout-style-default .callout-title {
+    background-color: rgba(27, 94, 32, 0.13);
   }
-  .reveal div.callout-reading.callout-style-default .callout-icon::before, .reveal div.callout-reading.callout-titled .callout-icon::before {
-    font-family: 'Font Awesome 7 Free';
-    font-weight: 900;
-    font-style: normal;
-    content: '\f518' !important;
-    background-image: none;
-  }
-  .reveal div.callout-cnj.callout {
-    border-left-color: #558B2F;
-  }
-  .reveal div.callout-cnj.callout-style-default .callout-title {
-    background-color: rgba(85, 139, 47, 0.13);
-  }
-  .reveal div.callout-cnj.callout-style-default .callout-icon::before, .reveal div.callout-cnj.callout-titled .callout-icon::before {
-    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-  }
-  .reveal div.callout-proof.callout {
-    border-left-color: #37474F;
-  }
-  .reveal div.callout-proof.callout-style-default .callout-title {
-    background-color: rgba(55, 71, 79, 0.13);
-  }
-  .reveal div.callout-proof.callout-style-default .callout-icon::before, .reveal div.callout-proof.callout-titled .callout-icon::before {
-    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  .reveal div.callout-def.callout-style-default .callout-icon::before, .reveal div.callout-def.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
   }
   .reveal div.callout-exr.callout {
     border-left-color: #FFA500;
@@ -345,27 +376,23 @@
   .reveal div.callout-exr.callout-style-default .callout-icon::before, .reveal div.callout-exr.callout-titled .callout-icon::before {
     background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
   }
-  .reveal div.callout-grad-only.callout {
-    border-left-color: #8D6E00;
+  .reveal div.callout-prp.callout {
+    border-left-color: #827717;
   }
-  .reveal div.callout-grad-only.callout-style-default .callout-title {
-    background-color: rgba(141, 110, 0, 0.13);
+  .reveal div.callout-prp.callout-style-default .callout-title {
+    background-color: rgba(130, 119, 23, 0.13);
   }
-  .reveal div.callout-grad-only.callout-style-default .callout-icon::before, .reveal div.callout-grad-only.callout-titled .callout-icon::before {
-    font-family: 'Font Awesome 7 Free';
-    font-weight: 900;
-    font-style: normal;
-    content: '\f19d' !important;
-    background-image: none;
+  .reveal div.callout-prp.callout-style-default .callout-icon::before, .reveal div.callout-prp.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
   }
-  .reveal div.callout-tbl.callout {
-    border-left-color: #757575;
+  .reveal div.callout-proof.callout {
+    border-left-color: #37474F;
   }
-  .reveal div.callout-tbl.callout-style-default .callout-title {
-    background-color: rgba(117, 117, 117, 0.13);
+  .reveal div.callout-proof.callout-style-default .callout-title {
+    background-color: rgba(55, 71, 79, 0.13);
   }
-  .reveal div.callout-tbl.callout-style-default .callout-icon::before, .reveal div.callout-tbl.callout-titled .callout-icon::before {
-    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  .reveal div.callout-proof.callout-style-default .callout-icon::before, .reveal div.callout-proof.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
   }
   .reveal div.callout-solution.callout {
     border-left-color: #4E342E;
@@ -376,24 +403,6 @@
   .reveal div.callout-solution.callout-style-default .callout-icon::before, .reveal div.callout-solution.callout-titled .callout-icon::before {
     background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
   }
-  .reveal div.callout-prp.callout {
-    border-left-color: #827717;
-  }
-  .reveal div.callout-prp.callout-style-default .callout-title {
-    background-color: rgba(130, 119, 23, 0.13);
-  }
-  .reveal div.callout-prp.callout-style-default .callout-icon::before, .reveal div.callout-prp.callout-titled .callout-icon::before {
-    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-  }
-  .reveal div.callout-exm.callout {
-    border-left-color: #6A1B9A;
-  }
-  .reveal div.callout-exm.callout-style-default .callout-title {
-    background-color: rgba(106, 27, 154, 0.13);
-  }
-  .reveal div.callout-exm.callout-style-default .callout-icon::before, .reveal div.callout-exm.callout-titled .callout-icon::before {
-    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-  }
   .reveal div.callout-fig.callout {
     border-left-color: #757575;
   }
@@ -403,23 +412,14 @@
   .reveal div.callout-fig.callout-style-default .callout-icon::before, .reveal div.callout-fig.callout-titled .callout-icon::before {
     background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
   }
-  .reveal div.callout-remark.callout {
-    border-left-color: #AD1457;
+  .reveal div.callout-tbl.callout {
+    border-left-color: #757575;
   }
-  .reveal div.callout-remark.callout-style-default .callout-title {
-    background-color: rgba(173, 20, 87, 0.13);
+  .reveal div.callout-tbl.callout-style-default .callout-title {
+    background-color: rgba(117, 117, 117, 0.13);
   }
-  .reveal div.callout-remark.callout-style-default .callout-icon::before, .reveal div.callout-remark.callout-titled .callout-icon::before {
-    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-  }
-  .reveal div.callout-def.callout {
-    border-left-color: #1B5E20;
-  }
-  .reveal div.callout-def.callout-style-default .callout-title {
-    background-color: rgba(27, 94, 32, 0.13);
-  }
-  .reveal div.callout-def.callout-style-default .callout-icon::before, .reveal div.callout-def.callout-titled .callout-icon::before {
-    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  .reveal div.callout-tbl.callout-style-default .callout-icon::before, .reveal div.callout-tbl.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
   }
   </style>
 </head>
@@ -432,15 +432,8 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23</p>
-</section><section class="slide level2"><div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># The Python chunks on this page import these; reticulate provisions them.</span></span>
-<span id="cb1-2"><a aria-label="2"></a><span class="co"># Attaching reticulate gives the inline R its `py` object.</span></span>
-<span id="cb1-3"><a aria-label="3"></a><span class="fu">library</span>(reticulate)</span>
-<span id="cb1-4"><a aria-label="4"></a><span class="fu">py_require</span>(<span class="fu">c</span>(<span class="st">"numpy"</span>, <span class="st">"pandas"</span>, <span class="st">"matplotlib"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<aside class="notes"><p>The order of topics in these notes follows Brian Hutchinson’s CSCI 481/581, used with his permission; his <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning">machine learning</a> review module is condensed here into a page that links to lds. The exercises are new.</p>
+  <p class="date">Last modified: 2026-12-25</p>
+</section><section class="slide level2"><aside class="notes"><p>The order of topics in these notes follows Brian Hutchinson’s CSCI 481/581, used with his permission; his <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning">machine learning</a> review module is condensed here into a page that links to lds. The exercises are new.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -471,18 +464,18 @@
 <a href="../chapters/course-overview.html#sol-three-or-eight">left ink</a>, over rows 2 to 5 and columns 0 to 2.</li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb2-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb2-3"><a aria-label="3"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb2-4"><a aria-label="4"></a></span>
-<span id="cb2-5"><a aria-label="5"></a>digits <span class="op">=</span> pd.read_csv(<span class="st">"data/optdigits-test.csv"</span>, header<span class="op">=</span><span class="va">None</span>)</span>
-<span id="cb2-6"><a aria-label="6"></a>pixels <span class="op">=</span> digits.iloc[:, :<span class="dv">64</span>].to_numpy()</span>
-<span id="cb2-7"><a aria-label="7"></a>labels <span class="op">=</span> digits[<span class="dv">64</span>].to_numpy()</span>
-<span id="cb2-8"><a aria-label="8"></a>images <span class="op">=</span> pixels.reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">8</span>, <span class="dv">8</span>)</span>
-<span id="cb2-9"><a aria-label="9"></a></span>
-<span id="cb2-10"><a aria-label="10"></a>center_ink <span class="op">=</span> images[:, <span class="dv">2</span>:<span class="dv">6</span>, <span class="dv">3</span>:<span class="dv">5</span>].mean(axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
-<span id="cb2-11"><a aria-label="11"></a>left_ink <span class="op">=</span> images[:, <span class="dv">2</span>:<span class="dv">6</span>, <span class="dv">0</span>:<span class="dv">3</span>].mean(axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
-<span id="cb2-12"><a aria-label="12"></a><span class="bu">print</span>(images.shape, center_ink[:<span class="dv">5</span>].<span class="bu">round</span>(<span class="dv">2</span>), left_ink[:<span class="dv">5</span>].<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a aria-label="3"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a aria-label="4"></a></span>
+<span id="cb1-5"><a aria-label="5"></a>digits <span class="op">=</span> pd.read_csv(<span class="st">"data/optdigits-test.csv"</span>, header<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb1-6"><a aria-label="6"></a>pixels <span class="op">=</span> digits.iloc[:, :<span class="dv">64</span>].to_numpy()</span>
+<span id="cb1-7"><a aria-label="7"></a>labels <span class="op">=</span> digits[<span class="dv">64</span>].to_numpy()</span>
+<span id="cb1-8"><a aria-label="8"></a>images <span class="op">=</span> pixels.reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">8</span>, <span class="dv">8</span>)</span>
+<span id="cb1-9"><a aria-label="9"></a></span>
+<span id="cb1-10"><a aria-label="10"></a>center_ink <span class="op">=</span> images[:, <span class="dv">2</span>:<span class="dv">6</span>, <span class="dv">3</span>:<span class="dv">5</span>].mean(axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb1-11"><a aria-label="11"></a>left_ink <span class="op">=</span> images[:, <span class="dv">2</span>:<span class="dv">6</span>, <span class="dv">0</span>:<span class="dv">3</span>].mean(axis<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb1-12"><a aria-label="12"></a><span class="bu">print</span>(images.shape, center_ink[:<span class="dv">5</span>].<span class="bu">round</span>(<span class="dv">2</span>), left_ink[:<span class="dv">5</span>].<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>(1797, 8, 8) [ 0.38 15.88 11.38  8.25  9.12] [5.17 2.25 3.58 0.42 4.  ]</code></pre>
 </div>
@@ -569,27 +562,27 @@
 <div id="exr-three-cutoffs" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (Comparing three cutoffs)</strong></span> &nbsp;</p>
 <div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a>is_01 <span class="op">=</span> (labels <span class="op">==</span> <span class="dv">0</span>) <span class="op">|</span> (labels <span class="op">==</span> <span class="dv">1</span>)</span>
-<span id="cb4-2"><a aria-label="2"></a>ink_01 <span class="op">=</span> center_ink[is_01]</span>
-<span id="cb4-3"><a aria-label="3"></a>is_one <span class="op">=</span> labels[is_01] <span class="op">==</span> <span class="dv">1</span></span>
-<span id="cb4-4"><a aria-label="4"></a></span>
-<span id="cb4-5"><a aria-label="5"></a>three_cutoffs <span class="op">=</span> pd.DataFrame({<span class="st">"cutoff"</span>: [<span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">10</span>]})</span>
-<span id="cb4-6"><a aria-label="6"></a>three_cutoffs[<span class="st">"zeros_missed"</span>] <span class="op">=</span> [</span>
-<span id="cb4-7"><a aria-label="7"></a>    np.<span class="bu">sum</span>((ink_01 <span class="op">&gt;</span> c) <span class="op">&amp;</span> <span class="op">~</span>is_one) <span class="cf">for</span> c <span class="kw">in</span> three_cutoffs[<span class="st">"cutoff"</span>]</span>
-<span id="cb4-8"><a aria-label="8"></a>]</span>
-<span id="cb4-9"><a aria-label="9"></a>three_cutoffs[<span class="st">"ones_missed"</span>] <span class="op">=</span> [</span>
-<span id="cb4-10"><a aria-label="10"></a>    np.<span class="bu">sum</span>((ink_01 <span class="op">&lt;=</span> c) <span class="op">&amp;</span> is_one) <span class="cf">for</span> c <span class="kw">in</span> three_cutoffs[<span class="st">"cutoff"</span>]</span>
-<span id="cb4-11"><a aria-label="11"></a>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a>is_01 <span class="op">=</span> (labels <span class="op">==</span> <span class="dv">0</span>) <span class="op">|</span> (labels <span class="op">==</span> <span class="dv">1</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a>ink_01 <span class="op">=</span> center_ink[is_01]</span>
+<span id="cb3-3"><a aria-label="3"></a>is_one <span class="op">=</span> labels[is_01] <span class="op">==</span> <span class="dv">1</span></span>
+<span id="cb3-4"><a aria-label="4"></a></span>
+<span id="cb3-5"><a aria-label="5"></a>three_cutoffs <span class="op">=</span> pd.DataFrame({<span class="st">"cutoff"</span>: [<span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">10</span>]})</span>
+<span id="cb3-6"><a aria-label="6"></a>three_cutoffs[<span class="st">"zeros_missed"</span>] <span class="op">=</span> [</span>
+<span id="cb3-7"><a aria-label="7"></a>    np.<span class="bu">sum</span>((ink_01 <span class="op">&gt;</span> c) <span class="op">&amp;</span> <span class="op">~</span>is_one) <span class="cf">for</span> c <span class="kw">in</span> three_cutoffs[<span class="st">"cutoff"</span>]</span>
+<span id="cb3-8"><a aria-label="8"></a>]</span>
+<span id="cb3-9"><a aria-label="9"></a>three_cutoffs[<span class="st">"ones_missed"</span>] <span class="op">=</span> [</span>
+<span id="cb3-10"><a aria-label="10"></a>    np.<span class="bu">sum</span>((ink_01 <span class="op">&lt;=</span> c) <span class="op">&amp;</span> is_one) <span class="cf">for</span> c <span class="kw">in</span> three_cutoffs[<span class="st">"cutoff"</span>]</span>
+<span id="cb3-11"><a aria-label="11"></a>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p><a href="#/tbl-three-cutoffs" class="quarto-xref">Table&nbsp;1</a> counts the mistakes of three members of the set in <a href="#/sol-cutoff-choice" class="quarto-xref">Solution&nbsp;1</a>.</p>
 <div class="callout callout-tbl no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb5-2"><a aria-label="2"></a>  py<span class="sc">$</span>three_cutoffs,</span>
-<span id="cb5-3"><a aria-label="3"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Cutoff"</span>, <span class="st">"0s labeled as 1"</span>, <span class="st">"1s labeled as 0"</span>)</span>
-<span id="cb5-4"><a aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb4-2"><a aria-label="2"></a>  py<span class="sc">$</span>three_cutoffs,</span>
+<span id="cb4-3"><a aria-label="3"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Cutoff"</span>, <span class="st">"0s labeled as 1"</span>, <span class="st">"1s labeled as 0"</span>)</span>
+<span id="cb4-4"><a aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-three-cutoffs" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-three-cutoffs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: Mistakes of three cutoffs on the 360 images of 0s and 1s.
@@ -644,10 +637,10 @@ Table&nbsp;1: Mistakes of three cutoffs on the 360 images of 0s and 1s.
 <div id="sol-three-cutoffs" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span></p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a>three_cutoffs[<span class="st">"mistakes"</span>] <span class="op">=</span> (</span>
-<span id="cb6-2"><a aria-label="2"></a>    three_cutoffs[<span class="st">"zeros_missed"</span>] <span class="op">+</span> three_cutoffs[<span class="st">"ones_missed"</span>]</span>
-<span id="cb6-3"><a aria-label="3"></a>)</span>
-<span id="cb6-4"><a aria-label="4"></a>three_cutoffs[<span class="st">"risk"</span>] <span class="op">=</span> three_cutoffs[<span class="st">"mistakes"</span>] <span class="op">/</span> <span class="bu">len</span>(ink_01)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a>three_cutoffs[<span class="st">"mistakes"</span>] <span class="op">=</span> (</span>
+<span id="cb5-2"><a aria-label="2"></a>    three_cutoffs[<span class="st">"zeros_missed"</span>] <span class="op">+</span> three_cutoffs[<span class="st">"ones_missed"</span>]</span>
+<span id="cb5-3"><a aria-label="3"></a>)</span>
+<span id="cb5-4"><a aria-label="4"></a>three_cutoffs[<span class="st">"risk"</span>] <span class="op">=</span> three_cutoffs[<span class="st">"mistakes"</span>] <span class="op">/</span> <span class="bu">len</span>(ink_01)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The cutoff 7. Its <a href="https://morrison-lab.github.io/lds/chapters/first-model.html#def-empirical-risk">empirical risk</a> is its number of mistakes divided by the number of images: 9 / 360 = 0.025, against 0.053 for the cutoff 4 and 0.061 for the cutoff 10. So <a href="https://morrison-lab.github.io/lds/chapters/first-model.html#def-empirical-risk-minimization">empirical risk minimization</a> over these three picks it.</p>
@@ -691,14 +684,14 @@ Table&nbsp;1: Mistakes of three cutoffs on the 360 images of 0s and 1s.
 <div class="callout callout-fig no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a>cutoffs <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="fl">16.005</span>, <span class="fl">0.01</span>)</span>
-<span id="cb7-2"><a aria-label="2"></a>error_rate <span class="op">=</span> np.array([np.mean((ink_01 <span class="op">&gt;</span> c) <span class="op">!=</span> is_one) <span class="cf">for</span> c <span class="kw">in</span> cutoffs])</span>
-<span id="cb7-3"><a aria-label="3"></a></span>
-<span id="cb7-4"><a aria-label="4"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">3</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb7-5"><a aria-label="5"></a>ax.plot(cutoffs, error_rate)</span>
-<span id="cb7-6"><a aria-label="6"></a>ax.set_xlabel(<span class="vs">r"cutoff </span><span class="dv">$</span><span class="ch">\t</span><span class="vs">heta</span><span class="dv">$</span><span class="vs"> on center ink"</span>)</span>
-<span id="cb7-7"><a aria-label="7"></a>ax.set_ylabel(<span class="st">"error rate"</span>)</span>
-<span id="cb7-8"><a aria-label="8"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a>cutoffs <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="fl">16.005</span>, <span class="fl">0.01</span>)</span>
+<span id="cb6-2"><a aria-label="2"></a>error_rate <span class="op">=</span> np.array([np.mean((ink_01 <span class="op">&gt;</span> c) <span class="op">!=</span> is_one) <span class="cf">for</span> c <span class="kw">in</span> cutoffs])</span>
+<span id="cb6-3"><a aria-label="3"></a></span>
+<span id="cb6-4"><a aria-label="4"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">3</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb6-5"><a aria-label="5"></a>ax.plot(cutoffs, error_rate)</span>
+<span id="cb6-6"><a aria-label="6"></a>ax.set_xlabel(<span class="vs">r"cutoff </span><span class="dv">$</span><span class="ch">\t</span><span class="vs">heta</span><span class="dv">$</span><span class="vs"> on center ink"</span>)</span>
+<span id="cb6-7"><a aria-label="7"></a>ax.set_ylabel(<span class="st">"error rate"</span>)</span>
+<span id="cb6-8"><a aria-label="8"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-error-rate-curve" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-error-rate-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The <a href="https://morrison-lab.github.io/lds/chapters/first-model.html#def-error-rate">error rate</a> of the 0-or-1 rule among the 360 images of 0s and 1s, against the cutoff.
@@ -749,15 +742,15 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/lds/chapters/first-mo
 <div id="sol-train-on-errors" class="proof solution">
 <p><span class="proof-title"><em>Solution 5</em>. </span></p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a>lowest <span class="op">=</span> error_rate <span class="op">==</span> error_rate.<span class="bu">min</span>()</span>
-<span id="cb8-2"><a aria-label="2"></a>best_cutoffs <span class="op">=</span> cutoffs[lowest]</span>
-<span id="cb8-3"><a aria-label="3"></a><span class="co"># A new stretch of lowest error starts wherever `lowest` turns from False to True.</span></span>
-<span id="cb8-4"><a aria-label="4"></a>n_stretches <span class="op">=</span> np.<span class="bu">sum</span>(np.diff(lowest.astype(<span class="bu">int</span>)) <span class="op">==</span> <span class="dv">1</span>) <span class="op">+</span> <span class="bu">int</span>(lowest[<span class="dv">0</span>])</span>
-<span id="cb8-5"><a aria-label="5"></a><span class="bu">print</span>(error_rate.<span class="bu">min</span>(), best_cutoffs.<span class="bu">min</span>(), best_cutoffs.<span class="bu">max</span>(), n_stretches)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a>lowest <span class="op">=</span> error_rate <span class="op">==</span> error_rate.<span class="bu">min</span>()</span>
+<span id="cb7-2"><a aria-label="2"></a>best_cutoffs <span class="op">=</span> cutoffs[lowest]</span>
+<span id="cb7-3"><a aria-label="3"></a><span class="co"># A new stretch of lowest error starts wherever `lowest` turns from False to True.</span></span>
+<span id="cb7-4"><a aria-label="4"></a>n_stretches <span class="op">=</span> np.<span class="bu">sum</span>(np.diff(lowest.astype(<span class="bu">int</span>)) <span class="op">==</span> <span class="dv">1</span>) <span class="op">+</span> <span class="bu">int</span>(lowest[<span class="dv">0</span>])</span>
+<span id="cb7-5"><a aria-label="5"></a><span class="bu">print</span>(error_rate.<span class="bu">min</span>(), best_cutoffs.<span class="bu">min</span>(), best_cutoffs.<span class="bu">max</span>(), n_stretches)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>0.022222222222222223 5.63 6.49 3</code></pre>
 </div>
-<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="bu">print</span>(<span class="bu">len</span>(np.unique(ink_01)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a><span class="bu">print</span>(<span class="bu">len</span>(np.unique(ink_01)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>99</code></pre>
 </div>
@@ -812,18 +805,18 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/lds/chapters/first-mo
 <div class="callout callout-fig no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="kw">def</span> mean_log_loss(c):</span>
-<span id="cb12-2"><a aria-label="2"></a>    <span class="co">"""Mean log loss of the soft 0-or-1 rule with cutoff `c`."""</span></span>
-<span id="cb12-3"><a aria-label="3"></a>    p <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>(ink_01 <span class="op">-</span> c)))</span>
-<span id="cb12-4"><a aria-label="4"></a>    <span class="cf">return</span> <span class="op">-</span>np.mean(np.where(is_one, np.log(p), np.log(<span class="dv">1</span> <span class="op">-</span> p)))</span>
-<span id="cb12-5"><a aria-label="5"></a></span>
-<span id="cb12-6"><a aria-label="6"></a>log_loss <span class="op">=</span> np.array([mean_log_loss(c) <span class="cf">for</span> c <span class="kw">in</span> cutoffs])</span>
-<span id="cb12-7"><a aria-label="7"></a></span>
-<span id="cb12-8"><a aria-label="8"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">3</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb12-9"><a aria-label="9"></a>ax.plot(cutoffs, log_loss)</span>
-<span id="cb12-10"><a aria-label="10"></a>ax.set_xlabel(<span class="vs">r"cutoff </span><span class="dv">$</span><span class="ch">\t</span><span class="vs">heta</span><span class="dv">$</span><span class="vs"> on center ink"</span>)</span>
-<span id="cb12-11"><a aria-label="11"></a>ax.set_ylabel(<span class="st">"mean log loss"</span>)</span>
-<span id="cb12-12"><a aria-label="12"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-label="1"></a><span class="kw">def</span> mean_log_loss(c):</span>
+<span id="cb11-2"><a aria-label="2"></a>    <span class="co">"""Mean log loss of the soft 0-or-1 rule with cutoff `c`."""</span></span>
+<span id="cb11-3"><a aria-label="3"></a>    p <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>(ink_01 <span class="op">-</span> c)))</span>
+<span id="cb11-4"><a aria-label="4"></a>    <span class="cf">return</span> <span class="op">-</span>np.mean(np.where(is_one, np.log(p), np.log(<span class="dv">1</span> <span class="op">-</span> p)))</span>
+<span id="cb11-5"><a aria-label="5"></a></span>
+<span id="cb11-6"><a aria-label="6"></a>log_loss <span class="op">=</span> np.array([mean_log_loss(c) <span class="cf">for</span> c <span class="kw">in</span> cutoffs])</span>
+<span id="cb11-7"><a aria-label="7"></a></span>
+<span id="cb11-8"><a aria-label="8"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">3</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb11-9"><a aria-label="9"></a>ax.plot(cutoffs, log_loss)</span>
+<span id="cb11-10"><a aria-label="10"></a>ax.set_xlabel(<span class="vs">r"cutoff </span><span class="dv">$</span><span class="ch">\t</span><span class="vs">heta</span><span class="dv">$</span><span class="vs"> on center ink"</span>)</span>
+<span id="cb11-11"><a aria-label="11"></a>ax.set_ylabel(<span class="st">"mean log loss"</span>)</span>
+<span id="cb11-12"><a aria-label="12"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-log-loss-curve" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-log-loss-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The mean <a href="https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss">log loss</a> of the soft 0-or-1 rule among the images of 0s and 1s, against the cutoff.
@@ -874,9 +867,9 @@ Figure&nbsp;2: The mean <a href="https://morrison-lab.github.io/lds/chapters/log
 <div id="sol-smooth-loss" class="proof solution">
 <p><span class="proof-title"><em>Solution 7</em>. </span></p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-label="1"></a>c_log <span class="op">=</span> cutoffs[log_loss.argmin()]</span>
-<span id="cb13-2"><a aria-label="2"></a>error_at_c_log <span class="op">=</span> np.mean((ink_01 <span class="op">&gt;</span> c_log) <span class="op">!=</span> is_one)</span>
-<span id="cb13-3"><a aria-label="3"></a><span class="bu">print</span>(c_log, log_loss.<span class="bu">min</span>(), error_at_c_log)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a>c_log <span class="op">=</span> cutoffs[log_loss.argmin()]</span>
+<span id="cb12-2"><a aria-label="2"></a>error_at_c_log <span class="op">=</span> np.mean((ink_01 <span class="op">&gt;</span> c_log) <span class="op">!=</span> is_one)</span>
+<span id="cb12-3"><a aria-label="3"></a><span class="bu">print</span>(c_log, log_loss.<span class="bu">min</span>(), error_at_c_log)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>6.6000000000000005 0.053815807670509946 0.030555555555555555</code></pre>
 </div>
@@ -921,48 +914,48 @@ Figure&nbsp;2: The mean <a href="https://morrison-lab.github.io/lds/chapters/log
 <div id="sol-held-out-averages" class="proof solution">
 <p><span class="proof-title"><em>Solution 8</em>. </span></p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-label="1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">481</span>)</span>
-<span id="cb15-2"><a aria-label="2"></a>order <span class="op">=</span> rng.permutation(<span class="bu">len</span>(labels))</span>
-<span id="cb15-3"><a aria-label="3"></a>train, test <span class="op">=</span> order[: <span class="bu">len</span>(labels) <span class="op">//</span> <span class="dv">2</span>], order[<span class="bu">len</span>(labels) <span class="op">//</span> <span class="dv">2</span> :]</span>
-<span id="cb15-4"><a aria-label="4"></a>hand_features <span class="op">=</span> np.column_stack([center_ink, left_ink])</span>
-<span id="cb15-5"><a aria-label="5"></a></span>
-<span id="cb15-6"><a aria-label="6"></a><span class="kw">def</span> accuracy(predicted, actual):</span>
-<span id="cb15-7"><a aria-label="7"></a>    <span class="cf">return</span> np.mean(predicted <span class="op">==</span> actual)</span>
-<span id="cb15-8"><a aria-label="8"></a></span>
-<span id="cb15-9"><a aria-label="9"></a><span class="kw">def</span> nearest(points, references):</span>
-<span id="cb15-10"><a aria-label="10"></a>    <span class="co">"""Index of the nearest row of `references` to each row of `points`."""</span></span>
-<span id="cb15-11"><a aria-label="11"></a>    distances <span class="op">=</span> ((points[:, <span class="va">None</span>, :] <span class="op">-</span> references[<span class="va">None</span>, :, :]) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb15-12"><a aria-label="12"></a>    <span class="cf">return</span> distances.argmin(axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb15-13"><a aria-label="13"></a></span>
-<span id="cb15-14"><a aria-label="14"></a>means <span class="op">=</span> np.array(</span>
-<span id="cb15-15"><a aria-label="15"></a>    [hand_features[train][labels[train] <span class="op">==</span> k].mean(axis<span class="op">=</span><span class="dv">0</span>) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>)]</span>
-<span id="cb15-16"><a aria-label="16"></a>)</span>
-<span id="cb15-17"><a aria-label="17"></a>acc_mean_train <span class="op">=</span> accuracy(nearest(hand_features[train], means), labels[train])</span>
-<span id="cb15-18"><a aria-label="18"></a>acc_mean_test <span class="op">=</span> accuracy(nearest(hand_features[test], means), labels[test])</span>
-<span id="cb15-19"><a aria-label="19"></a><span class="bu">print</span>(<span class="bu">len</span>(train), <span class="bu">len</span>(test), <span class="bu">round</span>(acc_mean_train, <span class="dv">3</span>), <span class="bu">round</span>(acc_mean_test, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-label="1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">481</span>)</span>
+<span id="cb14-2"><a aria-label="2"></a>order <span class="op">=</span> rng.permutation(<span class="bu">len</span>(labels))</span>
+<span id="cb14-3"><a aria-label="3"></a>train, test <span class="op">=</span> order[: <span class="bu">len</span>(labels) <span class="op">//</span> <span class="dv">2</span>], order[<span class="bu">len</span>(labels) <span class="op">//</span> <span class="dv">2</span> :]</span>
+<span id="cb14-4"><a aria-label="4"></a>hand_features <span class="op">=</span> np.column_stack([center_ink, left_ink])</span>
+<span id="cb14-5"><a aria-label="5"></a></span>
+<span id="cb14-6"><a aria-label="6"></a><span class="kw">def</span> accuracy(predicted, actual):</span>
+<span id="cb14-7"><a aria-label="7"></a>    <span class="cf">return</span> np.mean(predicted <span class="op">==</span> actual)</span>
+<span id="cb14-8"><a aria-label="8"></a></span>
+<span id="cb14-9"><a aria-label="9"></a><span class="kw">def</span> nearest(points, references):</span>
+<span id="cb14-10"><a aria-label="10"></a>    <span class="co">"""Index of the nearest row of `references` to each row of `points`."""</span></span>
+<span id="cb14-11"><a aria-label="11"></a>    distances <span class="op">=</span> ((points[:, <span class="va">None</span>, :] <span class="op">-</span> references[<span class="va">None</span>, :, :]) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb14-12"><a aria-label="12"></a>    <span class="cf">return</span> distances.argmin(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb14-13"><a aria-label="13"></a></span>
+<span id="cb14-14"><a aria-label="14"></a>means <span class="op">=</span> np.array(</span>
+<span id="cb14-15"><a aria-label="15"></a>    [hand_features[train][labels[train] <span class="op">==</span> k].mean(axis<span class="op">=</span><span class="dv">0</span>) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>)]</span>
+<span id="cb14-16"><a aria-label="16"></a>)</span>
+<span id="cb14-17"><a aria-label="17"></a>acc_mean_train <span class="op">=</span> accuracy(nearest(hand_features[train], means), labels[train])</span>
+<span id="cb14-18"><a aria-label="18"></a>acc_mean_test <span class="op">=</span> accuracy(nearest(hand_features[test], means), labels[test])</span>
+<span id="cb14-19"><a aria-label="19"></a><span class="bu">print</span>(<span class="bu">len</span>(train), <span class="bu">len</span>(test), <span class="bu">round</span>(acc_mean_train, <span class="dv">3</span>), <span class="bu">round</span>(acc_mean_test, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>898 899 0.468 0.485</code></pre>
 </div>
 </div>
 <p>The rule gets 46.8% of the <a href="https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set">training set</a> right and 48.5% of the <a href="https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set">test set</a>. The two shares are close: ten digit averages, twenty numbers in all, leave the rule little room to fit the training set’s quirks, so its <a href="https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-error">training error</a> says roughly what its <a href="https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-error">test error</a> will be.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-label="1"></a><span class="kw">def</span> test_minus_train(seed):</span>
-<span id="cb17-2"><a aria-label="2"></a>    <span class="co">"""Test accuracy minus training accuracy of the digit-average rule."""</span></span>
-<span id="cb17-3"><a aria-label="3"></a>    order <span class="op">=</span> np.random.default_rng(seed).permutation(<span class="bu">len</span>(labels))</span>
-<span id="cb17-4"><a aria-label="4"></a>    fit, held_out <span class="op">=</span> order[: <span class="bu">len</span>(labels) <span class="op">//</span> <span class="dv">2</span>], order[<span class="bu">len</span>(labels) <span class="op">//</span> <span class="dv">2</span> :]</span>
-<span id="cb17-5"><a aria-label="5"></a>    means <span class="op">=</span> np.array(</span>
-<span id="cb17-6"><a aria-label="6"></a>        [hand_features[fit][labels[fit] <span class="op">==</span> k].mean(axis<span class="op">=</span><span class="dv">0</span>) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>)]</span>
-<span id="cb17-7"><a aria-label="7"></a>    )</span>
-<span id="cb17-8"><a aria-label="8"></a>    acc_fit <span class="op">=</span> accuracy(nearest(hand_features[fit], means), labels[fit])</span>
-<span id="cb17-9"><a aria-label="9"></a>    predicted <span class="op">=</span> nearest(hand_features[held_out], means)</span>
-<span id="cb17-10"><a aria-label="10"></a>    <span class="cf">return</span> accuracy(predicted, labels[held_out]) <span class="op">-</span> acc_fit</span>
-<span id="cb17-11"><a aria-label="11"></a></span>
-<span id="cb17-12"><a aria-label="12"></a>gaps <span class="op">=</span> np.array([test_minus_train(seed) <span class="cf">for</span> seed <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">200</span>)])</span>
-<span id="cb17-13"><a aria-label="13"></a><span class="bu">print</span>(<span class="ss">f"test share higher in </span><span class="sc">{</span>np<span class="sc">.</span>mean(gaps <span class="op">&gt;</span> <span class="dv">0</span>)<span class="sc">:.1%}</span><span class="ss"> of splits"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-label="1"></a><span class="kw">def</span> test_minus_train(seed):</span>
+<span id="cb16-2"><a aria-label="2"></a>    <span class="co">"""Test accuracy minus training accuracy of the digit-average rule."""</span></span>
+<span id="cb16-3"><a aria-label="3"></a>    order <span class="op">=</span> np.random.default_rng(seed).permutation(<span class="bu">len</span>(labels))</span>
+<span id="cb16-4"><a aria-label="4"></a>    fit, held_out <span class="op">=</span> order[: <span class="bu">len</span>(labels) <span class="op">//</span> <span class="dv">2</span>], order[<span class="bu">len</span>(labels) <span class="op">//</span> <span class="dv">2</span> :]</span>
+<span id="cb16-5"><a aria-label="5"></a>    means <span class="op">=</span> np.array(</span>
+<span id="cb16-6"><a aria-label="6"></a>        [hand_features[fit][labels[fit] <span class="op">==</span> k].mean(axis<span class="op">=</span><span class="dv">0</span>) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>)]</span>
+<span id="cb16-7"><a aria-label="7"></a>    )</span>
+<span id="cb16-8"><a aria-label="8"></a>    acc_fit <span class="op">=</span> accuracy(nearest(hand_features[fit], means), labels[fit])</span>
+<span id="cb16-9"><a aria-label="9"></a>    predicted <span class="op">=</span> nearest(hand_features[held_out], means)</span>
+<span id="cb16-10"><a aria-label="10"></a>    <span class="cf">return</span> accuracy(predicted, labels[held_out]) <span class="op">-</span> acc_fit</span>
+<span id="cb16-11"><a aria-label="11"></a></span>
+<span id="cb16-12"><a aria-label="12"></a>gaps <span class="op">=</span> np.array([test_minus_train(seed) <span class="cf">for</span> seed <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">200</span>)])</span>
+<span id="cb16-13"><a aria-label="13"></a><span class="bu">print</span>(<span class="ss">f"test share higher in </span><span class="sc">{</span>np<span class="sc">.</span>mean(gaps <span class="op">&gt;</span> <span class="dv">0</span>)<span class="sc">:.1%}</span><span class="ss"> of splits"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>test share higher in 43.5% of splits</code></pre>
 </div>
-<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-label="1"></a><span class="bu">print</span>(<span class="ss">f"average distance between the shares: </span><span class="sc">{</span>np<span class="sc">.</span>mean(np.<span class="bu">abs</span>(gaps))<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-label="1"></a><span class="bu">print</span>(<span class="ss">f"average distance between the shares: </span><span class="sc">{</span>np<span class="sc">.</span>mean(np.<span class="bu">abs</span>(gaps))<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>average distance between the shares: 0.019</code></pre>
 </div>
@@ -1000,14 +993,14 @@ Figure&nbsp;2: The mean <a href="https://morrison-lab.github.io/lds/chapters/log
 <div id="sol-nearest-image" class="proof solution">
 <p><span class="proof-title"><em>Solution 9</em>. </span></p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-label="1"></a>train_features <span class="op">=</span> hand_features[train]</span>
-<span id="cb21-2"><a aria-label="2"></a>acc_nn_train <span class="op">=</span> accuracy(</span>
-<span id="cb21-3"><a aria-label="3"></a>    labels[train][nearest(train_features, train_features)], labels[train]</span>
-<span id="cb21-4"><a aria-label="4"></a>)</span>
-<span id="cb21-5"><a aria-label="5"></a>acc_nn_test <span class="op">=</span> accuracy(</span>
-<span id="cb21-6"><a aria-label="6"></a>    labels[train][nearest(hand_features[test], train_features)], labels[test]</span>
-<span id="cb21-7"><a aria-label="7"></a>)</span>
-<span id="cb21-8"><a aria-label="8"></a><span class="bu">print</span>(<span class="bu">round</span>(acc_nn_train, <span class="dv">3</span>), <span class="bu">round</span>(acc_nn_test, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a aria-label="1"></a>train_features <span class="op">=</span> hand_features[train]</span>
+<span id="cb20-2"><a aria-label="2"></a>acc_nn_train <span class="op">=</span> accuracy(</span>
+<span id="cb20-3"><a aria-label="3"></a>    labels[train][nearest(train_features, train_features)], labels[train]</span>
+<span id="cb20-4"><a aria-label="4"></a>)</span>
+<span id="cb20-5"><a aria-label="5"></a>acc_nn_test <span class="op">=</span> accuracy(</span>
+<span id="cb20-6"><a aria-label="6"></a>    labels[train][nearest(hand_features[test], train_features)], labels[test]</span>
+<span id="cb20-7"><a aria-label="7"></a>)</span>
+<span id="cb20-8"><a aria-label="8"></a><span class="bu">print</span>(<span class="bu">round</span>(acc_nn_train, <span class="dv">3</span>), <span class="bu">round</span>(acc_nn_test, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>0.964 0.415</code></pre>
 </div>
@@ -1034,23 +1027,23 @@ Figure&nbsp;2: The mean <a href="https://morrison-lab.github.io/lds/chapters/log
 <div id="exr-neighbor-count" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 10 (When every image votes)</strong></span> &nbsp;</p>
 <div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-label="1"></a>voters, validation <span class="op">=</span> train[:<span class="dv">600</span>], train[<span class="dv">600</span>:]</span>
-<span id="cb23-2"><a aria-label="2"></a></span>
-<span id="cb23-3"><a aria-label="3"></a><span class="kw">def</span> vote(points, k):</span>
-<span id="cb23-4"><a aria-label="4"></a>    <span class="co">"""The digit most common among the `k` voters nearest to each point."""</span></span>
-<span id="cb23-5"><a aria-label="5"></a>    offsets <span class="op">=</span> points[:, <span class="va">None</span>, :] <span class="op">-</span> hand_features[voters][<span class="va">None</span>, :, :]</span>
-<span id="cb23-6"><a aria-label="6"></a>    order_by_distance <span class="op">=</span> (offsets<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">2</span>).argsort(axis<span class="op">=</span><span class="dv">1</span>, kind<span class="op">=</span><span class="st">"stable"</span>)</span>
-<span id="cb23-7"><a aria-label="7"></a>    ballots <span class="op">=</span> labels[voters][order_by_distance[:, :k]]</span>
-<span id="cb23-8"><a aria-label="8"></a>    <span class="co"># A tie goes to the smaller digit.</span></span>
-<span id="cb23-9"><a aria-label="9"></a>    <span class="cf">return</span> np.array([np.bincount(b, minlength<span class="op">=</span><span class="dv">10</span>).argmax() <span class="cf">for</span> b <span class="kw">in</span> ballots])</span>
-<span id="cb23-10"><a aria-label="10"></a></span>
-<span id="cb23-11"><a aria-label="11"></a>ks <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">50</span>, <span class="dv">75</span>, <span class="dv">100</span>, <span class="dv">150</span>, <span class="dv">200</span>, <span class="dv">300</span>, <span class="dv">600</span>])</span>
-<span id="cb23-12"><a aria-label="12"></a>acc_voters <span class="op">=</span> np.array(</span>
-<span id="cb23-13"><a aria-label="13"></a>    [accuracy(vote(hand_features[voters], k), labels[voters]) <span class="cf">for</span> k <span class="kw">in</span> ks]</span>
-<span id="cb23-14"><a aria-label="14"></a>)</span>
-<span id="cb23-15"><a aria-label="15"></a>acc_validation <span class="op">=</span> np.array(</span>
-<span id="cb23-16"><a aria-label="16"></a>    [accuracy(vote(hand_features[validation], k), labels[validation]) <span class="cf">for</span> k <span class="kw">in</span> ks]</span>
-<span id="cb23-17"><a aria-label="17"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a aria-label="1"></a>voters, validation <span class="op">=</span> train[:<span class="dv">600</span>], train[<span class="dv">600</span>:]</span>
+<span id="cb22-2"><a aria-label="2"></a></span>
+<span id="cb22-3"><a aria-label="3"></a><span class="kw">def</span> vote(points, k):</span>
+<span id="cb22-4"><a aria-label="4"></a>    <span class="co">"""The digit most common among the `k` voters nearest to each point."""</span></span>
+<span id="cb22-5"><a aria-label="5"></a>    offsets <span class="op">=</span> points[:, <span class="va">None</span>, :] <span class="op">-</span> hand_features[voters][<span class="va">None</span>, :, :]</span>
+<span id="cb22-6"><a aria-label="6"></a>    order_by_distance <span class="op">=</span> (offsets<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">2</span>).argsort(axis<span class="op">=</span><span class="dv">1</span>, kind<span class="op">=</span><span class="st">"stable"</span>)</span>
+<span id="cb22-7"><a aria-label="7"></a>    ballots <span class="op">=</span> labels[voters][order_by_distance[:, :k]]</span>
+<span id="cb22-8"><a aria-label="8"></a>    <span class="co"># A tie goes to the smaller digit.</span></span>
+<span id="cb22-9"><a aria-label="9"></a>    <span class="cf">return</span> np.array([np.bincount(b, minlength<span class="op">=</span><span class="dv">10</span>).argmax() <span class="cf">for</span> b <span class="kw">in</span> ballots])</span>
+<span id="cb22-10"><a aria-label="10"></a></span>
+<span id="cb22-11"><a aria-label="11"></a>ks <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">50</span>, <span class="dv">75</span>, <span class="dv">100</span>, <span class="dv">150</span>, <span class="dv">200</span>, <span class="dv">300</span>, <span class="dv">600</span>])</span>
+<span id="cb22-12"><a aria-label="12"></a>acc_voters <span class="op">=</span> np.array(</span>
+<span id="cb22-13"><a aria-label="13"></a>    [accuracy(vote(hand_features[voters], k), labels[voters]) <span class="cf">for</span> k <span class="kw">in</span> ks]</span>
+<span id="cb22-14"><a aria-label="14"></a>)</span>
+<span id="cb22-15"><a aria-label="15"></a>acc_validation <span class="op">=</span> np.array(</span>
+<span id="cb22-16"><a aria-label="16"></a>    [accuracy(vote(hand_features[validation], k), labels[validation]) <span class="cf">for</span> k <span class="kw">in</span> ks]</span>
+<span id="cb22-17"><a aria-label="17"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Suppose that in the rule of <a href="#/exr-nearest-image" class="quarto-xref">Exercise&nbsp;9</a>, the <span class="math inline">\(k\)</span> nearest images vote instead, and the digit with the most votes is the <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable">label</a>. In <a href="#/fig-neighbor-count" class="quarto-xref">Figure&nbsp;3</a>, 600 images of the <a href="https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set">training set</a> vote, and the other 298 are a <a href="https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set">validation set</a>.</p>
@@ -1058,17 +1051,17 @@ Figure&nbsp;2: The mean <a href="https://morrison-lab.github.io/lds/chapters/log
 <div class="callout callout-fig no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a aria-label="1"></a>fig, ax <span class="op">=</span> plt.subplots(</span>
-<span id="cb24-2"><a aria-label="2"></a>    figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">2.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>, subplot_kw<span class="op">=</span>{<span class="st">"ylim"</span>: (<span class="dv">0</span>, <span class="fl">1.02</span>)}</span>
-<span id="cb24-3"><a aria-label="3"></a>)</span>
-<span id="cb24-4"><a aria-label="4"></a>ax.plot(ks, acc_voters, marker<span class="op">=</span><span class="st">"o"</span>, label<span class="op">=</span><span class="st">"images that vote"</span>)</span>
-<span id="cb24-5"><a aria-label="5"></a>ax.plot(ks, acc_validation, marker<span class="op">=</span><span class="st">"s"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"validation set"</span>)</span>
-<span id="cb24-6"><a aria-label="6"></a>ax.set_xscale(<span class="st">"log"</span>)</span>
-<span id="cb24-7"><a aria-label="7"></a>ax.set_xticks([<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">10</span>, <span class="dv">30</span>, <span class="dv">100</span>, <span class="dv">600</span>], labels<span class="op">=</span>[<span class="st">"1"</span>, <span class="st">"3"</span>, <span class="st">"10"</span>, <span class="st">"30"</span>, <span class="st">"100"</span>, <span class="st">"600"</span>])</span>
-<span id="cb24-8"><a aria-label="8"></a>ax.set_xlabel(<span class="st">"number of neighbors that vote, $k$"</span>)</span>
-<span id="cb24-9"><a aria-label="9"></a>ax.set_ylabel(<span class="st">"accuracy"</span>)</span>
-<span id="cb24-10"><a aria-label="10"></a>ax.legend()</span>
-<span id="cb24-11"><a aria-label="11"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-label="1"></a>fig, ax <span class="op">=</span> plt.subplots(</span>
+<span id="cb23-2"><a aria-label="2"></a>    figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">2.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>, subplot_kw<span class="op">=</span>{<span class="st">"ylim"</span>: (<span class="dv">0</span>, <span class="fl">1.02</span>)}</span>
+<span id="cb23-3"><a aria-label="3"></a>)</span>
+<span id="cb23-4"><a aria-label="4"></a>ax.plot(ks, acc_voters, marker<span class="op">=</span><span class="st">"o"</span>, label<span class="op">=</span><span class="st">"images that vote"</span>)</span>
+<span id="cb23-5"><a aria-label="5"></a>ax.plot(ks, acc_validation, marker<span class="op">=</span><span class="st">"s"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"validation set"</span>)</span>
+<span id="cb23-6"><a aria-label="6"></a>ax.set_xscale(<span class="st">"log"</span>)</span>
+<span id="cb23-7"><a aria-label="7"></a>ax.set_xticks([<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">10</span>, <span class="dv">30</span>, <span class="dv">100</span>, <span class="dv">600</span>], labels<span class="op">=</span>[<span class="st">"1"</span>, <span class="st">"3"</span>, <span class="st">"10"</span>, <span class="st">"30"</span>, <span class="st">"100"</span>, <span class="st">"600"</span>])</span>
+<span id="cb23-8"><a aria-label="8"></a>ax.set_xlabel(<span class="st">"number of neighbors that vote, $k$"</span>)</span>
+<span id="cb23-9"><a aria-label="9"></a>ax.set_ylabel(<span class="st">"accuracy"</span>)</span>
+<span id="cb23-10"><a aria-label="10"></a>ax.legend()</span>
+<span id="cb23-11"><a aria-label="11"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-neighbor-count" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-neighbor-count-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: The <a href="https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy">accuracy</a> of the voting rule on the 600 images that vote and on the <a href="https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set">validation set</a>, for 13 values of <span class="math inline">\(k\)</span> from 1 to 600.

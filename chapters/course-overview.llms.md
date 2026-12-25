@@ -7,16 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23
-
-Show code
-
-``` downlit
-# The Python chunks on this page import these; reticulate provisions them.
-# Attaching reticulate gives the inline R its `py` object.
-library(reticulate)
-py_require(c("numpy", "pandas", "matplotlib"))
-```
+Last modified: 2026-12-25
 
 The order of topics in these notes follows Brian Hutchinson’s CSCI 481/581, used with his permission. The handwritten-digit exercises, the history and the road ahead are new.
 

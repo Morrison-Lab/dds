@@ -7,17 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-11-04
-
-Show code
-
-``` downlit
-# The Python chunks on this page import these; reticulate provisions them.
-# Attaching reticulate gives the inline R its `py` object.
-library(reticulate)
-source("../tools/use-torch.R")
-use_torch(c("numpy", "pandas", "matplotlib"))
-```
+Last modified: 2026-12-25
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; this page covers his module on running [deep learning](../chapters/course-overview.llms.md#def-deep-learning) experiments. The exercises are new.
 
@@ -168,14 +158,6 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 >
 >     0.8855999708175659 0.8894000053405762 0.003800034523010254 0.004646146669983864
 >
-> Show code
->
-> ``` python
-> # Stop the render if the prose below stops being true.
-> assert abs(wide_seed0 - narrow_seed0) < seed_high - seed_low
-> assert abs(mean_gap) < 2 * gap_se
-> ```
->
 > No. The two runs differ by 0.008, less than the 0.030 that the seed alone moved [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 64 in [Solution 2](#sol-seed-spread). With ten seeds of each, the mean [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) of width 64 is higher by 0.0038. That difference has [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) 0.0046, so it is less than two standard errors from 0, and ten seeds each do not settle the question either. A comparison of single runs measures the two seeds as much as the two [widths](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width).
 
 # 3 Comparing settings fairly
@@ -240,19 +222,6 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 >
 >     {8: 0.3, 512: 1.0} 0.18400001525878906 0.07066665093104052
 >
-> Show code
->
-> ``` python
-> # Stop the render if the prose below stops being true.
-> assert best_rate[8] < best_rate[512] < max(rates)
-> assert 2 * seed_sd < gap_at_best < gap_at_01
-> # Stop the render if the figure's alt text stops being true.
-> assert best_rate[8] == 0.3 and best_rate[512] == 1
-> assert abs(best_accuracy[512] - 0.95) < 0.015
-> assert abs(best_accuracy[8] - 0.88) < 0.015
-> assert mean_accuracy.loc[3].max() < 0.15
-> ```
->
 > > **NOTE:**
 > >
 > > Show code
@@ -271,7 +240,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > > plt.show()
 > > ```
 > >
-> > [![Validation accuracy against learning rate on a logarithmic axis from 0.003 to 3, for widths 8 and 512, with one dot per run and a line through the means of three seeds. Both curves rise with the learning rate and then fall to about 0.1 at learning rate 3. The width-512 curve rises earlier and peaks at learning rate 1, near 0.95; the width-8 curve peaks at 0.3, near 0.88.](dl-experiments_files/figure-html/unnamed-chunk-7-1.png)](dl-experiments_files/figure-html/unnamed-chunk-7-1.png "Figure 1: Final validation accuracy of each run in the sweep, and the mean over the three seeds at each learning rate.")
+> > [![Validation accuracy against learning rate on a logarithmic axis from 0.003 to 3, for widths 8 and 512, with one dot per run and a line through the means of three seeds. Both curves rise with the learning rate and then fall to about 0.1 at learning rate 3. The width-512 curve rises earlier and peaks at learning rate 1, near 0.95; the width-8 curve peaks at 0.3, near 0.88.](dl-experiments_files/figure-html/unnamed-chunk-9-1.png)](dl-experiments_files/figure-html/unnamed-chunk-9-1.png "Figure 1: Final validation accuracy of each run in the sweep, and the mean over the three seeds at each learning rate.")
 > >
 > > Figure 1: Final validation [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) of each run in the sweep, and the mean over the three seeds at each [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate).
 >
@@ -365,17 +334,6 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 >
 >     0.9480000138282776 0.9580000042915344 31 0.9539999961853027
 >
-> Show code
->
-> ``` python
-> # Stop the render if the prose below stops being true.
-> assert best_long - at_20 < seed_high - seed_low
-> assert min(long_run[19:]) > at_20 - 0.01
-> # Stop the render if the figure's alt text stops being true.
-> assert abs(at_20 - 0.95) < 0.015
-> assert all(abs(score - at_20) < 0.015 for score in long_run[19:])
-> ```
->
 > > **NOTE:**
 > >
 > > Show code
@@ -390,7 +348,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > > plt.show()
 > > ```
 > >
-> > [![Validation accuracy against epoch, from 1 to 100, for width 512 at its best learning rate. The curve climbs to about 0.95 by epoch 20 and stays within about one percentage point of that for the remaining 80 epochs.](dl-experiments_files/figure-html/unnamed-chunk-10-3.png)](dl-experiments_files/figure-html/unnamed-chunk-10-3.png "Figure 2: Validation accuracy after each epoch of one 100-epoch run of width 512 at learning rate 1; the dashed line marks epoch 20.")
+> > [![Validation accuracy against epoch, from 1 to 100, for width 512 at its best learning rate. The curve climbs to about 0.95 by epoch 20 and stays within about one percentage point of that for the remaining 80 epochs.](dl-experiments_files/figure-html/unnamed-chunk-13-3.png)](dl-experiments_files/figure-html/unnamed-chunk-13-3.png "Figure 2: Validation accuracy after each epoch of one 100-epoch run of width 512 at learning rate 1; the dashed line marks epoch 20.")
 > >
 > > Figure 2: Validation [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) after each [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of one 100-epoch run of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 512 at [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 1; the dashed line marks epoch 20.
 >
@@ -416,19 +374,6 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 >
 >     0.8799999952316284 0.9139999747276306 [0.9459999799728394, 0.9440000057220459, 0.9539999961853027]
 >
-> Show code
->
-> ``` python
-> # Stop the render if the prose below stops being true.
-> assert slow_run[-1] - slow_run[19] > seed_high - seed_low
-> assert slow_run[-1] < at_20
-> assert all(s < l for s, l in zip(slow_run[19:], long_run[19:]))
-> assert best_long_tuned - at_20 < seed_high - seed_low
-> # Stop the render if the figure's alt text stops being true.
-> assert abs(slow_run[19] - 0.88) < 0.015
-> assert abs(slow_run[-1] - 0.91) < 0.015
-> ```
->
 > > **NOTE:**
 > >
 > > Show code
@@ -445,7 +390,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > > plt.show()
 > > ```
 > >
-> > [![Validation accuracy against epoch, from 1 to 100, for width 512 at learning rates 0.03 and the best rate from the sweep. The best-rate curve is flat near 0.95 after epoch 20. The 0.03 curve starts lower, rises slowly from about 0.88 at epoch 20 to about 0.91 at epoch 100, below the other curve from epoch 20 on.](dl-experiments_files/figure-html/unnamed-chunk-12-5.png)](dl-experiments_files/figure-html/unnamed-chunk-12-5.png "Figure 3: Validation accuracy after each epoch of 100-epoch runs of width 512 at two learning rates; the dotted line marks epoch 20. ")
+> > [![Validation accuracy against epoch, from 1 to 100, for width 512 at learning rates 0.03 and the best rate from the sweep. The best-rate curve is flat near 0.95 after epoch 20. The 0.03 curve starts lower, rises slowly from about 0.88 at epoch 20 to about 0.91 at epoch 100, below the other curve from epoch 20 on.](dl-experiments_files/figure-html/unnamed-chunk-16-5.png)](dl-experiments_files/figure-html/unnamed-chunk-16-5.png "Figure 3: Validation accuracy after each epoch of 100-epoch runs of width 512 at two learning rates; the dotted line marks epoch 20. ")
 > >
 > > Figure 3: Validation [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) after each [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of 100-epoch runs of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 512 at two [learning rates](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate); the dotted line marks epoch 20.
 >
@@ -499,12 +444,6 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > ```
 >
 >     2.16.0+cu132
->
-> Show code
->
-> ``` python
-> assert first == second
-> ```
 >
 > Yes: all 20 validation [accuracies](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) agree, because each call reseeds both generators of [Solution 9](#sol-random-draws) before it draws anything. That holds on one machine, with one version of each library. The printed `torch.__version__` is the PyTorch version that rendered this page.
 

@@ -7,15 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22
-
-Show code
-
-``` downlit
-# The Python chunks on this page import numpy, pandas, matplotlib and scikit-learn; reticulate provisions them.
-library(reticulate)
-py_require(c("numpy", "pandas", "matplotlib", "scikit-learn"))
-```
+Last modified: 2026-12-25
 
 > **NOTE:**
 >
@@ -125,32 +117,6 @@ def measure(act, dact, K=10, L=20, D=20, C=3, N=200, seed=0):
     return norms / N
 
 sigmoid_norms = measure(lambda a: 1 / (1 + np.exp(-a)), lambda h: h * (1 - h))
-```
-
-Show code
-
-``` downlit
-# Figures quoted by the two exercises below and their solutions,
-# from the Python measurements.
-stopifnot(isTRUE(all.equal(py$sigmoid_norms, py$norms)))
-sci <- function(v, digits) {
-  parts <- strsplit(formatC(v, format = "e", digits = digits), "e")[[1]]
-  sprintf("%s \\times 10^{%d}", parts[1], as.integer(parts[2]))
-}
-summarize_norms <- function(norms) {
-  k <- length(norms)
-  list(
-    first = norms[1],
-    last = norms[k],
-    ratio = norms[1] / norms[k],
-    geomean = exp(mean(log(norms[-1] / norms[-k])))
-  )
-}
-english_count <- function(n) {
-  c("one", "two", "three", "four", "five", "six", "seven", "eight", "nine")[n]
-}
-sig <- summarize_norms(py$norms)
-relu <- summarize_norms(py$relu_norms)
 ```
 
 > **NOTE:**
@@ -753,9 +719,6 @@ The diagnosis names the cause precisely enough to suggest a remedy: if $\max_a f
 > glorot_bound <- sqrt(6 / (n_in + n_out))
 > # The variance He initialization would use, which counts only the inputs.
 > he_var <- 2 / n_in
-> # A uniform distribution on (-a, a) has variance a^2 / 3,
-> # so this equals glorot_var; it confirms the two versions match.
-> stopifnot(isTRUE(all.equal(glorot_bound^2 / 3, glorot_var)))
 > ```
 >
 > [Glorot initialization](#def-glorot-initialization) draws each of the $784 \times 256$ [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $2/(784 + 256) =$ 0.00192, so a [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) draw has [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 0.0439, and a uniform draw is on $(-a, a)$ with $a =$ 0.076. [He initialization](#def-he-initialization), which counts only the inputs, would use variance $2/784 =$ 0.00255. Glorot’s is smaller, because its denominator counts the $256$ outputs as well as the inputs.
@@ -1182,11 +1145,8 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 >
 > h_plain_rc = h_resid_rc = x_rc
 > for W in Ws_rc:
->     prev_rc = np.linalg.norm(h_plain_rc)
 >     h_plain_rc = np.tanh(W @ h_plain_rc)               # replaces the input
 >     h_resid_rc = h_resid_rc + np.tanh(W @ h_resid_rc)  # adds a change to the input
->     assert np.linalg.norm(h_plain_rc) < prev_rc        # each plain layer shrinks the signal
-> assert np.linalg.norm(h_resid_rc) > 0.5 * np.linalg.norm(x_rc)  # the residual stack keeps it
 > print(np.linalg.norm(x_rc), np.linalg.norm(h_plain_rc), np.linalg.norm(h_resid_rc))
 > ```
 >

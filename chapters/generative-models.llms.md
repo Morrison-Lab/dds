@@ -7,17 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23
-
-Show code
-
-``` downlit
-# The Python chunks on this page import these; reticulate provisions them.
-# Attaching reticulate gives the inline R its `py` object.
-library(reticulate)
-source("../tools/use-torch.R")
-use_torch(c("numpy", "pandas", "matplotlib"))
-```
+Last modified: 2026-12-25
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; this page covers his module on [generative models](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-generative-model). The exercises are new.
 
@@ -168,13 +158,6 @@ print(autoencoder)
 >
 >     0.035664960741996765 0.07374946773052216 0.5164038217561757
 >
-> Show code
->
-> ``` python
-> # The prose below answers "yes"; stop the render if the autoencoder loses.
-> assert ae_mse < mean_mse
-> ```
->
 > Yes. Its mean squared error per pixel is 0.036, against 0.074 for the mean image. Two numbers per image remove 52% of the mean image’s squared error.
 
 ## 2.3 The codes
@@ -208,7 +191,7 @@ print(autoencoder)
 > > plt.show()
 > > ```
 > >
-> > [![A scatter plot of 1,200 points in the plane, each drawn as the digit of its image, from 0 to 9. Points of the same digit cluster together. Some clusters stand apart and others overlap.](generative-models_files/figure-html/unnamed-chunk-5-1.png)](generative-models_files/figure-html/unnamed-chunk-5-1.png "Figure 1: The autoencoder’s 2-number codes of the training images,  each drawn as the digit it shows.")
+> > [![A scatter plot of 1,200 points in the plane, each drawn as the digit of its image, from 0 to 9. Points of the same digit cluster together. Some clusters stand apart and others overlap.](generative-models_files/figure-html/unnamed-chunk-6-1.png)](generative-models_files/figure-html/unnamed-chunk-6-1.png "Figure 1: The autoencoder’s 2-number codes of the training images,  each drawn as the digit it shows.")
 > >
 > > Figure 1: The [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)’s 2-number codes of the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images, each drawn as the digit it shows.
 >
@@ -387,14 +370,6 @@ print(autoencoder)
 >     [0.02296566031873226, 0.042038314044475555]
 >     [1.0069485902786255, 1.023378610610962]
 >     0.03731491416692734
->
-> Show code
->
-> ``` python
-> # Stop the render if the means and standard deviations are not close to 0 and 1.
-> assert all(abs(m) < 0.2 for m in vae_code_mean)
-> assert all(abs(s - 1) < 0.2 for s in vae_code_sd)
-> ```
 >
 > `VAE` is a [variational autoencoder](#def-vae) with codes of 2 numbers, the same [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) as `Autoencoder` except that its encoder has twice as many outputs, and the KL term of [Theorem 1](#thm-kl-normal) added to `ae_loss()`. Its encoder outputs $\logf{\sigma^2}$ rather than $\sigma$, so that any real output gives a valid $\sigma$. After the same training, one draw of the code for each training image gives codes with means 0.02 and 0.04 and standard deviations 1.01 and 1.02, close to the means of 0 and standard deviations of 1 of the standard normal that new codes are drawn from. Decoding $\vecf{\mu}(\vx)$ gives a test mean squared error of 0.037, against 0.036 for the [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder) of [Solution 1](#sol-reconstruct).
 
@@ -576,7 +551,7 @@ print(autoencoder)
 > > show_digits(new_digits)
 > > ```
 > >
-> > [![Four rows of eight small grayscale images with soft edges, made by the variational autoencoder from random codes. Many look like handwritten digits, and others like a mix of two digits.](generative-models_files/figure-html/unnamed-chunk-15-3.png)](generative-models_files/figure-html/unnamed-chunk-15-3.png "Figure 2: Images decoded from 32 codes drawn from the standard normal distribution.")
+> > [![Four rows of eight small grayscale images with soft edges, made by the variational autoencoder from random codes. Many look like handwritten digits, and others like a mix of two digits.](generative-models_files/figure-html/unnamed-chunk-17-3.png)](generative-models_files/figure-html/unnamed-chunk-17-3.png "Figure 2: Images decoded from 32 codes drawn from the standard normal distribution.")
 > >
 > > Figure 2: Images decoded from 32 codes drawn from the standard normal distribution.
 >
@@ -650,7 +625,7 @@ print(autoencoder)
 > > plt.show()
 > > ```
 > >
-> > [![Two scatter plots side by side on the same axes, each of 1,200 codes drawn as the digits of their images, with a black circle centered at 0. On the left, the autoencoder's codes spread far beyond the circle, and most lie outside it. On the right, almost all of the variational autoencoder's codes lie inside the circle and fill it.](generative-models_files/figure-html/unnamed-chunk-19-5.png)](generative-models_files/figure-html/unnamed-chunk-19-5.png "Figure 3: Codes of the training images, each drawn as its digit.  The circle holds 95% of the draws from \dNf{\vzero, \idmat}.")
+> > [![Two scatter plots side by side on the same axes, each of 1,200 codes drawn as the digits of their images, with a black circle centered at 0. On the left, the autoencoder's codes spread far beyond the circle, and most lie outside it. On the right, almost all of the variational autoencoder's codes lie inside the circle and fill it.](generative-models_files/figure-html/unnamed-chunk-21-5.png)](generative-models_files/figure-html/unnamed-chunk-21-5.png "Figure 3: Codes of the training images, each drawn as its digit.  The circle holds 95% of the draws from \dNf{\vzero, \idmat}.")
 > >
 > > Figure 3: Codes of the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images, each drawn as its digit. The [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) holds 95% of the draws from $\dNf{\vzero, \idmat}$.
 >
@@ -772,7 +747,7 @@ print(autoencoder)
 > > show_digits(torch.cat([x_test[:8], copies[0][:8], copies[2][:8], made[2][:8]]))
 > > ```
 > >
-> > [![Four rows of eight small grayscale digits. The first row holds real test images. The second row, copies made from 2-number codes, has softer edges, and some copies look like a different digit. The third row, copies made from 32-number codes, looks almost the same as the first. The fourth row, new digits from a variational autoencoder with 32-number codes, has soft edges.](generative-models_files/figure-html/unnamed-chunk-23-7.png)](generative-models_files/figure-html/unnamed-chunk-23-7.png "Figure 4: From top to bottom: real test images,  the autoencoder’s copies of them from 2 numbers and from 32, and new digits from a variational autoencoder with codes of 32 numbers.")
+> > [![Four rows of eight small grayscale digits. The first row holds real test images. The second row, copies made from 2-number codes, has softer edges, and some copies look like a different digit. The third row, copies made from 32-number codes, looks almost the same as the first. The fourth row, new digits from a variational autoencoder with 32-number codes, has soft edges.](generative-models_files/figure-html/unnamed-chunk-25-7.png)](generative-models_files/figure-html/unnamed-chunk-25-7.png "Figure 4: From top to bottom: real test images,  the autoencoder’s copies of them from 2 numbers and from 32, and new digits from a variational autoencoder with codes of 32 numbers.")
 > >
 > > Figure 4: From top to bottom: real test images, the [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)’s copies of them from 2 numbers and from 32, and new digits from a [variational autoencoder](#def-vae) with codes of 32 numbers.
 >
@@ -834,7 +809,7 @@ print(len(faithful), long_share, real_long_sd)
 > plt.show()
 > ```
 >
-> [![A scatter plot of 272 eruptions of Old Faithful, eruption length in minutes across and waiting time in minutes up. The points form two clusters: short eruptions near 2 minutes with waits near 55 minutes, and long eruptions near 4.5 minutes with waits near 80 minutes.](generative-models_files/figure-html/unnamed-chunk-25-9.png)](generative-models_files/figure-html/unnamed-chunk-25-9.png "Figure 5: The length of each of the 272 eruptions and the wait until the next one.")
+> [![A scatter plot of 272 eruptions of Old Faithful, eruption length in minutes across and waiting time in minutes up. The points form two clusters: short eruptions near 2 minutes with waits near 55 minutes, and long eruptions near 4.5 minutes with waits near 80 minutes.](generative-models_files/figure-html/unnamed-chunk-27-9.png)](generative-models_files/figure-html/unnamed-chunk-27-9.png "Figure 5: The length of each of the 272 eruptions and the wait until the next one.")
 >
 > Figure 5: The length of each of the 272 eruptions and the wait until the next one.
 
@@ -943,7 +918,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > > plt.show()
 > > ```
 > >
-> > [![Two scatter plots side by side, the 272 real eruptions on the left and 1,000 made-up ones on the right, eruption length across and wait up. Both show one cluster of short eruptions with short waits and one of long eruptions with long waits. The made-up clusters have different shapes from the real ones, with sharper edges and dense streaks.](generative-models_files/figure-html/unnamed-chunk-27-11.png)](generative-models_files/figure-html/unnamed-chunk-27-11.png "Figure 6: The real eruptions and 1,000 made by the GAN’s generator.")
+> > [![Two scatter plots side by side, the 272 real eruptions on the left and 1,000 made-up ones on the right, eruption length across and wait up. Both show one cluster of short eruptions with short waits and one of long eruptions with long waits. The made-up clusters have different shapes from the real ones, with sharper edges and dense streaks.](generative-models_files/figure-html/unnamed-chunk-29-11.png)](generative-models_files/figure-html/unnamed-chunk-29-11.png "Figure 6: The real eruptions and 1,000 made by the GAN’s generator.")
 > >
 > > Figure 6: The real eruptions and 1,000 made by the [GAN](#def-gan)’s generator.
 >
@@ -1017,7 +992,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > > plt.show()
 > > ```
 > >
-> > [![Four scatter plots, one per training run, of 1,000 made-up eruptions in blue on top of the real ones, which are grey. Real eruptions with no made-up point near them are orange crosses. The made-up points lie in the two real clusters in every run, and the number of crosses differs from run to run.](generative-models_files/figure-html/unnamed-chunk-30-13.png)](generative-models_files/figure-html/unnamed-chunk-30-13.png "Figure 7: Four training runs of the GAN of Example 4 that differ only in the random seed. The made-up eruptions are blue, and the real ones are grey,  or orange crosses if no made-up point lies within a distance of 0.3.  Both axes are standardized. ")
+> > [![Four scatter plots, one per training run, of 1,000 made-up eruptions in blue on top of the real ones, which are grey. Real eruptions with no made-up point near them are orange crosses. The made-up points lie in the two real clusters in every run, and the number of crosses differs from run to run.](generative-models_files/figure-html/unnamed-chunk-32-13.png)](generative-models_files/figure-html/unnamed-chunk-32-13.png "Figure 7: Four training runs of the GAN of Example 4 that differ only in the random seed. The made-up eruptions are blue, and the real ones are grey,  or orange crosses if no made-up point lies within a distance of 0.3.  Both axes are standardized. ")
 > >
 > > Figure 7: Four [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) runs of the [GAN](#def-gan) of [Example 4](#exm-gan) that differ only in the [random seed](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed). The made-up eruptions are blue, and the real ones are grey, or orange crosses if no made-up point lies within a distance of 0.3. Both axes are standardized.
 >
@@ -1075,7 +1050,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > > plt.show()
 > > ```
 > >
-> > [![Three scatter plots of the same generator after 300, 400 and 500 discriminator steps, drawn in blue on top of the real eruptions. In each, the 1,000 made-up points are bunched in a small part of the plot, in a different place each time, and most real eruptions are orange crosses because no made-up point is near them.](generative-models_files/figure-html/unnamed-chunk-33-15.png)](generative-models_files/figure-html/unnamed-chunk-33-15.png "Figure 8: A generator that takes 10 steps for each step of the discriminator, at three times in one training run. The colors and markers are those of Figure 7.")
+> > [![Three scatter plots of the same generator after 300, 400 and 500 discriminator steps, drawn in blue on top of the real eruptions. In each, the 1,000 made-up points are bunched in a small part of the plot, in a different place each time, and most real eruptions are orange crosses because no made-up point is near them.](generative-models_files/figure-html/unnamed-chunk-35-15.png)](generative-models_files/figure-html/unnamed-chunk-35-15.png "Figure 8: A generator that takes 10 steps for each step of the discriminator, at three times in one training run. The colors and markers are those of Figure 7.")
 > >
 > > Figure 8: A generator that takes 10 steps for each step of the discriminator, at three times in one [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) run. The colors and markers are those of [Figure 7](#fig-missed-points).
 >
@@ -1169,7 +1144,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > > plt.show()
 > > ```
 > >
-> > [![Two plots, one above the other, with the same horizontal axis from -4 to 7. The upper one has two bell curves of equal height, the real density centered at 0 and the generator's centered at 3, which cross at 1.5. The lower one is the best discriminator, which falls from 1 on the left to 0 on the right in an S shape and passes one half at 1.5.](generative-models_files/figure-html/unnamed-chunk-34-17.png)](generative-models_files/figure-html/unnamed-chunk-34-17.png "Figure 9: The densities of the real and made-up points,  and the best discriminator between them. The vertical line is at x = 1.5. ")
+> > [![Two plots, one above the other, with the same horizontal axis from -4 to 7. The upper one has two bell curves of equal height, the real density centered at 0 and the generator's centered at 3, which cross at 1.5. The lower one is the best discriminator, which falls from 1 on the left to 0 on the right in an S shape and passes one half at 1.5.](generative-models_files/figure-html/unnamed-chunk-36-17.png)](generative-models_files/figure-html/unnamed-chunk-36-17.png "Figure 9: The densities of the real and made-up points,  and the best discriminator between them. The vertical line is at x = 1.5. ")
 > >
 > > Figure 9: The densities of the real and made-up points, and the best discriminator between them. The vertical line is at $x = 1.5$.
 >
@@ -1330,7 +1305,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > > plt.show()
 > > ```
 > >
-> > [![Four scatter plots of the standardized eruptions after 0, 10, 50 and 100 steps of added noise. The two clusters are clear at step 0, slightly spread at step 10, and mostly merged at step 50; at step 100 the points form one round cloud centred at 0.](generative-models_files/figure-html/unnamed-chunk-38-19.png)](generative-models_files/figure-html/unnamed-chunk-38-19.png "Figure 10: The standardized eruptions after t steps of a forward diffusion process, with the noise schedule of Example 7.")
+> > [![Four scatter plots of the standardized eruptions after 0, 10, 50 and 100 steps of added noise. The two clusters are clear at step 0, slightly spread at step 10, and mostly merged at step 50; at step 100 the points form one round cloud centred at 0.](generative-models_files/figure-html/unnamed-chunk-40-19.png)](generative-models_files/figure-html/unnamed-chunk-40-19.png "Figure 10: The standardized eruptions after t steps of a forward diffusion process, with the noise schedule of Example 7.")
 > >
 > > Figure 10: The standardized eruptions after $t$ steps of a [forward diffusion process](#def-forward-process), with the noise schedule of [Example 7](#exm-forward-process).
 >
@@ -1575,7 +1550,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > > plt.show()
 > > ```
 > >
-> > [![Two scatter plots side by side, the 272 real eruptions on the left and 1,000 made by the diffusion model on the right. Both show a cluster of short eruptions and a cluster of long ones.](generative-models_files/figure-html/unnamed-chunk-43-21.png)](generative-models_files/figure-html/unnamed-chunk-43-21.png "Figure 11: The real eruptions and 1,000 made by the denoising diffusion model.")
+> > [![Two scatter plots side by side, the 272 real eruptions on the left and 1,000 made by the diffusion model on the right. Both show a cluster of short eruptions and a cluster of long ones.](generative-models_files/figure-html/unnamed-chunk-45-21.png)](generative-models_files/figure-html/unnamed-chunk-45-21.png "Figure 11: The real eruptions and 1,000 made by the denoising diffusion model.")
 > >
 > > Figure 11: The real eruptions and 1,000 made by the [denoising diffusion model](#def-diffusion-model).
 >
@@ -1621,7 +1596,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > > plt.show()
 > > ```
 > >
-> > [![Four scatter plots of the same 1,000 points on the way back from noise, at steps 100, 50, 10 and 0. At steps 100 and 50 the points form one cloud. At step 10 they are pulling apart into two groups, with fewer points between them. At step 0 they form two separate clusters.](generative-models_files/figure-html/unnamed-chunk-46-23.png)](generative-models_files/figure-html/unnamed-chunk-46-23.png "Figure 12: The 1,000 points of Figure 11 at four of the steps back. ")
+> > [![Four scatter plots of the same 1,000 points on the way back from noise, at steps 100, 50, 10 and 0. At steps 100 and 50 the points form one cloud. At step 10 they are pulling apart into two groups, with fewer points between them. At step 0 they form two separate clusters.](generative-models_files/figure-html/unnamed-chunk-48-23.png)](generative-models_files/figure-html/unnamed-chunk-48-23.png "Figure 12: The 1,000 points of Figure 11 at four of the steps back. ")
 > >
 > > Figure 12: The 1,000 points of [Figure 11](#fig-diffusion-model) at four of the steps back.
 >
@@ -1660,7 +1635,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 > > plt.show()
 > > ```
 > >
-> > [![Two scatter plots side by side, each of 1,000 points made from the same noise, with the real eruptions in grey behind them. On the left, many of the points made in one jump lie where there are no real eruptions. On the right, the points made in 100 steps cover the two real clusters.](generative-models_files/figure-html/unnamed-chunk-49-25.png)](generative-models_files/figure-html/unnamed-chunk-49-25.png "Figure 13: Eruptions made from the same 1,000 draws of noise by the same network,  in one jump and in 100 steps. The real eruptions are in grey. ")
+> > [![Two scatter plots side by side, each of 1,000 points made from the same noise, with the real eruptions in grey behind them. On the left, many of the points made in one jump lie where there are no real eruptions. On the right, the points made in 100 steps cover the two real clusters.](generative-models_files/figure-html/unnamed-chunk-51-25.png)](generative-models_files/figure-html/unnamed-chunk-51-25.png "Figure 13: Eruptions made from the same 1,000 draws of noise by the same network,  in one jump and in 100 steps. The real eruptions are in grey. ")
 > >
 > > Figure 13: Eruptions made from the same 1,000 draws of noise by the same [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network), in one jump and in 100 steps. The real eruptions are in grey.
 >

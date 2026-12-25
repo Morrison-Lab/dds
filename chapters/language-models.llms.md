@@ -7,17 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22
-
-Show code
-
-``` downlit
-# The Python chunks on this page import these; reticulate provisions them.
-# Attaching reticulate gives the inline R its `py` object.
-library(reticulate)
-source("../tools/use-torch.R")
-use_torch(c("numpy", "matplotlib"))
-```
+Last modified: 2026-12-25
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; this page covers the part of his module on recurrent networks that deals with language modeling. The exercises are new.
 
@@ -182,12 +172,6 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 > > shown = " abcdefghijklmnopqrstuvwxyz"
 > > shown_ids = [index[ch] for ch in shown]
 > > shown_p = counted[shown_ids][:, shown_ids]
-> > # The alt text says most cells are near 0, and names the two brightest.
-> > assert (shown_p < 0.05).float().mean() > 0.5
-> > brightest = shown_p.flatten().topk(2)
-> > assert brightest.values.min() > 0.95
-> > bright_pairs = {shown[i // 27] + shown[i % 27] for i in brightest.indices.tolist()}
-> > assert bright_pairs == {"qu", "ze"}
 > > fig, ax = plt.subplots(figsize=(5.5, 5))
 > > image = ax.imshow(shown_p, cmap="viridis", vmin=0, vmax=1);
 > > labels = ["space"] + list(shown[1:])
@@ -277,13 +261,6 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 >
 >     2.3827016353607178 4.110873864173311
 >
-> Show code
->
-> ``` python
-> # The prose below says the bigram model's average is the lower one.
-> assert bigram_nll < uniform_nll
-> ```
->
 > The average is 2.38. The uniform model of [Example 1](#exm-language-model) gives every character probability $1 / 61$, so its average is $\log 61 = 4.11$. The lower average means the [bigram model](#def-bigram-model) gives the validation text higher probability. This average is the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) of the model’s predictions of the validation characters.
 
 > **NOTE:**
@@ -365,16 +342,6 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 >
 >     [0.0, 0.0012, 0.0156, 0.085, 0.2276, 0.4001]
 >
-> Show code
->
-> ``` python
-> # With m = 1 this is the smoothed bigram model.
-> assert abs(run_ppls[1] - bigram_ppl) < 0.001
-> # The prose and the alt text below say the perplexity falls to m = 2, then rises.
-> assert run_ppls[0] > run_ppls[1] > run_ppls[2]
-> assert run_ppls[2] < run_ppls[3] < run_ppls[4] < run_ppls[5]
-> ```
->
 > > **NOTE:**
 > >
 > > Show code
@@ -389,7 +356,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 > > plt.show()
 > > ```
 > >
-> > [![A line graph of validation perplexity against the number of earlier characters used, from 0 to 5. The line falls from 0 to 2 characters, where it is lowest, and rises from there to 5.](language-models_files/figure-html/unnamed-chunk-12-3.png)](language-models_files/figure-html/unnamed-chunk-12-3.png "Figure 2: Perplexity on the validation text of six counting models, by the number of earlier characters each one uses.")
+> > [![A line graph of validation perplexity against the number of earlier characters used, from 0 to 5. The line falls from 0 to 2 characters, where it is lowest, and rises from there to 5.](language-models_files/figure-html/unnamed-chunk-15-3.png)](language-models_files/figure-html/unnamed-chunk-15-3.png "Figure 2: Perplexity on the validation text of six counting models, by the number of earlier characters each one uses.")
 > >
 > > Figure 2: [Perplexity](#def-perplexity) on the validation text of six counting [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model), by the number of earlier characters each one uses.
 >
@@ -528,13 +495,6 @@ print(make_lm())
 >
 >     62.06655063632067 5.192073376728205
 >
-> Show code
->
-> ``` python
-> # The prose below says the GRU beats every counting model; stop the render if not.
-> assert gru_ppl < min(run_ppls) < bigram_ppl
-> ```
->
 > Yes. After training, the network’s [perplexity](#def-perplexity) on the validation text is 5.2, against 10.8 for the [bigram model](#def-bigram-model) and 7.9 for the best add-one counting [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) of [Solution 5](#sol-longer-contexts). Before training it was 62.1, close to the 61 of the uniform model. The best counting model sees 2 earlier characters. The network’s [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) can carry information from every earlier character.
 
 ## 4.3 Inputs and targets
@@ -625,7 +585,7 @@ print(make_lm())
 >     MENENIUS:
 >     xClm.&?;AfTRSGsIvewantsvqxEjtHWvjpyiHCnd
 >
-> [`sample()`](https://rdrr.io/r/base/sample.html) draws each character from the network’s distribution over the next character, given the prompt and the characters drawn so far; the untrained network above draws characters close to at random.
+> `sample` draws each character from the network’s [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) over the next character, given the prompt and the characters drawn so far; the untrained network above draws characters close to at random.
 
 > **NOTE:**
 >
@@ -646,8 +606,6 @@ print(make_lm())
 >
 > drawn = sample(lm, prompt, 1000)
 > drawn_share = real_word_share(drawn)
-> # The prose below says the draw has speaker names on lines of their own.
-> assert re.search(r"^[A-Z]+:$", drawn[len(prompt):], re.MULTILINE)
 > print(drawn[:300])
 > ```
 >
@@ -732,13 +690,6 @@ print(make_lm())
 >
 >     61
 >
-> Show code
->
-> ``` python
-> # The prose below says the end of the text repeats one short passage.
-> assert loop <= n_tail / 3
-> ```
->
 > The [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) gets stuck in a loop: the last 400 of its 1,000 characters repeat one passage of 61 characters over and over. Each step depends only on the network’s [state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) and the character just taken, and nothing is [random](https://morrison-lab.github.io/pds/notation.html#def-random). So when the state and the character are nearly the same as at an earlier step, the network tends to take the same characters again.
 
 > **NOTE:**
@@ -760,13 +711,6 @@ print(make_lm())
 > ```
 >
 >     'the the the the the t'
->
-> Show code
->
-> ``` python
-> # The prose below says the text loops.
-> assert bigram_loop <= 10
-> ```
 >
 > With the [bigram model](#def-bigram-model) of [Example 2](#exm-bigram-model), [greedy decoding](#def-greedy-decoding) from `t` repeats 4 characters forever. That [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) looks only at the last character, so the text starts to loop as soon as any character comes back.
 
@@ -794,23 +738,12 @@ print(make_lm())
 >
 >     'W' [0.19636023044586182, 0.12053836137056351, 0.07360269874334335]
 >
-> Show code
->
-> ``` python
-> # The prose and the alt text below say dividing by 0.5 gives the most likely
-> # character the most probability, and dividing by 2 gives it the least.
-> assert top_p[0] > top_p[1] > top_p[2]
-> ```
->
 > > **NOTE:**
 > >
 > > Show code
 > >
 > > ``` python
 > > top_labels = [repr(chars[i])[1:-1] for i in top.tolist()]
-> > spreads = [(p[top[0]] - p[top[-1]]).item() for p in softened]
-> > # The alt text says the bars are closest to level for the division by 2.
-> > assert spreads[2] < min(spreads[:2])
 > > fig, axes = plt.subplots(1, 3, figsize=(9, 3), sharey=True)
 > > for ax, p, d in zip(axes, softened, divisors):
 > >     ax.bar(range(10), p[top].numpy());
@@ -822,7 +755,7 @@ print(make_lm())
 > > plt.show()
 > > ```
 > >
-> > [![Three bar charts of the probabilities of the ten most likely next characters, for the logits divided by 0.5, by 1 and by 2. The bars fall from left to right in each chart. The first bar is tallest for the division by 0.5 and shortest for the division by 2, where the bars are closest to level.](language-models_files/figure-html/unnamed-chunk-23-5.png)](language-models_files/figure-html/unnamed-chunk-23-5.png "Figure 3: The network’s ten most likely characters after "MENENIUS:\n", with its logits divided by three numbers.")
+> > [![Three bar charts of the probabilities of the ten most likely next characters, for the logits divided by 0.5, by 1 and by 2. The bars fall from left to right in each chart. The first bar is tallest for the division by 0.5 and shortest for the division by 2, where the bars are closest to level.](language-models_files/figure-html/unnamed-chunk-31-5.png)](language-models_files/figure-html/unnamed-chunk-31-5.png "Figure 3: The network’s ten most likely characters after "MENENIUS:\n", with its logits divided by three numbers.")
 > >
 > > Figure 3: The [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)’s ten most likely characters after `"MENENIUS:\n"`, with its [logits](../chapters/feedforward-networks.llms.md#def-logits) divided by three numbers.
 >
@@ -850,10 +783,6 @@ print(make_lm())
 > Show code
 >
 > ``` python
-> # The prose below says the share falls as the temperature rises,
-> # from most of the words at the lowest to under half at the highest.
-> assert shares[0] > shares[1] > shares[2]
-> assert shares[0] > 0.5 > shares[2]
 > print(draws[0][:200])
 > ```
 >
