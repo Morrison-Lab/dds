@@ -14,7 +14,8 @@ $$
 (\matr{M} \odot \mnnwt) \vx + \vecf{m} \odot \vnnint,
 $$ {#eq-dropconnect}
 
-where every entry of the keep masks $\matr{M}$ and $\vecf{m}$ is drawn from $\dBernf{1 - p}$,
+where $\mnnwt$ has one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per [unit](feedforward-networks.qmd#def-unit),
+and every entry of the keep masks $\matr{M}$ and $\vecf{m}$ is drawn from $\dBernf{1 - p}$,
 afresh at each step,
 and $\odot$ multiplies entry by entry.
 @wan2013regularization draw a new mask for each training example,

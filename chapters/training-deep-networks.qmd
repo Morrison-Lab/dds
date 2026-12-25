@@ -36,7 +36,7 @@ from the output down.
 This chapter asks what that recursion does to the gradient in a [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) network,
 and works through the fixes.
 
-This chapter keeps the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [shape](pytorch-basics.qmd#def-shape) of those notes,
+This chapter keeps the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [shape](pytorch-basics.qmd#def-shape) of the DATA 571 notes,
 so that its formulas match the ones they derive: <!-- check-term-links: allow: ordinary sense, not logical formulas -->
 $\mnnwtof{k}$ has one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) per [unit](feedforward-networks.qmd#def-unit) of layer $k$,
 one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) to the layer,
