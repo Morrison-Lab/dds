@@ -1,7 +1,7 @@
 ::: {#sol-loss-operations}
 
-Let $\mnnwtof{1}$ and $\vnnintof{1}$ denote the first [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter),
-and $\mnnwtof{2}$ and $\vnnintof{2}$ the second's.
+The first [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) are $\mnnwtof{1}$ and $\vnnintof{1}$,
+and the second's are $\mnnwtof{2}$ and $\vnnintof{2}$.
 
 1.  $\vz^{(1)} = \mnnwtof{1} \vx + \vnnintof{1}$, an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of the pixels;
 2.  $\vhidval = \reluf{\vz^{(1)}}$, entry by entry;
