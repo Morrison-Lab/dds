@@ -33,7 +33,7 @@ The four [gradients](https://morrison-lab.github.io/lds/chapters/linear-regressi
 The code runs the steps of @sol-loss-operations forward,
 then their derivatives in reverse:
 
-- `g2` is $\gradwrt{\vz_2} \loss$ from @thm-ce-logit-grad,
+- `g2` is $\gradwrt{\vz^{(2)}} \loss$ from @thm-ce-logit-grad,
   for every image at once,
   divided by `r py$n_train`
   because the loss is the mean over that many images;

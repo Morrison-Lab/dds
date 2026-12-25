@@ -1,8 +1,8 @@
 ::: {#sol-relu-bends}
 
-For $w_i \neq 0$,
-[unit](#def-unit) $i$ is 0 on one side of $z = -b_i / w_i$
-and the line $w_i z + b_i$ on the other,
+For $\nnwt_i \neq 0$,
+[unit](#def-unit) $i$ is 0 on one side of $z = -\nnintof{i} / \nnwt_i$
+and the line $\nnwt_i z + \nnintof{i}$ on the other, <!-- check-term-links: allow: a line of printed output or of a graph -->
 so its graph is two straight pieces that meet at that point.
 A weighted sum of such graphs, plus a constant,
 is still made of straight pieces.
@@ -43,7 +43,7 @@ Each dotted line marks where one [unit](#def-unit) bends. <!-- check-term-links:
 :::
 
 For a random network with $L = 3$,
-the dotted lines mark the three points $-b_i / w_i$,
+the dotted lines mark the three points $-\nnintof{i} / \nnwt_i$, <!-- check-term-links: allow: lines of the figure -->
 and the graph bends at each one that lies in the plotted range.
 
 :::

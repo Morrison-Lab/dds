@@ -4,18 +4,18 @@ Substituting the first layer into the second,
 
 $$
 \begin{aligned}
-\matr{W}_2 \paren{\matr{W}_1 \vx + \vecf{b}_1} + \vecf{b}_2
-&= \matr{W}_2 \matr{W}_1 \vx + \matr{W}_2 \vecf{b}_1 + \vecf{b}_2
-&& \text{(distribute $\matr{W}_2$)} \\
-&= \underbrace{\paren{\matr{W}_2 \matr{W}_1}}_{10 \times 64} \vx
-+ \underbrace{\paren{\matr{W}_2 \vecf{b}_1 + \vecf{b}_2}}_{10 \times 1}
+\mnnwtof{2} \paren{\mnnwtof{1} \vx + \vnnintof{1}} + \vnnintof{2}
+&= \mnnwtof{2} \mnnwtof{1} \vx + \mnnwtof{2} \vnnintof{1} + \vnnintof{2}
+&& \text{(distribute $\mnnwtof{2}$)} \\
+&= \underbrace{\paren{\mnnwtof{2} \mnnwtof{1}}}_{10 \times 64} \vx
++ \underbrace{\paren{\mnnwtof{2} \vnnintof{1} + \vnnintof{2}}}_{10 \times 1}
 && \text{(group the terms that do not involve $\vx$)}
 \end{aligned}
 $$
 
 So the stack is an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of $\vx$,
 the same kind of function as one `nn.Linear(64, 10)`,
-with weight matrix $\matr{W}_2 \matr{W}_1$ and bias $\matr{W}_2 \vecf{b}_1 + \vecf{b}_2$.
+with weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwtof{2} \mnnwtof{1}$ and [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) $\mnnwtof{2} \vnnintof{1} + \vnnintof{2}$.
 The 32 numbers in the middle add nothing that one layer could not compute.
 
 ```{python}
@@ -33,7 +33,7 @@ print(weight.shape, bias.shape, stack_gap)
 On the `r py$n_test` test images,
 the stack and the single layer agree to within `r format(py$stack_gap, digits = 2)`,
 a rounding error.
-`nn.Linear` stores $\matr{W}$ with one row per output,
+`nn.Linear` stores $\mnnwt$ with one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per output,
 and computes `x @ weight.T + bias` for a [tensor](pytorch-basics.qmd#def-tensor) `x` with one row per image.
 
 :::

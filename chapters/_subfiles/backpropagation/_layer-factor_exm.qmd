@@ -69,7 +69,7 @@ ax.legend();
 plt.show()
 ```
 
-Average size over the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images of $\vbackerr_{\layeridx}$, <!-- check-term-links: allow: pictures and magnitude, not a function's image or a set's size -->
+Average size over the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images of $\vbackerr^{(\layeridx)}$, <!-- check-term-links: allow: pictures and magnitude, not a function's image or a set's size -->
 the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of one image's [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) with respect to [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $\layeridx$'s output, <!-- check-term-links: allow: a picture of a digit, not the image of a function -->
 in the two [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of @sol-deep-grad-norms.
 

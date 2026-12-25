@@ -57,7 +57,7 @@ assert (estimate_precise - w_precise.grad).abs().max().item() < fd_gap / 5
 
 One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took `r sprintf("%.2f", 1000 * py$backprop_seconds)` milliseconds,
 for every parameter of the [MLP](feedforward-networks.qmd#def-feedforward-network).
-Finite differences for only the `r py$second$weight$numel()` entries of $\matr{W}_2$ took `r sprintf("%.0f", 1000 * py$difference_seconds)` milliseconds,
+Finite differences for only the `r py$second$weight$numel()` entries of $\mnnwtof{2}$ took `r sprintf("%.0f", 1000 * py$difference_seconds)` milliseconds, <!-- check-term-links: allow: finite differences names a method, not a finite measure -->
 `r sprintf("%.0f", py$difference_seconds / py$backprop_seconds)` times as long,
 and agree with backpropagation only to within `r format(py$fd_gap, digits = 2)`,
 mostly because rounding error in the loss is divided by the small step. <!-- check-term-links: allow: numerical rounding, not a model's error -->

@@ -35,13 +35,13 @@ def draw_graph(ax, nodes, arrows, color="black", labels=None, gray=()):
 
 mlp_nodes = {
     "x": (0, 0, r"$\underset{\sim}{x}$"),
-    "W1": (0.6, 1, r"$\mathbf{W}_1$"),
-    "b1": (1.4, 1, r"$\underset{\sim}{b}_1$"),
-    "z1": (1, 0, r"$\underset{\sim}{z}_1$"),
+    "W1": (0.6, 1, r"$\mathbf{\Omega}^{(1)}$"),
+    "b1": (1.4, 1, r"$\underset{\sim}{\omega}_0^{(1)}$"),
+    "z1": (1, 0, r"$\underset{\sim}{z}^{(1)}$"),
     "h": (2, 0, r"$\underset{\sim}{h}$"),
-    "W2": (2.6, 1, r"$\mathbf{W}_2$"),
-    "b2": (3.4, 1, r"$\underset{\sim}{b}_2$"),
-    "z2": (3, 0, r"$\underset{\sim}{z}_2$"),
+    "W2": (2.6, 1, r"$\mathbf{\Omega}^{(2)}$"),
+    "b2": (3.4, 1, r"$\underset{\sim}{\omega}_0^{(2)}$"),
+    "z2": (3, 0, r"$\underset{\sim}{z}^{(2)}$"),
     "y": (4, 1, "$y$"), "loss": (4, 0, "$L$"),
 }
 mlp_arrows = [("x", "z1"), ("W1", "z1"), ("b1", "z1"), ("z1", "h"),
@@ -54,8 +54,8 @@ mlp_arrows = [("x", "z1"), ("W1", "z1"), ("b1", "z1"), ("z1", "h"),
 ```{python}
 #| fig-alt: >-
 #|   Ten boxes joined by nine arrows.
-#|   Along the bottom, arrows lead from x to z1, h, z2 and the loss L.
-#|   From above, W1 and b1 point to z1, W2 and b2 point to z2, and y points to L.
+#|   Along the bottom, arrows lead from x to the z of layer 1, h, the z of layer 2 and the loss L.
+#|   From above, each layer's weights and biases point to its z, and y points to L.
 fig, ax = plt.subplots(figsize=(6.5, 2.5), layout="constrained")
 draw_graph(ax, mlp_nodes, mlp_arrows)
 plt.show()
