@@ -69,7 +69,7 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> *Solution 1*. Write $\mnnwtof{1}, \vnnintof{1}$ for the first [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) and $\mnnwtof{2}, \vnnintof{2}$ for the second’s.
+> *Solution 1*. The first [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) are $\mnnwtof{1}$ and $\vnnintof{1}$, and the second’s are $\mnnwtof{2}$ and $\vnnintof{2}$.
 >
 > 1.  $\vz^{(1)} = \mnnwtof{1} \vx + \vnnintof{1}$, an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of the pixels;
 > 2.  $\vhidval = \reluf{\vz^{(1)}}$, entry by entry;
@@ -477,9 +477,9 @@ The exercises use the same digits, split and network as the [feedforward network
 > print(backprop_seconds, difference_seconds, fd_gap)
 > ```
 >
->     0.0007288580499988484 0.08755455099998244 0.00042344233952462673
+>     0.0007267708999989964 0.06239197900004001 0.00042344233952462673
 >
-> One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took 0.73 milliseconds, for every parameter of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network). Finite differences for only the 320 entries of $\mnnwtof{2}$ took 88 milliseconds, 120 times as long, and agree with backpropagation only to within 0.00042, mostly because rounding error in the loss is divided by the small step. Timings vary from run to run; the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
+> One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took 0.73 milliseconds, for every parameter of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network). Finite differences for only the 320 entries of $\mnnwtof{2}$ took 62 milliseconds, 86 times as long, and agree with backpropagation only to within 0.00042, mostly because rounding error in the loss is divided by the small step. Timings vary from run to run; the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
 
 > **NOTE:**
 >

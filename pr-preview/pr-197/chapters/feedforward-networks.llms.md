@@ -422,10 +422,10 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 > *Remark 1* (Writing a layer). One [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) is written here as $g\paren{\mnnwt \vx + \vnnint}$, with $\vx$ a [column vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector). The weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt$ (capital omega) has one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per output and one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) per [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), so its entry $\nnwt_{jk}$ is the weight from input $k$ to output $j$. The [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vnnint$ has one entry per output, and $\nnintof{j}$ is its entry $j$. A superscript in parentheses names the layer, as in $\mnnwtof{2}$. Other sources write a layer differently:
 >
-> - Most books and papers call the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $W$ and the bias $b$, and PyTorch calls them `weight` and `bias`.
+> - Many papers, such as Glorot and Bengio [\[5\]](#ref-glorot2010understanding), call the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $W$ and the bias $b$, and PyTorch calls them `weight` and `bias`.
 > - PyTorch’s `nn.Linear` stores the weights in the same orientation as $\mnnwt$, but takes a batch of inputs with one row per example, and computes `x @ weight.T + bias`.
 > - *Deep Learning* writes $g\paren{\tp{\matr{W}} \vx + \vecf{c}}$, with one column of $\matr{W}$ per output [\[1, Sec. 6.1\]](#ref-goodfellow2016deep).
-> - [lds](https://morrison-lab.github.io/lds/chapters/neural-nets.html#sec-learning-the-features) puts a 1 at the start of $\vx$ and puts the biases into $\mnnwt$ as its first row, with one column per output.
+> - [lds](https://morrison-lab.github.io/lds/chapters/neural-nets.html#sec-learning-the-features) puts a 1 at the start of $\vx$ and writes $\mnnwt$ the other way round, with one column per output and one row per entry of that longer $\vx$, so the biases are its first row.
 
 > **NOTE:**
 >
@@ -500,11 +500,11 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > $$\abs{f(\vx) - \paren{c + \sumto{i}{L} v_i \, g\paren{\tp{\vnnwt_i} \vx + \nnintof{i}}}} < \epsilon
 > \quad \text{for every } \vx \in \mathcal{X}.$$
 >
-> [\[1, Sec. 6.4.1\]](#ref-goodfellow2016deep), [\[5\]](#ref-leshno1993multilayer).
+> [\[1, Sec. 6.4.1\]](#ref-goodfellow2016deep), [\[6\]](#ref-leshno1993multilayer).
 
 > **NOTE:**
 >
-> *Proof*. For one input and the [ReLU](#def-relu), [Solution 6](#sol-any-curve) gives the idea. Cybenko [\[6\]](#ref-cybenko1989approximation) proved the theorem for logistic-shaped [activation functions](#def-activation-function), Hornik [\[7\]](#ref-hornik1991approximation) for bounded nonconstant ones, and Leshno et al. [\[5\]](#ref-leshno1993multilayer) for every [activation function](#def-activation-function) that is not a polynomial; those proofs need more analysis than these notes assume.
+> *Proof*. For one input and the [ReLU](#def-relu), [Solution 6](#sol-any-curve) gives the idea. Cybenko [\[7\]](#ref-cybenko1989approximation) proved the theorem for logistic-shaped [activation functions](#def-activation-function), Hornik [\[8\]](#ref-hornik1991approximation) for bounded nonconstant ones, and Leshno et al. [\[6\]](#ref-leshno1993multilayer) for every [activation function](#def-activation-function) that is not a polynomial; those proofs need more analysis than these notes assume.
 
 > **NOTE:**
 >
@@ -614,7 +614,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 > The numbers printed are the bends for one, two and three applications of $t$, each one fewer than the number of pieces.
 >
-> $t(t(z))$ is an [MLP](#def-feedforward-network) too, with two [hidden layers](#def-hidden-layer) of 2 [unit](#def-unit)s: the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) to the second [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [ReLU](#def-relu)s, $2 t(z)$ and $4 t(z) - 2$, are [affine functions](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of the first layer’s [unit](#def-unit)s. The construction is Telgarsky’s [\[8, Sec. 3\]](#ref-telgarsky2016benefits).
+> $t(t(z))$ is an [MLP](#def-feedforward-network) too, with two [hidden layers](#def-hidden-layer) of 2 [unit](#def-unit)s: the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) to the second [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [ReLU](#def-relu)s, $2 t(z)$ and $4 t(z) - 2$, are [affine functions](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of the first layer’s [unit](#def-unit)s. The construction is Telgarsky’s [\[9, Sec. 3\]](#ref-telgarsky2016benefits).
 
 > **NOTE:**
 >
@@ -649,7 +649,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 > *Remark 2* (What universal approximation leaves out). [Theorem 1](#thm-universal-approximation) says that some network of one [hidden layer](#def-hidden-layer) comes within $\epsilon$ of $f$. It does not say how wide that network must be, a [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) that can grow very fast with the number of inputs $\inputdim$, nor that training finds its [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), nor that it predicts new data well [\[1, Sec. 6.4.1\]](#ref-goodfellow2016deep).
 >
-> [Depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) can cut the number of [unit](#def-unit)s, as it did in [Solution 8](#sol-tent-units). In general, for [ReLU](#def-relu) networks with the same total number of [unit](#def-unit)s, the number of pieces a deep network can make grows exponentially with its number of layers, while a network with one hidden layer makes far fewer [\[9\]](#ref-montufar2014linear). Some functions with many pieces therefore need far fewer [unit](#def-unit)s in a network with several layers.
+> [Depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) can cut the number of [unit](#def-unit)s, as it did in [Solution 8](#sol-tent-units). In general, for [ReLU](#def-relu) networks with the same total number of [unit](#def-unit)s, the number of pieces a deep network can make grows exponentially with its number of layers, while a network with one hidden layer makes far fewer [\[10\]](#ref-montufar2014linear). Some functions with many pieces therefore need far fewer [unit](#def-unit)s in a network with several layers.
 
 # 4 Output units and losses
 
@@ -1095,7 +1095,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > >
 > > Figure 7: Networks of three widths fitted to the [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto). Left: the run with the smallest error at each [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width). Right: the error of every run.
 >
-> The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto) hold 392 cars from the UCI Auto MPG dataset [\[10\]](#ref-quinlan1993auto), from a local copy, [`data/auto.csv`](data/auto.csv), of the version in lds. Each run takes 3,000 steps of [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) on the [mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse).
+> The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto) hold 392 cars from the UCI Auto MPG dataset [\[11\]](#ref-quinlan1993auto), from a local copy, [`data/auto.csv`](data/auto.csv), of the version in lds. Each run takes 3,000 steps of [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) on the [mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse).
 >
 > - **The best run improves with [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width).** Its [training error](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-error) is 19.6 with 1 [unit](#def-unit), 18.5 with 3 and 18.1 with 20.
 > - **The narrowest [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) was stuck at a poor fit most often.** A run can end with the same [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) for every car, the mean miles per gallon of all the cars, and an error of 60.8. With 1 [unit](#def-unit), 4 of the 10 runs do so, against 1 of 10 with 3 [unit](#def-unit)s. With 20 [unit](#def-unit)s, the errors of all 10 runs lie between 18.1 and 18.4.
@@ -1122,25 +1122,29 @@ F. Rosenblatt, “The perceptron: A probabilistic model for information storage 
 
 \[5\]
 
-M. Leshno, V. Ya. Lin, A. Pinkus, and S. Schocken, “Multilayer feedforward networks with a nonpolynomial activation function can approximate any function,” *Neural Networks*, vol. 6, no. 6, pp. 861–867, 1993, doi: [10.1016/S0893-6080(05)80131-5](https://doi.org/10.1016/S0893-6080(05)80131-5).
+X. Glorot and Y. Bengio, “Understanding the difficulty of training deep feedforward neural networks,” in *Proceedings of the thirteenth international conference on artificial intelligence and statistics*, in Proceedings of machine learning research, vol. 9. PMLR, 2010, pp. 249–256. Available: <https://proceedings.mlr.press/v9/glorot10a.html>
 
 \[6\]
 
-G. Cybenko, “Approximation by superpositions of a sigmoidal function,” *Mathematics of Control, Signals and Systems*, vol. 2, no. 4, pp. 303–314, 1989, doi: [10.1007/BF02551274](https://doi.org/10.1007/BF02551274).
+M. Leshno, V. Ya. Lin, A. Pinkus, and S. Schocken, “Multilayer feedforward networks with a nonpolynomial activation function can approximate any function,” *Neural Networks*, vol. 6, no. 6, pp. 861–867, 1993, doi: [10.1016/S0893-6080(05)80131-5](https://doi.org/10.1016/S0893-6080(05)80131-5).
 
 \[7\]
 
-K. Hornik, “Approximation capabilities of multilayer feedforward networks,” *Neural Networks*, vol. 4, no. 2, pp. 251–257, 1991, doi: [10.1016/0893-6080(91)90009-T](https://doi.org/10.1016/0893-6080(91)90009-T).
+G. Cybenko, “Approximation by superpositions of a sigmoidal function,” *Mathematics of Control, Signals and Systems*, vol. 2, no. 4, pp. 303–314, 1989, doi: [10.1007/BF02551274](https://doi.org/10.1007/BF02551274).
 
 \[8\]
 
-M. Telgarsky, “Benefits of depth in neural networks,” in *29th annual conference on learning theory*, in Proceedings of machine learning research, vol. 49. 2016, pp. 1517–1539. Available: <https://proceedings.mlr.press/v49/telgarsky16.html>
+K. Hornik, “Approximation capabilities of multilayer feedforward networks,” *Neural Networks*, vol. 4, no. 2, pp. 251–257, 1991, doi: [10.1016/0893-6080(91)90009-T](https://doi.org/10.1016/0893-6080(91)90009-T).
 
 \[9\]
 
-G. Montúfar, R. Pascanu, K. Cho, and Y. Bengio, “On the number of linear regions of deep neural networks,” in *Advances in neural information processing systems*, 2014. Available: <https://arxiv.org/abs/1402.1869>
+M. Telgarsky, “Benefits of depth in neural networks,” in *29th annual conference on learning theory*, in Proceedings of machine learning research, vol. 49. 2016, pp. 1517–1539. Available: <https://proceedings.mlr.press/v49/telgarsky16.html>
 
 \[10\]
+
+G. Montúfar, R. Pascanu, K. Cho, and Y. Bengio, “On the number of linear regions of deep neural networks,” in *Advances in neural information processing systems*, 2014. Available: <https://arxiv.org/abs/1402.1869>
+
+\[11\]
 
 R. Quinlan, “Auto MPG.” UCI Machine Learning Repository, 1993. doi: [10.24432/C5859H](https://doi.org/10.24432/C5859H).
 
