@@ -10,6 +10,6 @@ and uses
 
 $$\sum_{t=T-k+1}^{T} \oprod{\vg_t}{\vhidval_{t-1}}$$ {#eq-truncated-bptt}
 
-in place of $\derivf{\loss}{\matr{W}_h}$.
+in place of $\derivf{\loss}{\hidwt}$.
 
 :::

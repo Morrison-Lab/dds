@@ -6,7 +6,7 @@
 
 Take the [feedforward network](feedforward-networks.qmd#def-feedforward-network)
 
-$$\psi\paren{\begin{bmatrix} \vhidval \\ z \end{bmatrix}} = \tanhf{\matr{V}_x \tanhf{\matr{W}_h \vhidval + \vw_x z}},$$ {#eq-toy-deep-transition}
+$$\psi\paren{\begin{bmatrix} \vhidval \\ z \end{bmatrix}} = \tanhf{\matr{V}_x \tanhf{\hidwt \vhidval + \vw_x z}},$$ {#eq-toy-deep-transition}
 
 whose [hidden layer](feedforward-networks.qmd#def-hidden-layer) is the update of the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence),
 and whose [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer) uses $\matr{V}_x$ from @eq-toy-second-layer.

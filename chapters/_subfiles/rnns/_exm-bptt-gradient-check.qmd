@@ -5,7 +5,7 @@
 <!-- no-figure: the printed gradient next to its finite differences is the check -->
 
 Take a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $H = 2$ [unit](feedforward-networks.qmd#def-unit)s and $T = 3$ steps, [scalar](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar) [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)s, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \sum_i \hidvalof{T,i}$.
-Compute $\derivf{\loss}{\matr{W}_h}$ by the recursion of @thm-bptt, and compare it with a finite difference of the loss: <!-- check-term-links: allow: finite difference names a method, not a finite measure -->
+Compute $\derivf{\loss}{\hidwt}$ by the recursion of @thm-bptt, and compare it with a finite difference of the loss: <!-- check-term-links: allow: finite difference names a method, not a finite measure -->
 
 ```{python}
 #| code-fold: false
