@@ -67,6 +67,8 @@ so never link the videos or name the login here.
 - `filters/` --- Lua filters:
   `unlink-pages.lua` (PDF only) turns links to other pages into text, since each handout is shared on its own;
   `rule-table-rows.lua` (PDF only) rules the rows of a `.ruled-rows` table;
+  `pdf-figure-alt.lua` (PDF only) keeps each figure's alt text in the tagged PDF;
+  `table-header-links.lua` (PDF only) leaves a link in a table header clickable but without a footnote;
   `unbox-nested-theorems.lua` (PDF only) drops the box of a theorem-type or proof-type environment,
   such as an exercise or solution, inside another callout, which Quarto would otherwise head with a stray "Exr";
   `section-slide-break.lua` (`revealjs` only) gives each level 1 header its own slide;

@@ -400,6 +400,8 @@ format:
     code-summary: "Show code"
     code-link: true
   pdf:
+    # Tag the PDF, so a screen reader gets its headings, tables, math and alt text.
+    pdf-standard: ua-2
     df-print: tibble
     # Each handout is shared on its own, so links to other pages become text.
     # Tables in a .ruled-rows div get a rule between rows.
@@ -412,6 +414,8 @@ format:
       - filters/unbox-nested-theorems.lua
       - filters/unlink-pages.lua
       - filters/rule-table-rows.lua
+      - filters/pdf-figure-alt.lua
+      - filters/table-header-links.lua
     # unlink-pages.lua points links to published files, such as data/auto.csv,
     # at their copy on the site, under the website's own site-url.
     handout-site-url: *site-url
@@ -436,12 +440,72 @@ format:
       # All of it waits for the start of the document, because tcolorbox, which
       # draws the callout boxes, loads LaTeX's verbatim package after this
       # header and so would undo the change to `verbatim`.
+      # LaTeX's tagging code handles fancyvrb's plain lines but not the lines
+      # fvextra wraps, and stops with "no open structure on the stack".
+      # So the redefinition below tags each source line as one line of code, as
+      # LaTeX does without fvextra, and pauses tagging while fvextra wraps it.
+      # The tagging commands here work in the LaTeX release of 2026-11-01;
+      # a much older one stops with an "undefined control sequence" error.
       - text: |
           \usepackage{fvextra}
+          \makeatletter
+          \let\ddsBreakLine\FV@ListProcessLine@Break
+          \def\FV@ListProcessLine@Break#1{%
+            \hbox to \hsize{%
+              \UseTaggingSocket{struct-mc}{tag=\UseStructureName{block/verbatim/codeline}}{%
+                \SuspendTagging{codeline}\ddsBreakLine{#1}\ResumeTagging{codeline}}%
+              \hss}%
+            \FV@bgcoloroverlap\baselineskip\z@\lineskip\z@}
+          \makeatother
           \AtBeginDocument{%
             \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines}%
             \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,listparameters={\setlength{\topsep}{\dimexpr\topsep+\parskip\relax}}}%
           }
+      # Footnotes inside a callout box print at the foot of the box.
+      # tcolorbox sends them through LaTeX's older `\@mpfootnotetext`, which
+      # does not tag them, so a screen reader would hear each note in the middle
+      # of its sentence.
+      # This sends them through the tagged code that a plain minipage uses.
+      - text: |
+          \makeatletter
+          \AddToHook{begindocument/end}{%
+            \long\def\@mpfootnotetext#1{\begingroup
+              \AssignSocketPlug{fntext/process}{mp}%
+              \csname fnote_footnotetext:n\endcsname{#1}\endgroup}}
+          \makeatother
+      # Pandoc loads footnotehyper only where it is installed, and otherwise the
+      # older footnote package, which breaks the tags of every footnote.
+      # Asking for it here makes Quarto install it.
+      # footnotehyper drops the footnotes of a `\parbox`, and Pandoc puts each
+      # reference in one, so `savenotes` keeps the links there.
+      - text: |
+          \usepackage{footnotehyper}
+          \AtBeginDocument{\ifdefined\CSLRightInline
+            \NewCommandCopy\ddsReference\CSLRightInline
+            \renewcommand\CSLRightInline[1]{\begin{savenotes}\ddsReference{#1}\end{savenotes}}%
+          \fi}
+      # With tagging on, LaTeX sets each caption twice, first in a box that only
+      # measures it, so a link in a caption printed its footnote twice.
+      # In that box, a footnote is now only a mark of the same width.
+      # `\href` below is hyperref's own link, kept as `\ddsHref` before
+      # links-as-notes changes it; filters/table-header-links.lua writes it.
+      - text: |
+          \AddToHook{package/hyperref/after}{\NewCommandCopy\ddsHref\href}
+          \usepackage{etoolbox}
+          \makeatletter
+          \newcommand\ddsMeasureNotes{\let\ddsNote\footnote
+            \renewcommand\footnote[2][]{\textsuperscript{a}}}
+          \AtBeginDocument{%
+            \makeatletter
+            \patchcmd\@makecaption{\SuspendTagging{\@makecaption}}%
+              {\SuspendTagging{\@makecaption}\ddsMeasureNotes}%
+              {}{\PackageError{dds}{Could not patch the caption code}{}}%
+            \patchcmd\@makecaption{\ResumeTagging{\@makecaption}}%
+              {\let\footnote\ddsNote\ResumeTagging{\@makecaption}}%
+              {}{\PackageError{dds}{Could not patch the caption code}{}}%
+            \makeatother
+          }
+          \makeatother
     colorlinks: true
     links-as-notes: true
     number-sections: true

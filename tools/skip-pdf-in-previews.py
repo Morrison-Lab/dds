@@ -123,6 +123,19 @@ def render_pdf_pass(project: Path) -> None:
         cmd.extend(["--to", "pdf"])
         env = os.environ.copy()
         env["LDS_IN_PDF_PASS"] = "1"
+        # Quarto checks each handout against `pdf-standard` with veraPDF, and
+        # warns on every handout if veraPDF is missing.
+        # A failed install therefore shows up as those warnings.
+        # The installer's own output appears only then: it warns about a new
+        # Java version even when veraPDF works, and a preview fails on a warning.
+        installed = subprocess.run(
+            [quarto, "install", "verapdf", "--no-prompt"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        if installed.returncode != 0:
+            print(installed.stdout, installed.stderr, file=sys.stderr)
         print(
             "skip-pdf-in-previews: rendering PDF handouts in a separate pass",
             file=sys.stderr,

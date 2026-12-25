@@ -14,6 +14,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -139,10 +140,19 @@ with tempfile.TemporaryDirectory() as tmp:
     recorded: dict[str, object] = {}
     orig_run = sp.subprocess.run
 
-    def fake_run(cmd: list[str], cwd: Path, env: dict[str, str], check: bool) -> None:
+    def fake_run(
+        cmd: list[str],
+        cwd: Path,
+        env: dict[str, str] | None = None,
+        **kwargs: object,
+    ) -> subprocess.CompletedProcess[str]:
+        if cmd[1:3] == ["install", "verapdf"]:
+            recorded["validator_first"] = "cmd" not in recorded
+            return subprocess.CompletedProcess(cmd, 0, "", "")
         recorded["cmd"] = cmd
         recorded["env_guard"] = env.get("LDS_IN_PDF_PASS")
         recorded["during_text"] = proj_yml.read_text(encoding="utf-8")
+        return subprocess.CompletedProcess(cmd, 0, "", "")
 
     sp.subprocess.run = fake_run
     try:
@@ -155,6 +165,11 @@ with tempfile.TemporaryDirectory() as tmp:
         "pre-render:" not in str(recorded.get("during_text", ""))
         and recorded.get("env_guard") == "1"
         and recorded.get("cmd", [])[-2:] == ["--to", "pdf"],
+        str(recorded),
+    )
+    check(
+        "render_pdf_pass installs the PDF validator before rendering",
+        recorded.get("validator_first") is True,
         str(recorded),
     )
     check(
@@ -202,10 +217,16 @@ with tempfile.TemporaryDirectory() as tmp:
         pdf_pass_chapter_hash: list[str] = []
 
         def fake_pdf_pass_run(
-            cmd: list[str], cwd: Path, env: dict[str, str], check: bool
-        ) -> None:
+            cmd: list[str],
+            cwd: Path,
+            env: dict[str, str] | None = None,
+            **kwargs: object,
+        ) -> subprocess.CompletedProcess[str]:
+            if cmd[1:3] == ["install", "verapdf"]:
+                return subprocess.CompletedProcess(cmd, 0, "", "")
             cur = chapter_path.read_text(encoding="utf-8")
             pdf_pass_chapter_hash.append(sp.hashlib.md5(cur.encode("utf-8")).hexdigest())
+            return subprocess.CompletedProcess(cmd, 0, "", "")
 
         sp.subprocess.run = fake_pdf_pass_run
         saved_env = {
