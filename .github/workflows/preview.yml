@@ -60,6 +60,11 @@ jobs:
       # annotation-gate. False renders the same formats with no notice (#1169).
       skip-docx: false
 
+      # A preview with the handouts (`preview:pdf`) that re-runs most pages
+      # takes over 45 minutes, the default limit (dds#192). The limit only
+      # guards against a hung build, so keep it above that.
+      timeout-minutes: 75
+
       # Pages execute R chunks through knitr and Python chunks through
       # reticulate, so the render needs those packages. reticulate provisions
       # each page's Python packages itself, from the page's
