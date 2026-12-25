@@ -569,7 +569,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > $$(\matr{M} \odot \mnnwt) \vx + \vecf{m} \odot \vnnint,
 > \tag{5}$$
 >
-> where every entry of the keep masks $\matr{M}$ and $\vecf{m}$ is drawn from $\dBernf{1 - p}$, afresh at each step, and $\odot$ multiplies entry by entry. Wan et al. [\[9\]](#ref-wan2013regularization) draw a new mask for each training example, and let $p$ denote the probability of keeping a connection rather than dropping it. PyTorch has no DropConnect layer.
+> where $\mnnwt$ has one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per [unit](../chapters/feedforward-networks.llms.md#def-unit), and every entry of the keep masks $\matr{M}$ and $\vecf{m}$ is drawn from $\dBernf{1 - p}$, afresh at each step, and $\odot$ multiplies entry by entry. Wan et al. [\[9\]](#ref-wan2013regularization) draw a new mask for each training example, and let $p$ denote the probability of keeping a connection rather than dropping it. PyTorch has no DropConnect layer.
 
 > **NOTE:**
 >

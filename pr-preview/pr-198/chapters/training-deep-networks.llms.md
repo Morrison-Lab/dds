@@ -17,7 +17,7 @@ Last modified: 2026-12-25
 
 [Backpropagation](https://morrison-lab.github.io/lds/chapters/backpropagation.html) in the DATA 571 notes computes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)’s [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) one [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) at a time, from the output down. This chapter asks what that recursion does to the gradient in a [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) network, and works through the fixes.
 
-This chapter keeps the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [shape](../chapters/pytorch-basics.llms.md#def-shape) of those notes, so that its formulas match the ones they derive: $\mnnwtof{k}$ has one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) per [unit](../chapters/feedforward-networks.llms.md#def-unit) of layer $k$, one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) to the layer, and a first row that holds the [biases](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset). The remark [Writing a layer](../chapters/feedforward-networks.llms.md#rem-layer-notation) gives the other shape, which the other chapters use for a layer.
+This chapter keeps the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [shape](../chapters/pytorch-basics.llms.md#def-shape) of the DATA 571 notes, so that its formulas match the ones they derive: $\mnnwtof{k}$ has one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) per [unit](../chapters/feedforward-networks.llms.md#def-unit) of layer $k$, one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) to the layer, and a first row that holds the [biases](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset). The remark [Writing a layer](../chapters/feedforward-networks.llms.md#rem-layer-notation) gives the other shape, which the other chapters use for a layer.
 
 # 1 What depth costs
 
@@ -1152,7 +1152,7 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 > print(np.linalg.norm(x_rc), np.linalg.norm(h_plain_rc), np.linalg.norm(h_resid_rc))
 > ```
 >
->     2.3048861143232218 3.0444300019616166e-09 6.5117504592403
+>     2.3048861143232218 3.0444300019616162e-09 6.5117504592403
 >
 > The [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) has [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) 2.30. After 20 plain layers it has norm 3.0e-09: each layer shrank the signal, and little of the input survives. The residual stack still has norm 6.51, because every layer starts from its input and only adds a correction. The same holds for [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) going backward, since the identity path contributes a factor of $1$ at each layer.
 

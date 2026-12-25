@@ -1975,6 +1975,10 @@
   ],
   [
    "dds/regularization#def-dropconnect",
+   "dds/feedforward-networks#def-unit"
+  ],
+  [
+   "dds/regularization#def-dropconnect",
    "dds/pytorch-basics#def-training-step"
   ],
   [
@@ -1984,6 +1988,10 @@
   [
    "dds/regularization#def-dropconnect",
    "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "dds/regularization#def-dropconnect",
+   "lads/linear-algebra-matrices#def-matrix-row"
   ],
   [
    "dds/regularization#def-dropconnect",
