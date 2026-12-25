@@ -47,6 +47,16 @@ check("keeps the html and revealjs blocks", "css: webex.css" in got and "t-slide
 check("keeps the key after the block", "resources:\n  - data/a.csv" in got, got)
 check("leaves the body alone", "kept: yes" in got and "The pdf: in prose stays." in got, got)
 
+linked = sp.link_handout(CHAPTER, got)
+check(
+    "links the handout in the front matter, after the last key",
+    "  - data/a.csv\nformat-links:\n  - text: PDF\n    href: t-handout.pdf\n" in linked,
+    linked,
+)
+check("adds one link, and nothing to the body", linked.count("format-links:") == 1 and linked.endswith("kept: yes\n"), linked)
+NO_PDF = "---\ntitle: T\n---\n\nText.\n"
+check("a page with no pdf format gets no link", sp.link_handout(NO_PDF, sp.strip_pdf(NO_PDF, True)) == NO_PDF)
+
 PROJECT = "format:\n  html:\n    toc: true\n  # a comment about pdf\n  pdf:\n    # inside\n    toc: false\n\n    documentclass: article\n"
 got = sp.strip_pdf(PROJECT, front_matter_only=False)
 check("strips the whole pdf block from the project file", "documentclass" not in got and "toc: false" not in got, got)
@@ -192,7 +202,7 @@ with tempfile.TemporaryDirectory() as tmp:
         freeze_dir = tmp_path / "_freeze" / "chapters" / "sample" / "execute-results"
         freeze_dir.mkdir(parents=True)
         old_src = CHAPTER
-        new_src = sp.strip_pdf(CHAPTER, front_matter_only=True)
+        new_src = sp.link_handout(CHAPTER, sp.strip_pdf(CHAPTER, front_matter_only=True))
         old_md5 = sp.hashlib.md5(old_src.encode("utf-8")).hexdigest()
         new_md5 = sp.hashlib.md5(new_src.encode("utf-8")).hexdigest()
         html_json = freeze_dir / "html.json"
@@ -254,6 +264,7 @@ with tempfile.TemporaryDirectory() as tmp:
             f'"hash": "{new_md5}"' in html_json.read_text(encoding="utf-8")
             and f'"hash": "{old_md5}"' in tex_json.read_text(encoding="utf-8"),
         )
+        check("main() links the handout", chapter_path.read_text(encoding="utf-8") == new_src)
         check(
             "main() in split mode does not write preview-no-pdf.txt and preserves chapter mtime",
             not (tmp_path / sp.MARKER).exists()

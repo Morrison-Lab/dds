@@ -143,6 +143,12 @@ check("main() fails a missing handout", code == 1 and "page-handout.pdf" in err,
 code, err = run_main(CLEAN, PDF_FRONT, marker=True)
 check("main() accepts a missing handout in a no-PDF preview", code == 0, f"exit {code}: {err}")
 
+LINKED = '<html><body><p><a href="page-handout.pdf">PDF</a></p></body></html>'
+code, err = run_main(LINKED)
+check("main() fails a link to a missing handout", code == 1 and "broken link page-handout.pdf" in err, f"exit {code}: {err}")
+code, err = run_main(LINKED, marker=True)
+check("main() accepts that link in a no-PDF preview", code == 0, f"exit {code}: {err}")
+
 if FAILURES:
     print(f"\n{len(FAILURES)} failure(s)")
     sys.exit(1)
