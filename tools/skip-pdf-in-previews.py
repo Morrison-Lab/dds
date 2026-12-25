@@ -19,6 +19,11 @@ When PDF is not skipped in a CI full render, this script therefore runs
 frees its Deno heap), and then removes the `pdf:` blocks so the outer
 `quarto render` builds `html` and `revealjs` together without `pdf`.
 
+Without the `pdf:` block, Quarto no longer lists the handout under a page's
+"Other Formats", so the script adds that link itself (dds#193).
+It adds the link to a preview without handouts too, so that the preview's pages
+match the published ones; `404.html` sends the link to the published handout.
+
 Set `LDS_SKIP_PDF=0` to force the handouts on, or `LDS_SKIP_PDF=1` to force
 them off (for testing).
 Set `LDS_SPLIT_PDF=1` to force the two-pass split locally, or `LDS_SPLIT_PDF=0`
@@ -45,6 +50,8 @@ MARKER = "preview-no-pdf.txt"
 # A `pdf:` key at the two-space indent of a `format:` map, and the lines that
 # belong to it: blank lines, and anything indented deeper (comments included).
 PDF_BLOCK = re.compile(r"^  pdf:[^\n]*\n(?:(?:[ \t]*\n)|(?:    [^\n]*\n))*", re.M)
+# The handout a `pdf:` block names.
+HANDOUT = re.compile(r"^    output-file: (\S+\.pdf)$", re.M)
 # The `pre-render:` list in `_quarto-website.yml`, stripped during the inner
 # `--to pdf` pass so the pre-render scripts do not run a second time.
 PRE_RENDER_BLOCK = re.compile(
@@ -88,6 +95,27 @@ def strip_pdf(text: str, front_matter_only: bool) -> str:
         return text
     head, rest = text[: end + 1], text[end + 1 :]
     return PDF_BLOCK.sub("", head) + rest
+
+
+def link_handout(old: str, stripped: str) -> str:
+    """Add the "Other Formats" link that Quarto drops along with `pdf:`.
+
+    `old` is the page before `strip_pdf()`, and `stripped` is the page after it.
+    """
+    if stripped == old:
+        return old
+    handout = HANDOUT.search(PDF_BLOCK.search(old).group())
+    if handout is None:
+        return stripped
+    # Quarto adds the other formats by itself; `order` puts them first.
+    link = (
+        "format-links:\n"
+        "  - text: PDF\n"
+        f"    href: {handout.group(1)}\n"
+        "    icon: file-pdf\n"
+        "    order: 100\n"
+    )
+    return stripped.replace("\n---\n", f"\n{link}---\n", 1)
 
 
 def render_pdf_pass(project: Path) -> None:
@@ -188,6 +216,8 @@ def main() -> int:
     for path, front in targets:
         old = path.read_text(encoding="utf-8")
         new = strip_pdf(old, front)
+        if front:
+            new = link_handout(old, new)
         if new != old:
             st = path.stat()
             path.write_text(new, encoding="utf-8")

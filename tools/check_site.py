@@ -408,6 +408,9 @@ def main() -> int:
             links += 1
             if target_path.endswith(".qmd"):
                 problems.append(f"{page}: unresolved source link {href}")
+            elif no_pdf and target_path.endswith("-handout.pdf"):
+                # 404.html sends it to the published handout.
+                continue
             elif not (page.parent / target_path).resolve().exists():
                 problems.append(f"{page}: broken link {href}")
 
