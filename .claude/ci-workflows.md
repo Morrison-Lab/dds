@@ -13,7 +13,8 @@ read it before editing that workflow.
   Keep their two `r-packages` lists identical.
 - **Checks on the rendered site.**
   `check-site.yml` runs `tools/check_site.py`,
-  and `check-equation-renders.yml` finds equations MathJax cannot render.
+  `check-equation-renders.yml` finds equations MathJax cannot render,
+  and `check-accessibility.yml` comments on a pull request with the accessibility problems it adds to web pages.
 - **Checks on the source.**
   `check-list-markers.yml`, `check-examples-after-defs.yml`, `check-new-line-breaks.yml`,
   `check-term-links.yml`, `check-definite-antecedents.yml`, `check-ai-tells.yml`, `check-typos.yml`,

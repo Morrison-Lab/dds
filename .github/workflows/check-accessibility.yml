@@ -1,0 +1,34 @@
+# Part of the PR-preview family, delegated to the reusable workflow in
+# Morrison-Lab/gha. When the preview build finishes, it opens every built web
+# page in a headless browser, runs axe-core on it in each of the site's four
+# themes, and comments on the pull request with the WCAG 2.1 A and AA
+# violations that the published site does not already have.
+#
+# This check exists because a render says nothing about contrast, a control
+# with no name, or a link with no text: each shows only in the laid-out page
+# (dds#169 and dds#173 were found by hand). Slide decks and PDF handouts are
+# not read.
+#
+# It warns in a comment and never fails the pull request.
+#
+# NOTE: the `workflows:` value below MUST match the `name:` of the build
+# workflow (preview.yml). `workflow_run` runs this file from the default
+# branch, so a pull request that edits it does not test the edit.
+name: Check Accessibility
+
+on:  # zizmor: ignore[dangerous-triggers]
+  workflow_run:
+    workflows: ["Quarto Preview Build"]
+    types: [completed]
+
+jobs:
+  check:
+    permissions:
+      contents: read
+      actions: read  # needed to download the build artifact
+      pull-requests: write  # needed to comment the findings
+    uses: Morrison-Lab/gha/.github/workflows/check-accessibility.yml@v3
+    with:
+      # The values theme-picker.html stores in the reader's browser.
+      theme-key: lds-theme
+      themes: 'light offwhite parchment dark'
