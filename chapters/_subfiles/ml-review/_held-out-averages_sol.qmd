@@ -20,7 +20,10 @@ means = np.array(
 )
 acc_mean_train = accuracy(nearest(hand_features[train], means), labels[train])
 acc_mean_test = accuracy(nearest(hand_features[test], means), labels[test])
-print(len(train), len(test), round(acc_mean_train, 3), round(acc_mean_test, 3))
+print(
+    f"training set: {len(train)} images, {acc_mean_train:.3f} right\n"
+    f"test set: {len(test)} images, {acc_mean_test:.3f} right"
+)
 ```
 
 The rule gets `r sprintf("%.1f", 100 * py$acc_mean_train)`% of the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) right

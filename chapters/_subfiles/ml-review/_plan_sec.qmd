@@ -1,5 +1,5 @@
 [Deep learning](course-overview.qmd#def-deep-learning) reuses the pieces of supervised learning from DATA 371 and DATA 471,
-which [lds](https://morrison-lab.github.io/lds/) covers in full.
+which the [DATA 471 notes](https://morrison-lab.github.io/lds/) cover in full.
 This lecture reviews three of them on the handwritten digits from the [course overview](course-overview.qmd),
 then shows where each one reappears in deep learning:
 

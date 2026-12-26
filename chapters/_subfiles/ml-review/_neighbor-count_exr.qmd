@@ -29,8 +29,6 @@ and the digit with the most votes is the [label](https://morrison-lab.github.io/
 In @fig-neighbor-count, `r length(py$voters)` images of the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set) vote, <!-- check-term-links: allow: an image here is a picture of a digit, not the image of a function -->
 and the other `r length(py$validation)` are a [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set).
 
-Why is the rule so poor on both sets at $k = `r max(py$ks)`$?
-
 ::: {#fig-neighbor-count}
 
 ```{python}
@@ -43,7 +41,7 @@ Why is the rule so poor on both sets at $k = `r max(py$ks)`$?
 #|   and falls to about one tenth at 600.
 #|   The two lines are far apart at 1 neighbor and close together from 10 on.
 fig, ax = plt.subplots(
-    figsize=(6, 2.5), layout="constrained", subplot_kw={"ylim": (0, 1.02)}
+    figsize=(6, 2.1), layout="constrained", subplot_kw={"ylim": (0, 1.02)}
 )
 ax.plot(ks, acc_voters, marker="o", label="images that vote")
 ax.plot(ks, acc_validation, marker="s", linestyle="--", label="validation set")
@@ -71,5 +69,7 @@ assert abs(acc_validation[-1] - 0.1) < 0.03, "validation line at the last k"
 gap = np.abs(acc_voters - acc_validation)
 assert gap[ks >= 10].max() < 0.07, "lines not close together from 10 on"
 ```
+
+Why is the rule so poor on both sets at $k = `r max(py$ks)`$?
 
 :::
