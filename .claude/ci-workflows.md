@@ -16,6 +16,7 @@ read it before editing that workflow.
   `check-equation-renders.yml` finds equations MathJax cannot render,
   and `check-accessibility.yml` comments on a pull request with the accessibility problems it adds to web pages.
 - **Checks on the source.**
+  `content-checks.yml` runs every shared check in gha on the lines a pull request adds, with its settings in `.github/content-checks.yml`.
   `check-list-markers.yml`, `check-examples-after-defs.yml`, `check-new-line-breaks.yml`,
   `check-term-links.yml`, `check-definite-antecedents.yml`, `check-ai-tells.yml`, `check-typos.yml`,
   `check-bibliography-dois.yml`, `check-citation-locators.yml`, and `check-self-credits.yml` check the prose and its sources,

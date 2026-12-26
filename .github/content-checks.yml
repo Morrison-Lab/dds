@@ -12,8 +12,13 @@ checks:
   check-duplicate-definitions: false
   check-index-parens: false
   check-new-line-breaks: false
+  # tools/check_list_markers.py applies the same rule, in check-list-markers.yml.
+  check-list-markers: false
+  # tools/check_example_after_def.py applies the same rule to every page, in
+  # check-examples-after-defs.yml.
+  check-example-placement: false
   check-self-credits: false
   check-term-links: false
-  # Every script in tools/ defines several functions, and this check judges a
+  # Most scripts in tools/ define several functions, and this check judges a
   # touched file whole. lds has it off for the same reason.
   check-one-function-per-file: false
