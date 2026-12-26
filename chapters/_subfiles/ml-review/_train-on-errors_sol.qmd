@@ -6,14 +6,21 @@ lowest = error_rate == error_rate.min()
 best_cutoffs = cutoffs[lowest]
 # A new stretch of lowest error starts wherever `lowest` turns from False to True.
 n_stretches = np.sum(np.diff(lowest.astype(int)) == 1) + int(lowest[0])
-print(error_rate.min(), best_cutoffs.min(), best_cutoffs.max(), n_stretches)
-print(len(np.unique(ink_01)))
+ink_values = np.unique(ink_01)
+n_ink_values = len(ink_values)
+
+print(
+    f"lowest error rate: {error_rate.min():.3f}\n"
+    f"cutoffs that reach it: {best_cutoffs.min():.2f} to {best_cutoffs.max():.2f}, "
+    f"in {n_stretches} stretches\n"
+    f"values that the center ink takes: {n_ink_values}"
+)
 ```
 
 No.
 The curve in @fig-error-rate-curve is a staircase.
 The [error rate](https://morrison-lab.github.io/lds/chapters/first-model.html#def-error-rate) changes only where $\param$ crosses one of the
-`r length(unique(py$ink_01))` values that the center ink takes,
+`r py$n_ink_values` values that the center ink takes,
 and it is flat everywhere in between,
 so its slope is 0 wherever the slope exists.
 Gradient descent would never move.

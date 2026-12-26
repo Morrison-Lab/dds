@@ -4,7 +4,11 @@
 #| code-fold: show
 c_log = cutoffs[log_loss.argmin()]
 error_at_c_log = np.mean((ink_01 > c_log) != is_one)
-print(c_log, log_loss.min(), error_at_c_log)
+print(
+    f"cutoff with the lowest log loss: {c_log:.2f}\n"
+    f"mean log loss there: {log_loss.min():.3f}\n"
+    f"error rate there: {error_at_c_log:.3f}"
+)
 ```
 
 Yes.
