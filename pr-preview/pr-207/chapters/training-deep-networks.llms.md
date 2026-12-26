@@ -1373,8 +1373,7 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 
 Back-propagation differentiates the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) with respect to the *[weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter)*, but the chain rule works for any variable it is applied to. Run the same backward sweep one step further, across $\mnnwt$, and it returns the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) with respect to the **[input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)**:
 
-$$\derivf{\loss}{\vx_{1:\ninputvars}}
-  = \mnnwt_{1:\ninputvars,\,:}\;\vbackerr^{\,a}. \tag{6}$$
+$$\derivf{\loss}{\vx_{1:\ninputvars}} = \mnnwt_{1:\ninputvars,\,:}\;\vbackerr^{\,a}. \tag{6}$$
 
 That crossing is the one the [hidden-gradient exercise](https://morrison-lab.github.io/lds/chapters/backpropagation.html#exr-hidden-gradient) of the DATA 571 notes made across $\matr{U}$, with the [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for the constant dropped for the same reason: the constant is not an input anyone can change.
 

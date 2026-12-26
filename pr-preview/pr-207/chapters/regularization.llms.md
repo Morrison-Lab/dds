@@ -564,7 +564,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Definition 4 (DropConnect)** **DropConnect** with [rate](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p \in [0, 1)$ on a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) sets each [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) and each [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) of the layer to 0 independently with probability $p$ at each [training step](../chapters/pytorch-basics.llms.md#def-training-step), when it computes the layer’s [pre-activations](../chapters/feedforward-networks.llms.md#def-pre-activation) [\[9, Sec. 2.2\]](#ref-wan2013regularization), [\[9, Sec. 3.1\]](#ref-wan2013regularization). With weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt$, bias $\vnnint$ and [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vx$, the pre-activations $\vecf{u}$ during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) are
+> **Definition 4 (DropConnect)** **DropConnect** with [rate](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p \in [0, 1)$ on a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) sets each [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) and each [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) of the layer to 0 independently with probability $p$ at each [training step](../chapters/pytorch-basics.llms.md#def-training-step), when it computes the layer’s [pre-activations](../chapters/feedforward-networks.llms.md#def-pre-activation) [\[9, Sec. 2.2\]](#ref-wan2013regularization), [\[9, Sec. 3.1\]](#ref-wan2013regularization), [\[10\]](#ref-wikipedia_dropconnect). With weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt$, bias $\vnnint$ and [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vx$, the pre-activations $\vecf{u}$ during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) are
 >
 > $$\vecf{u} = (\matr{M} \odot \mnnwt) \vx + \vecf{m} \odot \vnnint,
 > \tag{5}$$
@@ -829,5 +829,9 @@ PyTorch Contributors, “Torch.nn.Dropout.” PyTorch documentation, 2026. Avail
 \[9\]
 
 L. Wan, M. Zeiler, S. Zhang, Y. Le Cun, and R. Fergus, “Regularization of neural networks using DropConnect,” in *Proceedings of the 30th international conference on machine learning*, S. Dasgupta and D. McAllester, Eds., in Proceedings of machine learning research, no. 3, vol. 28. Atlanta, Georgia, USA: PMLR, 2013, pp. 1058–1066. Available: <https://proceedings.mlr.press/v28/wan13.html>
+
+\[10\]
+
+Wikipedia contributors, “Convolutional neural network — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/DropConnect>
 
 Back to top
