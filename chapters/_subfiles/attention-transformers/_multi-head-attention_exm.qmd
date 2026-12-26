@@ -2,6 +2,8 @@
 
 #### Counting the parameters
 
+<!-- no-figure: the example counts parameters, and the printed shapes are the whole result -->
+
 ```{python}
 #| code-fold: show
 def n_params(module):
@@ -15,7 +17,7 @@ print(n_params(heads4))
 
 `nn.MultiheadAttention(64, 4)` is [multi-head attention](#def-multi-head-attention) with $d = 64$ and 4 heads.
 It stores the three projections of all heads in one $192 \times 64$ matrix with 192 biases,
-and $\mnnwt_O$ as a $64 \times 64$ linear [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with 64 biases.
+and $\mnnwt_O$ as a $64 \times 64$ linear [layer](@lds:def-layer) with 64 biases.
 That is $3 \times 64^2 + 192 + 64^2 + 64 = `r format(py$n_params(py$heads4), big.mark = ",")`$ [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
 
 :::

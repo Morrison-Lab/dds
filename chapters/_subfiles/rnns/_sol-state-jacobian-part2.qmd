@@ -4,8 +4,10 @@ Because $\vhidval_T$ depends on $\vhidval_k$ through $\vhidval_{T-1}, \dots, \vh
 
 $$\derivf{\vhidval_T}{\vhidval_k}
   = \derivf{\vhidval_T}{\vhidval_{T-1}}\, \derivf{\vhidval_{T-1}}{\vhidval_{T-2}} \cdots \derivf{\vhidval_{k+1}}{\vhidval_k}
-  = \matr{D}_T \hidwt\, \matr{D}_{T-1} \hidwt \cdots \matr{D}_{k+1} \hidwt.$$
+  = \matr{D}_T \hidwt\, \matr{D}_{T-1} \hidwt \cdots \matr{D}_{k+1} \hidwt.$$ {#eq-state-jacobian-chain}
 
 It is a product of $T - k$ matrices, all built from the one matrix $\hidwt$. <!-- check-term-links: allow: a product of matrices, linked in the first part -->
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: t, T and k are time steps, i and j are matrix entries, and D is a diagonal matrix of slopes, which have no macros -->

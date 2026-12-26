@@ -1,8 +1,10 @@
 ::: {#sol-jacobian-bound-part2}
 
-When $\norm{\hidwt} < 1$, the bound $\norm{\hidwt}^{T-k}$ shrinks geometrically in $T - k$. <!-- check-term-links: allow: the bound of the exercise, an upper limit in its ordinary sense -->
+When $\norm{\hidwt} < 1$, the bound $\norm{\hidwt}^{T-k}$ shrinks exponentially in $T - k$. <!-- check-term-links: allow: the bound of the exercise, an upper limit in its ordinary sense -->
 A change in $\vhidval_k$ then has an exponentially small effect on $\vhidval_T$,
 and so a [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) that depends on $\vhidval_T$ sends exponentially small [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) to the early steps.
 The [gradient vanishes](backpropagation.qmd#def-vanishing-gradient).
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: t, T and k are time steps, i and j are matrix entries, and D is a diagonal matrix of slopes, which have no macros -->
