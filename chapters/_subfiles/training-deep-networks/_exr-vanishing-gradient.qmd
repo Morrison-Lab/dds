@@ -12,7 +12,7 @@ $$\vbackerr^{(1)}
     \text{)} } \vbackerr^{(K+1)}.$$
 
 Write that product out in full, as an alternating chain of [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) <!-- check-term-links: allow: a product of numbers, in the ordinary sense -->
-$W^{(k)}_{1:L_{k-1},:}$ and [diagonal matrices](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) holding
+$\mnnwtof{k}_{1:L_{k-1},:}$ and [diagonal matrices](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) holding
 $f'(\va^{(k)})$.
 
 :::

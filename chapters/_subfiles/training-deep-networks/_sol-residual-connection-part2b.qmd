@@ -1,7 +1,7 @@
 ::: {#sol-residual-connection-part2b}
 
 Expanding the product of @sol-residual-connection-part2 gives $2^{K-1}$ terms, <!-- check-term-links: allow: a product of numbers, in the ordinary sense -->
-one for each choice of which factors contribute their $W F$ part and which contribute $I$.
+one for each choice of which factors contribute their $\mnnwt F$ part and which contribute $I$.
 Choosing $I$ every time gives $\vhidgrad^{(K)}$ itself, with no factor of $f'$ and no [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix):
 the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) arriving at the top of the stack reaches [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $1$ at full size.
 The other terms add to it;

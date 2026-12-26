@@ -1,17 +1,17 @@
 ::: {#sol-default-init}
 
-A weight $w$ drawn uniformly from $(-a, a)$ has mean 0,
+A weight $\nnwt$ drawn [uniformly](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) from $(-a, a)$ has mean 0,
 so its variance is
 
 $$
 \begin{aligned}
-\Var{w}
-&= \E{w^2}
+\Var{\nnwt}
+&= \E{\nnwt^2}
 && \text{(the mean is 0)} \\
-&= \int_{-a}^{a} w^2 \frac{1}{2a} \, dw
+&= \int_{-a}^{a} \nnwt^2 \frac{1}{2a} \, d\nnwt
 && \text{(the density is $\frac{1}{2a}$ on $(-a, a)$)} \\
 &= \frac{1}{2a} \cdot \frac{2 a^3}{3}
-&& \text{(integrate $w^2$ from $-a$ to $a$)} \\
+&& \text{(integrate $\nnwt^2$ from $-a$ to $a$)} \\
 &= \frac{a^2}{3},
 \end{aligned}
 $$
