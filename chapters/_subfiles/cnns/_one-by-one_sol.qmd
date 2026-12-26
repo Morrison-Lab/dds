@@ -25,7 +25,7 @@ print(by_conv.shape, one_by_one_gap)
 assert one_by_one_gap < 1e-5
 ```
 
-`same_linear` has the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) and [biases](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) of `pixel_conv`.
+`same_linear` has the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) and [biases](@lads:def-affine-offset) of `pixel_conv`.
 Applied to every pixel of the [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) of the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images, <!-- check-term-links: allow: a picture, not the image of a function -->
 the two layers agree up to rounding error. <!-- check-term-links: allow: floating-point rounding, not an estimation error -->
 The layer mixes the [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) at a pixel,

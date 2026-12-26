@@ -18,7 +18,7 @@ and `r format(py$n_the, big.mark = ",")` of those times the character is `e`.
 So before smoothing the model gives `e` after `th` [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) `r sprintf("%.2f", py$p_e_after_th)`.
 Its table needs a [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each of the $`r py$n_chars`^2$,
 or `r format(py$n_pairs_possible, big.mark = ",")`,
-possible [pairs](https://morrison-lab.github.io/mcs/sets.html#def-ordered-pair) of earlier characters,
+possible [pairs](@mcs:def-ordered-pair) of earlier characters,
 and the training text shows only `r format(py$n_pairs_seen, big.mark = ",")` of them.
 
 :::

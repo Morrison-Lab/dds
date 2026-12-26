@@ -6,11 +6,11 @@ Suppose the [logistic function](https://morrison-lab.github.io/mcs/chapters/func
 $\sigmoidf{z} = 1 / \paren{1 + \e{-z}}$,
 is applied to each of the 32 numbers between the two layers of @exr-two-linear,
 giving `second(torch.sigmoid(first(x)))`.
-Is that stack still an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of $\vx$?
+Is that stack still an [affine function](@lads:def-affine-map) of $\vx$?
 
 ::: {.callout-tip}
 #### Hint
-An [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) $f$ maps the midpoint of two inputs to the midpoint of their outputs:
+An [affine function](@lads:def-affine-map) $f$ maps the midpoint of two inputs to the midpoint of their outputs:
 $f\paren{\frac{1}{2}(\vx + \vx')} = \frac{1}{2}\paren{f(\vx) + f(\vx')}$.
 Try two digits.
 :::

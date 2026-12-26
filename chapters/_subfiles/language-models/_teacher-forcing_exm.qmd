@@ -17,7 +17,7 @@ print(logits.shape, y.shape, window_loss)
 For one window of `r py$seq_len` characters,
 the network returns `r py$seq_len` rows of `r py$n_chars` [logits](feedforward-networks.qmd#def-logits),
 one row per position,
-and the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-cross-entropy-loss) compares each row with the true next character.
+and the [cross-entropy loss](@lds:def-cross-entropy-loss) compares each row with the true next character.
 For the first window of the text,
 the trained network's average loss is `r sprintf("%.2f", py$window_loss)`.
 

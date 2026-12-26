@@ -60,7 +60,7 @@ each one fewer than the number of pieces.
 
 $t(t(z))$ is an [MLP](#def-feedforward-network) too, with two [hidden layers](#def-hidden-layer) of 2 [unit](#def-unit)s:
 the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) to the second [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [ReLU](#def-relu)s, $2 t(z)$ and $4 t(z) - 2$,
-are [affine functions](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of the first layer's [unit](#def-unit)s.
+are [affine functions](@lads:def-affine-map) of the first layer's [unit](#def-unit)s.
 The construction is Telgarsky's [@telgarsky2016benefits, section 3].
 
 :::

@@ -61,11 +61,11 @@ plt.show()
 ```
 
 Codes of the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images, each drawn as its digit. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-The [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) holds 95% of the draws from $\dNf{\vzero, \idmat}$.
+The [circle](@lads:def-circle) holds 95% of the draws from $\dNf{\vzero, \idmat}$.
 
 :::
 
-The [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) in @fig-code-spread holds 95% of new draws,
+The [circle](@lads:def-circle) in @fig-code-spread holds 95% of new draws,
 and `r sprintf("%.0f%%", 100 * py$vae_inside)` of the [variational autoencoder](#def-vae)'s codes,
 but only `r sprintf("%.0f%%", 100 * py$ae_inside)` of the [autoencoder](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-autoencoder)'s,
 so new draws rarely reach its outer clusters. <!-- check-term-links: allow: an ordinary word here, not the defined term -->

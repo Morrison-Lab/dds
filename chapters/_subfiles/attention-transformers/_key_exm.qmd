@@ -7,7 +7,7 @@ and scores `r sprintf("%.0f", py$score_list[[1]])`.
 The key $(0, 2)$ is at [right angles](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) to it and scores
 `r sprintf("%.0f", py$score_list[[2]])`.
 @fig-key-angles shows each key's [projection](https://morrison-lab.github.io/lads/linear-algebra-direct-sums.html#def-projection) onto the query's direction,
-which is the key's score divided by the query's [length](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-norm), 1.
+which is the key's score divided by the query's [length](@lads:def-euclidean-norm), 1.
 
 ::: {#fig-key-angles}
 

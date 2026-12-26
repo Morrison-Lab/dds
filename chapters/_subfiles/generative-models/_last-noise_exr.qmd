@@ -5,7 +5,7 @@
 Take one coordinate of a [forward diffusion process](#def-forward-process) and a step $t > 1$.
 A [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) can estimate $\noise$, all the noise in $x_t$, <!-- check-term-links: allow: random draws that a diffusion process adds, not the noise of a regression model -->
 but a step back has to remove $\noise_t$, the noise from step $t$. <!-- check-term-links: allow: random draws that a diffusion process adds, not the noise of a regression model -->
-What is the [mean of $\noise_t$ given $\noise$](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation)?
+What is the [mean of $\noise_t$ given $\noise$](@pds:def-cond-expectation)?
 
 By the proof of @thm-forward-marginal,
 
@@ -18,7 +18,7 @@ and $\noise$, $\noise'$, and $\noise_t$ are each $\dNf{0, 1}$.
 
 ::: {.callout-tip}
 #### Hint
-Two $\dNf{0, 1}$ variables $\noise$ and $\noise_t$ with a [joint](https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution) [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) and [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) $\rho$
+Two $\dNf{0, 1}$ variables $\noise$ and $\noise_t$ with a [joint](@pds:def-joint-distribution) [normal distribution](@pds:def-normal) and [covariance](@pds:def-cov) $\rho$
 have [$\condE{\noise_t}{\noise} = \rho \, \noise$](https://morrison-lab.github.io/pds/multivariate-gaussian.html#exm-mvn-conditional).
 :::
 

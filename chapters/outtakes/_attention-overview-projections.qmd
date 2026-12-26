@@ -8,4 +8,4 @@ $$\matr{Q} = \mX \matr{W}^Q, \qquad \matr{K} = \mX \matr{W}^K, \qquad \matr{V} =
 -   Together, the projections and the three steps form one
     **[self-attention](attention-transformers.qmd#def-self-attention) block**. <!-- check-term-links: allow: a building block or a transformer block, linked where the page defines it -->
     The block is "self" attention because the queries, keys and values all <!-- check-term-links: allow: a building block or a transformer block, linked where the page defines it -->
-    come from the same [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence)
+    come from the same [sequence](@mcs:def-sequence)
