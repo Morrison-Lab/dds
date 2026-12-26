@@ -1,0 +1,19 @@
+# Settings for gha's content-checks.yml, which runs every bundled diff-scoped
+# content check in one job (reference page:
+# https://morrison-lab.github.io/gha/reference/content-checks.html).
+# The checks this repository already runs through its own caller workflows
+# are off here; the bundle runs the rest, and any check gha adds later,
+# with no change to this repository.
+defaults:
+  paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**'
+checks:
+  check-citation-locators: false
+  check-definite-antecedents: false
+  check-duplicate-definitions: false
+  check-index-parens: false
+  check-new-line-breaks: false
+  check-self-credits: false
+  check-term-links: false
+  # Every script in tools/ defines several functions, and this check judges a
+  # touched file whole. lds has it off for the same reason.
+  check-one-function-per-file: false
