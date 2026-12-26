@@ -108,7 +108,7 @@ The exercises are new.
 
 {{< slidebreak >}}
 
-{{< include _subfiles/cnns/_receptive-field-stacks_fig.qmd >}}
+{{< include _subfiles/cnns/_receptive-field-size_exm.qmd >}}
 
 {{< slidebreak >}}
 
