@@ -8,15 +8,15 @@ the rows of an $n \times d$ matrix $\matr{X}$,
 it computes
 
 $$
-\matr{Q} = \matr{X} \matr{W}_Q,
+\matr{Q} = \matr{X} \mnnwt_Q,
 \qquad
-\matr{K} = \matr{X} \matr{W}_K,
+\matr{K} = \matr{X} \mnnwt_K,
 \qquad
-\matr{V} = \matr{X} \matr{W}_V,
+\matr{V} = \matr{X} \mnnwt_V,
 $$
 
 and returns $\attentionf{\matr{Q}, \matr{K}, \matr{V}}$,
-where the matrices $\matr{W}_Q$, $\matr{W}_K$ and $\matr{W}_V$,
+where the matrices $\mnnwt_Q$, $\mnnwt_K$ and $\mnnwt_V$,
 of size $d \times d_k$, $d \times d_k$ and $d \times d_v$,
 are [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) learned in training
 [@vaswani2017attention, section 3.2.3].
