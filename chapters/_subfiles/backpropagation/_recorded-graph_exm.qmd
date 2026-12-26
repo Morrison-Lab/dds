@@ -28,9 +28,9 @@ read from the [loss](https://morrison-lab.github.io/lds/chapters/first-model.htm
   which `nn.CrossEntropyLoss` computes as a log softmax followed by picking out entry $y$;
 - `AddmmBackward0` ("add matrix multiply") is each affine step, 3 and then 1;
 - `ReluBackward0` is step 2;
-- `TBackward0` is the transpose of $\matr{W}_1$ in `x @ weight.T`.
+- `TBackward0` is the transpose of $\mnnwtof{1}$ in `x @ weight.T`. <!-- check-term-links: allow: the matrix operation PyTorch records -->
 
-The only node after the transpose is the one for $\matr{W}_1$ itself, which the code leaves out.
+The only node after the transpose is the one for $\mnnwtof{1}$ itself, which the code leaves out. <!-- check-term-links: allow: the matrix operation PyTorch records -->
 The image has no node,
 since it was not made with `requires_grad=True`.
 

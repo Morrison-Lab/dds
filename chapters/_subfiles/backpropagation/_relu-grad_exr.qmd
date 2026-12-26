@@ -2,8 +2,8 @@
 
 #### Back through the ReLU
 
-The [hidden layer](feedforward-networks.qmd#def-hidden-layer) is $\vhidval = \reluf{\vz_1}$, entry by entry,
+The [hidden layer](feedforward-networks.qmd#def-hidden-layer) is $\vhidval = \reluf{\vz^{(1)}}$, entry by entry,
 and $\gradwrt{\vhidval} \loss$ is known.
-Find $\gradwrt{\vz_1} \loss$.
+Find $\gradwrt{\vz^{(1)}} \loss$.
 
 :::

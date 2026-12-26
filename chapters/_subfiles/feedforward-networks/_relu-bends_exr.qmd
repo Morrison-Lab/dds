@@ -7,7 +7,7 @@ one [hidden layer](#def-hidden-layer) of $L$ [ReLU](#def-relu) [unit](#def-unit)
 and one output with no [activation function](#def-activation-function):
 
 $$
-\hy = c + \sumto{i}{L} v_i \maxf{0, w_i z + b_i}.
+\hy = c + \sumto{i}{L} v_i \maxf{0, \nnwt_i z + \nnintof{i}}.
 $$
 
 What does the graph of $\hy$ against $z$ look like?

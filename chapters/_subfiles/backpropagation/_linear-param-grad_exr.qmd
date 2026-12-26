@@ -2,8 +2,8 @@
 
 #### Gradient for a layer's weight matrix
 
-A layer computes $\vz = \matr{W} \vhidval + \vecf{b}$,
+A [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) computes $\vz = \mnnwt \vhidval + \vnnint$,
 and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) $\vbackerr = \gradwrt{\vz} \loss$ of the loss with respect to its output is known.
-What is the gradient of $\loss$ with respect to $\matr{W}$?
+What is the gradient of $\loss$ with respect to $\mnnwt$?
 
 :::

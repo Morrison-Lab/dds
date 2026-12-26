@@ -9,13 +9,13 @@ as a [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multipl
 
 $$
 \tp{\paren{\gradwrt{\vx} \loss}}
-= \underbrace{\tp{\paren{\gradwrt{\vz_2} \loss}}}_{1 \times 10}
-\underbrace{\matr{W}_2}_{10 \times 32}
+= \underbrace{\tp{\paren{\gradwrt{\vz^{(2)}} \loss}}}_{1 \times 10}
+\underbrace{\mnnwtof{2}}_{10 \times 32}
 \underbrace{\matr{D}}_{32 \times 32}
-\underbrace{\matr{W}_1}_{32 \times 64},
+\underbrace{\mnnwtof{1}}_{32 \times 64},
 $$
 
-where $\matr{D}$ is the [diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) with $\indicf{z_{1k} > 0}$ as entry $k$ of its diagonal.
+where $\matr{D}$ is the [diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) with $\indicf{z^{(1)}_k > 0}$ as entry $k$ of its diagonal.
 Every order of multiplying gives the same answer. <!-- check-term-links: allow: ordinary multiplication of numbers -->
 Does multiplying from the left, the loss end, or from the right, the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) end, take fewer multiplications of numbers? <!-- check-term-links: allow: ordinary multiplication of numbers -->
 

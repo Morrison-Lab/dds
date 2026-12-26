@@ -9,7 +9,7 @@ that a network applies to each entry of an affine function of the layer before,
 so that a [hidden layer](#def-hidden-layer) is
 
 $$
-\vhidval = g\paren{\matr{W} \vx + \vecf{b}},
+\vhidval = g\paren{\mnnwt \vx + \vnnint},
 $$
 
 with $g$ applied entry by entry [@goodfellow2016deep, section 6.3].

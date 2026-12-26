@@ -12,7 +12,7 @@ Call the inner points $t_1 < \dots < t_{n - 1}$,
 and the slopes of the $n$ pieces $s_1, \dots, s_n$.
 A network like the one in @exr-relu-bends draws the joined-up graph on $[a, b]$ with $n$ [unit](#def-unit)s,
 one per piece,
-each with $w_i = 1$:
+each with $\nnwt_i = 1$:
 
 - $c = f(a)$ starts the graph at the first point;
 - the unit $s_1 \maxf{0, z - a}$ gives the first piece its slope;

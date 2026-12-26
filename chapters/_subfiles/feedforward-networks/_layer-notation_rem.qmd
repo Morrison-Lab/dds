@@ -2,16 +2,25 @@
 
 #### Writing a layer
 
-One layer is written here as $g\paren{\matr{W} \vx + \vecf{b}}$,
-with $\vx$ a column vector and $\matr{W}$ having one row per output.
-Other sources write it differently:
+One [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) is written here as $g\paren{\mnnwt \vx + \vnnint}$,
+with $\vx$ a [column vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector).
+The weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt$ (capital omega) has one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per output and one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) per [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input),
+so its entry $\nnwt_{jk}$ is the weight from input $k$ to output $j$.
+The [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vnnint$ has one entry per output,
+and $\nnintof{j}$ is its entry $j$.
+A superscript in parentheses names the layer, as in $\mnnwtof{2}$.
+Other sources write a layer differently:
 
-- PyTorch's `nn.Linear` stores $\matr{W}$ in the same orientation,
+- Many papers, such as @glorot2010understanding, call the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $W$ and the bias $b$,
+  and PyTorch calls them `weight` and `bias`.
+- PyTorch's `nn.Linear` stores the weights in the same orientation as $\mnnwt$,
   but takes a batch of inputs with one row per example,
   and computes `x @ weight.T + bias`.
 - *Deep Learning* writes $g\paren{\tp{\matr{W}} \vx + \vecf{c}}$, <!-- check-term-links: allow -->
   with one column of $\matr{W}$ per output [@goodfellow2016deep, section 6.1].
 - [lds](https://morrison-lab.github.io/lds/chapters/neural-nets.html#sec-learning-the-features) puts a 1 at the start of $\vx$
-  and folds the bias into $\matr{W}$.
+  and writes $\mnnwt$ the other way round,
+  with one column per output and one row per entry of that longer $\vx$,
+  so the biases are its first row.
 
 :::

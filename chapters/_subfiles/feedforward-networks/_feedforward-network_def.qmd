@@ -8,15 +8,15 @@ through a sequence of $K$ [hidden layers](#def-hidden-layer),
 
 $$
 \begin{aligned}
-\vhidval^{(1)} &= g\paren{\matr{W}^{(1)} \vx + \vecf{b}^{(1)}}, \\
-\vhidval^{(\layeridx)} &= g\paren{\matr{W}^{(\layeridx)} \vhidval^{(\layeridx - 1)} + \vecf{b}^{(\layeridx)}},
+\vhidval^{(1)} &= g\paren{\mnnwtof{1} \vx + \vnnintof{1}}, \\
+\vhidval^{(\layeridx)} &= g\paren{\mnnwtof{\layeridx} \vhidval^{(\layeridx - 1)} + \vnnintof{\layeridx}},
 \qquad \layeridx = 2, \dots, K, \\
-\vecf{\hy} &= \matr{W}^{(K + 1)} \vhidval^{(K)} + \vecf{b}^{(K + 1)},
+\vecf{\hy} &= \mnnwtof{K + 1} \vhidval^{(K)} + \vnnintof{K + 1},
 \end{aligned}
 $$
 
 where $g$ is an [activation function](#def-activation-function)
-and the weight matrices $\matr{W}^{(\layeridx)}$ and bias vectors $\vecf{b}^{(\layeridx)}$ are the network's [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter)
+and the weight [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwtof{\layeridx}$ and [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vnnintof{\layeridx}$ are the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)'s [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter)
 [@goodfellow2016deep, Ch. 6].
 Information flows from the input to the output,
 with no path from a later layer back to an earlier one;

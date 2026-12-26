@@ -6,16 +6,18 @@
 It visits them in reverse order,
 as @fig-backward-graph shows:
 the loss gives the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at the [logits](feedforward-networks.qmd#def-logits) `g2`;
-the second affine step gives the [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of $\matr{W}_2$, $\vecf{b}_2$ and the [hidden layer](feedforward-networks.qmd#def-hidden-layer);
-the [ReLU](feedforward-networks.qmd#def-relu) gives the gradient at $\vz_1$;
-and the first affine step gives the gradients of $\matr{W}_1$ and $\vecf{b}_1$.
+the second [affine](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) step gives the [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of $\mnnwtof{2}$, $\vnnintof{2}$ and the [hidden layer](feedforward-networks.qmd#def-hidden-layer);
+the [ReLU](feedforward-networks.qmd#def-relu) gives the gradient at $\vz^{(1)}$;
+and the first affine step gives the gradients of $\mnnwtof{1}$ and $\vnnintof{1}$.
 
 ::: {#fig-backward-graph}
 
 ```{python}
 #| fig-alt: >-
 #|   The boxes of the forward graph with the arrows reversed.
-#|   Arrows lead from the loss L back to z2, from z2 to W2, b2 and h, from h to z1, and from z1 to W1 and b1.
+#|   Arrows lead from the loss L back to the z of layer 2,
+#|   from there to h and the weights and biases of layer 2,
+#|   from h to the z of layer 1, and from there to the weights and biases of layer 1.
 #|   Beside each box they reach, above it in the top row and below it in the bottom row, is the name of its gradient in the code.
 #|   The boxes for the image x and the digit y are gray, and no arrow reaches them.
 given = {"x", "y"}
