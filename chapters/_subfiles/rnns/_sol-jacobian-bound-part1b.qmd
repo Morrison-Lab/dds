@@ -1,11 +1,13 @@
 ::: {#sol-jacobian-bound-part1b}
 
 By @lem-state-jacobian, $\derivf{\vhidval_T}{\vhidval_k}$ is a [product](@lads:def-matrix-mult) of the factors $\matr{D}_t \hidwt$.
-The spectral [norm](@lads:def-norm) of a product is at most the product of the [norms](@lads:def-norm), so
+The spectral [norm](@lads:def-norm) of a product is at most the product of the [norms](@lads:def-norm),
+so
 
 $$\norm{\derivf{\vhidval_T}{\vhidval_k}} \le \prod_{t=k+1}^{T} \norm{\matr{D}_t}\,\norm{\hidwt}.$$ {#eq-jacobian-norm-product}
 
-By @sol-jacobian-bound, $\norm{\matr{D}_t} \le 1$, so each of the $T - k$ factors is at most $\norm{\hidwt}$:
+By @sol-jacobian-bound, $\norm{\matr{D}_t} \le 1$,
+so each of the $T - k$ factors is at most $\norm{\hidwt}$:
 
 $$\norm{\derivf{\vhidval_T}{\vhidval_k}} \le \norm{\hidwt}^{T-k}.$$ {#eq-jacobian-norm-power}
 

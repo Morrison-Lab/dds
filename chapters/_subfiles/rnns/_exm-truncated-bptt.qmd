@@ -37,7 +37,7 @@ for k in k_values:
 assert all(max_difference[str(k)] < w_h_norm ** k for k in k_values)
 ```
 
-The largest absolute difference in an entry falls from `{r} format(py$max_difference[["1"]], digits = 2)` at $k = 1$ <!-- hybrid-ok: printed values, each with its setting -->
+The largest [absolute difference](@mds:def-absolute-value) in an entry falls from `{r} format(py$max_difference[["1"]], digits = 2)` at $k = 1$ <!-- hybrid-ok: printed values, each with its setting -->
 to `{r} format(py$max_difference[["10"]], digits = 2)` at $k = 10$,
 and it is `{r} py$max_difference[["30"]]` at $k = 30$,
 where [truncated BPTT](#def-truncated-bptt) computes the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient).
