@@ -352,37 +352,41 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> Show code
+> **Example 2 (Receptive fields of one, two, and three layers)** With $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter), $k = 3$, so [Theorem 1](#thm-receptive-field-size) gives sides of $1 + 2L$ pixels: 3, 5, and 7 for one, two, and three [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). [Figure 3](#fig-receptive-field-stacks) shows the pixels that a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) reaches from the center output.
 >
-> ``` python
-> def pixels_seen(n_layers, side=9):
->     # Which input pixels reach the center output of a stack of 3-by-3 layers.
->     # Every weight is 1, so that no two paths cancel.
->     layers = nn.Sequential(
->         *[nn.Conv2d(1, 1, 3, padding=1, bias=False) for _ in range(n_layers)]
->     )
->     for layer in layers:
->         _ = nn.init.ones_(layer.weight)
->     image = torch.zeros(1, 1, side, side, requires_grad=True)
->     layers(image)[0, 0, side // 2, side // 2].backward()
->     return (image.grad[0, 0] != 0).float()
->
->
-> fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.5), layout="constrained")
-> for n_layers, ax in zip([1, 2, 3], axes):
->     seen = pixels_seen(n_layers)
->     ax.pcolormesh(seen, cmap="Blues", vmin=0, vmax=2, edgecolors="gray", linewidth=0.5);
->     ax.plot(4.5, 4.5, "ko", markersize=4);
->     ax.set_title(f"{n_layers} layer" + ("s" if n_layers > 1 else ""));
->     ax.set_aspect("equal");
->     ax.set_xticks([]);
->     ax.set_yticks([]);
-> plt.show()
-> ```
->
-> [![Three 9 by 9 grids of input pixels, for stacks of 1, 2, and 3 convolutional layers. The shaded pixels form a centered square 3, 5, and 7 pixels wide, and a dot marks the center pixel of each grid.](cnns_files/figure-html/unnamed-chunk-12-5.png)](cnns_files/figure-html/unnamed-chunk-12-5.png "Figure 3: The receptive field of one unit after 1, 2, and 3 convolutional layers with 3 \times 3 filters. The dot marks the position of the unit. The squares have the side lengths that Theorem 1 gives for k = 3. ")
->
-> Figure 3: The [receptive field](#def-receptive-field) of one [unit](../chapters/feedforward-networks.llms.md#def-unit) after 1, 2, and 3 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter). The dot marks the position of the unit. The squares have the side lengths that [Theorem 1](#thm-receptive-field-size) gives for $k = 3$.
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > def pixels_seen(n_layers, side=9):
+> >     # Which input pixels reach the center output of a stack of 3-by-3 layers.
+> >     # Every weight is 1, so that no two paths cancel.
+> >     layers = nn.Sequential(
+> >         *[nn.Conv2d(1, 1, 3, padding=1, bias=False) for _ in range(n_layers)]
+> >     )
+> >     for layer in layers:
+> >         _ = nn.init.ones_(layer.weight)
+> >     image = torch.zeros(1, 1, side, side, requires_grad=True)
+> >     layers(image)[0, 0, side // 2, side // 2].backward()
+> >     return (image.grad[0, 0] != 0).float()
+> >
+> >
+> > fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.5), layout="constrained")
+> > for n_layers, ax in zip([1, 2, 3], axes):
+> >     seen = pixels_seen(n_layers)
+> >     ax.pcolormesh(seen, cmap="Blues", vmin=0, vmax=2, edgecolors="gray", linewidth=0.5);
+> >     ax.plot(4.5, 4.5, "ko", markersize=4);
+> >     ax.set_title(f"{n_layers} layer" + ("s" if n_layers > 1 else ""));
+> >     ax.set_aspect("equal");
+> >     ax.set_xticks([]);
+> >     ax.set_yticks([]);
+> > plt.show()
+> > ```
+> >
+> > [![Three 9 by 9 grids of input pixels, for stacks of 1, 2, and 3 convolutional layers. The shaded pixels form a centered square 3, 5, and 7 pixels wide, and a dot marks the center pixel of each grid.](cnns_files/figure-html/unnamed-chunk-12-5.png)](cnns_files/figure-html/unnamed-chunk-12-5.png "Figure 3: The receptive field of one unit after 1, 2, and 3 convolutional layers with 3 \times 3 filters. The dot marks the position of the unit. The squares have the side lengths that Theorem 1 gives for k = 3. ")
+> >
+> > Figure 3: The [receptive field](#def-receptive-field) of one [unit](../chapters/feedforward-networks.llms.md#def-unit) after 1, 2, and 3 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter). The dot marks the position of the unit. The squares have the side lengths that [Theorem 1](#thm-receptive-field-size) gives for $k = 3$.
 
 > **NOTE:**
 >
@@ -552,7 +556,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Example 2 (ReLU is equivariant)**  
+> **Example 3 (ReLU is equivariant)**  
 >
 > Show code
 >
@@ -574,7 +578,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Example 3 (Max pooling is not equivariant)** A $2 \times 2$ [max pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer is not translation equivariant. A shift of one input pixel is half an output pixel, and no whole-pixel shift of the [pooled](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) image matches a half-pixel shift. In [Figure 4](#fig-equivariance-pooling), shifting and then pooling gives a different image from pooling and then shifting.
+> **Example 4 (Max pooling is not equivariant)** A $2 \times 2$ [max pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer is not translation equivariant. A shift of one input pixel is half an output pixel, and no whole-pixel shift of the [pooled](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) image matches a half-pixel shift. In [Figure 4](#fig-equivariance-pooling), shifting and then pooling gives a different image from pooling and then shifting.
 >
 > > **NOTE:**
 > >
@@ -652,7 +656,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 > | Convolutional | 99.0% | 80.7% |
 > | [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) | 96.1% | 44.4% |
 >
-> The MLP loses more: 51.8 percentage points, against 18.3 for the convolutional network. The MLP has a separate weight for each pixel. A stroke that moves to a new column meets weights trained on other strokes. The [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) are [translation equivariant](#def-equivariance). They find the same strokes one column over. The [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer is not translation equivariant ([Example 2](#exm-equivariance)). The last linear layer has a separate weight for each pooled position, as the MLP has for each pixel.
+> The MLP loses more: 51.8 percentage points, against 18.3 for the convolutional network. The MLP has a separate weight for each pixel. A stroke that moves to a new column meets weights trained on other strokes. The [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) are [translation equivariant](#def-equivariance). They find the same strokes one column over. The [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer is not translation equivariant ([Example 3](#exm-equivariance)). The last linear layer has a separate weight for each pooled position, as the MLP has for each pixel.
 
 # 5 Architectures
 
@@ -783,7 +787,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Example 4 (One network for two image sizes)**  
+> **Example 5 (One network for two image sizes)**  
 >
 > Show code
 >
@@ -873,7 +877,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Example 5 (Fewer channels for the costly layer)**  
+> **Example 6 (Fewer channels for the costly layer)**  
 >
 > Show code
 >
@@ -1034,7 +1038,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Example 6 (Fixing layers with `requires_grad`)**  
+> **Example 7 (Fixing layers with `requires_grad`)**  
 >
 > Show code
 >
@@ -1121,7 +1125,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Example 7 (A smaller learning rate for the reused layers)**  
+> **Example 8 (A smaller learning rate for the reused layers)**  
 >
 > Show code
 >
