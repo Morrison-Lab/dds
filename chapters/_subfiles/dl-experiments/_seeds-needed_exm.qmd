@@ -1,0 +1,53 @@
+::: {#exm-seeds-needed}
+
+#### Seeds for comparing widths 32 and 64
+
+```{python}
+#| code-fold: show
+import math
+
+sum_var = (wide_scores.var() + narrow_scores.var()).item()
+seeds_needed = math.ceil(4 * sum_var / mean_gap**2)
+print(f"seeds needed for each width: {seeds_needed}")
+```
+
+```{python}
+#| include: false
+# Stop the render if the prose or the figure's alt text stops being true.
+assert mean_gap > 0
+assert seeds_needed > 10
+```
+
+::: {#fig-seeds-needed}
+
+```{python}
+#| fig-alt: "Two standard errors of the difference in mean accuracy between widths 32 and 64, against the number of seeds for each width. The curve falls steeply at first and then flattens. It crosses a dashed horizontal line, the difference seen with ten seeds, only to the right of a dot that marks ten seeds."
+def plot_seeds_needed():
+    n_seeds = torch.arange(2, 2 * seeds_needed + 1)
+    fig, ax = plt.subplots(figsize=(6, 3), layout="constrained")
+    ax.plot(n_seeds, 2 * (sum_var / n_seeds).sqrt(), label="two standard errors")
+    ax.axhline(mean_gap, linestyle="--", color="gray", label="difference seen")
+    ax.plot(10, 2 * gap_se, "o", color="black", label="ten seeds")
+    ax.set_xlabel("seeds for each width")
+    ax.set_ylabel("difference in accuracy")
+    ax.set_ylim(bottom=0)
+    ax.legend()
+
+
+plot_seeds_needed()
+plt.show()
+```
+
+Two [standard errors](@sds:def-SE) of the difference in mean [accuracy](@lds:def-accuracy) between [widths](@lds:def-width) 32 and 64, for each number of [seeds](@sds:def-seed).
+The dashed line marks the difference that ten seeds showed in @sol-one-seed. <!-- check-term-links: allow: a line drawn in the figure -->
+
+:::
+
+In @sol-one-seed, the two mean [accuracies](@lds:def-accuracy) differ by `r sprintf("%.4f", py$mean_gap)`.
+If that were the true difference,
+and the scores really varied as much as those ten runs of each [width](@lds:def-width),
+@cor-seeds-needed says that each width would need `r py$seeds_needed` [seeds](@sds:def-seed).
+@fig-seeds-needed shows why:
+only from there on is the difference at least two [standard errors](@sds:def-SE).
+
+:::

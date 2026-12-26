@@ -1,0 +1,17 @@
+::: {#exr-gap-se}
+
+#### The noise in a difference of two means
+
+<!-- check-literal-math-letters: ignore-file: U and V are the scores of two settings, n the number of seeds, and d a difference, as this section defines them -->
+
+[Train](@lds:def-training) a [network](@lds:def-neural-network) with one choice of settings once for each of $n$ [seeds](@sds:def-seed),
+and let $U_1, \dots, U_n$ be the [validation](@lds:def-validation-set) [accuracies](@lds:def-accuracy).
+Do the same with another choice of settings and $n$ other seeds,
+for accuracies $V_1, \dots, V_n$.
+Take the accuracies of each choice as [IID](@pds:def-iid),
+with [variances](@pds:def-variance) $\Var{U}$ and $\Var{V}$,
+and the $U_i$ as [independent](@pds:def-indpt) of the $V_i$.
+
+What is the [standard error](@sds:def-SE) of the difference between the two [sample means](@sds:def-sample-mean), $\samplemean{U}{n} - \samplemean{V}{n}$?
+
+:::

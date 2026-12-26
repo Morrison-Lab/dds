@@ -5,7 +5,7 @@
 import numpy as np
 
 even_rates = np.linspace(0.003, 3, 7)
-print(even_rates.round(4))
+print("evenly spaced rates:", even_rates.round(4))
 ```
 
 Evenly spread rates go up by `r sprintf("%.4f", py$even_rates[2] - py$even_rates[1])` at each step,

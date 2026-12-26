@@ -2,12 +2,14 @@
 
 #### What the sweep held fixed
 
+<!-- no-figure: the example lists settings that never vary, so there is nothing to plot -->
+
 In @sol-rate-sweep,
-the [fixed hyperparameter](#def-fixed-hyperparameter)s include the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) size of 50,
-the 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch),
-the single [hidden layer](feedforward-networks.qmd#def-hidden-layer) and the choice of [SGD](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-sgd).
-So the sweep shows that [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 512 beats width 8 after 20 epochs of SGD with [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) of 50.
+the [fixed hyperparameters](#def-fixed-hyperparameter) include the [minibatch](@lds:def-minibatch) size of 50,
+the 20 [epochs](@lds:def-epoch),
+the single [hidden layer](feedforward-networks.qmd#def-hidden-layer) and the choice of [SGD](@lds:def-sgd).
+So the sweep shows that [width](@lds:def-width) 512 beats width 8 after 20 epochs of SGD with [minibatches](@lds:def-minibatch) of 50.
 It does not show it for 5 epochs,
-or for [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam).
+or for [Adam](@vcods:def-adam).
 
 :::

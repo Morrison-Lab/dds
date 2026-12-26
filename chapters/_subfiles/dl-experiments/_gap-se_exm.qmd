@@ -1,0 +1,28 @@
+::: {#exm-gap-se}
+
+#### Two settings that vary like width 64
+
+<!-- no-figure: the example puts two numbers into one formula -->
+
+```{python}
+#| code-fold: show
+def gap_se_if(sd, n):
+    # Standard error of a difference between two means of n scores,
+    # when the scores in both groups have standard deviation sd.
+    return (2 * sd**2 / n) ** 0.5
+
+
+se_1, se_10 = gap_se_if(seed_sd, 1), gap_se_if(seed_sd, 10)
+print(f"standard error with 1 seed each:   {se_1:.4f}")
+print(f"standard error with 10 seeds each: {se_10:.4f}")
+```
+
+Suppose the scores of two settings both vary from [seed](@sds:def-seed) to seed as much as the runs of @sol-seed-spread,
+with [standard deviation](@pds:def-sd) `r sprintf("%.4f", py$seed_sd)`.
+By @thm-gap-se,
+the difference between one run of each has [standard error](@sds:def-SE) `r sprintf("%.4f", py$se_1)`.
+With ten runs of each,
+the difference between the [sample means](@sds:def-sample-mean) has standard error `r sprintf("%.4f", py$se_10)`,
+smaller by a factor of $\sqrt{10} \approx `r sprintf("%.1f", sqrt(10))`$.
+
+:::

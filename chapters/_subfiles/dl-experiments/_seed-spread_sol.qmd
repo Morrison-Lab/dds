@@ -5,8 +5,9 @@
 wide_scores = torch.tensor([train_and_score(64, 0.1, seed)[-1] for seed in range(10)])
 seed_low, seed_high = wide_scores.min().item(), wide_scores.max().item()
 seed_sd = wide_scores.std().item()
-print(wide_scores)
-print(seed_low, seed_high, seed_sd)
+print("accuracy with each seed:", [round(score, 3) for score in wide_scores.tolist()])
+print(f"lowest: {seed_low:.3f}, highest: {seed_high:.3f}")
+print(f"standard deviation: {seed_sd:.4f}")
 ```
 
 The ten validation [accuracies](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) run from `r sprintf("%.3f", py$seed_low)` to `r sprintf("%.3f", py$seed_high)`,

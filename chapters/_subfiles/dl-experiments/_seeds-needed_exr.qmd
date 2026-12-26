@@ -1,0 +1,13 @@
+::: {#exr-seeds-needed}
+
+#### Seeds for a small difference
+
+<!-- check-literal-math-letters: ignore-file: U and V are the scores of two settings, n the number of seeds, and d a difference, as this section defines them -->
+
+Two choices of settings have mean [validation](@lds:def-validation-set) [accuracies](@lds:def-accuracy) that differ by $d > 0$.
+Their scores have [variances](@pds:def-variance) $\Var{U}$ and $\Var{V}$, as in @thm-gap-se.
+
+How many [seeds](@sds:def-seed) $n$ does each choice need
+for the difference $d$ to be at least two [standard errors](@sds:def-SE) of the difference between their [sample means](@sds:def-sample-mean)?
+
+:::
