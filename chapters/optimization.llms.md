@@ -536,7 +536,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 9 (How the starting scale grows or shrinks)** Suppose the training images are pushed through 10 layers, each computing $\reluf{\matr{W} \vhidval}$ with [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 256 and no bias. Every weight is drawn independently from a normal distribution with mean 0 and standard deviation $\sigma$. How does the standard deviation of the values change from layer to layer, for $\sigma = 0.01$, for $\sigma = \sqrt{2 / n_{\text{in}}}$, where $n_{\text{in}}$ is the layer’s number of inputs, and for $\sigma = 0.2$?
+> **Exercise 9 (How the starting scale grows or shrinks)** Suppose the training images are pushed through 10 layers, each computing $\reluf{\mnnwt \vhidval}$ with [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 256 and no bias. Every weight is drawn independently from a normal distribution with mean 0 and standard deviation $\sigma$. How does the standard deviation of the values change from layer to layer, for $\sigma = 0.01$, for $\sigma = \sqrt{2 / n_{\text{in}}}$, where $n_{\text{in}}$ is the layer’s number of inputs, and for $\sigma = 0.2$?
 
 > **NOTE:**
 >
@@ -601,16 +601,16 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> *Solution 10*. A weight $w$ drawn uniformly from $(-a, a)$ has mean 0, so its variance is
+> *Solution 10*. A weight $\nnwt$ drawn [uniformly](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) from $(-a, a)$ has mean 0, so its variance is
 >
 > $$\begin{aligned}
-> \Var{w}
-> &= \E{w^2}
+> \Var{\nnwt}
+> &= \E{\nnwt^2}
 > && \text{(the mean is 0)} \\
-> &= \int_{-a}^{a} w^2 \frac{1}{2a} \, dw
+> &= \int_{-a}^{a} \nnwt^2 \frac{1}{2a} \, d\nnwt
 > && \text{(the density is $\frac{1}{2a}$ on $(-a, a)$)} \\
 > &= \frac{1}{2a} \cdot \frac{2 a^3}{3}
-> && \text{(integrate $w^2$ from $-a$ to $a$)} \\
+> && \text{(integrate $\nnwt^2$ from $-a$ to $a$)} \\
 > &= \frac{a^2}{3},
 > \end{aligned}$$
 >

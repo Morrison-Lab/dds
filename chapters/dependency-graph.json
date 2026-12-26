@@ -899,7 +899,7 @@
    "page": "rnns",
    "div": "lem-state-jacobian",
    "kind": "lem",
-   "title": "The Jacobian of a tanh recurrent layer's state is a product of one factor $\\matr{D}_t \\matr{W}_h$ per step",
+   "title": "The Jacobian of a tanh recurrent layer's state is a product of one factor $\\matr{D}_t \\hidwt$ per step",
    "external": false
   },
   {
@@ -917,7 +917,7 @@
    "page": "rnns",
    "div": "thm-jacobian-bound",
    "kind": "thm",
-   "title": "The Jacobian of a tanh recurrent layer across $T - k$ steps has norm at most $\\norm{\\matr{W}_h}^{T-k}$",
+   "title": "The Jacobian of a tanh recurrent layer across $T - k$ steps has norm at most $\\norm{\\hidwt}^{T-k}$",
    "external": false
   },
   {
@@ -1419,6 +1419,10 @@
   ],
   [
    "dds/applications#def-lora",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "dds/applications#def-lora",
    "lads/linear-algebra-subspaces#def-rank"
   ],
   [
@@ -1524,6 +1528,10 @@
   [
    "dds/attention-transformers#def-multi-head-attention",
    "dds/attention-transformers#def-attention-head"
+  ],
+  [
+   "dds/attention-transformers#def-multi-head-attention",
+   "lads/linear-algebra-matrices#def-matrix"
   ],
   [
    "dds/attention-transformers#def-permutation-equivariance",
@@ -1927,6 +1935,10 @@
   ],
   [
    "dds/regularization#def-dropconnect",
+   "dds/feedforward-networks#def-unit"
+  ],
+  [
+   "dds/regularization#def-dropconnect",
    "dds/pytorch-basics#def-training-step"
   ],
   [
@@ -1936,6 +1948,10 @@
   [
    "dds/regularization#def-dropconnect",
    "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "dds/regularization#def-dropconnect",
+   "lads/linear-algebra-matrices#def-matrix-row"
   ],
   [
    "dds/regularization#def-dropconnect",

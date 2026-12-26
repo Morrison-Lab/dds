@@ -341,13 +341,13 @@ The exercises use the text of the [language models chapter](../chapters/language
 >
 > **Definition 6 (Self-attention)** **Self-attention** is [scaled dot-product attention](#def-attention) whose queries, keys and values all come from the same sequence. For a sequence of $n$ vectors in $\reals^d$, the rows of an $n \times d$ matrix $\matr{X}$, it computes
 >
-> $$\matr{Q} = \matr{X} \matr{W}_Q,
+> $$\matr{Q} = \matr{X} \mnnwt_Q,
 > \qquad
-> \matr{K} = \matr{X} \matr{W}_K,
+> \matr{K} = \matr{X} \mnnwt_K,
 > \qquad
-> \matr{V} = \matr{X} \matr{W}_V,$$
+> \matr{V} = \matr{X} \mnnwt_V,$$
 >
-> and returns $\attentionf{\matr{Q}, \matr{K}, \matr{V}}$, where the matrices $\matr{W}_Q$, $\matr{W}_K$ and $\matr{W}_V$, of size $d \times d_k$, $d \times d_k$ and $d \times d_v$, are [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) learned in training [\[2, Sec. 3.2.3\]](#ref-vaswani2017attention). Each position’s output is a weighted average over every position of the sequence, itself included.
+> and returns $\attentionf{\matr{Q}, \matr{K}, \matr{V}}$, where the matrices $\mnnwt_Q$, $\mnnwt_K$ and $\mnnwt_V$, of size $d \times d_k$, $d \times d_k$ and $d \times d_v$, are [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) learned in training [\[2, Sec. 3.2.3\]](#ref-vaswani2017attention). Each position’s output is a weighted average over every position of the sequence, itself included.
 
 > **NOTE:**
 >
@@ -399,9 +399,9 @@ The exercises use the text of the [language models chapter](../chapters/language
 > print(reverse_gap)
 > ```
 >
->     5.960464477539063e-08
+>     1.1920928955078125e-07
 >
-> The outputs come out in reverse order and are otherwise unchanged: the largest difference between the new outputs and the old ones reversed is 6e-08, a rounding error. Each character’s output is a weighted average whose weights depend on the vectors and not on where they sit, so [self-attention](#def-self-attention) on its own cannot tell `"First Citizen"` from `"nezitiC tsriF"`.
+> The outputs come out in reverse order and are otherwise unchanged: the largest difference between the new outputs and the old ones reversed is 1e-07, a rounding error. Each character’s output is a weighted average whose weights depend on the vectors and not on where they sit, so [self-attention](#def-self-attention) on its own cannot tell `"First Citizen"` from `"nezitiC tsriF"`.
 
 > **NOTE:**
 >
@@ -423,9 +423,9 @@ The exercises use the text of the [language models chapter](../chapters/language
 > print(gru_gap)
 > ```
 >
->     0.5011376738548279
+>     0.5011376142501831
 >
-> A [GRU](../chapters/rnns.llms.md#def-gru) layer given the same 13 vectors forwards and backwards does not just reverse its outputs: the largest difference between the two is 0.50, against 6e-08 for [self-attention](#def-self-attention) in [Solution 5](#sol-reverse). Each [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) depends on the vectors before it, so the GRU is not [permutation equivariant](#def-permutation-equivariance).
+> A [GRU](../chapters/rnns.llms.md#def-gru) layer given the same 13 vectors forwards and backwards does not just reverse its outputs: the largest difference between the two is 0.50, against 1e-07 for [self-attention](#def-self-attention) in [Solution 5](#sol-reverse). Each [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) depends on the vectors before it, so the GRU is not [permutation equivariant](#def-permutation-equivariance).
 
 ## 3.3 Positions
 
@@ -460,9 +460,9 @@ The exercises use the text of the [language models chapter](../chapters/language
 > print(pos_gap)
 > ```
 >
->     0.8557268381118774
+>     0.8557267785072327
 >
-> With a learnable (here untrained) [positional encoding](#def-positional-encoding) added to each character’s vector, the outputs for the reversed line are no longer the old outputs reversed: the largest difference is 0.86, against 6e-08 without it.
+> With a learnable (here untrained) [positional encoding](#def-positional-encoding) added to each character’s vector, the outputs for the reversed line are no longer the old outputs reversed: the largest difference is 0.86, against 1e-07 without it.
 
 > **NOTE:**
 >
@@ -597,15 +597,15 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 11 (Attention head)** An **attention head** is [scaled dot-product attention](#def-attention) applied to [queries](#def-query), [keys](#def-key), and [values](#def-value) that its own three [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{W}_Q$, $\matr{W}_K$, and $\matr{W}_V$ compute from the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each matrix has $d$ [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) and $d_h$ [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column). Here $d$ is the [dimension](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension) of each [input vector](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector), which we call the [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) of the input. And $d_h$ is the dimension of each query, key, and value of the head, which we call the width of the head.
+> **Definition 11 (Attention head)** An **attention head** is [scaled dot-product attention](#def-attention) applied to [queries](#def-query), [keys](#def-key), and [values](#def-value) that its own three [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt_Q$, $\mnnwt_K$, and $\mnnwt_V$ compute from the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each matrix has $d$ [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) and $d_h$ [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column). Here $d$ is the [dimension](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension) of each [input vector](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector), which we call the [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) of the input. And $d_h$ is the dimension of each query, key, and value of the head, which we call the width of the head.
 
 > **NOTE:**
 >
-> **Example 11 (The weights of one head)** Take [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) $d = 64$ and a [head](#def-attention-head) of width $d_h = 16$. Each of $\matr{W}_Q$, $\matr{W}_K$, and $\matr{W}_V$ is a $64 \times 16$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), so the head has $3 \times 64 \times 16 = 3{,}072$ [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter). Its [queries](#def-query), [keys](#def-key), and [values](#def-value) each have 16 entries per position, against the input’s 64.
+> **Example 11 (The weights of one head)** Take [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) $d = 64$ and a [head](#def-attention-head) of width $d_h = 16$. Each of $\mnnwt_Q$, $\mnnwt_K$, and $\mnnwt_V$ is a $64 \times 16$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), so the head has $3 \times 64 \times 16 = 3{,}072$ [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter). Its [queries](#def-query), [keys](#def-key), and [values](#def-value) each have 16 entries per position, against the input’s 64.
 
 > **NOTE:**
 >
-> **Definition 12 (Multi-head attention)** **Multi-head attention** with $h$ [heads](#def-attention-head) runs $h$ copies of [scaled dot-product attention](#def-attention) side by side, head $i$ with its own matrices $\matr{W}_Q^{(i)}$, $\matr{W}_K^{(i)}$ and $\matr{W}_V^{(i)}$ of size $d \times d / h$. It joins the $h$ outputs, each $n \times d / h$, into one $n \times d$ matrix, and multiplies that by a $d \times d$ matrix $\matr{W}_O$ of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each head can weight the positions in its own way.
+> **Definition 12 (Multi-head attention)** **Multi-head attention** with $h$ [heads](#def-attention-head) runs $h$ copies of [scaled dot-product attention](#def-attention) side by side, head $i$ with its own [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt_Q^{(i)}$, $\mnnwt_K^{(i)}$ and $\mnnwt_V^{(i)}$ of size $d \times d / h$. It joins the $h$ outputs, each $n \times d / h$, into one $n \times d$ matrix, and multiplies that by a $d \times d$ matrix $\mnnwt_O$ of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each head can weight the positions in its own way.
 
 > **NOTE:**
 >
@@ -632,7 +632,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 >
 >     16640
 >
-> `nn.MultiheadAttention(64, 4)` is [multi-head attention](#def-multi-head-attention) with $d = 64$ and 4 heads. It stores the three projections of all heads in one $192 \times 64$ matrix with 192 biases, and $\matr{W}_O$ as a $64 \times 64$ linear layer with 64 biases. That is $3 \times 64^2 + 192 + 64^2 + 64 = 16,640$ [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
+> `nn.MultiheadAttention(64, 4)` is [multi-head attention](#def-multi-head-attention) with $d = 64$ and 4 heads. It stores the three projections of all heads in one $192 \times 64$ matrix with 192 biases, and $\mnnwt_O$ as a $64 \times 64$ linear [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with 64 biases. That is $3 \times 64^2 + 192 + 64^2 + 64 = 16,640$ [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
 
 > **NOTE:**
 >
@@ -817,9 +817,9 @@ print(n_params(transformer), n_params(gru_lm))
 > print(transformer_ppl, gru_ppl)
 > ```
 >
->     5.103005322814633 5.42139819197611
+>     5.078182333358948 5.448328173785684
 >
-> The Transformer. Its validation [perplexity](../chapters/language-models.llms.md#def-perplexity) is 5.10, against 5.42 for the [GRU](../chapters/rnns.llms.md#def-gru), after the same number of steps on the same windows. The Transformer also has about 1.7 times as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), so this comparison does not separate the architecture from the size.
+> The Transformer. Its validation [perplexity](../chapters/language-models.llms.md#def-perplexity) is 5.08, against 5.45 for the [GRU](../chapters/rnns.llms.md#def-gru), after the same number of steps on the same windows. The Transformer also has about 1.7 times as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), so this comparison does not separate the architecture from the size.
 
 ## 5.3 Inside the first block
 
@@ -852,7 +852,7 @@ print(n_params(transformer), n_params(gru_lm))
 > print(previous_share)
 > ```
 >
->     [0.1746167093515396, 0.028563043102622032, 0.9625473022460938, 0.9875016212463379]
+>     [0.16548001766204834, 0.03492312133312225, 0.9533673524856567, 0.9868413209915161]
 >
 > > **NOTE:**
 > >
@@ -874,7 +874,7 @@ print(n_params(transformer), n_params(gru_lm))
 > >
 > > Figure 5: The weights of the four heads of the first block over the first 32 validation characters. Row $i$ shows the weights that the query at character $i$ puts on each character $j$.
 >
-> Every map is 0 above the diagonal, from the [causal mask](#def-causal-mask). The heads differ. The average weight that each query puts on the character just before it is 0.17, 0.03, 0.96, 0.99 for heads 1 to 4. Of the four heads, 2 put more than 0.9 of their weight there, so those heads pass each position information about the character before it. No one taught the network to do that; training on the next character found it.
+> Every map is 0 above the diagonal, from the [causal mask](#def-causal-mask). The heads differ. The average weight that each query puts on the character just before it is 0.17, 0.03, 0.95, 0.99 for heads 1 to 4. Of the four heads, 2 put more than 0.9 of their weight there, so those heads pass each position information about the character before it. No one taught the network to do that; training on the next character found it.
 
 # 6 Targets from text
 

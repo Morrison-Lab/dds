@@ -137,7 +137,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(best_epoch, best_val_loss, final_row["train"], final_row["val"])
 > ```
 >
->     28 0.2795121371746063 0.00014819897478446364 0.3629544973373413
+>     28 0.27951210737228394 0.0001482013612985611 0.36295410990715027
 >
 > The training loss falls the whole time, to 1.5e-04 after 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). The validation loss falls to its lowest value, 0.280, at [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) 28, marked by the dotted line, and then rises to 0.363. After epoch 28 the network goes on fitting the training images in ways that do not carry over to new images: it [overfits](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-overfitting).
 
@@ -164,7 +164,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(test_loss_stopped, test_loss_final, acc_stopped, acc_final)
 > ```
 >
->     0.30516546964645386 0.3837575912475586 0.9238171577453613 0.9230152368545532
+>     0.30516546964645386 0.3837578296661377 0.9238171577453613 0.9230152368545532
 >
 > `fit()` already does [early stopping](#def-early-stopping): it keeps the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) of [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) 28 of [Solution 1](#sol-overfit-curves). On the 1247 test images, those parameters have loss 0.305, against 0.384 after all 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). The test accuracies are 92.4% and 92.3%. The [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) moves much less than the loss, because the loss also measures how much probability the network gives the true digit, not only whether that digit gets the most. `fit()` runs all 300 epochs; an early-stopping loop can instead end training once the validation loss has not improved for a set number of epochs.
 
@@ -211,12 +211,12 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > ```
 >
 >        weight_decay  train_loss  val_loss  weight_norm
->     0           0.0      0.0001    0.3630      22.9367
->     1           0.1      0.0007    0.3178      21.1002
->     2           1.0      0.0038    0.2766      15.5826
->     3          10.0      0.2165    0.4594       9.4238
+>     0           0.0      0.0001    0.3630      22.9366
+>     1           0.1      0.0007    0.3178      21.0996
+>     2           1.0      0.0038    0.2757      15.5803
+>     3          10.0      0.2164    0.4595       9.4235
 >
-> `weight_decay` $= 1$ ends with the lowest validation loss, 0.277, against 0.363 with no weight decay. Weight decay keeps the weights smaller: their norm after 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) falls from 22.9 with no weight decay to 9.4 with `weight_decay` $= 10$. At 10 its training loss is 0.216, against 1.5e-04 with no weight decay, so it fits its training images less closely.
+> `weight_decay` $= 1$ ends with the lowest validation loss, 0.276, against 0.363 with no weight decay. Weight decay keeps the weights smaller: their norm after 300 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) falls from 22.9 with no weight decay to 9.4 with `weight_decay` $= 10$. At 10 its training loss is 0.216, against 1.5e-04 with no weight decay, so it fits its training images less closely.
 
 # 4 Penalizing the hidden units
 
@@ -261,7 +261,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(plain_zero_share, plain_fewest, plain_most)
 > ```
 >
->     0.2565469741821289 159 206
+>     0.2565438449382782 159 206
 >
 > `plain_net[:2]` is the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)’s first two [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer), so it returns the [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of `plain_net`, the network trained without [regularization](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization) in [Solution 1](#sol-overfit-curves). On the 1,247 [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images, 26% of its [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit) are exactly zero, and each image leaves between 159 and 206 of the 256 units nonzero. A ReLU unit is zero wherever its [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation) is negative, so a ReLU layer gives a partly [sparse representation](#def-sparse-representation) with no [penalty](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization) at all.
 
@@ -315,14 +315,14 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 >
 >        penalty  zero_share  median_nonzero  most_nonzero  never_nonzero  val_loss  test_accuracy
 >     0    0.000      0.2565             192           206             42    0.3630         0.9230
->     1    0.001      0.8948              27            56             49    0.2882         0.9118
+>     1    0.001      0.8947              27            55             49    0.2888         0.9118
 >     2    0.010      0.9774               6            18            142    0.3664         0.9046
 >     3    0.100      0.9999               0             2            250    2.3535         0.0946
 >
 > The fits at the four [penalty weights](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) compare as follows.
 >
 > - **No [penalty](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization):** 26% of the hidden values are zero. The [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) image leaves 192 of the 256 [units](../chapters/feedforward-networks.llms.md#def-unit) nonzero. Some test image leaves 206 of them nonzero.
-> - **Penalty weight** $0.001$: 89% of the hidden values are zero. The median image leaves 27 units nonzero. No test image leaves more than 56 nonzero. The final validation [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) is 0.288, against 0.363 without the penalty. Test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) is 0.912, against 0.923 without the penalty.
+> - **Penalty weight** $0.001$: 89% of the hidden values are zero. The median image leaves 27 units nonzero. No test image leaves more than 55 nonzero. The final validation [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) is 0.289, against 0.363 without the penalty. Test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) is 0.912, against 0.923 without the penalty.
 > - **Penalty weight** $0.01$: The median image uses 6 units. Of the 256 units, 142 are zero on every test image. The validation loss is 0.366.
 > - **Penalty weight** $0.1$: 99.99% of the hidden values are zero. Test accuracy falls to 0.095. At this [weight](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-penalty-weight) the penalty outweighs the fit.
 >
@@ -447,7 +447,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(drop_best_val, best_val_loss)
 > ```
 >
->     0.26976102590560913 0.2795121371746063
+>     0.26976096630096436 0.27951210737228394
 >
 > Yes. With [dropout](#def-dropout) the lowest validation loss is 0.270, against 0.280 without it.
 
@@ -495,9 +495,9 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 9 (Find the mean pre-activation when connections are dropped)** [Dropout](#def-dropout) zeroes a [unit](../chapters/feedforward-networks.llms.md#def-unit)’s value, so it drops every connection out of that unit at once. Suppose instead that each connection into a unit is kept or dropped on its own. Take unit $k$ of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vx = (x_1, \ldots, x_L)$, [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) $W_{k1}, \ldots, W_{kL}$ and [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) $b_k$, so its [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation) is $a_k = \sum_{j=1}^{L} W_{kj} x_j + b_k$. At each [training step](../chapters/pytorch-basics.llms.md#def-training-step), keep each weight and the bias with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - p$, [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of one another, and zero the rest. The keep [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) $m_{k1}, \ldots, m_{kL}$ and $m_{k0}$, each 1 for a kept term and 0 for a dropped one, then give the pre-activation
+> **Exercise 9 (Find the mean pre-activation when connections are dropped)** [Dropout](#def-dropout) zeroes a [unit](../chapters/feedforward-networks.llms.md#def-unit)’s value, so it drops every connection out of that unit at once. Suppose instead that each connection into a unit is kept or dropped on its own. Take unit $k$ of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vx = (x_1, \ldots, x_L)$, [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) $\nnwt_{k1}, \ldots, \nnwt_{kL}$ and [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) $\nnintof{k}$, so its [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation) is $a_k = \sum_{j=1}^{L} \nnwt_{kj} x_j + \nnintof{k}$. At each [training step](../chapters/pytorch-basics.llms.md#def-training-step), keep each weight and the bias with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - p$, [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of one another, and zero the rest. The keep [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) $m_{k1}, \ldots, m_{kL}$ and $m_{0k}$, each 1 for a kept term and 0 for a dropped one, then give the pre-activation
 >
-> $$u_k = \sum_{j=1}^{L} m_{kj} W_{kj} x_j + m_{k0} b_k .
+> $$u_k = \sum_{j=1}^{L} m_{kj} \nnwt_{kj} x_j + m_{0k} \nnintof{k} .
 > \tag{2}$$
 >
 > Treat the input as fixed. Find the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $u_k$.
@@ -512,13 +512,13 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 >
 > $$\begin{aligned}
 > \E{u_k}
-> &= \sum_{j=1}^{L} W_{kj} x_j \E{m_{kj}} + b_k \E{m_{k0}}
+> &= \sum_{j=1}^{L} \nnwt_{kj} x_j \E{m_{kj}} + \nnintof{k} \E{m_{0k}}
 > && \text{(linearity of expectation)}
 > \\
-> &= \sum_{j=1}^{L} W_{kj} x_j (1 - p) + b_k (1 - p)
+> &= \sum_{j=1}^{L} \nnwt_{kj} x_j (1 - p) + \nnintof{k} (1 - p)
 > && \text{(the mean of a Bernoulli variable is its success probability)}
 > \\
-> &= (1 - p) \paren{\sum_{j=1}^{L} W_{kj} x_j + b_k}
+> &= (1 - p) \paren{\sum_{j=1}^{L} \nnwt_{kj} x_j + \nnintof{k}}
 > && \text{(factor out } 1 - p \text{)}
 > \\
 > &= (1 - p) \, a_k
@@ -544,16 +544,16 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 >
 > $$\begin{aligned}
 > \Var{u_k}
-> &= \sum_{j=1}^{L} \Var{m_{kj} W_{kj} x_j} + \Var{m_{k0} b_k}
+> &= \sum_{j=1}^{L} \Var{m_{kj} \nnwt_{kj} x_j} + \Var{m_{0k} \nnintof{k}}
 > && \text{(the variance of a sum of independent terms)}
 > \\
-> &= \sum_{j=1}^{L} W_{kj}^2 x_j^2 \Var{m_{kj}} + b_k^2 \Var{m_{k0}}
+> &= \sum_{j=1}^{L} \nnwt_{kj}^2 x_j^2 \Var{m_{kj}} + \nnintof{k}^2 \Var{m_{0k}}
 > && \text{(a constant factor comes out of a variance squared)}
 > \\
-> &= \sum_{j=1}^{L} W_{kj}^2 x_j^2 \, p (1 - p) + b_k^2 \, p (1 - p)
+> &= \sum_{j=1}^{L} \nnwt_{kj}^2 x_j^2 \, p (1 - p) + \nnintof{k}^2 \, p (1 - p)
 > && \text{(the variance of } \dBernf{1 - p} \text{ is } p (1 - p) \text{)}
 > \\
-> &= p (1 - p) \paren{\sum_{j=1}^{L} W_{kj}^2 x_j^2 + b_k^2}
+> &= p (1 - p) \paren{\sum_{j=1}^{L} \nnwt_{kj}^2 x_j^2 + \nnintof{k}^2}
 > && \text{(factor out } p (1 - p) \text{)}.
 > \end{aligned}
 > \tag{4}$$
@@ -564,12 +564,12 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Definition 4 (DropConnect)** **DropConnect** with [rate](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p \in [0, 1)$ on a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) sets each [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) and each [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) of the layer to 0 independently with probability $p$ at each [training step](../chapters/pytorch-basics.llms.md#def-training-step), when it computes the layer’s [pre-activations](../chapters/feedforward-networks.llms.md#def-pre-activation) [\[9, Sec. 2.2\]](#ref-wan2013regularization), [\[9, Sec. 3.1\]](#ref-wan2013regularization). With weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{W}$, bias $\vecf{b}$ and [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vx$, the pre-activations during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) are
+> **Definition 4 (DropConnect)** **DropConnect** with [rate](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p \in [0, 1)$ on a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) sets each [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) and each [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) of the layer to 0 independently with probability $p$ at each [training step](../chapters/pytorch-basics.llms.md#def-training-step), when it computes the layer’s [pre-activations](../chapters/feedforward-networks.llms.md#def-pre-activation) [\[9, Sec. 2.2\]](#ref-wan2013regularization), [\[9, Sec. 3.1\]](#ref-wan2013regularization). With weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt$, bias $\vnnint$ and [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vx$, the pre-activations during [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) are
 >
-> $$(\matr{M} \odot \matr{W}) \vx + \vecf{m} \odot \vecf{b},
+> $$(\matr{M} \odot \mnnwt) \vx + \vecf{m} \odot \vnnint,
 > \tag{5}$$
 >
-> where every entry of the keep masks $\matr{M}$ and $\vecf{m}$ is drawn from $\dBernf{1 - p}$, afresh at each step, and $\odot$ multiplies entry by entry. Wan et al. [\[9\]](#ref-wan2013regularization) draw a new mask for each training example, and let $p$ denote the probability of keeping a connection rather than dropping it. PyTorch has no DropConnect layer.
+> where $\mnnwt$ has one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per [unit](../chapters/feedforward-networks.llms.md#def-unit), and every entry of the keep masks $\matr{M}$ and $\vecf{m}$ is drawn from $\dBernf{1 - p}$, afresh at each step, and $\odot$ multiplies entry by entry. Wan et al. [\[9\]](#ref-wan2013regularization) draw a new mask for each training example, and let $p$ denote the probability of keeping a connection rather than dropping it. PyTorch has no DropConnect layer.
 
 > **NOTE:**
 >
@@ -605,7 +605,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(mean_error, var_error, all_masks_mb)
 > ```
 >
->     0.011581599712371826 0.042754534631967545 655.36
+>     0.011581659317016602 0.04275437071919441 655.36
 >
 > All $10{,}000$ [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) masks at once would take 655 MB.
 >
@@ -632,7 +632,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(gap_unit, gap_mean, gap_sd, gap_relu_draws, gap_relu_mean, gap_relu_normal)
 > ```
 >
->     32 0.007760780863463879 0.40905213356018066 0.17041268944740295 0.007760780863463879 0.16302907466888428
+>     32 0.007761687505990267 0.40905216336250305 0.17041316628456116 0.007761687505990267 0.1630295217037201
 >
 > Unit 32 has mean pre-activation 0.008 and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 0.409 under DropConnect. Its ReLU averages 0.170 over the draws, but the ReLU of its mean pre-activation is 0.008, because the ReLU is not linear. [Figure 2](#fig-dropconnect) shows its draws: the ReLU sends the negative half to zero, and keeps the positive half. Drawing $1{,}000$ values from a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with the same mean and variance, and [averaging](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) their ReLU, gives 0.163, close to the average over the masks. [Remark 2](#rem-dropconnect) says how Wan et al. [\[9\]](#ref-wan2013regularization) use that at [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) time.
 >
@@ -746,7 +746,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(noise_best_val, best_val_loss)
 > ```
 >
->     0.2462419867515564 0.2795121371746063
+>     0.246241956949234 0.27951210737228394
 >
 > Yes. The lowest validation loss with noise is 0.246, against 0.280 without it. Noise added to the inputs is one of the regularizers *Deep Learning* discusses [\[1, Sec. 7.5\]](#ref-goodfellow2016deep).
 
@@ -782,7 +782,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > print(shift_best_val, best_val_loss, val_acc_plain, val_acc_moved)
 > ```
 >
->     0.3100762665271759 0.2795121371746063 0.925000011920929 0.4300000071525574
+>     0.3100764751434326 0.27951210737228394 0.925000011920929 0.4300000071525574
 >
 > No. The lowest validation loss with shifts is 0.310, against 0.280 without them. A one-pixel move is not a small change for these images. Each pixel counts the ink in a 4-by-4 block of a 32-by-32 bitmap [\[2\]](#ref-alpaydin1998optdigits), so it moves the digit by 4 pixels of the original bitmap. The early-stopped network of [Example 1](#exm-early-stopping) classifies 92.5% of the validation images correctly, but only 43.0% of the same images moved one pixel to the right.
 

@@ -273,7 +273,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), in
 
 A [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) reuses its [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) at every step, and that reuse is also what makes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) hard.
 
-Each example in this section reuses the [toy recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes, which reads the daily returns of the S&P 500 index from the `Smarket` data [\[4, Ch. 4\]](#ref-james2023introduction). The file [`data/smarket.csv`](data/smarket.csv) is a local copy of those data. The [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) has two [unit](../chapters/feedforward-networks.llms.md#def-unit)s, $\matr{W}_h = \begin{bmatrix} 0.5 & -0.4 \\ 0.3 & 0.6 \end{bmatrix}$ and $\vw_x = (1.0, -0.5)$, and its [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) is each day’s return divided by the [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of all of them.
+Each example in this section reuses the [toy recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes, which reads the daily returns of the S&P 500 index from the `Smarket` data [\[4, Ch. 4\]](#ref-james2023introduction). The file [`data/smarket.csv`](data/smarket.csv) is a local copy of those data. The [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) has two [unit](../chapters/feedforward-networks.llms.md#def-unit)s, $\hidwt = \begin{bmatrix} 0.5 & -0.4 \\ 0.3 & 0.6 \end{bmatrix}$ and $\vw_x = (1.0, -0.5)$, and its [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) is each day’s return divided by the [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of all of them.
 
 Code: the toy layer and its input
 
@@ -302,15 +302,15 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Exercise 6 (How the state depends on an earlier state)** Consider the [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-recurrent-layer) of the DATA 471 notes with $f = \tanh$ and write $\va_t = \matr{W}_x \vx_t + \matr{W}_h \vhidval_{t-1} + \vecf{b}$. The Jacobian $\derivf{\vhidval_t}{\vhidval_{t-1}}$ is the $H \times H$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) whose entry $(i,j)$ is $\partial \hidvalof{t,i} / \partial \hidvalof{t-1,j}$.
+> **Exercise 6 (How the state depends on an earlier state)** Consider the [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-recurrent-layer) of the DATA 471 notes with $f = \tanh$ and write $\va_t = \matr{W}_x \vx_t + \hidwt \vhidval_{t-1} + \vecf{b}$. The Jacobian $\derivf{\vhidval_t}{\vhidval_{t-1}}$ is the $H \times H$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) whose entry $(i,j)$ is $\partial \hidvalof{t,i} / \partial \hidvalof{t-1,j}$.
 >
 > Find $\derivf{\vhidval_t}{\vhidval_{t-1}}$.
 
 > **NOTE:**
 >
-> *Solution 6*. The derivative of $\tanh$ is $1 - \tanh^2$, so $\vhidval_t = \tanh(\va_t)$ has the [diagonal](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) Jacobian $\derivf{\vhidval_t}{\va_t} = \matr{D}_t$, where $\matr{D}_t = \diagf{1 - \hidvalof{t,1}^2, \dots, 1 - \hidvalof{t,H}^2}$. Also $\derivf{\va_t}{\vhidval_{t-1}} = \matr{W}_h$. The chain rule multiplies the two:
+> *Solution 6*. The derivative of $\tanh$ is $1 - \tanh^2$, so $\vhidval_t = \tanh(\va_t)$ has the [diagonal](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) Jacobian $\derivf{\vhidval_t}{\va_t} = \matr{D}_t$, where $\matr{D}_t = \diagf{1 - \hidvalof{t,1}^2, \dots, 1 - \hidvalof{t,H}^2}$. Also $\derivf{\va_t}{\vhidval_{t-1}} = \hidwt$. The chain rule multiplies the two:
 >
-> $$\derivf{\vhidval_t}{\vhidval_{t-1}} = \derivf{\vhidval_t}{\va_t}\,\derivf{\va_t}{\vhidval_{t-1}} = \matr{D}_t \matr{W}_h.$$
+> $$\derivf{\vhidval_t}{\vhidval_{t-1}} = \derivf{\vhidval_t}{\va_t}\,\derivf{\va_t}{\vhidval_{t-1}} = \matr{D}_t \hidwt.$$
 
 > **NOTE:**
 >
@@ -324,19 +324,19 @@ print(z_py[:3].round(3))
 >
 > $$\derivf{\vhidval_T}{\vhidval_k}
 >   = \derivf{\vhidval_T}{\vhidval_{T-1}}\, \derivf{\vhidval_{T-1}}{\vhidval_{T-2}} \cdots \derivf{\vhidval_{k+1}}{\vhidval_k}
->   = \matr{D}_T \matr{W}_h\, \matr{D}_{T-1} \matr{W}_h \cdots \matr{D}_{k+1} \matr{W}_h.$$
+>   = \matr{D}_T \hidwt\, \matr{D}_{T-1} \hidwt \cdots \matr{D}_{k+1} \hidwt.$$
 >
-> It is a product of $T - k$ matrices, all built from the one matrix $\matr{W}_h$.
+> It is a product of $T - k$ matrices, all built from the one matrix $\hidwt$.
 
 > **NOTE:**
 >
-> **Lemma 1 (The Jacobian of a tanh recurrent layer’s state is a product of one factor** $\matr{D}_t \matr{W}_h$ per step) For a [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $f = \tanh$ and $\va_t = \matr{W}_x \vx_t + \matr{W}_h \vhidval_{t-1} + \vecf{b}$, let $\matr{D}_t = \diagf{1 - \hidvalof{t,1}^2, \dots, 1 - \hidvalof{t,H}^2}$. Then the Jacobian of the state $\vhidval_t$ with respect to the previous state $\vhidval_{t-1}$ is $\matr{D}_t \matr{W}_h$:
+> **Lemma 1 (The Jacobian of a tanh recurrent layer’s state is a product of one factor** $\matr{D}_t \hidwt$ per step) For a [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $f = \tanh$ and $\va_t = \matr{W}_x \vx_t + \hidwt \vhidval_{t-1} + \vecf{b}$, let $\matr{D}_t = \diagf{1 - \hidvalof{t,1}^2, \dots, 1 - \hidvalof{t,H}^2}$. Then the Jacobian of the [state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) $\vhidval_t$ with respect to the previous state $\vhidval_{t-1}$ is $\matr{D}_t \hidwt$:
 >
-> $$\derivf{\vhidval_t}{\vhidval_{t-1}} = \matr{D}_t \matr{W}_h,$$
+> $$\derivf{\vhidval_t}{\vhidval_{t-1}} = \matr{D}_t \hidwt,$$
 >
-> and for $k < T$, the Jacobian of $\vhidval_T$ with respect to $\vhidval_k$ is a [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) of one factor $\matr{D}_t \matr{W}_h$ per step:
+> and for $k < T$, the Jacobian of $\vhidval_T$ with respect to $\vhidval_k$ is a [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) of one factor $\matr{D}_t \hidwt$ per step:
 >
-> $$\derivf{\vhidval_T}{\vhidval_k} = \matr{D}_T \matr{W}_h\, \matr{D}_{T-1} \matr{W}_h \cdots \matr{D}_{k+1} \matr{W}_h.$$
+> $$\derivf{\vhidval_T}{\vhidval_k} = \matr{D}_T \hidwt\, \matr{D}_{T-1} \hidwt \cdots \matr{D}_{k+1} \hidwt.$$
 
 > **NOTE:**
 >
@@ -356,23 +356,23 @@ print(z_py[:3].round(3))
 >
 > **Exercise 9 (Why the gradient vanishes or explodes (part 1b))** Use the setup of [Exercise 8](#exr-jacobian-bound) and the bound on $\norm{\matr{D}_t}$ from [Solution 8](#sol-jacobian-bound).
 >
-> Bound $\norm{\derivf{\vhidval_T}{\vhidval_k}}$ in terms of $\norm{\matr{W}_h}$.
+> Bound $\norm{\derivf{\vhidval_T}{\vhidval_k}}$ in terms of $\norm{\hidwt}$.
 
 > **NOTE:**
 >
-> *Solution 9*. By [Lemma 1](#lem-state-jacobian), $\derivf{\vhidval_T}{\vhidval_k}$ is a [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) of the factors $\matr{D}_t \matr{W}_h$. The spectral [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of a product is at most the product of the [norms](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm), and $\norm{\matr{D}_t} \le 1$ by [Solution 8](#sol-jacobian-bound), so
+> *Solution 9*. By [Lemma 1](#lem-state-jacobian), $\derivf{\vhidval_T}{\vhidval_k}$ is a [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) of the factors $\matr{D}_t \hidwt$. The spectral [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of a product is at most the product of the [norms](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm), and $\norm{\matr{D}_t} \le 1$ by [Solution 8](#sol-jacobian-bound), so
 >
-> $$\norm{\derivf{\vhidval_T}{\vhidval_k}} \le \prod_{t=k+1}^{T} \norm{\matr{D}_t}\,\norm{\matr{W}_h} \le \norm{\matr{W}_h}^{T-k}.$$
+> $$\norm{\derivf{\vhidval_T}{\vhidval_k}} \le \prod_{t=k+1}^{T} \norm{\matr{D}_t}\,\norm{\hidwt} \le \norm{\hidwt}^{T-k}.$$
 
 > **NOTE:**
 >
 > **Exercise 10 (Why the gradient vanishes or explodes (part 2))** Use the setup of [Exercise 8](#exr-jacobian-bound) and the bound of [Solution 9](#sol-jacobian-bound-part1b).
 >
-> What does the bound say if $\norm{\matr{W}_h} < 1$?
+> What does the bound say if $\norm{\hidwt} < 1$?
 
 > **NOTE:**
 >
-> *Solution 10*. When $\norm{\matr{W}_h} < 1$, the bound $\norm{\matr{W}_h}^{T-k}$ shrinks geometrically in $T - k$. A change in $\vhidval_k$ then has an exponentially small effect on $\vhidval_T$, and so a [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) that depends on $\vhidval_T$ sends exponentially small [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) to the early steps. The [gradient vanishes](../chapters/backpropagation.llms.md#def-vanishing-gradient).
+> *Solution 10*. When $\norm{\hidwt} < 1$, the bound $\norm{\hidwt}^{T-k}$ shrinks geometrically in $T - k$. A change in $\vhidval_k$ then has an exponentially small effect on $\vhidval_T$, and so a [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) that depends on $\vhidval_T$ sends exponentially small [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) to the early steps. The [gradient vanishes](../chapters/backpropagation.llms.md#def-vanishing-gradient).
 
 > **NOTE:**
 >
@@ -382,25 +382,25 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> *Solution 11*. With the identity activation, $\derivf{\vhidval_T}{\vhidval_k} = \matr{W}_h^{T-k}$.
+> *Solution 11*. With the identity activation, $\derivf{\vhidval_T}{\vhidval_k} = \hidwt^{T-k}$.
 
 > **NOTE:**
 >
 > **Exercise 12 (Why the gradient vanishes or explodes (part 4))** Use the setup of [Exercise 8](#exr-jacobian-bound).
 >
-> With the identity activation, what happens to the [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of $\derivf{\vhidval_T}{\vhidval_k}$ if $\matr{W}_h$ has an eigenvalue of absolute value greater than $1$?
+> With the identity activation, what happens to the [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of $\derivf{\vhidval_T}{\vhidval_k}$ if $\hidwt$ has an eigenvalue of absolute value greater than $1$?
 
 > **NOTE:**
 >
-> *Solution 12*. If $\matr{W}_h$ has an eigenvalue $\lambda$ with $\abs{\lambda} > 1$ and eigenvector $\vv$, then $\matr{W}_h^{T-k}\vv = \lambda^{T-k}\vv$, which grows geometrically, so $\norm{\matr{W}_h^{T-k}} \ge \abs{\lambda}^{T-k}$ and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) can explode. With $\tanh$, the factors $\matr{D}_t$ shrink the product, and the bound of [Solution 9](#sol-jacobian-bound-part1b) does not rule out growth: it only limits it.
+> *Solution 12*. If $\hidwt$ has an eigenvalue $\lambda$ with $\abs{\lambda} > 1$ and eigenvector $\vv$, then $\hidwt^{T-k}\vv = \lambda^{T-k}\vv$, which grows geometrically, so $\norm{\hidwt^{T-k}} \ge \abs{\lambda}^{T-k}$ and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) can explode. With $\tanh$, the factors $\matr{D}_t$ shrink the product, and the bound of [Solution 9](#sol-jacobian-bound-part1b) does not rule out growth: it only limits it.
 
 > **NOTE:**
 >
-> **Theorem 1 (The Jacobian of a tanh recurrent layer across** $T - k$ steps has norm at most $\norm{\matr{W}_h}^{T-k}$) For a [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $f = \tanh$ and $k < T$,
+> **Theorem 1 (The Jacobian of a tanh recurrent layer across** $T - k$ steps has norm at most $\norm{\hidwt}^{T-k}$) For a [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $f = \tanh$ and $k < T$,
 >
-> $$\norm{\derivf{\vhidval_T}{\vhidval_k}} \le \norm{\matr{W}_h}^{T-k},$$
+> $$\norm{\derivf{\vhidval_T}{\vhidval_k}} \le \norm{\hidwt}^{T-k},$$
 >
-> whatever the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)s [\[5\]](#ref-bengio1994difficult), [\[6\]](#ref-pascanu2013difficulty). If $\norm{\matr{W}_h} < 1$, the gradient of a loss at step $T$ with respect to earlier states vanishes exponentially in $T - k$.
+> whatever the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)s [\[5\]](#ref-bengio1994difficult), [\[6\]](#ref-pascanu2013difficulty). If $\norm{\hidwt} < 1$, the gradient of a loss at step $T$ with respect to earlier states vanishes exponentially in $T - k$.
 
 > **NOTE:**
 >
@@ -408,7 +408,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Example 1 (Gradient norms over thirty trading days)** Take four hidden units, with $\matr{W}_h = \rho \matr{Q}$ for a rotation matrix $\matr{Q}$, so that $\norm{\matr{W}_h} = \rho$ exactly. Drive the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with the $30$ [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) returns, with [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $(0.5, -0.3, 0.4, 0.2)$ chosen for illustration. Compute $\norm{\derivf{\vhidval_m}{\vhidval_0}}$ for $m = 1, 5, 10, 20, 30$ and $\rho = 0.5, 0.9, 1, 1.5$, and compare it with the bound $\rho^m$.
+> **Example 1 (Gradient norms over thirty trading days)** Take four hidden units, with $\hidwt = \rho \matr{Q}$ for a rotation matrix $\matr{Q}$, so that $\norm{\hidwt} = \rho$ exactly. Drive the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with the $30$ [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) returns, with [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $(0.5, -0.3, 0.4, 0.2)$ chosen for illustration. Compute $\norm{\derivf{\vhidval_m}{\vhidval_0}}$ for $m = 1, 5, 10, 20, 30$ and $\rho = 0.5, 0.9, 1, 1.5$, and compare it with the bound $\rho^m$.
 >
 > ``` python
 > def rot(a):
@@ -474,21 +474,21 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> *Solution 14*. Since $\va_t$ depends on $\vhidval_{t-1}$ through $\matr{W}_h \vhidval_{t-1}$, the chain rule gives $\derivf{\loss}{\vhidval_{t-1}} = \tp{\matr{W}_h}\, \vg_t$. Starting from $\derivf{\loss}{\vhidval_T}$, which the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) supplies, this rule and the rule of [Solution 13](#sol-bptt-weight) produce $\vg_T, \vg_{T-1}, \dots, \vg_1$ in turn.
+> *Solution 14*. Since $\va_t$ depends on $\vhidval_{t-1}$ through $\hidwt \vhidval_{t-1}$, the chain rule gives $\derivf{\loss}{\vhidval_{t-1}} = \tp{\hidwt}\, \vg_t$. Starting from $\derivf{\loss}{\vhidval_T}$, which the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) supplies, this rule and the rule of [Solution 13](#sol-bptt-weight) produce $\vg_T, \vg_{T-1}, \dots, \vg_1$ in turn.
 
 > **NOTE:**
 >
 > **Exercise 15 (The gradient for the shared weights (part 2))** Use the setup of [Exercise 13](#exr-bptt-weight).
 >
-> The matrix $\matr{W}_h$ is used at every step. Find $\derivf{\loss}{\matr{W}_h}$.
+> The matrix $\hidwt$ is used at every step. Find $\derivf{\loss}{\hidwt}$.
 
 > **NOTE:**
 >
-> *Solution 15*. The [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) depends on $\matr{W}_h$ through each $\va_t$, and $(\va_t)_i = \sum_j (\matr{W}_h)_{ij}\, \hidvalof{t-1,j} + \cdots$, so
+> *Solution 15*. The [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) depends on $\hidwt$ through each $\va_t$, and $(\va_t)_i = \sum_j (\hidwt)_{ij}\, \hidvalof{t-1,j} + \cdots$, so
 >
-> $$\derivf{\loss}{(\matr{W}_h)_{ij}} = \sum_{t=1}^{T} \derivf{\loss}{(\va_t)_i}\, \hidvalof{t-1,j} = \sum_{t=1}^{T} (\vg_t)_i\, \hidvalof{t-1,j},
+> $$\derivf{\loss}{(\hidwt)_{ij}} = \sum_{t=1}^{T} \derivf{\loss}{(\va_t)_i}\, \hidvalof{t-1,j} = \sum_{t=1}^{T} (\vg_t)_i\, \hidvalof{t-1,j},
 >   \qquad\text{that is,}\qquad
->   \derivf{\loss}{\matr{W}_h} = \sum_{t=1}^{T} \vg_t\, \tp{\vhidval_{t-1}}.$$
+>   \derivf{\loss}{\hidwt} = \sum_{t=1}^{T} \vg_t\, \tp{\vhidval_{t-1}}.$$
 >
 > Each step contributes one [outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product), and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) is their sum.
 
@@ -496,11 +496,11 @@ print(z_py[:3].round(3))
 >
 > **Theorem 2 (Backpropagation through time: the gradient for the shared weight matrix is a sum of one outer product per step)** Suppose the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss$ depends on a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) only through the last state $\vhidval_T$, and let $\vg_t = \derivf{\loss}{\va_t}$. Then
 >
-> $$\vg_t = \matr{D}_t\, \derivf{\loss}{\vhidval_t}, \qquad \derivf{\loss}{\vhidval_{t-1}} = \tp{\matr{W}_h}\, \vg_t,$$
+> $$\vg_t = \matr{D}_t\, \derivf{\loss}{\vhidval_t}, \qquad \derivf{\loss}{\vhidval_{t-1}} = \tp{\hidwt}\, \vg_t,$$
 >
 > and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) for the [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) shared across steps is
 >
-> $$\derivf{\loss}{\matr{W}_h} = \sum_{t=1}^{T} \vg_t\, \tp{\vhidval_{t-1}}.$$
+> $$\derivf{\loss}{\hidwt} = \sum_{t=1}^{T} \vg_t\, \tp{\vhidval_{t-1}}.$$
 
 > **NOTE:**
 >
@@ -508,7 +508,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Example 2 (Checking the backward recursion on a small layer)** Take a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $H = 2$ [unit](../chapters/feedforward-networks.llms.md#def-unit)s and $T = 3$ steps, [scalar](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar) [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)s, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \sum_i \hidvalof{T,i}$. Compute $\derivf{\loss}{\matr{W}_h}$ by the recursion of [Theorem 2](#thm-bptt), and compare it with a finite difference of the loss:
+> **Example 2 (Checking the backward recursion on a small layer)** Take a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $H = 2$ [unit](../chapters/feedforward-networks.llms.md#def-unit)s and $T = 3$ steps, [scalar](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar) [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)s, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \sum_i \hidvalof{T,i}$. Compute $\derivf{\loss}{\hidwt}$ by the recursion of [Theorem 2](#thm-bptt), and compare it with a finite difference of the loss:
 >
 > ``` python
 > import numpy as np
@@ -550,7 +550,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Example 3 (Checking BPTT against finite differences)** Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $10$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \hidvalof{10,1}$, the first coordinate of the last state. [Example 2](#exm-bptt-gradient-check) checked the recursion of [Theorem 2](#thm-bptt) on a random layer with three steps. This example runs the whole [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) of [Definition 1](#def-bptt) on real returns, over ten steps. Compute $\derivf{\loss}{\matr{W}_h}$ by BPTT, and compare it with a central finite difference in each of the four entries of $\matr{W}_h$.
+> **Example 3 (Checking BPTT against finite differences)** Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $10$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \hidvalof{10,1}$, the first coordinate of the last state. [Example 2](#exm-bptt-gradient-check) checked the recursion of [Theorem 2](#thm-bptt) on a random layer with three steps. This example runs the whole [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) of [Definition 1](#def-bptt) on real returns, over ten steps. Compute $\derivf{\loss}{\hidwt}$ by BPTT, and compare it with a central finite difference in each of the four entries of $\hidwt$.
 >
 > ``` python
 > def last_state(z, W_h, w_x):
@@ -588,7 +588,7 @@ print(z_py[:3].round(3))
 >
 >     2.60640849181204e-11
 >
-> The two methods agree to 3e-11. BPTT needed one backward pass, whereas the finite differences needed two extra forward passes for each of the four entries of $\matr{W}_h$.
+> The two methods agree to 3e-11. BPTT needed one backward pass, whereas the finite differences needed two extra forward passes for each of the four entries of $\hidwt$.
 
 > **NOTE:**
 >
@@ -596,11 +596,11 @@ print(z_py[:3].round(3))
 >
 > $$\sum_{t=T-k+1}^{T} \oprod{\vg_t}{\vhidval_{t-1}} \tag{1}$$
 >
-> in place of $\derivf{\loss}{\matr{W}_h}$.
+> in place of $\derivf{\loss}{\hidwt}$.
 
 > **NOTE:**
 >
-> **Example 4 (Truncating BPTT on the stock-market returns)** Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $30$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \hidvalof{30,1}$, the first coordinate of the last state. Compute [Equation 1](#eq-truncated-bptt) by [truncated BPTT](#def-truncated-bptt) for several truncation lengths $k$, and compare each result with the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) $\derivf{\loss}{\matr{W}_h}$ that [BPTT](#def-bptt) computes, as in [Example 3](#exm-bptt).
+> **Example 4 (Truncating BPTT on the stock-market returns)** Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $30$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \hidvalof{30,1}$, the first coordinate of the last state. Compute [Equation 1](#eq-truncated-bptt) by [truncated BPTT](#def-truncated-bptt) for several truncation lengths $k$, and compare each result with the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) $\derivf{\loss}{\hidwt}$ that [BPTT](#def-bptt) computes, as in [Example 3](#exm-bptt).
 >
 > Show code
 >
@@ -632,7 +632,7 @@ print(z_py[:3].round(3))
 >     10 6.4e-05 3.9e-02
 >     30 0.0e+00 5.9e-05
 >
-> The largest absolute difference in an entry falls from 0.099 at $k = 1$ to 6.4e-05 at $k = 10$, and it is 0 at $k = 30$, where [truncated BPTT](#def-truncated-bptt) computes the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient). The dropped term for step $t \le T - k$ passes the gradient back through $m = T - t \ge k$ steps of the recurrence, and by [Theorem 1](#thm-jacobian-bound) the [Jacobian matrix](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-jacobian-matrix) of those $m$ steps has [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) at most $\norm{\matr{W}_h}^m$, where here $\norm{\matr{W}_h} = 0.72$. Since $\norm{\matr{W}_h} < 1$, the dropped terms add up to at most $c\, \norm{\matr{W}_h}^k$ for a number $c$ that does not depend on $k$, so the difference goes to $0$ at least geometrically in $k$. That bound holds whatever the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input). On these returns, each printed difference is also smaller than $\norm{\matr{W}_h}^k$, which the third column prints.
+> The largest absolute difference in an entry falls from 0.099 at $k = 1$ to 6.4e-05 at $k = 10$, and it is 0 at $k = 30$, where [truncated BPTT](#def-truncated-bptt) computes the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient). The dropped term for step $t \le T - k$ passes the gradient back through $m = T - t \ge k$ steps of the recurrence, and by [Theorem 1](#thm-jacobian-bound) the [Jacobian matrix](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-jacobian-matrix) of those $m$ steps has [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) at most $\norm{\hidwt}^m$, where here $\norm{\hidwt} = 0.72$. Since $\norm{\hidwt} < 1$, the dropped terms add up to at most $c\, \norm{\hidwt}^k$ for a number $c$ that does not depend on $k$, so the difference goes to $0$ at least geometrically in $k$. That bound holds whatever the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input). On these returns, each printed difference is also smaller than $\norm{\hidwt}^k$, which the third column prints.
 
 > **NOTE:**
 >
@@ -640,7 +640,7 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> *Remark 2* (Repairs for exploding gradients). When the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) explodes, [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping) rescales it before the update. Clipping does not help a [vanishing gradient](../chapters/backpropagation.llms.md#def-vanishing-gradient), which is too small to rescale usefully. Initializing $\matr{W}_h$ near an orthogonal matrix keeps $\norm{\matr{W}_h}$ near $1$ at the start of training, as the initializations of [Training Deep Networks](../chapters/training-deep-networks.llms.md#def-he-initialization) do for [fully connected layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected). The more lasting fix changed the architecture, as the next section describes.
+> *Remark 2* (Repairs for exploding gradients). When the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) explodes, [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping) rescales it before the update. Clipping does not help a [vanishing gradient](../chapters/backpropagation.llms.md#def-vanishing-gradient), which is too small to rescale usefully. Initializing $\hidwt$ near an orthogonal matrix keeps $\norm{\hidwt}$ near $1$ at the start of training, as the initializations of [Training Deep Networks](../chapters/training-deep-networks.llms.md#def-he-initialization) do for [fully connected layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected). The more lasting fix changed the architecture, as the next section describes.
 
 # 5 Deep recurrent networks
 
@@ -693,7 +693,7 @@ print(v_h, v_x, sep="\n")
 
 > **NOTE:**
 >
-> **Example 5 (A deep input on the stock-market returns)** Take $\phi\paren{z_t} = \tanhf{\vw_x z_t}$, one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of two [units](../chapters/feedforward-networks.llms.md#def-unit) with the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $\vw_x$ of the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence). Feed $\phi\paren{z_1}, \dots, \phi\paren{z_{30}}$ to the second [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer), [Equation 2](#eq-toy-second-layer), in place of the toy layer’s [states](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state). The result is a [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn) with a [deep input](#def-deep-input). Run it over the first $30$ days, and compare $\phi\paren{z_t}$ with the toy layer run with $\matr{W}_h = \matr{0}$.
+> **Example 5 (A deep input on the stock-market returns)** Take $\phi\paren{z_t} = \tanhf{\vw_x z_t}$, one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of two [units](../chapters/feedforward-networks.llms.md#def-unit) with the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $\vw_x$ of the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence). Feed $\phi\paren{z_1}, \dots, \phi\paren{z_{30}}$ to the second [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer), [Equation 2](#eq-toy-second-layer), in place of the toy layer’s [states](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state). The result is a [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn) with a [deep input](#def-deep-input). Run it over the first $30$ days, and compare $\phi\paren{z_t}$ with the toy layer run with $\hidwt = \matr{0}$.
 >
 > Show code
 >
@@ -715,7 +715,7 @@ print(v_h, v_x, sep="\n")
 >
 >     [-0.443  0.398] True
 >
-> The [state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) on day $30$ is $(-0.443, 0.398)$. The comparison prints True: $\phi$ is the toy layer with no [memory](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state), so this [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) is the two-layer [stacked recurrent network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stacked-rnn) of [Equation 2](#eq-toy-second-layer) with $\matr{W}_h = \matr{0}$ in its first layer. Each day’s $\phi\paren{z_t}$ depends on $z_t$ alone, and only the second layer carries information from one day to the next.
+> The [state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) on day $30$ is $(-0.443, 0.398)$. The comparison prints True: $\phi$ is the toy layer with no [memory](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state), so this [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) is the two-layer [stacked recurrent network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stacked-rnn) of [Equation 2](#eq-toy-second-layer) with $\hidwt = \matr{0}$ in its first layer. Each day’s $\phi\paren{z_t}$ depends on $z_t$ alone, and only the second layer carries information from one day to the next.
 
 > **NOTE:**
 >
@@ -730,7 +730,7 @@ print(v_h, v_x, sep="\n")
 >
 > **Example 6 (A deep transition on the stock-market returns)** Take the [feedforward network](../chapters/feedforward-networks.llms.md#def-feedforward-network)
 >
-> $$\psi\paren{\begin{bmatrix} \vhidval \\ z \end{bmatrix}} = \tanhf{\matr{V}_x \tanhf{\matr{W}_h \vhidval + \vw_x z}}, \tag{5}$$
+> $$\psi\paren{\begin{bmatrix} \vhidval \\ z \end{bmatrix}} = \tanhf{\matr{V}_x \tanhf{\hidwt \vhidval + \vw_x z}}, \tag{5}$$
 >
 > whose [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) is the update of the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence), and whose [output layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-output-layer) uses $\matr{V}_x$ from [Equation 2](#eq-toy-second-layer). Run the [deep-transition recurrent network](#def-deep-transition-rnn) of [Equation 4](#eq-deep-transition-rnn) with this $\psi$ over the first $30$ days, and count its [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter).
 >
@@ -818,13 +818,13 @@ print(v_h, v_x, sep="\n")
 > **Definition 6 (Gated recurrent unit (GRU))** A **gated recurrent unit** (GRU) layer keeps only a [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) $\vhidval_t \in \reals^{H}$, with no separate [cell state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm), and two [gates](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-gate) [\[12\]](#ref-cho2014gru). In the form PyTorch computes [\[13\]](#ref-pytorch_gru),
 >
 > $$\begin{aligned}
-> \vecf{z}_t &= \sigmoidf{\matr{W}_z \vx_t + \matr{U}_z \vhidval_{t-1} + \vecf{b}_z}, &&\text{(update gate)} \\
-> \vecf{r}_t &= \sigmoidf{\matr{W}_r \vx_t + \matr{U}_r \vhidval_{t-1} + \vecf{b}_r}, &&\text{(reset gate)} \\
-> \vecf{u}_t &= \tanhf{\matr{W}_u \vx_t + \vecf{b}_u + \vecf{r}_t \odot \paren{\matr{U}_u \vhidval_{t-1} + \vecf{c}_u}}, &&\text{(candidate)} \\
-> \vhidval_t &= \vecf{z}_t \odot \vhidval_{t-1} + \paren{1 - \vecf{z}_t} \odot \vecf{u}_t.
+> \vupdategate_t &= \sigmoidf{\gateinwt{\updategate} \vx_t + \gatehidwt{\updategate} \vhidval_{t-1} + \gatebias{\updategate}}, &&\text{(update gate)} \\
+> \vresetgate_t &= \sigmoidf{\gateinwt{\resetgate} \vx_t + \gatehidwt{\resetgate} \vhidval_{t-1} + \gatebias{\resetgate}}, &&\text{(reset gate)} \\
+> \vcandval_t &= \tanhf{\gateinwt{\candval} \vx_t + \gatebias{\candval} + \vresetgate_t \odot \paren{\gatehidwt{\candval} \vhidval_{t-1} + \vecf{c}_u}}, &&\text{(candidate)} \\
+> \vhidval_t &= \vupdategate_t \odot \vhidval_{t-1} + \paren{1 - \vupdategate_t} \odot \vcandval_t.
 > \end{aligned}$$
 >
-> Here $\vecf{c}_u$ is a second bias vector, and PyTorch also adds one to $\matr{U}_z \vhidval_{t-1}$ and to $\matr{U}_r \vhidval_{t-1}$. Cho et al. [\[12\]](#ref-cho2014gru) apply the reset gate before the matrix, writing $\matr{U}_u \paren{\vecf{r}_t \odot \vhidval_{t-1}}$ in the candidate, and also put $\vecf{z}_t$ on the old state. Chung et al. [\[14\]](#ref-chung2014empirical) and the [DATA 471 notes](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#rem-gru) put $1 - \vecf{z}_t$ on the old state instead, which swaps the meaning of $\vecf{z}_t$ near 0 and near 1.
+> Here $\vecf{c}_u$ is a second bias vector, and PyTorch also adds one to $\gatehidwt{\updategate} \vhidval_{t-1}$ and to $\gatehidwt{\resetgate} \vhidval_{t-1}$. Cho et al. [\[12\]](#ref-cho2014gru) apply the reset gate before the matrix, writing $\gatehidwt{\candval} \paren{\vresetgate_t \odot \vhidval_{t-1}}$ in the candidate, and also put $\vupdategate_t$ on the old [state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state). Chung et al. [\[14\]](#ref-chung2014empirical) and the [DATA 471 notes](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#rem-gru) put $1 - \vupdategate_t$ on the old state instead, which swaps the meaning of $\vupdategate_t$ near 0 and near 1.
 
 > **NOTE:**
 >

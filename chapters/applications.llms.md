@@ -183,7 +183,7 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 
 > **NOTE:**
 >
-> **Exercise 4 (A low-rank update)** [Fine-tuning](../chapters/cnns.llms.md#def-fine-tuning) a $768 \times 768$ weight matrix $\matr{W}$ trains all of its entries. Suppose instead that the update to $\matr{W}$ is the product $\matr{B}\matr{A}$ of a $768 \times 8$ matrix $\matr{B}$ and an $8 \times 768$ matrix $\matr{A}$. How many numbers does training the update learn?
+> **Exercise 4 (A low-rank update)** [Fine-tuning](../chapters/cnns.llms.md#def-fine-tuning) a $768 \times 768$ weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt$ [trains](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) all of its entries. Suppose instead that the update to $\mnnwt$ is the product $\matr{B}\matr{A}$ of a $768 \times 8$ matrix $\matr{B}$ and an $8 \times 768$ matrix $\matr{A}$. How many numbers does training the update learn?
 
 > **NOTE:**
 >
@@ -199,11 +199,11 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 >
 >     589824 12288 0.020833333333333332
 >
-> $\matr{B}$ and $\matr{A}$ hold 12,288 numbers between them, 2% of the 589,824 in $\matr{W}$. The product $\matr{B}\matr{A}$ is still a $768 \times 768$ matrix, but its [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) is at most 8.
+> $\matr{B}$ and $\matr{A}$ hold 12,288 numbers between them, 2% of the 589,824 in $\mnnwt$. The product $\matr{B}\matr{A}$ is still a $768 \times 768$ matrix, but its [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) is at most 8.
 
 > **NOTE:**
 >
-> **Definition 3 (Low-rank adaptation (LoRA))** **Low-rank adaptation**, or **LoRA**, adapts a [pretrained](../chapters/attention-transformers.llms.md#def-pretraining) layer with weight matrix $\matr{W}_0$ by keeping $\matr{W}_0$ fixed and learning an $m \times r$ matrix $\matr{B}$ and an $r \times n$ matrix $\matr{A}$, where $\matr{W}_0$ is $m \times n$ and the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) $r$ is much smaller than $m$ and $n$. The adapted layer maps $\vx$ to $\matr{W}_0 \vx + \matr{B}\matr{A}\vx$ [\[7, Sec. 4.1\]](#ref-hu2022lora). $\matr{B}$ starts at zero, so the adapted network starts as the pretrained one. Hu et al. [\[7\]](#ref-hu2022lora) also scale $\matr{B}\matr{A}\vx$ by a constant.
+> **Definition 3 (Low-rank adaptation (LoRA))** **Low-rank adaptation**, or **LoRA**, adapts a [pretrained](../chapters/attention-transformers.llms.md#def-pretraining) [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt$ by keeping $\mnnwt$ fixed and learning an $m \times r$ matrix $\matr{B}$ and an $r \times n$ matrix $\matr{A}$, where $\mnnwt$ is $m \times n$ and the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) $r$ is much smaller than $m$ and $n$. The adapted layer [maps](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\vx$ to $\mnnwt \vx + \matr{B}\matr{A}\vx$ [\[7, Sec. 4.1\]](#ref-hu2022lora). $\matr{B}$ starts at zero, so the adapted network starts as the pretrained one. Hu et al. [\[7\]](#ref-hu2022lora) also scale $\matr{B}\matr{A}\vx$ by a constant.
 
 > **NOTE:**
 >
