@@ -2,7 +2,7 @@
 
 #### How the state depends on an earlier state
 
-Consider the [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-recurrent-layer) of the DATA 471 notes with $f = \tanh$ and write $\va_t = \matr{W}_x \vx_t + \hidwt \vhidval_{t-1} + \vecf{b}$. <!-- check-term-links: allow: part of a course name -->
+Consider the [recurrent layer](@lds:eq-recurrent-layer) of the [DATA 471 notes](https://morrison-lab.github.io/lds/) with $f = \tanh$ and write $\va_t = \matr{W}_x \vx_t + \hidwt \vhidval_{t-1} + \vecf{b}$. <!-- check-macro-expansions: allow: an ordinary recurrent layer has no gate -->
 The Jacobian $\derivf{\vhidval_t}{\vhidval_{t-1}}$ is the $H \times H$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) whose entry $(i,j)$ is $\partial \hidvalof{t,i} / \partial \hidvalof{t-1,j}$.
 
 Find $\derivf{\vhidval_t}{\vhidval_{t-1}}$.

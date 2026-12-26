@@ -6,7 +6,7 @@
 
 Take four hidden units, with $\hidwt = \rho \matr{Q}$ for a rotation matrix $\matr{Q}$, so that $\norm{\hidwt} = \rho$ exactly. <!-- check-term-links: allow: a rotation matrix is linked through its norm in the exercise this example works -->
 Drive the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with the $30$ [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) returns, with [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $(0.5, -0.3, 0.4, 0.2)$ chosen for illustration.
-Compute $\norm{\derivf{\vhidval_m}{\vhidval_0}}$ for $m = 1, 5, 10, 20, 30$ and $\rho = 0.5, 0.9, 1, 1.5$, and compare it with the bound $\rho^m$. <!-- check-term-links: allow: a bound in its ordinary sense, an upper limit -->
+Compute $\norm{\derivf{\vhidval_m}{\vhidval_0}}$ for $m = 1, 5, 10, 20, 30$ and $\rho = 0.5, 0.9, 1, 1.5$, and compare it with the bound $\rho^m$. <!-- hybrid-ok: a list of settings to compute, not a result --> <!-- check-term-links: allow: a bound in its ordinary sense, an upper limit -->
 
 ```{python}
 #| code-fold: false

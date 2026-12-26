@@ -2,8 +2,10 @@
 
 #### Multi-head attention
 
+<!-- def-prose-ok: the definition lists the steps of a computation -->
+
 **Multi-head attention** with $h$ [heads](#def-attention-head) runs $h$ copies of [scaled dot-product attention](#def-attention) side by side,
-head $i$ with its own [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt_Q^{(i)}$, $\mnnwt_K^{(i)}$ and $\mnnwt_V^{(i)}$ of size $d \times d / h$. <!-- check-term-links: allow: ordinary sense, not the size of a set -->
+head $i$ with its own [matrices](@lads:def-matrix) $\mnnwt_Q^{(i)}$, $\mnnwt_K^{(i)}$, and $\mnnwt_V^{(i)}$ of size $d \times d / h$.
 It joins the $h$ outputs,
 each $n \times d / h$,
 into one $n \times d$ matrix,

@@ -13,11 +13,11 @@ $$
 \matr{K} = \matr{X} \mnnwt_K,
 \qquad
 \matr{V} = \matr{X} \mnnwt_V,
-$$
+$$ {#eq-self-attention-projections}
 
 and returns $\attentionf{\matr{Q}, \matr{K}, \matr{V}}$,
-where the matrices $\mnnwt_Q$, $\mnnwt_K$ and $\mnnwt_V$,
-of size $d \times d_k$, $d \times d_k$ and $d \times d_v$,
+where the matrices $\mnnwt_Q$, $\mnnwt_K$, and $\mnnwt_V$,
+of size $d \times d_k$, $d \times d_k$, and $d \times d_v$,
 are [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) learned in training
 [@vaswani2017attention, section 3.2.3].
 Each position's output is a weighted average over every position of the sequence,
