@@ -15,7 +15,7 @@ The order of topics in these notes follows Brian Hutchinson’s CSCI 481/581, us
 
 ## 1.1 Plan for this lecture
 
-[Deep learning](../chapters/course-overview.llms.md#def-deep-learning) reuses the pieces of supervised learning from DATA 371 and DATA 471, which [lds](https://morrison-lab.github.io/lds/) covers in full. This lecture reviews three of them on the handwritten digits from the [course overview](../chapters/course-overview.llms.md), then shows where each one reappears in deep learning:
+[Deep learning](../chapters/course-overview.llms.md#def-deep-learning) reuses the pieces of supervised learning from DATA 371 and DATA 471, which the [DATA 471 notes](https://morrison-lab.github.io/lds/) cover in full. This lecture reviews three of them on the handwritten digits from the [course overview](../chapters/course-overview.llms.md), then shows where each one reappears in deep learning:
 
 1.  the parts of a learning problem: a set of candidate rules, the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) that pick one out, and a [loss function](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function);
 2.  why models are trained on a smooth loss rather than on their [error rate](https://morrison-lab.github.io/lds/chapters/first-model.html#def-error-rate);
@@ -42,10 +42,16 @@ images = pixels.reshape(-1, 8, 8)
 
 center_ink = images[:, 2:6, 3:5].mean(axis=(1, 2))
 left_ink = images[:, 2:6, 0:3].mean(axis=(1, 2))
-print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
+print(
+    f"shape of images: {images.shape}\n"
+    f"center ink of the first five: {center_ink[:5].round(2)}\n"
+    f"left ink of the first five: {left_ink[:5].round(2)}"
+)
 ```
 
-    (1797, 8, 8) [ 0.38 15.88 11.38  8.25  9.12] [5.17 2.25 3.58 0.42 4.  ]
+    shape of images: (1797, 8, 8)
+    center ink of the first five: [ 0.38 15.88 11.38  8.25  9.12]
+    left ink of the first five: [5.17 2.25 3.58 0.42 4.  ]
 
 # 2 The parts of a learning problem
 
@@ -175,18 +181,20 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 > best_cutoffs = cutoffs[lowest]
 > # A new stretch of lowest error starts wherever `lowest` turns from False to True.
 > n_stretches = np.sum(np.diff(lowest.astype(int)) == 1) + int(lowest[0])
-> print(error_rate.min(), best_cutoffs.min(), best_cutoffs.max(), n_stretches)
+> ink_values = np.unique(ink_01)
+> n_ink_values = len(ink_values)
+>
+> print(
+>     f"lowest error rate: {error_rate.min():.3f}\n"
+>     f"cutoffs that reach it: {best_cutoffs.min():.2f} to {best_cutoffs.max():.2f}, "
+>     f"in {n_stretches} stretches\n"
+>     f"values that the center ink takes: {n_ink_values}"
+> )
 > ```
 >
->     0.022222222222222223 5.63 6.49 3
->
-> Show code
->
-> ``` python
-> print(len(np.unique(ink_01)))
-> ```
->
->     99
+>     lowest error rate: 0.022
+>     cutoffs that reach it: 5.63 to 6.49, in 3 stretches
+>     values that the center ink takes: 99
 >
 > No. The curve in [Figure 1](#fig-error-rate-curve) is a staircase. The [error rate](https://morrison-lab.github.io/lds/chapters/first-model.html#def-error-rate) changes only where $\param$ crosses one of the 99 values that the center ink takes, and it is flat everywhere in between, so its slope is 0 wherever the slope exists. Gradient descent would never move.
 >
@@ -196,18 +204,13 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 
 > **NOTE:**
 >
-> **Exercise 6 (The log loss against the cutoff)** Swap the 0-or-1 rule for a soft version, which gives each image a probability of being a 1:
+> **Exercise 6 (The log loss against the cutoff)** Swap the 0-or-1 rule for a soft version. It gives an image with [center ink](../chapters/course-overview.llms.md#sol-zero-or-one) $\predvar$ the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\hprob$ of being a 1:
 >
 > $$\hprob = \sigmoidf{\predvar - \param},$$
 >
-> where
+> where $\param$ is still the [cutoff](https://morrison-lab.github.io/lds/chapters/metrics.html#def-threshold), and $\sigmoid$ is the [logistic function](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#exm-logistic-function), $\sigmoidf{\predvar - \param} = 1 / (1 + \expf{\param - \predvar})$.
 >
-> - $\predvar$ is the image’s [center ink](../chapters/course-overview.llms.md#sol-zero-or-one),
-> - $\param$ is the cutoff, the rule’s one [parameter](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter),
-> - $\sigmoid$ is the [logistic function](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#exm-logistic-function), $\sigmoidf{z} = 1 / (1 + \expf{-z})$,
-> - and $\hprob$ is the probability the rule gives that the image is a 1.
->
-> Among the 0s and 1s, plot the mean [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss) of this rule against $\param$, over the cutoffs of [Exercise 4](#exr-error-rate-curve).
+> Plot the mean [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss) of this rule on the images of 0s and 1s against $\param$, over the cutoffs of [Exercise 4](#exr-error-rate-curve).
 
 > **NOTE:**
 >
@@ -249,10 +252,16 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 > ``` python
 > c_log = cutoffs[log_loss.argmin()]
 > error_at_c_log = np.mean((ink_01 > c_log) != is_one)
-> print(c_log, log_loss.min(), error_at_c_log)
+> print(
+>     f"cutoff with the lowest log loss: {c_log:.2f}\n"
+>     f"mean log loss there: {log_loss.min():.3f}\n"
+>     f"error rate there: {error_at_c_log:.3f}"
+> )
 > ```
 >
->     6.6000000000000005 0.053815807670509946 0.030555555555555555
+>     cutoff with the lowest log loss: 6.60
+>     mean log loss there: 0.054
+>     error rate there: 0.031
 >
 > Yes. The curve in [Figure 2](#fig-log-loss-curve) is smooth, with one lowest point. Its slope is nonzero at every other cutoff, so a small enough step against the slope always goes downhill, and gradient descent has a direction to follow.
 >
@@ -293,10 +302,14 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 > )
 > acc_mean_train = accuracy(nearest(hand_features[train], means), labels[train])
 > acc_mean_test = accuracy(nearest(hand_features[test], means), labels[test])
-> print(len(train), len(test), round(acc_mean_train, 3), round(acc_mean_test, 3))
+> print(
+>     f"training set: {len(train)} images, {acc_mean_train:.3f} right\n"
+>     f"test set: {len(test)} images, {acc_mean_test:.3f} right"
+> )
 > ```
 >
->     898 899 0.468 0.485
+>     training set: 898 images, 0.468 right
+>     test set: 899 images, 0.485 right
 >
 > The rule gets 46.8% of the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) right and 48.5% of the [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set). The two shares are close: ten digit averages, twenty numbers in all, leave the rule little room to fit the training set’s quirks, so its [training error](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-error) says roughly what its [test error](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-error) will be.
 >
@@ -348,14 +361,18 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 > acc_nn_test = accuracy(
 >     labels[train][nearest(hand_features[test], train_features)], labels[test]
 > )
-> print(round(acc_nn_train, 3), round(acc_nn_test, 3))
+> print(
+>     f"training set: {acc_nn_train:.3f} right\n"
+>     f"test set: {acc_nn_test:.3f} right"
+> )
 > ```
 >
->     0.964 0.415
+>     training set: 0.964 right
+>     test set: 0.415 right
 >
 > The rule gets 96.4% of the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) right, but only 41.5% of the [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set), worse than the 48.5% of the digit-average rule in [Solution 8](#sol-held-out-averages). On the training set, each image’s nearest neighbor is usually itself, so the rule mostly recalls labels it has already seen. It falls short of 100% only where images of different digits share both [feature](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature) values.
 >
-> This rule has learned the training images themselves rather than what the digits look like, which lds calls [overfitting](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-overfitting). Deep networks are flexible enough to memorize their training sets too, even when the labels are assigned at random [\[2\]](#ref-zhang2017rethinking), so these notes judge every network on images it was not trained on.
+> This rule has learned the training images themselves rather than what the digits look like, which the DATA 471 notes call [overfitting](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-overfitting). Deep networks are flexible enough to memorize their training sets too, even when the labels are assigned at random [\[2\]](#ref-zhang2017rethinking), so these notes judge every network on images it was not trained on.
 
 ## 4.2 The number of neighbors
 
@@ -387,15 +404,13 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 >
 > Suppose that in the rule of [Exercise 9](#exr-nearest-image), the $k$ nearest images vote instead, and the digit with the most votes is the [label](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable). In [Figure 3](#fig-neighbor-count), 600 images of the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set) vote, and the other 298 are a [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set).
 >
-> Why is the rule so poor on both sets at $k = 600$?
->
 > > **NOTE:**
 > >
 > > Show code
 > >
 > > ``` python
 > > fig, ax = plt.subplots(
-> >     figsize=(6, 2.5), layout="constrained", subplot_kw={"ylim": (0, 1.02)}
+> >     figsize=(6, 2.1), layout="constrained", subplot_kw={"ylim": (0, 1.02)}
 > > )
 > > ax.plot(ks, acc_voters, marker="o", label="images that vote")
 > > ax.plot(ks, acc_validation, marker="s", linestyle="--", label="validation set")
@@ -410,6 +425,8 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 > > [![Two lines of accuracy against the number of neighbors, from 1 to 600 on a log scale. The line for the images that vote starts near 1 and falls all the way. The validation line starts below one half, rises a little, stays nearly flat just above one half from 10 to 50 neighbors, and falls to about one tenth at 600. The two lines are far apart at 1 neighbor and close together from 10 on.](ml-review_files/figure-html/unnamed-chunk-16-5.png)](ml-review_files/figure-html/unnamed-chunk-16-5.png "Figure 3: The accuracy of the voting rule on the 600 images that vote and on the validation set, for 13 values of k from 1 to 600. ")
 > >
 > > Figure 3: The [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) of the voting rule on the 600 images that vote and on the [validation set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set), for 13 values of $k$ from 1 to 600.
+>
+> Why is the rule so poor on both sets at $k = 600$?
 
 > **NOTE:**
 >
@@ -430,11 +447,11 @@ print(images.shape, center_ink[:5].round(2), left_ink[:5].round(2))
 > | Training loss | [Log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss) of the soft rule | [Cross-entropy](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss), the log loss of a [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#sec-multiclass) output |
 > | Fitting | A search over a grid of cutoffs | [Stochastic gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#sec-sgd) on minibatches of the loss |
 > | Settings | The [hyperparameter](https://morrison-lab.github.io/lds/chapters/model-selection.html#def-hyperparameter) $k$, the number of neighbors | The number of [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) and the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) |
-> | Judging | [Accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) of the digit-average and nearest-neighbor rules on a held-out [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set) | Accuracy on held-out images |
+> | Judging | [Accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) on a [held-out](https://morrison-lab.github.io/sds/model-validation.html#def-held-out-set) [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set) | Accuracy on held-out images |
 >
 > Table 2: Each piece of a learning problem on this page, and its counterpart in a deep network.
 
-The math these pieces rest on, derivatives and gradients, matrices, and probability, is reviewed in lds’s [math prerequisites](https://morrison-lab.github.io/lds/chapters/math-prereqs.html) and [probability](https://morrison-lab.github.io/lds/chapters/probability.html) chapters.
+The math these pieces rest on, derivatives and gradients, matrices, and probability, is reviewed in the DATA 471 notes’ [math prerequisites](https://morrison-lab.github.io/lds/chapters/math-prereqs.html) and [probability](https://morrison-lab.github.io/lds/chapters/probability.html) chapters.
 
 > **NOTE:**
 >
