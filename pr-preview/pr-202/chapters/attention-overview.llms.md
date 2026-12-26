@@ -172,7 +172,7 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
   - The vectors that get averaged are the [values](../chapters/attention-transformers.llms.md#def-value).
 
-- The definition of [scaled dot-product attention](../chapters/attention-transformers.llms.md#def-attention) writes steps 1 to 3 as one [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression). It also divides each score by $\sqrt{d_k}$ before the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax), where $d_k$ is the number of entries in each query. The solution to the exercise [Why divide by](../chapters/attention-transformers.llms.md#exr-dot-variance) $\sqrt{d_k}$? derives the division by $\sqrt{d_k}$
+- The [definition of scaled dot-product attention](../chapters/attention-transformers.llms.md#def-attention) writes steps 1 to 3 as one [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression). It also divides each score by $\sqrt{d_k}$ before the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax), where $d_k$ is the number of entries in each query. The solution to the exercise [Why divide by](../chapters/attention-transformers.llms.md#exr-dot-variance) $\sqrt{d_k}$? derives the division by $\sqrt{d_k}$
 
 ## 4.5 Where are the trainable parameters?
 
@@ -266,7 +266,7 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
 # 7 From blocks to large language models
 
-- [Transformer blocks](../chapters/attention-transformers.llms.md#def-transformer-block) take a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of vectors and return a sequence of vectors of the same [shape](../chapters/pytorch-basics.llms.md#def-shape). They therefore stack, with each one reading the output of the one before it
+- [Transformer blocks](../chapters/attention-transformers.llms.md#def-transformer-block) take a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) and return a sequence of vectors of the same [shape](../chapters/pytorch-basics.llms.md#def-shape). They therefore stack, with each one reading the output of the one before it
 
 - A stack of them is the main body of a [large language model](../chapters/applications.llms.md#def-large-language-model). To [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) the next [token](#def-token), we take the final-layer vector at the last position and pass it through one more linear [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with a [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax), producing a distribution over the whole vocabulary
 
