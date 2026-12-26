@@ -1,8 +1,9 @@
 # Settings for gha's content-checks.yml, which runs every bundled diff-scoped
 # content check in one job (reference page:
 # https://morrison-lab.github.io/gha/reference/content-checks.html).
-# The checks this repository already runs through its own caller workflows
-# are off here; the bundle runs the rest, and any check gha adds later,
+# A check is off here when this repository already runs it another way,
+# or when it does not fit this repository.
+# The bundle runs its other checks, and any check gha adds to it later,
 # with no change to this repository.
 defaults:
   paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**'
@@ -12,11 +13,13 @@ checks:
   check-duplicate-definitions: false
   check-index-parens: false
   check-new-line-breaks: false
-  # tools/check_list_markers.py applies the same rule, in check-list-markers.yml.
+  # tools/check_list_markers.py applies a stricter form of this rule, in
+  # check-list-markers.yml.
   check-list-markers: false
-  # tools/check_example_after_def.py applies the same rule to every page, in
-  # check-examples-after-defs.yml.
-  check-example-placement: false
+  # check-examples-after-defs.yml already reports a missing example, the
+  # fourth rule of this check.
+  check-example-placement:
+    rules: 'misplaced-example,orphan-example,stray-example'
   check-self-credits: false
   check-term-links: false
   # Most scripts in tools/ define several functions, and this check judges a
