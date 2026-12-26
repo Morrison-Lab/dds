@@ -16,8 +16,8 @@ checks:
   # tools/check_list_markers.py applies a stricter form of this rule, in
   # check-list-markers.yml.
   check-list-markers: false
-  # check-examples-after-defs.yml already reports a missing example, the
-  # fourth rule of this check.
+  # check-examples-after-defs.yml already applies this check's other rule,
+  # missing-example.
   check-example-placement:
     rules: 'misplaced-example,orphan-example,stray-example'
   check-self-credits: false
