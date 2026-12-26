@@ -12,7 +12,7 @@ with torch.no_grad():
     _ = quarter_conv.weight.fill_(1 / 4)
     conv_pool_diff = quarter_conv(x_test) - nn.AvgPool2d(2)(x_test)
 conv_pool_gap = conv_pool_diff.abs().max().item()
-print(conv_pool_gap)
+print("largest gap:", conv_pool_gap)
 ```
 
 ```{python}

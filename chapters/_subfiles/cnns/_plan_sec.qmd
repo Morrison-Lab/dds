@@ -5,11 +5,9 @@ with [padding](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-padd
 and [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel).
 This lecture puts them to work in PyTorch:
 
-1.  the [shape](pytorch-basics.qmd#def-shape)s that `nn.Conv2d` takes and returns,
-    and how pooling and stride shrink an image; <!-- check-term-links: allow: a picture, not the image of a function -->
-2.  how far across the image one output of a stack of layers can see;
-3.  what happens to a convolutional network, and to an [MLP](feedforward-networks.qmd#def-feedforward-network), when a digit moves by one pixel;
-4.  the architectures built from these layers,
-    where they keep their [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter),
+1.  the [shapes](pytorch-basics.qmd#def-shape) that `nn.Conv2d` takes and returns;
+2.  how much of the [input](@pds:def-input) one output can see;
+3.  what moving a digit by one pixel does to a [convolutional network](@lds:def-cnn) and to an [MLP](feedforward-networks.qmd#def-feedforward-network);
+4.  where well-known architectures keep their [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter),
     and two kinds of layer that save weights;
 5.  reusing a network trained on one task to start another.

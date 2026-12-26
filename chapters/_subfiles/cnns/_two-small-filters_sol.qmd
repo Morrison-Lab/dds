@@ -1,10 +1,19 @@
 ::: {#sol-two-small-filters}
 
+<!-- check-literal-math-letters: ignore-file: k, C and L are the filter size, channel count and layer count, which have no macros -->
+
 A $k \times k$ layer from $C$ [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) to $C$ channels has one $k \times k \times C$ [filter](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) per output [channel](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel),
 so $k^2 C^2$ weights.
-Two $3 \times 3$ layers have $2 \times 9 C^2 = 18 C^2$ weights,
-and one $5 \times 5$ layer has $25 C^2$.
-So the two small layers have fewer weights,
+The two designs therefore have these numbers of weights:
+
+$$
+\begin{aligned}
+\text{two } 3 \times 3 \text{ layers:} && 2 \cd 3^2 C^2 &= 18 C^2\\
+\text{one } 5 \times 5 \text{ layer:} && 5^2 C^2 &= 25 C^2
+\end{aligned}
+$$ {#eq-two-small-filters}
+
+The two small layers have fewer weights,
 `r sprintf("%.0f", 100 * 18 / 25)`% as many.
 They can also apply an [activation function](feedforward-networks.qmd#def-activation-function) between them,
 as `make_cnn()` does,
@@ -18,7 +27,8 @@ small = nn.Sequential(nn.Conv2d(channels, channels, 3), nn.Conv2d(channels, chan
 large = nn.Conv2d(channels, channels, 5)
 small_weights = sum(layer.weight.numel() for layer in small)
 large_weights = large.weight.numel()
-print(small_weights, large_weights)
+print("two small layers:", small_weights)
+print("one large layer:", large_weights)
 ```
 
 For $C = `r py$channels`$,

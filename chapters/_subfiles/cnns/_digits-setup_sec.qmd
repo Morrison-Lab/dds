@@ -67,7 +67,8 @@ def n_params(net):
     return sum(p.numel() for p in net.parameters())
 
 
-print(x_train.shape, x_test.shape)
+print("training images:", tuple(x_train.shape))
+print("test images:", tuple(x_test.shape))
 ```
 
 The exercises use the UCI optical digits [@alpaydin1998optdigits],

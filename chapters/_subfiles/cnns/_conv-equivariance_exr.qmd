@@ -1,0 +1,20 @@
+::: {#exr-conv-equivariance}
+
+#### Shifting the input of any convolution
+
+<!-- check-literal-math-letters: ignore-file: the DATA 471 notes define a convolution with the letters X, K, k and b -->
+
+<!-- no-figure: the exercise asks for a proof -->
+
+To leave the edges out,
+let an image $X$ have a pixel $X_{ij}$ for every pair of [integers](@mcs:def-integers) $i$ and $j$.
+A shift $\tau$ by $s$ rows and $t$ columns gives the image with pixels $\tau(X)_{ij} = X_{i - s, j - t}$. <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+A [convolution](@lds:def-convolution) with a $k \times k$ [filter](@lds:def-filter) $K$, [bias](@lads:def-affine-offset) $b$, and [stride](@lds:def-stride) 1 gives:
+
+$$
+f(X)_{ij} = b + \sumto{u}{k} \sumto{v}{k} K_{uv} \, X_{i + u - 1, j + v - 1}.
+$$ {#eq-conv-all-integers}
+
+Show that $f$ is [translation equivariant](#def-equivariance).
+
+:::

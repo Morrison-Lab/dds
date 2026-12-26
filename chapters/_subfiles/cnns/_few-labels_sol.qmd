@@ -8,7 +8,7 @@ for draw in range(n_draws):
     net = train(make_cnn(n_classes=5, seed=2), x_few, y_few, n_epochs=30)
     scratch_accs.append(accuracy(net, x_high_test, y_high_test))
 scratch_acc = np.mean(scratch_accs)
-print(np.round(scratch_accs, 3))
+print("accuracy per draw:", np.round(scratch_accs, 2))
 ```
 
 Averaged over the `r py$n_draws` draws,

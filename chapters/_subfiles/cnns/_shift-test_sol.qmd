@@ -8,7 +8,6 @@ cnn_acc = accuracy(cnn, x_test, y_test)
 cnn_shift_acc = accuracy(cnn, shift_right(x_test), y_test)
 mlp_acc = accuracy(mlp, x_test, y_test)
 mlp_shift_acc = accuracy(mlp, shift_right(x_test), y_test)
-print(cnn_acc, cnn_shift_acc, mlp_acc, mlp_shift_acc)
 ```
 
 ```{python}

@@ -11,7 +11,7 @@ for draw in range(n_draws):
 frozen_acc = np.mean(frozen_accs)
 n_wins = sum(f > s for f, s in zip(frozen_accs, scratch_accs))
 n_head = n_params(net[-1])
-print(np.round(frozen_accs, 3))
+print("accuracy per draw:", np.round(frozen_accs, 2))
 ```
 
 ```{python}
