@@ -1067,8 +1067,8 @@ but the chain rule works for any variable it is applied to.
 Run the same backward sweep one step further, across $\mnnwt$,
 and it returns the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) with respect to the **[input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)**:
 
-$$\derivf{\loss}{\vx_{1:\ninputvars}}
-  = \mnnwt_{1:\ninputvars,\,:}\;\vbackerr^{\,a}.$$ {#eq-input-gradient}
+<!-- check-literal-math-letters: allow: the superscript a names the pre-activations, as in the DATA 571 notes -->
+$$\derivf{\loss}{\vx_{1:\ninputvars}} = \mnnwt_{1:\ninputvars,\,:}\;\vbackerr^{\,a}.$$ {#eq-input-gradient}
 
 That crossing is the one the
 [hidden-gradient exercise](https://morrison-lab.github.io/lds/chapters/backpropagation.html#exr-hidden-gradient)

@@ -12,3 +12,5 @@ At $s = 1$ the [bias](https://morrison-lab.github.io/mds/algebra-polynomials.htm
 so the gradient there still falls towards layer $1$.
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: g is the growth factor per layer and s the scale of the starting weights, which have no macros -->

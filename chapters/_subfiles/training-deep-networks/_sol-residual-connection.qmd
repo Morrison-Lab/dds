@@ -18,3 +18,5 @@ $$\vbackerr^{(k)} = f'\paren{\va^{(k)}} \odot \vhidgrad^{(k)},
     + \mnnwtof{k}_{1:L,:} \, \vbackerr^{(k)}.$$ {#eq-residual-recursion}
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: k and L index layers and count units, F, I and f are a diagonal matrix, the identity and an activation, and they have no macros here -->

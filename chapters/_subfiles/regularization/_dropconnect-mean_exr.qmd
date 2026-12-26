@@ -31,3 +31,5 @@ Use [linearity of expectation](https://morrison-lab.github.io/pds/expectation.ht
 :::
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: k, j and L index and count connections, m, u and a are this exercise's own quantities, and they have no macros -->

@@ -8,3 +8,5 @@ $$\vhidgrad^{(1)}
     \paren{I + \mnnwtof{K}_{1:L,:} F^{(K)}} \vhidgrad^{(K)}.$$ {#eq-residual-product}
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: k and L index layers and count units, F, I and f are a diagonal matrix, the identity and an activation, and they have no macros here -->

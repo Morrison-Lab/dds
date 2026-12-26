@@ -30,3 +30,5 @@ and do not rescale the kept ones
 [@wan2013regularization, section 3.1].
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: k, j and L index and count connections, m is a keep indicator and p the drop rate, and they have no macros -->

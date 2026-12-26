@@ -2,6 +2,8 @@
 
 #### Glorot initialization
 
+<!-- wiktionary-link: allow: the name comes from the cited paper's first author, and initialization is an ordinary word here -->
+
 **Glorot initialization** takes the scale of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)'s [random](https://morrison-lab.github.io/pds/notation.html#def-random) [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) from the layer's [shape](pytorch-basics.qmd#def-shape) rather than from experiment [@glorot2010understanding].
 For a layer with $n_{\text{in}}$ [inputs](@pds:def-input) and $n_{\text{out}}$ outputs, draw each weight with [mean](@lads:def-mean) zero and <!-- hybrid-ok: the display gives the variance; the sentence only names the counts in it -->
 
@@ -11,3 +13,5 @@ which is a [standard deviation](https://morrison-lab.github.io/pds/variance-cova
 or bounds $\pm\sqrt{6/(n_{\text{in}} + n_{\text{out}})}$ for the uniform draw the original paper states. <!-- check-term-links: allow: bounds used in the ordinary sense -->
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: n here counts a layer's inputs or outputs, not observations, and has no macro -->

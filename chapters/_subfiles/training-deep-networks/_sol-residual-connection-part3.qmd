@@ -8,3 +8,5 @@ A plain stack has no such default: to pass its [input](https://morrison-lab.gith
 each layer would have to learn the identity from its [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter). <!-- check-term-links: allow: the identity map, which has no definition div -->
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: k and L index layers and count units, F, I and f are a diagonal matrix, the identity and an activation, and they have no macros here -->

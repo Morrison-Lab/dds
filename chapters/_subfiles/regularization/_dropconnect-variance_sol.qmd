@@ -29,3 +29,5 @@ written for a whole [layer](https://morrison-lab.github.io/lds/chapters/neural-n
 [@wan2013regularization, section 3.2].
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: k, j and L index and count connections, m is a keep indicator and p the drop rate, and they have no macros -->

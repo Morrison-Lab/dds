@@ -9,3 +9,5 @@ With $f = \relu$, set every [weight](@lds:def-parameter) in $\mnnwtof{2}, \ldots
 What does the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) compute?
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: f is a block's function and K the number of blocks, which have no macros -->
