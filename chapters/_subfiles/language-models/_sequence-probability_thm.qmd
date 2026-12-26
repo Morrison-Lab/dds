@@ -1,0 +1,17 @@
+::: {#thm-sequence-probability}
+
+#### The probability of a sequence is the product of its next-symbol probabilities
+
+<!-- check-literal-math-letters: ignore-file: n, t and x index and name the symbols of a sequence, as in the definition of a language model -->
+
+A [language model](#def-language-model) gives a [sequence](@mcs:def-sequence) $x_1, \dots, x_n$ the product of its next-symbol [probabilities](@pds:def-probability) as its probability: <!-- check-prose-symbols: allow: the display that follows writes both -->
+
+$$
+\Prf{X_1 = x_1, \dots, X_n = x_n} = \prodto{t}{n} \condPr{X_t = x_t}{x_1, \dots, x_{t-1}}.
+$$ {#eq-sequence-probability}
+
+:::
+
+::: proof
+By the [chain rule of probability](@pds:thm-chain-rule-events), as in @sol-chain for three symbols.
+:::

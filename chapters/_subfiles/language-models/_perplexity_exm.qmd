@@ -2,11 +2,14 @@
 
 #### Perplexity of the two counting models
 
+<!-- no-figure: the example compares two numbers -->
+
 ```{python}
 #| code-fold: show
 bigram_ppl = math.exp(bigram_nll)
 uniform_ppl = math.exp(uniform_nll)
-print(bigram_ppl, uniform_ppl)
+print(f"bigram perplexity:  {bigram_ppl:.1f}")
+print(f"uniform perplexity: {uniform_ppl:.1f}")
 ```
 
 On the validation text after its first character,

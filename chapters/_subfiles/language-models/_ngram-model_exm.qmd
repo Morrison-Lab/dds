@@ -2,14 +2,16 @@
 
 #### A trigram model of the training text
 
+<!-- no-figure: the example reports four counts and one share -->
+
 ```{python}
 #| code-fold: show
 pair_runs, triples = count_runs(2)
 n_th, n_the = pair_runs["th"], triples["the"]
 p_e_after_th = n_the / n_th
 n_pairs_seen, n_pairs_possible = len(pair_runs), n_chars ** 2
-print(n_th, n_the, p_e_after_th)
-print(n_pairs_seen, n_pairs_possible)
+print(f"th: {n_th}, the: {n_the}, share: {p_e_after_th:.2f}")
+print(f"pairs seen: {n_pairs_seen} of {n_pairs_possible}")
 ```
 
 Using two earlier characters makes an [$n$-gram model](#def-ngram-model) with $n = 3$.

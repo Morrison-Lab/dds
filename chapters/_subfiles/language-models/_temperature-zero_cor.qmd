@@ -1,0 +1,19 @@
+::: {#cor-temperature-zero}
+
+#### The most likely symbol takes all the probability as the temperature falls to 0
+
+<!-- check-literal-math-letters: ignore-file: T is the temperature and p_i(T) a probability, as this section defines them -->
+
+By @thm-temperature-ratio,
+if symbol $i$ is more likely than every other symbol,
+then symbol $i$ takes all the [probability](@pds:def-probability) $p_i(T)$ as the [temperature](#def-temperature) $T$ falls to 0:
+
+$$
+\lim_{T \to 0^+} p_i(T) = 1.
+$$ {#eq-temperature-zero}
+
+:::
+
+::: proof
+By @sol-temperature-zero.
+:::

@@ -1,0 +1,22 @@
+::: {#sol-temperature-zero}
+
+<!-- check-literal-math-letters: ignore-file: T is the temperature and p_i(T) a probability, as this section defines them -->
+
+The [sum](@mds:def-summation) of all the [probabilities](@pds:def-probability) $p_j(T)$ is 1.
+Divide both sides by $p_i(T)$ and apply @thm-temperature-ratio:
+
+$$
+\begin{aligned}
+\frac{1}{p_i(T)}
+&= \sum_j \frac{p_j(T)}{p_i(T)}
+&& \text{(divide by } p_i(T) \text{)}\\
+&= 1 + \sum_{j \ne i} \paren{\frac{p_j(1)}{p_i(1)}}^{1/T}
+&& \text{(ratios at temperature } T \text{)}
+\end{aligned}
+$$ {#eq-temperature-inverse}
+
+Each [ratio](@mds:def-ratio) in the last sum is below 1,
+and $1/T$ grows without [bound](@mcs:def-bound) as $T$ falls to 0,
+so each term goes to 0, and $1 / p_i(T)$ and $p_i(T)$ go to 1.
+
+:::

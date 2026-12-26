@@ -1,0 +1,18 @@
+::: {#exm-perplexity-root}
+
+#### The perplexity of the uniform model
+
+<!-- check-literal-math-letters: ignore-file: n, t and x index and name the symbols of a sequence, as in the definition of a language model -->
+
+<!-- no-figure: the example is one line of algebra -->
+
+The uniform [model](@lds:def-model) of @exm-language-model gives a string of $n$ characters [probability](@pds:def-probability) $(1 / `r py$n_chars`)^n$.
+So its [perplexity](#def-perplexity) is
+
+$$
+\paren{(1 / `r py$n_chars`)^n}^{-\frac{1}{n}} = `r py$n_chars`,
+$$ {#eq-uniform-perplexity}
+
+the number of characters, whatever the string.
+
+:::

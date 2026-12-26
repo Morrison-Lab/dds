@@ -2,12 +2,15 @@
 
 #### The smoothed bigram model
 
+<!-- no-figure: the example compares two probabilities -->
+
 ```{python}
 #| code-fold: show
 bigram = (pair_counts + 1) / (row_totals + n_chars)
 p_u_after_q_smoothed = bigram[index["q"], index["u"]].item()
 p_unseen_min = bigram[~seen].min().item()
-print(p_u_after_q_smoothed, p_unseen_min)
+print(f"probability of u after q: {p_u_after_q_smoothed:.2f}")
+print(f"smallest probability of an unseen pair: {p_unseen_min:.1e}")
 ```
 
 With [add-one smoothing](#def-add-one-smoothing),

@@ -1,0 +1,19 @@
+::: {#cor-temperature-infinity}
+
+#### As the temperature grows, the $K$ symbols become equally likely
+
+<!-- check-literal-math-letters: ignore-file: T is the temperature and p_i(T) a probability, as this section defines them -->
+
+By @thm-temperature-ratio,
+the $K$ symbols become equally likely as the [temperature](#def-temperature) $T$ grows.
+Each symbol $i$ has the [limit](@mds:def-limit)
+
+$$
+\lim_{T \to \infty} p_i(T) = \frac{1}{K}.
+$$ {#eq-temperature-infinity}
+
+:::
+
+::: proof
+By @sol-temperature-infinity.
+:::

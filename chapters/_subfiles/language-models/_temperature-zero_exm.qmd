@@ -1,0 +1,45 @@
+::: {#exm-temperature-zero}
+
+#### Cooling the network down
+
+<!-- check-literal-math-letters: ignore-file: T is the temperature and p_i(T) a probability, as this section defines them -->
+
+::: {#fig-temperature-zero}
+
+```{python}
+#| code-fold: true
+#| fig-alt: "Line graph of the probabilities of the three most likely next characters against temperature, from 0.01 to 1. At temperature 1 the three lines are close together near the bottom. As the temperature falls to 0, the line of the most likely character rises to 1 and the other two fall to 0."
+def plot_temperatures(temps, n_shown=3):
+    # The probabilities of the likeliest characters at each temperature.
+    probs = torch.stack([torch.softmax(z / t, dim=0) for t in temps])
+    fig, ax = plt.subplots(figsize=(6, 3.2), layout="constrained")
+    for i in top[:n_shown].tolist():
+        name = repr(chars[i])
+        ax.plot(temps, probs[:, i], label=name);
+    ax.set_xlabel("temperature, T");
+    ax.set_ylabel("probability");
+    return ax, probs
+
+
+cool_temps = torch.linspace(0.01, 1, 200)
+ax, cool_probs = plot_temperatures(cool_temps)
+_ = ax.legend(title="next character")
+plt.show()
+```
+
+```{python}
+#| include: false
+# The alt text and the prose say the top character takes all the probability.
+assert cool_probs[0, top[0]] > 0.99
+assert cool_probs[-1, top[0]] < 0.3
+```
+
+[Probabilities](@pds:def-probability) of the [network](@lds:def-neural-network)'s three most likely characters after the prompt, at [temperatures](#def-temperature) from 0.01 to 1.
+
+:::
+
+In @fig-temperature-zero, the most likely character has nearly all the [probability](@pds:def-probability) at the lowest [temperature](#def-temperature).
+Sampling then nearly always takes the same character as [greedy decoding](#def-greedy-decoding)
+[@jurafsky2026slp, section 7.6.3].
+
+:::

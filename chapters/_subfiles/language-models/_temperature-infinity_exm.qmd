@@ -1,0 +1,36 @@
+::: {#exm-temperature-infinity}
+
+#### Heating the network up
+
+<!-- check-literal-math-letters: ignore-file: T is the temperature and p_i(T) a probability, as this section defines them -->
+
+::: {#fig-temperature-infinity}
+
+```{python}
+#| code-fold: true
+#| fig-alt: "Line graph of the probabilities of the three most likely next characters against temperature, from 1 to 50, with a dashed horizontal line at one over the number of characters. All three lines fall toward the dashed line as the temperature grows."
+hot_temps = torch.linspace(1, 50, 200)
+ax, hot_probs = plot_temperatures(hot_temps)
+ax.axhline(1 / n_chars, color="gray", linestyle="dashed", label="1 / K");
+ax.set_ylim(bottom=0);
+_ = ax.legend(title="next character")
+plt.show()
+```
+
+```{python}
+#| include: false
+# The alt text says all three lines fall toward 1 / K.
+shown_probs = hot_probs[:, top[:3]]
+assert (shown_probs[-1] < shown_probs[0]).all()
+assert (shown_probs[-1] - 1 / n_chars).abs().max() < 0.005
+```
+
+[Probabilities](@pds:def-probability) of the [network](@lds:def-neural-network)'s three most likely characters after the prompt, at [temperatures](#def-temperature) from 1 to 50.
+Dashes mark the value $1/K$.
+
+:::
+
+This text has $K = `r py$n_chars`$ characters.
+In @fig-temperature-infinity, the three [probabilities](@pds:def-probability) fall toward $1 / `r py$n_chars`$.
+
+:::
