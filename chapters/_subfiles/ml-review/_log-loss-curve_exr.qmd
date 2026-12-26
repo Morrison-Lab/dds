@@ -10,7 +10,7 @@ the [probability](@pds:def-probability) $\hprob$ of being a 1:
 
 $$\hprob = \sigmoidf{\predvar - \param},$$
 
-where $\param$ is still the [cutoff](@lds:def-threshold),
+where $\param$ is the [cutoff](@lds:def-threshold) of @exr-error-rate-curve,
 and $\sigmoid$ is the [logistic function](@lds:exm-logistic-function),
 $\sigmoidf{\predvar - \param} = 1 / (1 + \expf{\param - \predvar})$.
 
