@@ -16,7 +16,8 @@ with torch.no_grad():
     # nn.Linear acts on the last dimension, so move the channels there and back.
     by_linear = same_linear(maps_16.movedim(1, -1)).movedim(-1, 1)
 one_by_one_gap = (by_conv - by_linear).abs().max().item()
-print(by_conv.shape, one_by_one_gap)
+print("output shape:", tuple(by_conv.shape))
+print(f"largest gap: {one_by_one_gap:.1e}")
 ```
 
 ```{python}

@@ -1,5 +1,7 @@
 ::: {#fig-receptive-field-stacks}
 
+<!-- check-literal-math-letters: ignore-file: k, C and L are the filter size, channel count and layer count, which have no macros -->
+
 ```{python}
 #| code-fold: true
 #| fig-alt: "Three 9 by 9 grids of input pixels, for stacks of 1, 2, and 3 convolutional layers. The shaded pixels form a centered square 3, 5, and 7 pixels wide, and a dot marks the center pixel of each grid."
@@ -30,12 +32,13 @@ plt.show()
 
 ```{python}
 #| include: false
-# Each layer adds 2 pixels to the width, as the text says; stop the render if not.
+# The caption says the theorem gives these widths; stop the render if it does not.
 for n_layers in [1, 2, 3]:
     assert pixels_seen(n_layers).sum().item() == (2 * n_layers + 1) ** 2
 ```
 
 The [receptive field](#def-receptive-field) of one [unit](feedforward-networks.qmd#def-unit) after 1, 2, and 3 [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter).
 The dot marks the position of the unit.
+The squares have the side lengths that @thm-receptive-field-size gives for $k = 3$. <!-- check-term-links: allow: the shape, not a square matrix or a squared number -->
 
 :::

@@ -1,0 +1,27 @@
+::: {#sol-conv-equivariance}
+
+<!-- check-literal-math-letters: ignore-file: the DATA 471 notes define a convolution with the letters X, K, k and b -->
+
+Compare one pixel of the two images,
+with $f$ defined by @eq-conv-all-integers:
+
+$$
+\begin{aligned}
+f(\tau(X))_{ij}
+&= b + \sumto{u}{k} \sumto{v}{k} K_{uv} \, \tau(X)_{i + u - 1, j + v - 1}
+&& \text{(definition of } f \text{)}\\
+&= b + \sumto{u}{k} \sumto{v}{k} K_{uv} \, X_{i + u - 1 - s, j + v - 1 - t}
+&& \text{(definition of } \tau \text{)}\\
+&= b + \sumto{u}{k} \sumto{v}{k} K_{uv} \, X_{(i - s) + u - 1, (j - t) + v - 1}
+&& \text{(reorder)}\\
+&= f(X)_{i - s, j - t}
+&& \text{(definition of } f \text{)}\\
+&= \tau(f(X))_{ij}
+&& \text{(definition of } \tau \text{)}
+\end{aligned}
+$$ {#eq-conv-equivariance-sol}
+
+The two images agree at every pixel,
+so $f$ is [translation equivariant](#def-equivariance).
+
+:::

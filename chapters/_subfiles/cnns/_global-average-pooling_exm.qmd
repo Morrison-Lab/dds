@@ -2,6 +2,8 @@
 
 #### One network for two image sizes
 
+<!-- no-figure: the example compares output shapes and parameter counts -->
+
 ```{python}
 #| code-fold: show
 gap_net = nn.Sequential(
@@ -13,8 +15,11 @@ gap_net = nn.Sequential(
 with torch.no_grad():
     small_scores = gap_net(x_test[:1])
     large_scores = gap_net(large_digit)
-print(small_scores.shape, large_scores.shape)
-print(n_params(make_cnn()), n_params(gap_net))
+print("scores, small digit:", tuple(small_scores.shape))
+print("scores, large digit:", tuple(large_scores.shape))
+flat_net = make_cnn()
+print("parameters, make_cnn():", n_params(flat_net))
+print("parameters, gap_net:", n_params(gap_net))
 ```
 
 `gap_net` is `make_cnn()` with [global average pooling](#def-global-average-pooling) before its last [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer).

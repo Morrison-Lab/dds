@@ -2,11 +2,17 @@
 
 #### Translation equivariance
 
-A function $f$ from images to images is **translation equivariant**
-when shifting its input shifts its output by the same amount:
-$f(\operatorname{shift}(x)) = \operatorname{shift}(f(x))$ for every image $x$ and every shift
-[@goodfellow2016deep, section 9.2].
-A [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1 is translation equivariant,
-up to what happens at the edges of the image.
+<!-- check-literal-math-letters: ignore-file: the DATA 471 notes define a convolution with the letters X, K, k and b -->
+
+Let $f$ be a [function](@mcs:def-function) that turns an image into an image,
+and let a shift $\tau$ move every pixel of an image by the same number of rows and the same number of columns. <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+The function $f$ is **translation equivariant**
+if shifting its [input](@pds:def-input) shifts its output by the same amount,
+for every image $X$ and every shift $\tau$
+[@goodfellow2016deep, section 9.2]:
+
+$$
+f(\tau(X)) = \tau(f(X)).
+$$ {#eq-equivariance}
 
 :::

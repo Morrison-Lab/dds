@@ -21,7 +21,8 @@ def new_head(train_all, seed=3):
     return net, net[-1].parameters()
 
 
-print(n_low, low_acc)
+print("training images of 0 to 4:", n_low)
+print("test accuracy on 0 to 4:", round(low_acc, 3))
 ```
 
 The [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) has `r py$n_low` labelled images of the digits 0 to 4.

@@ -6,10 +6,6 @@ Suppose we must classify the digits 5 to 9
 but have labels for only 20 images of them.
 `draw_few()` draws 20 such training images at random,
 and relabels the digits 5 to 9 as classes 0 to 4.
-Train `make_cnn(n_classes=5)` from its random starting weights on each draw,
-for 30 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch).
-How accurate is it on the test images of the digits 5 to 9,
-averaged over 10 draws of the 20 images?
 
 ```{python}
 #| code-fold: show
@@ -28,7 +24,13 @@ def draw_few(draw):
     return x_high[chosen], y_high[chosen]
 
 
-print(len(x_high), len(x_high_test))
+print("training images of 5 to 9:", len(x_high))
+print("test images of 5 to 9:", len(x_high_test))
 ```
+
+Train `make_cnn(n_classes=5)` from its random starting weights on each draw,
+for 30 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch).
+How accurate is it on the test images of the digits 5 to 9,
+averaged over 10 draws of the 20 images?
 
 :::
