@@ -26,6 +26,8 @@ and holds an exercise and its solution for each step,
 so this page links to them rather than repeating them.
 :::
 
+<!-- check-page-figures: allow: dds#203 tracks the attention weight figure this page needs -->
+
 ::: {.callout-note appearance='simple' collapse=true}
 # Source
 
@@ -237,7 +239,7 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
     -   The vectors that get averaged are the [values](attention-transformers.qmd#def-value).
 
--   The definition of [scaled dot-product attention](attention-transformers.qmd#def-attention) writes steps 1 to 3 as one [matrix](@lads:def-matrix) [expression](@mcs:def-expression).
+-   The [definition of scaled dot-product attention](attention-transformers.qmd#def-attention) writes steps 1 to 3 as one [matrix](@lads:def-matrix) [expression](@mcs:def-expression). <!-- check-forward-crossrefs: allow: this overview page links ahead to the lecture that defines the term -->
     It also divides each score by $\sqrt{d_k}$ before the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax),
     where $d_k$ is the number of entries in each query.
     The solution to the exercise [Why divide by $\sqrt{d_k}$?](attention-transformers.qmd#exr-dot-variance) derives the division by $\sqrt{d_k}$
@@ -379,7 +381,7 @@ and [transformers](https://courses.cs.washington.edu/courses/cse446/26sp/schedul
 
 <!-- {{</* include outtakes/_attention-overview-stacking.qmd */>}} -->
 
--   [Transformer blocks](attention-transformers.qmd#def-transformer-block) take a [sequence](@mcs:def-sequence) of vectors and return a sequence of
+-   [Transformer blocks](attention-transformers.qmd#def-transformer-block) take a [sequence](@mcs:def-sequence) of [vectors](@lads:def-column-vector) and return a sequence of <!-- check-forward-crossrefs: allow: this overview page links ahead to the lecture that defines the term -->
     vectors of the same [shape](pytorch-basics.qmd#def-shape).
     They therefore stack, with each one reading the output of the one before it
 
@@ -414,7 +416,7 @@ GeeksforGeeks [introduces large language models](https://www.geeksforgeeks.org/a
 
     -   **Images**, cut into patches, each patch embedded as a token <!-- check-term-links: allow: pictures, not images of a function -->
 
-    -   **Audio**, as a [sequence](@mcs:def-sequence) of [spectrogram](applications.qmd#def-spectrogram) frames <!-- check-term-links: allow: a bold list label, not a term -->
+    -   **Audio**, as a [sequence](@mcs:def-sequence) of [spectrogram](applications.qmd#def-spectrogram) frames <!-- check-term-links: allow: a bold list label, not a term --> <!-- check-forward-crossrefs: allow: this overview page links ahead to the lecture that defines the term -->
 
     -   **Proteins**, as a sequence of amino-acid residues <!-- check-term-links: allow: a bold list label, not a term -->
 
