@@ -69,12 +69,12 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> *Solution 1*. Write $\matr{W}_1, \vecf{b}_1$ for the first layer’s [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) and $\matr{W}_2, \vecf{b}_2$ for the second’s.
+> *Solution 1*. The first [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) are $\mnnwtof{1}$ and $\vnnintof{1}$, and the second’s are $\mnnwtof{2}$ and $\vnnintof{2}$.
 >
-> 1.  $\vz_1 = \matr{W}_1 \vx + \vecf{b}_1$, an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of the pixels;
-> 2.  $\vhidval = \reluf{\vz_1}$, entry by entry;
-> 3.  $\vz_2 = \matr{W}_2 \vhidval + \vecf{b}_2$, the [logits](../chapters/feedforward-networks.llms.md#def-logits);
-> 4.  $\loss = -\log \softmaxf{\vz_2}_y$, the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss), where softmax is the [softmax function](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax).
+> 1.  $\vz^{(1)} = \mnnwtof{1} \vx + \vnnintof{1}$, an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of the pixels;
+> 2.  $\vhidval = \reluf{\vz^{(1)}}$, entry by entry;
+> 3.  $\vz^{(2)} = \mnnwtof{2} \vhidval + \vnnintof{2}$, the [logits](../chapters/feedforward-networks.llms.md#def-logits);
+> 4.  $\loss = -\log \softmaxf{\vz^{(2)}}_y$, the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss), where softmax is the [softmax function](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax).
 >
 > Each step uses only the input and the results of earlier steps.
 
@@ -117,13 +117,13 @@ The exercises use the same digits, split and network as the [feedforward network
 >
 > mlp_nodes = {
 >     "x": (0, 0, r"$\underset{\sim}{x}$"),
->     "W1": (0.6, 1, r"$\mathbf{W}_1$"),
->     "b1": (1.4, 1, r"$\underset{\sim}{b}_1$"),
->     "z1": (1, 0, r"$\underset{\sim}{z}_1$"),
+>     "W1": (0.6, 1, r"$\mathbf{\Omega}^{(1)}$"),
+>     "b1": (1.4, 1, r"$\underset{\sim}{\omega}_0^{(1)}$"),
+>     "z1": (1, 0, r"$\underset{\sim}{z}^{(1)}$"),
 >     "h": (2, 0, r"$\underset{\sim}{h}$"),
->     "W2": (2.6, 1, r"$\mathbf{W}_2$"),
->     "b2": (3.4, 1, r"$\underset{\sim}{b}_2$"),
->     "z2": (3, 0, r"$\underset{\sim}{z}_2$"),
+>     "W2": (2.6, 1, r"$\mathbf{\Omega}^{(2)}$"),
+>     "b2": (3.4, 1, r"$\underset{\sim}{\omega}_0^{(2)}$"),
+>     "z2": (3, 0, r"$\underset{\sim}{z}^{(2)}$"),
 >     "y": (4, 1, "$y$"), "loss": (4, 0, "$L$"),
 > }
 > mlp_arrows = [("x", "z1"), ("W1", "z1"), ("b1", "z1"), ("z1", "h"),
@@ -141,7 +141,7 @@ The exercises use the same digits, split and network as the [feedforward network
 > > plt.show()
 > > ```
 > >
-> > [![Ten boxes joined by nine arrows. Along the bottom, arrows lead from x to z1, h, z2 and the loss L. From above, W1 and b1 point to z1, W2 and b2 point to z2, and y points to L.](backpropagation_files/figure-html/unnamed-chunk-4-1.png)](backpropagation_files/figure-html/unnamed-chunk-4-1.png "Figure 1: The computational graph of the MLP’s loss on one image.  Each arrow points from a node to a node computed from it. ")
+> > [![Ten boxes joined by nine arrows. Along the bottom, arrows lead from x to the z of layer 1, h, the z of layer 2 and the loss L. From above, each layer's weights and biases point to its z, and y points to L.](backpropagation_files/figure-html/unnamed-chunk-4-1.png)](backpropagation_files/figure-html/unnamed-chunk-4-1.png "Figure 1: The computational graph of the MLP’s loss on one image.  Each arrow points from a node to a node computed from it. ")
 > >
 > > Figure 1: The [computational graph](#def-computational-graph) of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network)’s [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) on one image. Each arrow points from a node to a node computed from it.
 
@@ -176,9 +176,9 @@ The exercises use the same digits, split and network as the [feedforward network
 > - `NllLossBackward0` and `LogSoftmaxBackward0` are step 4 of [Solution 1](#sol-loss-operations), which `nn.CrossEntropyLoss` computes as a log softmax followed by picking out entry $y$;
 > - `AddmmBackward0` (“add matrix multiply”) is each affine step, 3 and then 1;
 > - `ReluBackward0` is step 2;
-> - `TBackward0` is the transpose of $\matr{W}_1$ in `x @ weight.T`.
+> - `TBackward0` is the transpose of $\mnnwtof{1}$ in `x @ weight.T`.
 >
-> The only node after the transpose is the one for $\matr{W}_1$ itself, which the code leaves out. The image has no node, since it was not made with `requires_grad=True`.
+> The only node after the transpose is the one for $\mnnwtof{1}$ itself, which the code leaves out. The image has no node, since it was not made with `requires_grad=True`.
 
 # 3 The backward pass
 
@@ -265,31 +265,31 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> **Exercise 3 (Gradient for a layer’s weight matrix)** A layer computes $\vz = \matr{W} \vhidval + \vecf{b}$, and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) $\vbackerr = \gradwrt{\vz} \loss$ of the loss with respect to its output is known. What is the gradient of $\loss$ with respect to $\matr{W}$?
+> **Exercise 3 (Gradient for a layer’s weight matrix)** A [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) computes $\vz = \mnnwt \vhidval + \vnnint$, and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) $\vbackerr = \gradwrt{\vz} \loss$ of the loss with respect to its output is known. What is the gradient of $\loss$ with respect to $\mnnwt$?
 
 > **NOTE:**
 >
-> *Solution 3*. Entry $j$ of the output is $z_j = \sum_k W_{jk} h_k + b_j$, so $W_{jk}$ affects $\loss$ only through $z_j$.
+> *Solution 3*. Entry $j$ of the output is $z_j = \sum_k \nnwt_{jk} h_k + \nnintof{j}$, so $\nnwt_{jk}$ affects $\loss$ only through $z_j$.
 >
 > $$\begin{aligned}
-> \derivf{\loss}{W_{jk}}
-> &= \derivf{\loss}{z_j} \derivf{z_j}{W_{jk}}
+> \derivf{\loss}{\nnwt_{jk}}
+> &= \derivf{\loss}{z_j} \derivf{z_j}{\nnwt_{jk}}
 > && \text{(chain rule through $z_j$)} \\
 > &= \backerr_j h_k
-> && \text{(since $\derivf{z_j}{W_{jk}} = h_k$)}
+> && \text{(since $\derivf{z_j}{\nnwt_{jk}} = h_k$)}
 > \end{aligned}$$
 >
 > As a matrix,
 >
-> $$\gradwrt{\matr{W}} \loss = \oprod{\vbackerr}{\vhidval},$$
+> $$\gradwrt{\mnnwt} \loss = \oprod{\vbackerr}{\vhidval},$$
 >
-> an $m \times n$ outer product for a layer with $n$ inputs and $m$ outputs, with the same [shape](../chapters/pytorch-basics.llms.md#def-shape) as $\matr{W}$.
+> an $m \times n$ outer product for a layer with $n$ inputs and $m$ outputs, with the same [shape](../chapters/pytorch-basics.llms.md#def-shape) as $\mnnwt$.
 
 > **NOTE:**
 >
-> *Remark 1* (The gradient for the bias). [Bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) $b_j$ in [Solution 3](#sol-linear-param-grad) affects $\loss$ only through $z_j$, and the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\derivf{z_j}{b_j}$ is 1. So $\derivf{\loss}{b_j} = \backerr_j \cdot 1 = \backerr_j$, and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) with respect to the whole bias [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) is
+> *Remark 1* (The gradient for the bias). [Bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) $\nnintof{j}$ in [Solution 3](#sol-linear-param-grad) affects $\loss$ only through $z_j$, and the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\derivf{z_j}{\nnintof{j}}$ is 1. So $\derivf{\loss}{\nnintof{j}} = \backerr_j \cdot 1 = \backerr_j$, and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) with respect to the whole bias [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) is
 >
-> $$\gradwrt{\vecf{b}} \loss = \vbackerr.$$
+> $$\gradwrt{\vnnint} \loss = \vbackerr.$$
 
 > **NOTE:**
 >
@@ -303,25 +303,25 @@ The exercises use the same digits, split and network as the [feedforward network
 > \derivf{\loss}{h_k}
 > &= \sum_j \derivf{\loss}{z_j} \derivf{z_j}{h_k}
 > && \text{(chain rule through every $z_j$)} \\
-> &= \sum_j \backerr_j W_{jk}
-> && \text{(since $\derivf{z_j}{h_k} = W_{jk}$)} \\
-> &= \paren{\tp{\matr{W}} \vbackerr}_k
+> &= \sum_j \backerr_j \nnwt_{jk}
+> && \text{(since $\derivf{z_j}{h_k} = \nnwt_{jk}$)} \\
+> &= \paren{\tp{\mnnwt} \vbackerr}_k
 > && \text{(entry $k$ of a matrix-vector product)}
 > \end{aligned}$$
 >
-> So $\gradwrt{\vhidval} \loss = \tp{\matr{W}} \vbackerr$: the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) travels back through the layer by the transpose of its weight matrix.
+> So $\gradwrt{\vhidval} \loss = \tp{\mnnwt} \vbackerr$: the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) travels back through the layer by the transpose of its weight matrix.
 
 ## 3.3 Through the ReLU
 
 > **NOTE:**
 >
-> **Exercise 5 (Back through the ReLU)** The [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) is $\vhidval = \reluf{\vz_1}$, entry by entry, and $\gradwrt{\vhidval} \loss$ is known. Find $\gradwrt{\vz_1} \loss$.
+> **Exercise 5 (Back through the ReLU)** The [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) is $\vhidval = \reluf{\vz^{(1)}}$, entry by entry, and $\gradwrt{\vhidval} \loss$ is known. Find $\gradwrt{\vz^{(1)}} \loss$.
 
 > **NOTE:**
 >
-> *Solution 5*. Entry $h_k = \maxf{0, z_{1k}}$ depends only on $z_{1k}$, with derivative 1 where $z_{1k} > 0$ and 0 where $z_{1k} < 0$; at $z_{1k} = 0$ PyTorch, and these notes, take it to be 0, as in [the slopes of the activation functions](../chapters/feedforward-networks.llms.md#sol-activation-slopes). So
+> *Solution 5*. Entry $h_k = \maxf{0, z^{(1)}_k}$ depends only on $z^{(1)}_k$, with [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) 1 where $z^{(1)}_k > 0$ and 0 where $z^{(1)}_k < 0$; at $z^{(1)}_k = 0$ PyTorch, and these notes, take it to be 0, as in [the slopes of the activation functions](../chapters/feedforward-networks.llms.md#sol-activation-slopes). So
 >
-> $$\derivf{\loss}{z_{1k}} = \derivf{\loss}{h_k} \, \indicf{z_{1k} > 0}:$$
+> $$\derivf{\loss}{z^{(1)}_k} = \derivf{\loss}{h_k} \, \indicf{z^{(1)}_k > 0}:$$
 >
 > the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) passes through each [unit](../chapters/feedforward-networks.llms.md#def-unit) that was positive and stops at each unit that was 0.
 
@@ -329,7 +329,7 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> **Exercise 6 (The backward pass by hand)** Computed by hand from [Theorem 1](#thm-ce-logit-grad), [Solution 3](#sol-linear-param-grad), [Remark 1](#rem-linear-bias-grad), [Solution 4](#sol-linear-input-grad) and [Solution 5](#sol-relu-grad), without `.backward()`, how closely does the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network)’s mean loss over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) with respect to $\matr{W}_1$, $\vecf{b}_1$, $\matr{W}_2$ and $\vecf{b}_2$ match the one `loss.backward()` gives?
+> **Exercise 6 (The backward pass by hand)** Computed by hand from [Theorem 1](#thm-ce-logit-grad), [Solution 3](#sol-linear-param-grad), [Remark 1](#rem-linear-bias-grad), [Solution 4](#sol-linear-input-grad) and [Solution 5](#sol-relu-grad), without `.backward()`, how closely does the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network)’s mean loss over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) with respect to $\mnnwtof{1}$, $\vnnintof{1}$, $\mnnwtof{2}$ and $\vnnintof{2}$ match the one `loss.backward()` gives?
 
 > **NOTE:**
 >
@@ -369,7 +369,7 @@ The exercises use the same digits, split and network as the [feedforward network
 >
 > The four [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) match autograd’s to within 3.7e-09. The code runs the steps of [Solution 1](#sol-loss-operations) forward, then their derivatives in reverse:
 >
-> - `g2` is $\gradwrt{\vz_2} \loss$ from [Theorem 1](#thm-ce-logit-grad), for every image at once, divided by 1200 because the loss is the mean over that many images;
+> - `g2` is $\gradwrt{\vz^{(2)}} \loss$ from [Theorem 1](#thm-ce-logit-grad), for every image at once, divided by 1200 because the loss is the mean over that many images;
 > - `grad_W2` and `grad_b2` are [Solution 3](#sol-linear-param-grad) and [Remark 1](#rem-linear-bias-grad), with the outer products of the images added up by one matrix product;
 > - `grad_h` is [Solution 4](#sol-linear-input-grad), written for rows instead of columns;
 > - `grad_z1` is [Solution 5](#sol-relu-grad);
@@ -385,7 +385,7 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> **Example 4 (Backpropagation through the MLP)** [Solution 6](#sol-manual-backward) is [backpropagation](#def-backpropagation) through the four steps of [Solution 1](#sol-loss-operations). It visits them in reverse order, as [Figure 2](#fig-backward-graph) shows: the loss gives the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at the [logits](../chapters/feedforward-networks.llms.md#def-logits) `g2`; the second affine step gives the [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of $\matr{W}_2$, $\vecf{b}_2$ and the [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer); the [ReLU](../chapters/feedforward-networks.llms.md#def-relu) gives the gradient at $\vz_1$; and the first affine step gives the gradients of $\matr{W}_1$ and $\vecf{b}_1$.
+> **Example 4 (Backpropagation through the MLP)** [Solution 6](#sol-manual-backward) is [backpropagation](#def-backpropagation) through the four steps of [Solution 1](#sol-loss-operations). It visits them in reverse order, as [Figure 2](#fig-backward-graph) shows: the loss gives the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at the [logits](../chapters/feedforward-networks.llms.md#def-logits) `g2`; the second [affine](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) step gives the [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of $\mnnwtof{2}$, $\vnnintof{2}$ and the [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer); the [ReLU](../chapters/feedforward-networks.llms.md#def-relu) gives the gradient at $\vz^{(1)}$; and the first affine step gives the gradients of $\mnnwtof{1}$ and $\vnnintof{1}$.
 >
 > > **NOTE:**
 > >
@@ -402,13 +402,13 @@ The exercises use the same digits, split and network as the [feedforward network
 > > plt.show()
 > > ```
 > >
-> > [![The boxes of the forward graph with the arrows reversed. Arrows lead from the loss L back to z2, from z2 to W2, b2 and h, from h to z1, and from z1 to W1 and b1. Beside each box they reach, above it in the top row and below it in the bottom row, is the name of its gradient in the code. The boxes for the image x and the digit y are gray, and no arrow reaches them.](backpropagation_files/figure-html/unnamed-chunk-9-3.png)](backpropagation_files/figure-html/unnamed-chunk-9-3.png "Figure 2: Backpropagation on the computational graph of Figure 1, with the name Solution 6’s code gives the gradient at each node. The image and its digit are gray  because training needs no gradient with respect to them.")
+> > [![The boxes of the forward graph with the arrows reversed. Arrows lead from the loss L back to the z of layer 2, from there to h and the weights and biases of layer 2, from h to the z of layer 1, and from there to the weights and biases of layer 1. Beside each box they reach, above it in the top row and below it in the bottom row, is the name of its gradient in the code. The boxes for the image x and the digit y are gray, and no arrow reaches them.](backpropagation_files/figure-html/unnamed-chunk-9-3.png)](backpropagation_files/figure-html/unnamed-chunk-9-3.png "Figure 2: Backpropagation on the computational graph of Figure 1, with the name Solution 6’s code gives the gradient at each node. The image and its digit are gray  because training needs no gradient with respect to them.")
 > >
 > > Figure 2: [Backpropagation](#def-backpropagation) on the [computational graph](#def-computational-graph) of [Figure 1](#fig-computational-graph), with the name [Solution 6](#sol-manual-backward)’s code gives the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) at each node. The image and its digit are gray because [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) needs no gradient with respect to them.
 
 > **NOTE:**
 >
-> **Example 5 (Adding up over two arrows)** [The log softmax theorem](../chapters/feedforward-networks.llms.md#thm-log-softmax) writes the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) of one image as $\loss = \operatorname{LSE}(\vz_2) - z_{2y}$, where $\operatorname{LSE}$ is [log-sum-exp](../chapters/feedforward-networks.llms.md#def-log-sum-exp). On the [computational graph](#def-computational-graph) of that formula, the [logits](../chapters/feedforward-networks.llms.md#def-logits) $\vz_2$ have an arrow to each of the two terms.
+> **Example 5 (Adding up over two arrows)** [The log softmax theorem](../chapters/feedforward-networks.llms.md#thm-log-softmax) writes the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) of one image as $\loss = \operatorname{LSE}(\vz^{(2)}) - z^{(2)}_y$, where $\operatorname{LSE}$ is [log-sum-exp](../chapters/feedforward-networks.llms.md#def-log-sum-exp). On the [computational graph](#def-computational-graph) of that formula, the [logits](../chapters/feedforward-networks.llms.md#def-logits) $\vz^{(2)}$ have an arrow to each of the two terms.
 >
 > > **NOTE:**
 > >
@@ -416,27 +416,27 @@ The exercises use the same digits, split and network as the [feedforward network
 > >
 > > ``` python
 > > branch_nodes = {
-> >     "z2": (0, 0.5, r"$\underset{\sim}{z}_2$"),
-> >     "lse": (2, 1, r"$\mathrm{LSE}(\underset{\sim}{z}_2)$"),
-> >     "entry": (2, 0, r"$z_{2y}$"),
+> >     "z2": (0, 0.5, r"$\underset{\sim}{z}^{(2)}$"),
+> >     "lse": (2, 1, r"$\mathrm{LSE}(\underset{\sim}{z}^{(2)})$"),
+> >     "entry": (2, 0, r"$z^{(2)}_y$"),
 > >     "loss": (4, 0.5, "$L$"),
 > > }
 > > branch_arrows = [("loss", "lse"), ("loss", "entry"), ("lse", "z2"), ("entry", "z2")]
 > > fig, ax = plt.subplots(figsize=(6, 2.2), layout="constrained")
 > > draw_graph(ax, branch_nodes, branch_arrows, color="teal")
 > > # Not `_ = ax.text(...)`: a plot object in `_` hides what later chunks print.
-> > for x_at, y_at, text in [(0.8, 1.0, r"$\mathrm{softmax}(\underset{\sim}{z}_2)$"),
+> > for x_at, y_at, text in [(0.8, 1.0, r"$\mathrm{softmax}(\underset{\sim}{z}^{(2)})$"),
 > >                          (0.8, 0.0, r"$-\underset{\sim}{e}_y$")]:
 > >     label = ax.text(x_at, y_at, text, ha="center", va="center",
 > >                     fontsize=11, color="teal")
 > > plt.show()
 > > ```
 > >
-> > [![Four boxes: the logits z2 on the left, LSE of z2 and entry y of z2 in the middle, and the loss L on the right. Arrows run back from L to both middle boxes, and from each middle box to z2. The arrow from LSE to z2 is labeled softmax of z2, and the arrow from entry y to z2 is labeled minus e y.](backpropagation_files/figure-html/unnamed-chunk-10-5.png)](backpropagation_files/figure-html/unnamed-chunk-10-5.png "Figure 3: The backward pass from the loss to the logits, with the two terms of the loss as separate nodes. Each arrow into \vz_2 is labeled with what it contributes.")
+> > [![Four boxes: the layer 2 logits z on the left, LSE of z and entry y of z in the middle, and the loss L on the right. Arrows run back from L to both middle boxes, and from each middle box to z. The arrow from LSE to z is labeled softmax of z, and the arrow from entry y to z is labeled minus e y.](backpropagation_files/figure-html/unnamed-chunk-10-5.png)](backpropagation_files/figure-html/unnamed-chunk-10-5.png "Figure 3: The backward pass from the loss to the logits, with the two terms of the loss as separate nodes. Each arrow into \vz^{(2)} is labeled with what it contributes.")
 > >
-> > Figure 3: The backward pass from the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) to the [logits](../chapters/feedforward-networks.llms.md#def-logits), with the two terms of the loss as separate nodes. Each arrow into $\vz_2$ is labeled with what it contributes.
+> > Figure 3: The backward pass from the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) to the [logits](../chapters/feedforward-networks.llms.md#def-logits), with the two terms of the loss as separate nodes. Each arrow into $\vz^{(2)}$ is labeled with what it contributes.
 >
-> The first arrow contributes $\softmaxf{\vz_2}$, which [Solution 2](#sol-ce-logit-grad) derives, and the second contributes $-\ve_y$. Their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), $\softmaxf{\vz_2} - \ve_y$, is the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of [Theorem 1](#thm-ce-logit-grad).
+> The first arrow contributes $\softmaxf{\vz^{(2)}}$, which [Solution 2](#sol-ce-logit-grad) derives, and the second contributes $-\ve_y$. Their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), $\softmaxf{\vz^{(2)}} - \ve_y$, is the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of [Theorem 1](#thm-ce-logit-grad).
 
 # 4 Cost
 
@@ -477,9 +477,9 @@ The exercises use the same digits, split and network as the [feedforward network
 > print(backprop_seconds, difference_seconds, fd_gap)
 > ```
 >
->     0.000615510350007753 0.0383235900001182 0.0004717642441391945
+>     0.0005564439499949003 0.04443053900013183 0.00042344233952462673
 >
-> One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took 0.62 milliseconds, for every parameter of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network). Finite differences for only the 320 entries of $\matr{W}_2$ took 38 milliseconds, 62 times as long, and agree with backpropagation only to within 0.00047, mostly because rounding error in the loss is divided by the small step. Timings vary from run to run; the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
+> One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took 0.56 milliseconds, for every parameter of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network). Finite differences for only the 320 entries of $\mnnwtof{2}$ took 44 milliseconds, 80 times as long, and agree with backpropagation only to within 0.00042, mostly because rounding error in the loss is divided by the small step. Timings vary from run to run; the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
 
 > **NOTE:**
 >
@@ -492,12 +492,12 @@ The exercises use the same digits, split and network as the [feedforward network
 > **Exercise 8 (Which end to start from)** For one image, the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) gives the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) with respect to the pixels, written as a [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), as a [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult):
 >
 > $$\tp{\paren{\gradwrt{\vx} \loss}}
-> = \underbrace{\tp{\paren{\gradwrt{\vz_2} \loss}}}_{1 \times 10}
-> \underbrace{\matr{W}_2}_{10 \times 32}
+> = \underbrace{\tp{\paren{\gradwrt{\vz^{(2)}} \loss}}}_{1 \times 10}
+> \underbrace{\mnnwtof{2}}_{10 \times 32}
 > \underbrace{\matr{D}}_{32 \times 32}
-> \underbrace{\matr{W}_1}_{32 \times 64},$$
+> \underbrace{\mnnwtof{1}}_{32 \times 64},$$
 >
-> where $\matr{D}$ is the [diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) with $\indicf{z_{1k} > 0}$ as entry $k$ of its diagonal. Every order of multiplying gives the same answer. Does multiplying from the left, the loss end, or from the right, the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) end, take fewer multiplications of numbers?
+> where $\matr{D}$ is the [diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) with $\indicf{z^{(1)}_k > 0}$ as entry $k$ of its diagonal. Every order of multiplying gives the same answer. Does multiplying from the left, the loss end, or from the right, the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) end, take fewer multiplications of numbers?
 >
 > > **TIP:**
 > >
@@ -532,10 +532,10 @@ The exercises use the same digits, split and network as the [feedforward network
 >
 > The [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) end takes fewer:
 >
-> - **From the loss end:** 320 + 32 + 2,048 = 2,400 multiplications, for multiplying by $\matr{W}_2$, $\matr{D}$ and $\matr{W}_1$ in turn.
-> - **From the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) end:** 2,048 + 20,480 + 640 = 23,168, for $\matr{D} \matr{W}_1$, then $\matr{W}_2$ times the result, then the [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\tp{\paren{\gradwrt{\vz_2} \loss}}$ times that result: about 10 times as many.
+> - **From the loss end:** 320 + 32 + 2,048 = 2,400 multiplications, for multiplying by $\mnnwtof{2}$, $\matr{D}$ and $\mnnwtof{1}$ in turn.
+> - **From the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) end:** 2,048 + 20,480 + 640 = 23,168, for $\matr{D} \mnnwtof{1}$, then $\mnnwtof{2}$ times the result, then the [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\tp{\paren{\gradwrt{\vz^{(2)}} \loss}}$ times that result: about 10 times as many.
 >
-> The loss is one number, so every partial [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) from the loss end is a single [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row). From the input end, every partial product is a [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) for each of the 64 pixels. The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) with respect to the 2,048 entries of $\matr{W}_1$ would need one column for each of those weights. [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) always differentiates one loss with respect to many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), so [backpropagation](#def-backpropagation) starts from the loss. Starting from the input end can take fewer multiplications when a calculation has more outputs than inputs [\[1, Sec. 6.5.9\]](#ref-goodfellow2016deep).
+> The loss is one number, so every partial [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) from the loss end is a single [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row). From the input end, every partial product is a [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) for each of the 64 pixels. The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) with respect to the 2,048 entries of $\mnnwtof{1}$ would need one column for each of those weights. [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) always differentiates one loss with respect to many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), so [backpropagation](#def-backpropagation) starts from the loss. Starting from the input end can take fewer multiplications when a calculation has more outputs than inputs [\[1, Sec. 6.5.9\]](#ref-goodfellow2016deep).
 
 # 5 Gradients in deep networks
 
@@ -599,21 +599,21 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> **Exercise 10 (Why the gradient shrinks)** In a deep [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network), [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) $\layeridx$ is $\vhidval_{\layeridx} = g\paren{\vz_{\layeridx}}$ with $\vz_{\layeridx} = \matr{W}_{\layeridx} \vhidval_{\layeridx - 1} + \vecf{b}_{\layeridx}$. Why does the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) shrink from layer to layer, going back, when $g$ is the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function)?
+> **Exercise 10 (Why the gradient shrinks)** In a deep [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network), [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) $\layeridx$ is $\vhidval^{(\layeridx)} = g\paren{\vz^{(\layeridx)}}$ with $\vz^{(\layeridx)} = \mnnwtof{\layeridx} \vhidval^{(\layeridx - 1)} + \vnnintof{\layeridx}$. Why does the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) shrink from layer to layer, going back, when $g$ is the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function)?
 
 > **NOTE:**
 >
 > *Solution 10*. Applying [Solution 5](#sol-relu-grad)’s reasoning to $g$, then [Solution 4](#sol-linear-input-grad), takes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) back one layer:
 >
-> $$\gradwrt{\vhidval_{\layeridx - 1}} \loss
-> = \tp{\matr{W}_{\layeridx}} \vbackerr_{\layeridx},
+> $$\gradwrt{\vhidval^{(\layeridx - 1)}} \loss
+> = \tp{\mnnwtof{\layeridx}} \vbackerr^{(\layeridx)},
 > \qquad
-> \vbackerr_{\layeridx} = \gradwrt{\vz_{\layeridx}} \loss = g'(\vz_{\layeridx}) \odot \gradwrt{\vhidval_{\layeridx}} \loss,$$
+> \vbackerr^{(\layeridx)} = \gradwrt{\vz^{(\layeridx)}} \loss = g'(\vz^{(\layeridx)}) \odot \gradwrt{\vhidval^{(\layeridx)}} \loss,$$
 >
-> where $\odot$ multiplies entry by entry. Each layer back multiplies the gradient by $\tp{\matr{W}_{\layeridx}}$ and by the slopes $g'(\vz_{\layeridx - 1})$, and at the starting weights both make it smaller:
+> where $\odot$ multiplies entry by entry. Each layer back multiplies the gradient by $\tp{\mnnwtof{\layeridx}}$ and by the slopes $g'(\vz^{(\layeridx - 1)})$, and at the starting weights both make it smaller:
 >
 > - **Slopes:** the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function)’s slope is at most $\frac{1}{4}$ ([lds’s bound on it](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#thm-logistic-derivative-bound)), and less where [unit](../chapters/feedforward-networks.llms.md#def-unit)s [saturate](../chapters/training-deep-networks.llms.md#def-saturation).
-> - **Weights:** PyTorch draws each weight of a layer with $n$ [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [uniformly](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) from $-1/\sqrt{n}$ to $1/\sqrt{n}$, which has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\frac{1}{3n}$. Each of the $n$ entries of $\tp{\matr{W}_{\layeridx}} \vbackerr_{\layeridx}$ then has mean [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) about $\frac{1}{3n}$ of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $\vbackerr_{\layeridx}$, so the size is multiplied by about $\sqrt{n \cdot \frac{1}{3n}} = \sqrt{\frac{1}{3}} \approx 0.58$.
+> - **Weights:** PyTorch draws each weight of a layer with $n$ [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [uniformly](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) from $-1/\sqrt{n}$ to $1/\sqrt{n}$, which has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\frac{1}{3n}$. Each of the $n$ entries of $\tp{\mnnwtof{\layeridx}} \vbackerr^{(\layeridx)}$ then has mean [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) about $\frac{1}{3n}$ of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $\vbackerr^{(\layeridx)}$, so the size is multiplied by about $\sqrt{n \cdot \frac{1}{3n}} = \sqrt{\frac{1}{3}} \approx 0.58$.
 >
 > Each layer therefore multiplies the gradient by about $\frac{1}{4} \times 0.58 \approx 0.14$, and 10 layers multiply 10 such factors.
 
@@ -664,9 +664,9 @@ The exercises use the same digits, split and network as the [feedforward network
 > > plt.show()
 > > ```
 > >
-> > [![Average size of the gradient at each layer's output on a log scale, for the 11 layers of two deep networks. Both sets of points fall along nearly straight lines from the last layer to the first. The logistic network's line is much steeper than the ReLU network's.](backpropagation_files/figure-html/unnamed-chunk-20-9.png)](backpropagation_files/figure-html/unnamed-chunk-20-9.png "Figure 5: Average size over the training images of \vbackerr_{\layeridx},  the gradient of one image’s loss with respect to layer \layeridx’s output,  in the two networks of Solution 9.")
+> > [![Average size of the gradient at each layer's output on a log scale, for the 11 layers of two deep networks. Both sets of points fall along nearly straight lines from the last layer to the first. The logistic network's line is much steeper than the ReLU network's.](backpropagation_files/figure-html/unnamed-chunk-20-9.png)](backpropagation_files/figure-html/unnamed-chunk-20-9.png "Figure 5: Average size over the training images of \vbackerr^{(\layeridx)},  the gradient of one image’s loss with respect to layer \layeridx’s output,  in the two networks of Solution 9.")
 > >
-> > Figure 5: Average size over the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images of $\vbackerr_{\layeridx}$, the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of one image’s [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) with respect to [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $\layeridx$’s output, in the two [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of [Solution 9](#sol-deep-grad-norms).
+> > Figure 5: Average size over the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images of $\vbackerr^{(\layeridx)}$, the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of one image’s [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) with respect to [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $\layeridx$’s output, in the two [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of [Solution 9](#sol-deep-grad-norms).
 >
 > A constant factor per [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) is a straight line on the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) scale of [Figure 5](#fig-layer-factor). The logistic [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)’s average factor is 0.14, close to the 0.14 that [Solution 10](#sol-why-shrink) predicts.
 
@@ -676,7 +676,7 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> *Remark 4* (Why the ReLU network’s weight gradients level off). For one image, the weight [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $\layeridx$ is $\oprod{\vbackerr_{\layeridx}}{\vhidval_{\layeridx - 1}}$, by [Solution 3](#sol-linear-param-grad). Its size is the size of $\vbackerr_{\layeridx}$ times the size of the layer’s [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vhidval_{\layeridx - 1}$. In the [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of [Figure 4](#fig-deep-grad-norms), going back from layer 4 to layer 1 makes $\vbackerr_{\layeridx}$ about 12 times smaller, and the layer’s input about 10 times larger, on average over the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images: layer 1’s input is the image itself, and each layer after it passes on smaller values. The two nearly cancel.
+> *Remark 4* (Why the ReLU network’s weight gradients level off). For one image, the weight [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) $\layeridx$ is $\oprod{\vbackerr^{(\layeridx)}}{\vhidval^{(\layeridx - 1)}}$, by [Solution 3](#sol-linear-param-grad). Its size is the size of $\vbackerr^{(\layeridx)}$ times the size of the layer’s [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vhidval^{(\layeridx - 1)}$. In the [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) of [Figure 4](#fig-deep-grad-norms), going back from layer 4 to layer 1 makes $\vbackerr^{(\layeridx)}$ about 12 times smaller, and the layer’s input about 10 times larger, on average over the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) images: layer 1’s input is the image itself, and each layer after it passes on smaller values. The two nearly cancel.
 
 > **NOTE:**
 >

@@ -1702,6 +1702,18 @@
    "dds/feedforward-networks#def-hidden-layer"
   ],
   [
+   "dds/feedforward-networks#def-feedforward-network",
+   "lads/linear-algebra-linear-maps#def-affine-offset"
+  ],
+  [
+   "dds/feedforward-networks#def-feedforward-network",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "dds/feedforward-networks#def-feedforward-network",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
    "dds/feedforward-networks#def-logits",
    "pds/probability-basics#def-log-odds"
   ],
@@ -1712,6 +1724,10 @@
   [
    "dds/feedforward-networks#def-pre-activation",
    "dds/feedforward-networks#def-hidden-layer"
+  ],
+  [
+   "dds/feedforward-networks#def-pre-activation",
+   "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
    "dds/feedforward-networks#def-relu",

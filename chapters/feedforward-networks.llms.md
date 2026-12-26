@@ -55,22 +55,22 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Exercise 1 (Two layers with nothing between them)** A layer `first = nn.Linear(64, 32)` maps a digit’s 64 pixels $\vx$ to 32 numbers $\matr{W}_1 \vx + \vecf{b}_1$, and a layer `second = nn.Linear(32, 10)` maps 32 numbers $\vecf{u}$ to 10 numbers $\matr{W}_2 \vecf{u} + \vecf{b}_2$. What kind of function of $\vx$ does the stack `second(first(x))` compute?
+> **Exercise 1 (Two layers with nothing between them)** A [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) `first = nn.Linear(64, 32)` [maps](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) a digit’s 64 pixels $\vx$ to 32 numbers $\mnnwtof{1} \vx + \vnnintof{1}$, and a layer `second = nn.Linear(32, 10)` maps 32 numbers $\vecf{u}$ to 10 numbers $\mnnwtof{2} \vecf{u} + \vnnintof{2}$. What kind of function of $\vx$ does the stack `second(first(x))` compute?
 
 > **NOTE:**
 >
 > *Solution 1*. Substituting the first layer into the second,
 >
 > $$\begin{aligned}
-> \matr{W}_2 \paren{\matr{W}_1 \vx + \vecf{b}_1} + \vecf{b}_2
-> &= \matr{W}_2 \matr{W}_1 \vx + \matr{W}_2 \vecf{b}_1 + \vecf{b}_2
-> && \text{(distribute $\matr{W}_2$)} \\
-> &= \underbrace{\paren{\matr{W}_2 \matr{W}_1}}_{10 \times 64} \vx
-> + \underbrace{\paren{\matr{W}_2 \vecf{b}_1 + \vecf{b}_2}}_{10 \times 1}
+> \mnnwtof{2} \paren{\mnnwtof{1} \vx + \vnnintof{1}} + \vnnintof{2}
+> &= \mnnwtof{2} \mnnwtof{1} \vx + \mnnwtof{2} \vnnintof{1} + \vnnintof{2}
+> && \text{(distribute $\mnnwtof{2}$)} \\
+> &= \underbrace{\paren{\mnnwtof{2} \mnnwtof{1}}}_{10 \times 64} \vx
+> + \underbrace{\paren{\mnnwtof{2} \vnnintof{1} + \vnnintof{2}}}_{10 \times 1}
 > && \text{(group the terms that do not involve $\vx$)}
 > \end{aligned}$$
 >
-> So the stack is an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of $\vx$, the same kind of function as one `nn.Linear(64, 10)`, with weight matrix $\matr{W}_2 \matr{W}_1$ and bias $\matr{W}_2 \vecf{b}_1 + \vecf{b}_2$. The 32 numbers in the middle add nothing that one layer could not compute.
+> So the stack is an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of $\vx$, the same kind of function as one `nn.Linear(64, 10)`, with weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwtof{2} \mnnwtof{1}$ and [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) $\mnnwtof{2} \vnnintof{1} + \vnnintof{2}$. The 32 numbers in the middle add nothing that one layer could not compute.
 >
 > Show code
 >
@@ -85,9 +85,9 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(weight.shape, bias.shape, stack_gap)
 > ```
 >
->     torch.Size([10, 64]) torch.Size([10]) 1.4901161193847656e-07
+>     torch.Size([10, 64]) torch.Size([10]) 1.341104507446289e-07
 >
-> On the 597 test images, the stack and the single layer agree to within 1.5e-07, a rounding error. `nn.Linear` stores $\matr{W}$ with one row per output, and computes `x @ weight.T + bias` for a [tensor](../chapters/pytorch-basics.llms.md#def-tensor) `x` with one row per image.
+> On the 597 test images, the stack and the single layer agree to within 1.3e-07, a rounding error. `nn.Linear` stores $\mnnwt$ with one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per output, and computes `x @ weight.T + bias` for a [tensor](../chapters/pytorch-basics.llms.md#def-tensor) `x` with one row per image.
 
 ## 2.2 A function between the layers
 
@@ -117,11 +117,11 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(gap_linear, gap_logistic, mean_abs_pre)
 > ```
 >
->     5.960464477539063e-08 0.0003224015235900879 0.2633136212825775
+>     2.9802322387695312e-08 0.0003224611282348633 0.2633136212825775
 >
-> No. Take the first two test images, which show the digits 2 and 8. For them, the stack with nothing between its layers maps their midpoint to the midpoint of their outputs, to within 6e-08, a rounding error. With $\sigmoid$ between the layers it misses by up to 0.00032, far more than a rounding error, so it is not an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map). Even so, $\sigmoid$ bends the untrained stack only a little. The untrained first layer’s numbers for these two images have a mean absolute value of 0.26, and near 0, $\sigmoid$ is close to its tangent line, $\frac{1}{2} + \frac{z}{4}$. Training can move the numbers to where $\sigmoid$ bends.
+> No. Take the first two test images, which show the digits 2 and 8. For them, the stack with nothing between its layers maps their midpoint to the midpoint of their outputs, to within 3e-08, a rounding error. With $\sigmoid$ between the layers it misses by up to 0.00032, far more than a rounding error, so it is not an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map). Even so, $\sigmoid$ bends the untrained stack only a little. The untrained first layer’s numbers for these two images have a mean absolute value of 0.26, and near 0, $\sigmoid$ is close to its tangent line, $\frac{1}{2} + \frac{z}{4}$. Training can move the numbers to where $\sigmoid$ bends.
 >
-> The [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) bends each of the 32 numbers, so each of the 10 outputs is an affine function of 32 bent [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature), not of the pixels. Training moves $\matr{W}_1$ and $\vecf{b}_1$ as well as $\matr{W}_2$ and $\vecf{b}_2$, so it chooses those features.
+> The [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) bends each of the 32 numbers, so each of the 10 outputs is an affine function of 32 bent [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature), not of the pixels. Training moves $\mnnwtof{1}$ and $\vnnintof{1}$ as well as $\mnnwtof{2}$ and $\vnnintof{2}$, so it chooses those features.
 
 > **NOTE:**
 >
@@ -166,7 +166,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 > **Definition 3 (Activation function (nonlinearity))** An **[activation function](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation-function)**, or **nonlinearity**, is a fixed function $g: \reals \to \reals$, not an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map), that a network applies to each entry of an affine function of the layer before, so that a [hidden layer](#def-hidden-layer) is
 >
-> $$\vhidval = g\paren{\matr{W} \vx + \vecf{b}},$$
+> $$\vhidval = g\paren{\mnnwt \vx + \vnnint},$$
 >
 > with $g$ applied entry by entry [\[1, Sec. 6.3\]](#ref-goodfellow2016deep).
 
@@ -191,11 +191,11 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 >     [0.387 0.423 0.483 0.412]
 >
-> In [Example 1](#exm-hidden-layer) the [activation function](#def-activation-function) is the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), $g(z) = \sigmoidf{z} = 1 / \paren{1 + \e{-z}}$. The first line printed holds the first 4 entries of $\matr{W}_1 \vx + \vecf{b}_1$ for the first test image, and the second holds the logistic function of each. The logistic function maps each entry separately: entry 1 of the output depends only on entry 1 of the input.
+> In [Example 1](#exm-hidden-layer) the [activation function](#def-activation-function) is the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), $g(z) = \sigmoidf{z} = 1 / \paren{1 + \e{-z}}$. The first line printed holds the first 4 entries of $\mnnwtof{1} \vx + \vnnintof{1}$ for the first [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) image, and the second holds the logistic function of each. The logistic function maps each entry separately: entry 1 of the output depends only on entry 1 of the input.
 
 > **NOTE:**
 >
-> **Definition 4 (Pre-activation)** The **[pre-activation](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-pre-activation)** of a [hidden layer](#def-hidden-layer) $\vhidval = g\paren{\matr{W} \vx + \vecf{b}}$ is the vector $\matr{W} \vx + \vecf{b}$ that goes into its [activation function](#def-activation-function) $g$.
+> **Definition 4 (Pre-activation)** The **[pre-activation](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-pre-activation)** of a [hidden layer](#def-hidden-layer) $\vhidval = g\paren{\mnnwt \vx + \vnnint}$ is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mnnwt \vx + \vnnint$ that goes into its [activation function](#def-activation-function) $g$.
 
 > **NOTE:**
 >
@@ -336,19 +336,19 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > **Definition 6 (Feedforward network (multilayer perceptron, MLP))** A **feedforward network**, or **multilayer perceptron** (**MLP**), computes its output $\vecf{\hy}$ from its input $\vx$ through a sequence of $K$ [hidden layers](#def-hidden-layer),
 >
 > $$\begin{aligned}
-> \vhidval^{(1)} &= g\paren{\matr{W}^{(1)} \vx + \vecf{b}^{(1)}}, \\
-> \vhidval^{(\layeridx)} &= g\paren{\matr{W}^{(\layeridx)} \vhidval^{(\layeridx - 1)} + \vecf{b}^{(\layeridx)}},
+> \vhidval^{(1)} &= g\paren{\mnnwtof{1} \vx + \vnnintof{1}}, \\
+> \vhidval^{(\layeridx)} &= g\paren{\mnnwtof{\layeridx} \vhidval^{(\layeridx - 1)} + \vnnintof{\layeridx}},
 > \qquad \layeridx = 2, \dots, K, \\
-> \vecf{\hy} &= \matr{W}^{(K + 1)} \vhidval^{(K)} + \vecf{b}^{(K + 1)},
+> \vecf{\hy} &= \mnnwtof{K + 1} \vhidval^{(K)} + \vnnintof{K + 1},
 > \end{aligned}$$
 >
-> where $g$ is an [activation function](#def-activation-function) and the weight matrices $\matr{W}^{(\layeridx)}$ and bias vectors $\vecf{b}^{(\layeridx)}$ are the network’s [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) [\[1, Ch. 6\]](#ref-goodfellow2016deep). Information flows from the input to the output, with no path from a later layer back to an earlier one; “feedforward” names that.
+> where $g$ is an [activation function](#def-activation-function) and the weight [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwtof{\layeridx}$ and [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vnnintof{\layeridx}$ are the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)’s [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) [\[1, Ch. 6\]](#ref-goodfellow2016deep). Information flows from the input to the output, with no path from a later layer back to an earlier one; “feedforward” names that.
 >
 > Every layer of an MLP is [fully connected](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected), so it is also called a fully connected network, and *Deep Learning* calls it a deep feedforward network. It contains no perceptron in Rosenblatt’s sense, a threshold function of a weighted sum [\[4\]](#ref-rosenblatt1958perceptron), so the name is historical. Its [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) is $K + 1$. The last layer has no activation function; how its numbers become predictions depends on the task.
 
 > **NOTE:**
 >
-> **Example 6 (A network with two hidden layers, drawn)** [Figure 3](#fig-drawn-network) draws a small [feedforward network](#def-feedforward-network) with $K = 2$ [hidden layers](#def-hidden-layer). Each circle is one entry of a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector): an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), a [unit](#def-unit) or an output. Each line is one weight, the entry of $\matr{W}^{(\layeridx)}$ that multiplies the circle on its left in the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) for the circle on its right. The [biases](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) and the [activation function](#def-activation-function) are not drawn.
+> **Example 6 (A network with two hidden layers, drawn)** [Figure 3](#fig-drawn-network) draws a small [feedforward network](#def-feedforward-network) with $K = 2$ [hidden layers](#def-hidden-layer). Each circle is one entry of a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector): an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), a [unit](#def-unit) or an output. Each line is one weight, the entry of $\mnnwtof{\layeridx}$ that multiplies the circle on its left in the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) for the circle on its right. The [biases](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) and the [activation function](#def-activation-function) are not drawn.
 >
 > > **NOTE:**
 > >
@@ -367,7 +367,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > >                    edgecolor="black", zorder=2);
 > >         ax.text(k, -2.2, labels[k], ha="center", va="center");
 > >     for k in range(len(sizes) - 1):
-> >         weight_name = r"$\mathbf{W}^{(" + str(k + 1) + ")}$"
+> >         weight_name = r"$\mathbf{\Omega}^{(" + str(k + 1) + ")}$"
 > >         ax.text(k + 0.5, 1.9, weight_name, ha="center", va="center");
 > >     ax.set_ylim(-2.6, 2.2);
 > >     ax.axis("off");
@@ -420,11 +420,12 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> *Remark 1* (Writing a layer). One layer is written here as $g\paren{\matr{W} \vx + \vecf{b}}$, with $\vx$ a column vector and $\matr{W}$ having one row per output. Other sources write it differently:
+> *Remark 1* (Writing a layer). One [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) is written here as $g\paren{\mnnwt \vx + \vnnint}$, with $\vx$ a [column vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector). The weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt$ (capital omega) has one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per output and one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) per [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), so its entry $\nnwt_{jk}$ is the weight from input $k$ to output $j$. The [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vnnint$ has one entry per output, and $\nnintof{j}$ is its entry $j$. A superscript in parentheses names the layer, as in $\mnnwtof{2}$. Other sources write a layer differently:
 >
-> - PyTorch’s `nn.Linear` stores $\matr{W}$ in the same orientation, but takes a batch of inputs with one row per example, and computes `x @ weight.T + bias`.
+> - Many papers, such as Glorot and Bengio [\[5\]](#ref-glorot2010understanding), call the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $W$ and the bias $b$, and PyTorch calls them `weight` and `bias`.
+> - PyTorch’s `nn.Linear` stores the weights in the same orientation as $\mnnwt$, but takes a batch of inputs with one row per example, and computes `x @ weight.T + bias`.
 > - *Deep Learning* writes $g\paren{\tp{\matr{W}} \vx + \vecf{c}}$, with one column of $\matr{W}$ per output [\[1, Sec. 6.1\]](#ref-goodfellow2016deep).
-> - [lds](https://morrison-lab.github.io/lds/chapters/neural-nets.html#sec-learning-the-features) puts a 1 at the start of $\vx$ and folds the bias into $\matr{W}$.
+> - [lds](https://morrison-lab.github.io/lds/chapters/neural-nets.html#sec-learning-the-features) puts a 1 at the start of $\vx$ and writes $\mnnwt$ the other way round, with one column per output and one row per entry of that longer $\vx$, so the biases are its first row.
 
 > **NOTE:**
 >
@@ -438,13 +439,13 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 > **Exercise 5 (The shape of a small ReLU network)** An [MLP](#def-feedforward-network) has one input $z \in \reals$, one [hidden layer](#def-hidden-layer) of $L$ [ReLU](#def-relu) [unit](#def-unit)s, and one output with no [activation function](#def-activation-function):
 >
-> $$\hy = c + \sumto{i}{L} v_i \maxf{0, w_i z + b_i}.$$
+> $$\hy = c + \sumto{i}{L} v_i \maxf{0, \nnwt_i z + \nnintof{i}}.$$
 >
 > What does the graph of $\hy$ against $z$ look like?
 
 > **NOTE:**
 >
-> *Solution 5*. For $w_i \neq 0$, [unit](#def-unit) $i$ is 0 on one side of $z = -b_i / w_i$ and the line $w_i z + b_i$ on the other, so its graph is two straight pieces that meet at that point. A weighted sum of such graphs, plus a constant, is still made of straight pieces. It can change slope only where some unit does. So the graph of $\hy$ is a connected chain of straight pieces, with at most $L$ bends.
+> *Solution 5*. For $\nnwt_i \neq 0$, [unit](#def-unit) $i$ is 0 on one side of $z = -\nnintof{i} / \nnwt_i$ and the line $\nnwt_i z + \nnintof{i}$ on the other, so its graph is two straight pieces that meet at that point. A weighted sum of such graphs, plus a constant, is still made of straight pieces. It can change slope only where some unit does. So the graph of $\hy$ is a connected chain of straight pieces, with at most $L$ bends.
 >
 > Show code
 >
@@ -478,7 +479,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > >
 > > Figure 4: A [random](https://morrison-lab.github.io/pds/notation.html#def-random) [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with one [hidden layer](#def-hidden-layer) of 3 [ReLU units](#def-relu). Each dotted line marks where one [unit](#def-unit) bends.
 >
-> For a random network with $L = 3$, the dotted lines mark the three points $-b_i / w_i$, and the graph bends at each one that lies in the plotted range.
+> For a random network with $L = 3$, the dotted lines mark the three points $-\nnintof{i} / \nnwt_i$, and the graph bends at each one that lies in the plotted range.
 
 > **NOTE:**
 >
@@ -486,7 +487,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> *Solution 6*. Yes, with enough [unit](#def-unit)s. Mark points on the graph of $f$ at closely spaced values of $z$, and join neighbouring points with straight lines. Because $f$ is continuous on a closed interval, it changes little between nearby points, so the joined-up graph stays as close to $f$ as you like once the points are close enough together. Call the inner points $t_1 < \dots < t_{n - 1}$, and the slopes of the $n$ pieces $s_1, \dots, s_n$. A network like the one in [Exercise 5](#exr-relu-bends) draws the joined-up graph on $[a, b]$ with $n$ [unit](#def-unit)s, one per piece, each with $w_i = 1$:
+> *Solution 6*. Yes, with enough [unit](#def-unit)s. Mark points on the graph of $f$ at closely spaced values of $z$, and join neighbouring points with straight lines. Because $f$ is continuous on a closed interval, it changes little between nearby points, so the joined-up graph stays as close to $f$ as you like once the points are close enough together. Call the inner points $t_1 < \dots < t_{n - 1}$, and the slopes of the $n$ pieces $s_1, \dots, s_n$. A network like the one in [Exercise 5](#exr-relu-bends) draws the joined-up graph on $[a, b]$ with $n$ [unit](#def-unit)s, one per piece, each with $\nnwt_i = 1$:
 >
 > - $c = f(a)$ starts the graph at the first point;
 > - the unit $s_1 \maxf{0, z - a}$ gives the first piece its slope;
@@ -494,16 +495,16 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Theorem 1 (Universal approximation)** Let $g$ be a continuous [activation function](#def-activation-function) that is not a polynomial, such as the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) or the [ReLU](#def-relu). For every continuous function $f$ on a closed and bounded set $\mathcal{X} \subset \reals^{\inputdim}$ and every $\epsilon > 0$, there is a [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) $L$ and [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) $\vw_i \in \reals^{\inputdim}$ and $b_i, v_i, c \in \reals$ such that
+> **Theorem 1 (Universal approximation)** Let $g$ be a continuous [activation function](#def-activation-function) that is not a polynomial, such as the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) or the [ReLU](#def-relu). For every continuous function $f$ on a closed and bounded set $\mathcal{X} \subset \reals^{\inputdim}$ and every $\epsilon > 0$, there is a [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) $L$ and [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) $\vnnwt_i \in \reals^{\inputdim}$ and $\nnintof{i}, v_i, c \in \reals$ such that
 >
-> $$\abs{f(\vx) - \paren{c + \sumto{i}{L} v_i \, g\paren{\tp{\vw_i} \vx + b_i}}} < \epsilon
+> $$\abs{f(\vx) - \paren{c + \sumto{i}{L} v_i \, g\paren{\tp{\vnnwt_i} \vx + \nnintof{i}}}} < \epsilon
 > \quad \text{for every } \vx \in \mathcal{X}.$$
 >
-> [\[1, Sec. 6.4.1\]](#ref-goodfellow2016deep), [\[5\]](#ref-leshno1993multilayer).
+> [\[1, Sec. 6.4.1\]](#ref-goodfellow2016deep), [\[6\]](#ref-leshno1993multilayer).
 
 > **NOTE:**
 >
-> *Proof*. For one input and the [ReLU](#def-relu), [Solution 6](#sol-any-curve) gives the idea. Cybenko [\[6\]](#ref-cybenko1989approximation) proved the theorem for logistic-shaped [activation functions](#def-activation-function), Hornik [\[7\]](#ref-hornik1991approximation) for bounded nonconstant ones, and Leshno et al. [\[5\]](#ref-leshno1993multilayer) for every [activation function](#def-activation-function) that is not a polynomial; those proofs need more analysis than these notes assume.
+> *Proof*. For one input and the [ReLU](#def-relu), [Solution 6](#sol-any-curve) gives the idea. Cybenko [\[7\]](#ref-cybenko1989approximation) proved the theorem for logistic-shaped [activation functions](#def-activation-function), Hornik [\[8\]](#ref-hornik1991approximation) for bounded nonconstant ones, and Leshno et al. [\[6\]](#ref-leshno1993multilayer) for every [activation function](#def-activation-function) that is not a polynomial; those proofs need more analysis than these notes assume.
 
 > **NOTE:**
 >
@@ -613,7 +614,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 > The numbers printed are the bends for one, two and three applications of $t$, each one fewer than the number of pieces.
 >
-> $t(t(z))$ is an [MLP](#def-feedforward-network) too, with two [hidden layers](#def-hidden-layer) of 2 [unit](#def-unit)s: the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) to the second [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [ReLU](#def-relu)s, $2 t(z)$ and $4 t(z) - 2$, are [affine functions](https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-affine-map) of the first layer’s [unit](#def-unit)s. The construction is Telgarsky’s [\[8, Sec. 3\]](#ref-telgarsky2016benefits).
+> $t(t(z))$ is an [MLP](#def-feedforward-network) too, with two [hidden layers](#def-hidden-layer) of 2 [unit](#def-unit)s: the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) to the second [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [ReLU](#def-relu)s, $2 t(z)$ and $4 t(z) - 2$, are [affine functions](https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-affine-map) of the first layer’s [unit](#def-unit)s. The construction is Telgarsky’s [\[9, Sec. 3\]](#ref-telgarsky2016benefits).
 
 > **NOTE:**
 >
@@ -648,7 +649,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 >
 > *Remark 2* (What universal approximation leaves out). [Theorem 1](#thm-universal-approximation) says that some network of one [hidden layer](#def-hidden-layer) comes within $\epsilon$ of $f$. It does not say how wide that network must be, a [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) that can grow very fast with the number of inputs $\inputdim$, nor that training finds its [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), nor that it predicts new data well [\[1, Sec. 6.4.1\]](#ref-goodfellow2016deep).
 >
-> [Depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) can cut the number of [unit](#def-unit)s, as it did in [Solution 8](#sol-tent-units). In general, for [ReLU](#def-relu) networks with the same total number of [unit](#def-unit)s, the number of pieces a deep network can make grows exponentially with its number of layers, while a network with one hidden layer makes far fewer [\[9\]](#ref-montufar2014linear). Some functions with many pieces therefore need far fewer [unit](#def-unit)s in a network with several layers.
+> [Depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) can cut the number of [unit](#def-unit)s, as it did in [Solution 8](#sol-tent-units). In general, for [ReLU](#def-relu) networks with the same total number of [unit](#def-unit)s, the number of pieces a deep network can make grows exponentially with its number of layers, while a network with one hidden layer makes far fewer [\[10\]](#ref-montufar2014linear). Some functions with many pieces therefore need far fewer [unit](#def-unit)s in a network with several layers.
 
 # 4 Output units and losses
 
@@ -732,7 +733,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(start_loss, np.log(10))
 > ```
 >
->     2.307016611099243 2.302585092994046
+>     2.3070170879364014 2.302585092994046
 >
 > `nn.functional.cross_entropy` takes the [logits](#def-logits) and the true digits, and returns the mean loss over the [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set), 2.307, close to $\log 10 \approx 2.303$. A training run whose first loss is far from $\log C$, for $C$ classes, is worth checking for a bug before it runs further.
 
@@ -824,7 +825,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(lse, largest_logit, largest_logit + np.log(10))
 > ```
 >
->     2.360166072845459 0.4042102098464966 2.7067953028405425
+>     2.360166072845459 0.4042101502418518 2.7067952432358977
 >
 > For the first test image’s [logits](#def-logits), $\operatorname{LSE}$ is 2.360, between the largest [logit](#def-logits), 0.404, and that logit plus $\log 10$.
 
@@ -913,7 +914,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(shifted_lse, torch.logsumexp(z, dim=0).item())
 > ```
 >
->     404.210205078125 404.210205078125
+>     404.21014404296875 404.21014404296875
 >
 > Show code
 >
@@ -921,8 +922,8 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(torch.log_softmax(z, dim=0))
 > ```
 >
->     tensor([-403.7620, -428.0197, -292.4267, -324.3522,    0.0000, -364.2654,
->             -537.2988, -308.9669, -359.2179, -561.8228])
+>     tensor([-403.7620, -428.0196, -292.4266, -324.3521,    0.0000, -364.2654,
+>             -537.2988, -308.9669, -359.2179, -561.8227])
 >
 > For the [logits](#def-logits) times 1,000 of [Solution 11](#sol-naive-softmax), shifting by their largest entry gives $\operatorname{LSE} = 404.2$, the same value `torch.logsumexp` returns, and `torch.log_softmax` gives finite log probabilities where the formula gave `nan`.
 
@@ -994,7 +995,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(loss.item(), test_accuracy)
 > ```
 >
->     0.044963546097278595 0.9698492288589478
+>     0.044963538646698 0.9698492288589478
 >
 > The trained network classifies 97.0% of the 597 test images correctly, against 10% for guessing. The loop is the [training step](../chapters/pytorch-basics.llms.md#def-training-step) of the PyTorch chapter, and the predicted digit is the one with the largest [logit](#def-logits), which is also the one with the largest softmax probability.
 
@@ -1094,7 +1095,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > >
 > > Figure 7: Networks of three widths fitted to the [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto). Left: the run with the smallest error at each [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width). Right: the error of every run.
 >
-> The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto) hold 392 cars from the UCI Auto MPG dataset [\[10\]](#ref-quinlan1993auto), from a local copy, [`data/auto.csv`](data/auto.csv), of the version in lds. Each run takes 3,000 steps of [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) on the [mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse).
+> The [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto) hold 392 cars from the UCI Auto MPG dataset [\[11\]](#ref-quinlan1993auto), from a local copy, [`data/auto.csv`](data/auto.csv), of the version in lds. Each run takes 3,000 steps of [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) on the [mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-mse).
 >
 > - **The best run improves with [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width).** Its [training error](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-error) is 19.6 with 1 [unit](#def-unit), 18.5 with 3 and 18.1 with 20.
 > - **The narrowest [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) was stuck at a poor fit most often.** A run can end with the same [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) for every car, the mean miles per gallon of all the cars, and an error of 60.8. With 1 [unit](#def-unit), 4 of the 10 runs do so, against 1 of 10 with 3 [unit](#def-unit)s. With 20 [unit](#def-unit)s, the errors of all 10 runs lie between 18.1 and 18.4.
@@ -1121,25 +1122,29 @@ F. Rosenblatt, “The perceptron: A probabilistic model for information storage 
 
 \[5\]
 
-M. Leshno, V. Ya. Lin, A. Pinkus, and S. Schocken, “Multilayer feedforward networks with a nonpolynomial activation function can approximate any function,” *Neural Networks*, vol. 6, no. 6, pp. 861–867, 1993, doi: [10.1016/S0893-6080(05)80131-5](https://doi.org/10.1016/S0893-6080(05)80131-5).
+X. Glorot and Y. Bengio, “Understanding the difficulty of training deep feedforward neural networks,” in *Proceedings of the thirteenth international conference on artificial intelligence and statistics*, in Proceedings of machine learning research, vol. 9. PMLR, 2010, pp. 249–256. Available: <https://proceedings.mlr.press/v9/glorot10a.html>
 
 \[6\]
 
-G. Cybenko, “Approximation by superpositions of a sigmoidal function,” *Mathematics of Control, Signals and Systems*, vol. 2, no. 4, pp. 303–314, 1989, doi: [10.1007/BF02551274](https://doi.org/10.1007/BF02551274).
+M. Leshno, V. Ya. Lin, A. Pinkus, and S. Schocken, “Multilayer feedforward networks with a nonpolynomial activation function can approximate any function,” *Neural Networks*, vol. 6, no. 6, pp. 861–867, 1993, doi: [10.1016/S0893-6080(05)80131-5](https://doi.org/10.1016/S0893-6080(05)80131-5).
 
 \[7\]
 
-K. Hornik, “Approximation capabilities of multilayer feedforward networks,” *Neural Networks*, vol. 4, no. 2, pp. 251–257, 1991, doi: [10.1016/0893-6080(91)90009-T](https://doi.org/10.1016/0893-6080(91)90009-T).
+G. Cybenko, “Approximation by superpositions of a sigmoidal function,” *Mathematics of Control, Signals and Systems*, vol. 2, no. 4, pp. 303–314, 1989, doi: [10.1007/BF02551274](https://doi.org/10.1007/BF02551274).
 
 \[8\]
 
-M. Telgarsky, “Benefits of depth in neural networks,” in *29th annual conference on learning theory*, in Proceedings of machine learning research, vol. 49. 2016, pp. 1517–1539. Available: <https://proceedings.mlr.press/v49/telgarsky16.html>
+K. Hornik, “Approximation capabilities of multilayer feedforward networks,” *Neural Networks*, vol. 4, no. 2, pp. 251–257, 1991, doi: [10.1016/0893-6080(91)90009-T](https://doi.org/10.1016/0893-6080(91)90009-T).
 
 \[9\]
 
-G. Montúfar, R. Pascanu, K. Cho, and Y. Bengio, “On the number of linear regions of deep neural networks,” in *Advances in neural information processing systems*, 2014. Available: <https://arxiv.org/abs/1402.1869>
+M. Telgarsky, “Benefits of depth in neural networks,” in *29th annual conference on learning theory*, in Proceedings of machine learning research, vol. 49. 2016, pp. 1517–1539. Available: <https://proceedings.mlr.press/v49/telgarsky16.html>
 
 \[10\]
+
+G. Montúfar, R. Pascanu, K. Cho, and Y. Bengio, “On the number of linear regions of deep neural networks,” in *Advances in neural information processing systems*, 2014. Available: <https://arxiv.org/abs/1402.1869>
+
+\[11\]
 
 R. Quinlan, “Auto MPG.” UCI Machine Learning Repository, 1993. doi: [10.24432/C5859H](https://doi.org/10.24432/C5859H).
 
