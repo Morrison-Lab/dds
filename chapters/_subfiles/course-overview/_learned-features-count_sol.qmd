@@ -57,7 +57,7 @@ The other 44 add almost nothing:
 all 64 get `r sprintf("%.1f", 100 * py$acc_all)`%.
 With all 64 the [classifier](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) does exactly as well as it does on the raw pixels,
 because the PCA [coordinates](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates) only move the origin and turn or flip the axes,
-which keeps every [distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance) that the classifier compares.
+which keeps every [distance](@lads:def-euclidean-distance) that the classifier compares.
 These shares are [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) [accuracies](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy),
 as in @sol-two-features-ten-digits.
 

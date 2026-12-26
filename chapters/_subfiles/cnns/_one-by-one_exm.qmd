@@ -23,7 +23,7 @@ a $3 \times 3$ [convolutional layer](https://morrison-lab.github.io/lds/chapters
 and another one-by-one convolution restores 256.
 `plain_pair` stacks two $3 \times 3$ [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) on all 256 channels instead.
 Both read and return 256 channels.
-Neither has [biases](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset).
+Neither has [biases](@lads:def-affine-offset).
 The bottleneck has `r format(py$n_bottleneck, big.mark = ",")` [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter),
 and the pair has `r format(py$n_pair, big.mark = ",")`,
 about `r round(py$n_pair / py$n_bottleneck)` times as many.

@@ -2,7 +2,7 @@
 
 #### Transformer block
 
-A **Transformer block** is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that turns an $n \times d$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{H}$ into another $n \times d$ matrix $\transformerblockf{\matr{H}}$ in two steps,
+A **Transformer block** is a [function](@mcs:def-function) that turns an $n \times d$ [matrix](@lads:def-matrix) $\matr{H}$ into another $n \times d$ matrix $\transformerblockf{\matr{H}}$ in two steps,
 each wrapped in a [residual connection](training-deep-networks.qmd#def-residual-connection):
 
 $$

@@ -21,7 +21,7 @@ and the last term is at least 0.
 :::
 
 ::: proof
-By the definition of [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-density),
+By the definition of [conditional density](@pds:def-cond-density),
 $\pf{\vx} = \pf{\vx \given \vZ} \pf{\vZ} / \pf{\vZ \given \vx}$.
 Multiply and divide by $q(\vZ)$, take [logs](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), and take the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
 
@@ -35,7 +35,7 @@ $$
 \end{aligned}
 $$
 
-The last term is a [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence),
+The last term is a [KL divergence](@pds:def-kl-divergence),
 and $-\logf{t} \ge 1 - t$ makes every KL divergence at least $1 - \int \pf{\vz \given \vx} \, d\vz = 0$.
 :::
 

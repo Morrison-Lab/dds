@@ -18,7 +18,7 @@ $$
 \end{aligned}
 $$
 
-A [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is never negative.
+A [KL divergence](@pds:def-kl-divergence) is never negative.
 For any [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $r$, $-\logf{t} \ge 1 - t$ with $t = r(\vZ) / q(\vZ)$ gives
 
 $$

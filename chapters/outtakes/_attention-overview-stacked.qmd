@@ -12,6 +12,6 @@ $$\attentionf{\matr{Q}, \matr{K}, \matr{V}} = \softmaxf{\frac{\matr{Q}\tp{\matr{
     each entry of $\matr{Q}\tp{\matr{K}}$ has variance $d_k$ ([Why divide by $\sqrt{d_k}$?](attention-transformers.qmd#exr-dot-variance)),
     so its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) grows like $\sqrt{d_k}$.
     The [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of a vector with a few very large
-    entries is nearly one-hot, and its [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) is then nearly zero.
+    entries is nearly one-hot, and its [gradient](@lds:def-gradient) is then nearly zero.
     Dividing by $\sqrt{d_k}$ keeps the scores in a range where the softmax still has a <!-- check-term-links: allow: an ordinary word here, not the defined term -->
     usable gradient

@@ -8,7 +8,7 @@ because chapters/attention-transformers.qmd covers the same content. -->
 $$\ffnf{\vz} = \reluf{\vz \matr{W}_1 + \vecf{b}_1} \matr{W}_2 + \vecf{b}_2$$ {#eq-ffn}
 
 -   We wrap both sublayers in a
-    [residual connection](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-residual-connection) and a
+    [residual connection](training-deep-networks.qmd#def-residual-connection) and a
     [layer normalization](normalization.qmd#def-layer-norm) --- the "Add & Norm" of the original diagram: <!-- check-term-links: allow: a label in a diagram, short for layer normalization -->
 
 $$\vz = \layernormf{\vx + \multiheadf{\vx}}$$ {#eq-add-norm-attention}

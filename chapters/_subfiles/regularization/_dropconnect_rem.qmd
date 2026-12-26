@@ -19,7 +19,7 @@
   as for [dropout](#def-dropout).
   @wan2013regularization let $p$ denote the probability that it is kept.
 - The [ReLU](feedforward-networks.qmd#def-relu) sends $0$ to $0$,
-  so zeroing a [unit](feedforward-networks.qmd#def-unit)'s value gives the same value as zeroing every [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) and the [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) into that unit.
+  so zeroing a [unit](feedforward-networks.qmd#def-unit)'s value gives the same value as zeroing every [weight](@lads:def-weight) and the [bias](@lads:def-affine-offset) into that unit.
   So, apart from the rescaling by $1 / (1 - p)$ in @def-dropout,
   dropout on a [hidden layer](feedforward-networks.qmd#def-hidden-layer)'s values [trains](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) the same way as [DropConnect](#def-dropconnect) with the keep [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of each unit tied together.
   The two still differ at prediction time.

@@ -1,7 +1,7 @@
 ::: {#sol-last-noise}
 
 $\noise$ and $\noise_t$ are both sums of multiples of the [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) variables $\noise'$ and $\noise_t$, <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-so their [joint distribution](https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution) is normal.
+so their [joint distribution](@pds:def-joint-distribution) is normal.
 Let $a = \sqrt{(1 - \gb_t)(1 - \cumkeep_{t - 1})}$,
 and find their [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov):
 
