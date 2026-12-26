@@ -1182,16 +1182,6 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum"
   },
   {
-   "id": "mcs/functions#def-function",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-function",
-   "kind": "def",
-   "title": "function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-function"
-  },
-  {
    "id": "mds/algebra-basics#def-square",
    "site": "mds",
    "page": "algebra-basics",
@@ -1262,16 +1252,6 @@
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule"
   },
   {
-   "id": "pds/entropy#def-kl-divergence",
-   "site": "pds",
-   "page": "entropy",
-   "div": "def-kl-divergence",
-   "kind": "def",
-   "title": "kl divergence",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence"
-  },
-  {
    "id": "pds/expectation#def-expectation",
    "site": "pds",
    "page": "expectation",
@@ -1280,16 +1260,6 @@
    "title": "expectation",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/expectation.html#def-expectation"
-  },
-  {
-   "id": "pds/expectation#def-input",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-input",
-   "kind": "def",
-   "title": "input",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-input"
   },
   {
    "id": "pds/loss-risk#def-input",
@@ -1340,16 +1310,6 @@
    "title": "chain rule events",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events"
-  },
-  {
-   "id": "pds/random-variables#def-cond-density",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-cond-density",
-   "kind": "def",
-   "title": "cond density",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-cond-density"
   },
   {
    "id": "pds/random-variables#def-continuous-rv",
@@ -1484,10 +1444,6 @@
   [
    "dds/attention-overview#def-token",
    "dds/language-models#def-language-model"
-  ],
-  [
-   "dds/attention-overview#def-token",
-   "pds/expectation#def-input"
   ],
   [
    "dds/attention-transformers#def-attention",
@@ -1643,15 +1599,7 @@
   ],
   [
    "dds/attention-transformers#def-transformer-block",
-   "lads/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "dds/attention-transformers#def-transformer-block",
    "lads/linear-algebra-matrices#def-matrix-row"
-  ],
-  [
-   "dds/attention-transformers#def-transformer-block",
-   "mcs/functions#def-function"
   ],
   [
    "dds/attention-transformers#def-value",
@@ -1712,10 +1660,6 @@
   [
    "dds/cnns#def-global-average-pooling",
    "lads/linear-algebra-vectors#def-mean"
-  ],
-  [
-   "dds/cnns#def-one-by-one-convolution",
-   "lads/linear-algebra-linear-maps#def-affine-offset"
   ],
   [
    "dds/cnns#def-one-by-one-convolution",
@@ -1819,10 +1763,6 @@
   ],
   [
    "dds/generative-models#thm-elbo",
-   "pds/entropy#def-kl-divergence"
-  ],
-  [
-   "dds/generative-models#thm-elbo",
    "pds/expectation#def-expectation"
   ],
   [
@@ -1832,10 +1772,6 @@
   [
    "dds/generative-models#thm-elbo",
    "pds/probability-basics#def-probability"
-  ],
-  [
-   "dds/generative-models#thm-elbo",
-   "pds/random-variables#def-cond-density"
   ],
   [
    "dds/generative-models#thm-elbo",

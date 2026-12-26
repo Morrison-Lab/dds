@@ -430,7 +430,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 > print(relu_gap, pool_shape, pool_gap, pool_shift_gap)
 > ```
 >
->     0.0 [4, 4] 0.45514941215515137 0.5029639601707458
+>     0.0 [4, 4] 0.4551493525505066 0.5029639601707458
 >
 > A [ReLU](../chapters/feedforward-networks.llms.md#def-relu) acts on each pixel separately. So a ReLU is [translation equivariant](#def-equivariance) with no edge effect. On the [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) of `conv` for a test digit, `relu(shift_right(maps))` and `shift_right(relu(maps))` agree exactly. A $2 \times 2$ max [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer is not translation equivariant. Its output is 4 by 4. A shift of one input pixel is half an output pixel, and no whole-pixel shift of the pooled maps matches a half-pixel shift. The pooled maps of the shifted input differ by up to 0.46 from those of the unshifted input, and by up to 0.50 from those maps shifted one pixel right.
 
@@ -478,14 +478,14 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 > print(cnn_acc, cnn_shift_acc, mlp_acc, mlp_shift_acc)
 > ```
 >
->     0.9899497628211975 0.8073701858520508 0.9614740610122681 0.4438861012458801
+>     0.9882746934890747 0.8107202649116516 0.9614740610122681 0.4438861012458801
 >
 > | Network | Test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) | Shifted test accuracy |
 > |:---|---:|---:|
-> | Convolutional | 99.0% | 80.7% |
+> | Convolutional | 98.8% | 81.1% |
 > | [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) | 96.1% | 44.4% |
 >
-> The MLP loses more: 51.8 percentage points, against 18.3 for the convolutional network. The MLP has a separate weight for each pixel. A stroke that moves to a new column meets weights trained on other strokes. The [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) are [translation equivariant](#def-equivariance). They find the same strokes one column over. The [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer is not translation equivariant ([Example 2](#exm-equivariance)). The last linear layer has a separate weight for each pooled position, as the MLP has for each pixel.
+> The MLP loses more: 51.8 percentage points, against 17.8 for the convolutional network. The MLP has a separate weight for each pixel. A stroke that moves to a new column meets weights trained on other strokes. The [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) are [translation equivariant](#def-equivariance). They find the same strokes one column over. The [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer is not translation equivariant ([Example 2](#exm-equivariance)). The last linear layer has a separate weight for each pooled position, as the MLP has for each pixel.
 
 # 5 Architectures
 
@@ -653,11 +653,11 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 >
 >     torch.Size([597, 4, 8, 8]) 5.960464477539063e-08
 >
-> `same_linear` has the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) and [biases](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) of `pixel_conv`. Applied to every pixel of the [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) of the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images, the two layers agree up to rounding error. The layer mixes the [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) at a pixel, and never mixes one pixel with its neighbors.
+> `same_linear` has the [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) and [biases](https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-affine-offset) of `pixel_conv`. Applied to every pixel of the [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) of the [test](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) images, the two layers agree up to rounding error. The layer mixes the [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) at a pixel, and never mixes one pixel with its neighbors.
 
 > **NOTE:**
 >
-> **Definition 4 (One-by-one convolution (**$1 \times 1$ convolution, pointwise convolution)) A **one-by-one convolution**, also called a $1 \times 1$ convolution or **pointwise convolution**, is a [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) whose [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) are one pixel high and one pixel wide. Each of its outputs is a [weighted sum](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum) of the [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) of one pixel, plus a [bias](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset) if the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) has one [\[8, Sec. 3.1\]](#ref-lin2014network).
+> **Definition 4 (One-by-one convolution (**$1 \times 1$ convolution, pointwise convolution)) A **one-by-one convolution**, also called a $1 \times 1$ convolution or **pointwise convolution**, is a [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) whose [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) are one pixel high and one pixel wide. Each of its outputs is a [weighted sum](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum) of the [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) of one pixel, plus a [bias](https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-affine-offset) if the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) has one [\[8, Sec. 3.1\]](#ref-lin2014network).
 
 > **NOTE:**
 >
@@ -681,7 +681,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 >
 >     69632 1179648
 >
-> The deeper ResNets use blocks like `bottleneck` [\[3, Sec. 4.1\]](#ref-he2016resnet). A [one-by-one convolution](#def-one-by-one-convolution) cuts 256 [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) to 64, a $3 \times 3$ [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) works on those 64, and another one-by-one convolution restores 256. `plain_pair` stacks two $3 \times 3$ [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) on all 256 channels instead. Both read and return 256 channels. Neither has [biases](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset). The bottleneck has 69,632 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), and the pair has 1,179,648, about 17 times as many.
+> The deeper ResNets use blocks like `bottleneck` [\[3, Sec. 4.1\]](#ref-he2016resnet). A [one-by-one convolution](#def-one-by-one-convolution) cuts 256 [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) to 64, a $3 \times 3$ [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) works on those 64, and another one-by-one convolution restores 256. `plain_pair` stacks two $3 \times 3$ [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) on all 256 channels instead. Both read and return 256 channels. Neither has [biases](https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-affine-offset). The bottleneck has 69,632 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), and the pair has 1,179,648, about 17 times as many.
 
 # 6 Starting from another task
 

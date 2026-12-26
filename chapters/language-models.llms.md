@@ -269,7 +269,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 >
 > $$\expf{-\avgtof{t}{n}{\logf{\condPr{X_t = x_t}{x_1, \dots, x_{t-1}}}}},$$
 >
-> the exponential of the average negative log probability per symbol [\[3, Sec. 3.3\]](#ref-jurafsky2026slp). It equals the probability of the whole sequence raised to the power $-1/n$, and it is the same number when the logs are base 2 and the exponential is $2^{(\cdot)}$. The DATA 471 notes define it for any classifier in [the same way](https://morrison-lab.github.io/lds/chapters/metrics.html#eq-perplexity), and find that a model which gives probability $1/K$ to each of $K$ symbols has perplexity $K$.
+> the exponential of the average negative log probability per symbol [\[3, Sec. 3.3\]](#ref-jurafsky2026slp). It equals the probability of the whole sequence raised to the power $-1/n$, and it is the same number when the logs are base 2 and the exponential is $2^{(\cdot)}$. The DATA 471 notes define it for any classifier in [the same way](https://morrison-lab.github.io/lds/chapters/sequence-metrics.html#eq-perplexity), and find that a model which gives probability $1/K$ to each of $K$ symbols has perplexity $K$.
 
 > **NOTE:**
 >
@@ -394,7 +394,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 >
 >     940 3721
 >
-> Using two earlier characters makes an $n$-gram model with $n = 3$. The [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) text follows `th` with some character 1,839 times, and 1,060 of those times the character is `e`. So before smoothing the model gives `e` after `th` [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.58. Its table needs a [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each of the $61^2$, or 3,721, possible [pairs](https://morrison-lab.github.io/mcs/sets.html#def-ordered-pair) of earlier characters, and the training text shows only 940 of them.
+> Using two earlier characters makes an $n$-gram model with $n = 3$. The [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) text follows `th` with some character 1,839 times, and 1,060 of those times the character is `e`. So before smoothing the model gives `e` after `th` [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.58. Its table needs a [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each of the $61^2$, or 3,721, possible [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of earlier characters, and the training text shows only 940 of them.
 
 > **NOTE:**
 >
@@ -471,7 +471,7 @@ print(make_lm())
       (out): Linear(in_features=128, out_features=61, bias=True)
     )
 
-`CharModel` reads a sequence of character indices with an [embedding layer](../chapters/rnns.llms.md#def-embedding) and a [GRU](../chapters/rnns.llms.md#def-gru) layer, and maps the [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) at each position to [logits](../chapters/feedforward-networks.llms.md#def-logits) over the next character. `train_lm()` runs [Adam](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-adam) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.005 on batches of 32 windows of 64 characters, with [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping) to 1. `lm_log_probs()` returns the log of the probability the network gives each validation character, given the validation characters before it.
+`CharModel` reads a sequence of character indices with an [embedding layer](../chapters/rnns.llms.md#def-embedding) and a [GRU](../chapters/rnns.llms.md#def-gru) layer, and maps the [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) at each position to [logits](../chapters/feedforward-networks.llms.md#def-logits) over the next character. `train_lm()` runs [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) with [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.005 on batches of 32 windows of 64 characters, with [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping) to 1. `lm_log_probs()` returns the log of the probability the network gives each validation character, given the validation characters before it.
 
 ## 4.2 Predicting every next character
 
@@ -549,7 +549,7 @@ print(make_lm())
 >
 >     torch.Size([1, 64, 61]) torch.Size([1, 64]) 1.2528027296066284
 >
-> `train_lm()` uses [teacher forcing](#def-teacher-forcing). For one window of 64 characters, the network returns 64 rows of 61 [logits](../chapters/feedforward-networks.llms.md#def-logits), one row per position, and the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-cross-entropy-loss) compares each row with the true next character. For the first window of the text, the trained network’s average loss is 1.25.
+> `train_lm()` uses [teacher forcing](#def-teacher-forcing). For one window of 64 characters, the network returns 64 rows of 61 [logits](../chapters/feedforward-networks.llms.md#def-logits), one row per position, and the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) compares each row with the true next character. For the first window of the text, the trained network’s average loss is 1.25.
 
 # 5 Generating text
 
@@ -736,7 +736,7 @@ print(make_lm())
 > print(repr(chars[top[0].item()]), top_p)
 > ```
 >
->     'W' [0.1963595151901245, 0.12053811550140381, 0.07360262423753738]
+>     'W' [0.19636023044586182, 0.12053836137056351, 0.07360269874334335]
 >
 > > **NOTE:**
 > >

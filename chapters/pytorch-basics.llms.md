@@ -651,7 +651,7 @@ where $\outvar_i$ is 1 if image $i$ is a 1 and 0 if it is a 0.
 >
 > > **TIP:**
 > >
-> > The [logistic function](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#exm-logistic-function) has derivative $\sigmoid'(z) = \sigmoidf{z}\paren{1 - \sigmoidf{z}}$ ([lds](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#thm-logistic-derivative)).
+> > The [logistic function](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#exm-logistic-function) has derivative $\sigmoid'(z) = \sigmoidf{z}\paren{1 - \sigmoidf{z}}$ ([lds](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#prp-sigmoid-derivative)).
 
 > **NOTE:**
 >

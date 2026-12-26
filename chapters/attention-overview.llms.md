@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25
+Last modified: 2026-12-26
 
 This page is a reading overview of the [Attention and Transformers](../chapters/attention-transformers.llms.md) lecture, not a lecture of its own. That lecture defines [scaled dot-product attention](../chapters/attention-transformers.llms.md#def-attention), [multi-head attention](../chapters/attention-transformers.llms.md#def-multi-head-attention) and [positional encoding](../chapters/attention-transformers.llms.md#def-positional-encoding), and holds an exercise and its solution for each step, so this page links to them rather than repeating them.
 
@@ -15,13 +15,13 @@ This page is a reading overview of the [Attention and Transformers](../chapters/
 >
 > Adapted from Logan Sizemore’s Spring 2025 lectures on attention and transformers.
 
-The [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) in [Neural Networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html) take a fixed-length [feature vector](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector) and produce an output. Language does not arrive that way: a sentence is a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence), its length varies, and what a word means depends on the words around it. This chapter builds the mechanism that handles all three — attention — and then assembles it into the [transformer block](../chapters/attention-transformers.llms.md#def-transformer-block), the building block of modern [language models](../chapters/language-models.llms.md#def-language-model) [\[1\]](#ref-wikipedia_transformer_deep_learning_architecture).
+The [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) in [Neural Networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html) take a fixed-length [feature vector](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector) and produce an output. Language does not arrive that way: a sentence is a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence), its length varies, and what a word means depends on the words around it. This chapter builds the mechanism that handles all three — attention — and then assembles it into the [transformer block](../chapters/attention-transformers.llms.md#def-transformer-block), the building block of modern [language models](../chapters/language-models.llms.md#def-language-model) [\[1\]](#ref-wikipedia_transformer_deep_learning_architecture).
 
 # 1 Language models
 
 ## 1.1 Next-token prediction
 
-- A *[language model](../chapters/language-models.llms.md#def-language-model)* assigns [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of words
+- A *[language model](../chapters/language-models.llms.md#def-language-model)* assigns [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of words
 
 - In practice language modeling is almost always posed as **next-token [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction)**: given the tokens so far, give a distribution over what comes next
 
@@ -29,7 +29,7 @@ The [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model)
 
 > **NOTE:**
 >
-> **Definition 1 (Token)** A **token** is one symbol of the vocabulary that a [language model](../chapters/language-models.llms.md#def-language-model) reads and [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction). A token is usually a word or a fragment of a word, so that a fixed vocabulary can spell any [input](https://morrison-lab.github.io/pds/expectation.html#def-input).
+> **Definition 1 (Token)** A **token** is one symbol of the vocabulary that a [language model](../chapters/language-models.llms.md#def-language-model) reads and [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction). A token is usually a word or a fragment of a word, so that a fixed vocabulary can spell any [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input).
 
 > **NOTE:**
 >
@@ -132,7 +132,7 @@ $$\attnscore_{ij} = \dprod{\vx_i}{\vx_j} \tag{2}$$
 
   - **Positive projection:** $\attnscore_{ij} > 0$.
 
-  - **[Orthogonal vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors):** $\attnscore_{ij} = 0$.
+  - **[Orthogonal vectors](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthogonal-vectors):** $\attnscore_{ij} = 0$.
 
   - **Negative projection:** $\attnscore_{ij} < 0$.
 
@@ -172,11 +172,11 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
   - The vectors that get averaged are the [values](../chapters/attention-transformers.llms.md#def-value).
 
-- The definition of [scaled dot-product attention](../chapters/attention-transformers.llms.md#def-attention) writes steps 1 to 3 as one [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [expression](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-expression). It also divides each score by $\sqrt{d_k}$ before the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax), where $d_k$ is the number of entries in each query. The solution to the exercise [Why divide by](../chapters/attention-transformers.llms.md#exr-dot-variance) $\sqrt{d_k}$? derives the division by $\sqrt{d_k}$
+- The [definition of scaled dot-product attention](../chapters/attention-transformers.llms.md#def-attention) writes steps 1 to 3 as one [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression). It also divides each score by $\sqrt{d_k}$ before the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax), where $d_k$ is the number of entries in each query. The solution to the exercise [Why divide by](../chapters/attention-transformers.llms.md#exr-dot-variance) $\sqrt{d_k}$? derives the division by $\sqrt{d_k}$
 
 ## 4.5 Where are the trainable parameters?
 
-- Steps 1 to 3 have none. Every quantity is a fixed function of the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) [embeddings](../chapters/rnns.llms.md#def-embedding), so there is nothing for [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) to learn
+- Steps 1 to 3 have none. Every quantity is a fixed function of the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [embeddings](../chapters/rnns.llms.md#def-embedding), so there is nothing for [gradient descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html#def-gradient-descent) to learn
 
 - [Self-attention](../chapters/attention-transformers.llms.md#def-self-attention) adds [parameters](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) by [multiplying](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) the [embeddings](../chapters/rnns.llms.md#def-embedding) by three learned [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), one each for the [queries](../chapters/attention-transformers.llms.md#def-query), the [keys](../chapters/attention-transformers.llms.md#def-key) and the [values](../chapters/attention-transformers.llms.md#def-value)
 
@@ -231,9 +231,9 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
   - A [feedforward network](../chapters/feedforward-networks.llms.md#def-feedforward-network) with [ReLU](../chapters/feedforward-networks.llms.md#def-relu) as its [activation function](../chapters/feedforward-networks.llms.md#def-activation-function) [\[16, Sec. 3.3\]](#ref-vaswani2017attention) then transforms the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) at each position separately.
 
-- Each step has a [residual connection](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-residual-connection) and a [layer normalization](../chapters/normalization.llms.md#def-layer-norm)
+- Each step has a [residual connection](../chapters/training-deep-networks.llms.md#def-residual-connection) and a [layer normalization](../chapters/normalization.llms.md#def-layer-norm)
 
-- The residual connections make [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) trainable, for the same reason as in [Backpropagation](https://morrison-lab.github.io/lds/chapters/backpropagation.html#sec-residual-connections): they give the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-gradient) a path to the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) that does not pass through the sublayer’s [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter)
+- The residual connections make [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) trainable, for the same reason as in [Training Deep Networks](../chapters/training-deep-networks.llms.md#sec-residual-connections): they give the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) a path to the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) that does not pass through the sublayer’s [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter)
 
 - The transformer is the T in Generative Pre-trained Transformer (GPT)
 
@@ -266,7 +266,7 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
 # 7 From blocks to large language models
 
-- [Transformer blocks](../chapters/attention-transformers.llms.md#def-transformer-block) take a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of vectors and return a sequence of vectors of the same [shape](../chapters/pytorch-basics.llms.md#def-shape). They therefore stack, with each one reading the output of the one before it
+- [Transformer blocks](../chapters/attention-transformers.llms.md#def-transformer-block) take a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) and return a sequence of vectors of the same [shape](../chapters/pytorch-basics.llms.md#def-shape). They therefore stack, with each one reading the output of the one before it
 
 - A stack of them is the main body of a [large language model](../chapters/applications.llms.md#def-large-language-model). To [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) the next [token](#def-token), we take the final-layer vector at the last position and pass it through one more linear [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with a [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax), producing a distribution over the whole vocabulary
 
@@ -288,7 +288,7 @@ $$\vecf{c}_i = \sumto{j}{T} \attnweight_{ij}\, \vx_j$$
 
   - **Images**, cut into patches, each patch embedded as a token
 
-  - **Audio**, as a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of [spectrogram](../chapters/applications.llms.md#def-spectrogram) frames
+  - **Audio**, as a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [spectrogram](../chapters/applications.llms.md#def-spectrogram) frames
 
   - **Proteins**, as a sequence of amino-acid residues
 
@@ -426,7 +426,7 @@ This section computes [scaled dot-product attention](../chapters/attention-trans
 
 > **NOTE:**
 >
-> Andrew Ng’s lectures for DeepLearning.AI introduce attention for [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model): the intuition [\[30\]](#ref-ng2018attentionintuition); and the model itself [\[31\]](#ref-ng2018attentionmodel).
+> Andrew Ng’s lectures for DeepLearning.AI introduce attention for [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model): the intuition [\[30\]](#ref-ng2018attentionintuition); and the model itself [\[31\]](#ref-ng2018attentionmodel).
 
 # References
 
