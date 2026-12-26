@@ -36,7 +36,7 @@ so this page is new, exercises included.
 
 {{< include _subfiles/ethics/_digits-setup_sec.qmd >}}
 
-# Who the errors fall on
+# Errors by group
 
 ## Too few eights
 
@@ -48,7 +48,7 @@ so this page is new, exercises included.
 
 {{< include _subfiles/ethics/_few-eights_sol.qmd >}}
 
-{{< slidebreak >}}
+## Accuracy for each digit
 
 {{< include _subfiles/ethics/_disaggregated-evaluation_def.qmd >}}
 
@@ -60,7 +60,7 @@ so this page is new, exercises included.
 
 {{< include _subfiles/ethics/_representation_rem.qmd >}}
 
-# What a network remembers
+# Memory of the training set
 
 ## Guessing the training set
 
@@ -80,7 +80,7 @@ so this page is new, exercises included.
 
 {{< include _subfiles/ethics/_membership-inference_exm.qmd >}}
 
-{{< slidebreak >}}
+## Choosing a threshold
 
 {{< include _subfiles/ethics/_threshold_exr.qmd >}}
 
@@ -92,7 +92,7 @@ so this page is new, exercises included.
 
 {{< include _subfiles/ethics/_memorization_rem.qmd >}}
 
-# What training costs
+# The cost of training
 
 ## Energy for GPT-3
 
@@ -120,13 +120,29 @@ so this page is new, exercises included.
 
 {{< include _subfiles/ethics/_carbon_sol.qmd >}}
 
+## Emissions as a product
+
+{{< include _subfiles/ethics/_emissions_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/ethics/_emissions_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/ethics/_emissions_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/ethics/_emissions_exm.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include _subfiles/ethics/_energy_rem.qmd >}}
 
 # Documenting a model
 
-## What a user needs to know
+## Facts for a user
 
 <!-- heading shares the slide; do not re-flag -->
 

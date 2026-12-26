@@ -1,0 +1,27 @@
+::: {#sol-emissions}
+
+<!-- check-literal-math-letters: ignore-file: N, r, P and c are the operations, speed, power and carbon intensity that this section names -->
+
+The processors run for $N / r$ processor-seconds in all.
+A watt is a joule a second,
+so they use this much energy:
+
+$$
+E_{\text{computing}} = \frac{N}{r} P.
+$$ {#eq-emissions-computing}
+
+By @def-pue,
+the whole datacenter uses $E_{\text{all}} = \text{PUE} \cdot E_{\text{computing}}$ joules.
+Each joule emits $c$ kilograms:
+
+$$
+\begin{aligned}
+c \, E_{\text{all}}
+&= c \cdot \text{PUE} \cdot E_{\text{computing}}
+&& \text{(PUE)}\\
+&= c \cdot \text{PUE} \cdot \frac{N}{r} P
+&& \text{(energy of the processors)}
+\end{aligned}
+$$ {#eq-emissions-sol}
+
+:::

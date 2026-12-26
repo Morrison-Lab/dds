@@ -2,9 +2,12 @@
 
 #### Model card
 
+<!-- def-prose-ok: a kind of document -->
+
 A **model card** is a short document released with a trained model
 that reports its intended uses and its performance,
-including [disaggregated evaluation](#def-disaggregated-evaluation)s over the groups that matter for those uses [@mitchell2019model].
+including [disaggregated evaluations](#def-disaggregated-evaluation) for each kind of [input](@pds:def-input) that matters for those uses
+[@mitchell2019model; @wiktionary_model_card].
 @mitchell2019model [section 4] suggest nine sections:
 
 - model details;

@@ -14,7 +14,40 @@ by_digit = pd.DataFrame({
 })
 worst_digit, best_digit = full_by_digit.idxmin(), full_by_digit.idxmax()
 fewest_images, most_images = by_digit["images"].min(), by_digit["images"].max()
-print(worst_digit, best_digit, fewest_images, most_images)
+print(f"lowest accuracy: digit {worst_digit}, highest: digit {best_digit}")
+print(f"validation images of one digit: {fewest_images} to {most_images}")
+```
+
+::: {#fig-by-digit}
+
+```{python}
+#| fig-alt: "Accuracy on each digit from 0 to 9, with a filled dot for the network trained on every eight and an open square for the network trained on 10 eights. The largest distance between the two is at digit 8, where the square is lower. At the other digits the dot and the square are close together."
+def plot_by_digit():
+    fig, ax = plt.subplots(figsize=(6, 3), layout="constrained")
+    ax.plot(by_digit["digit"], by_digit["all eights"], "o", label="trained on every eight")
+    ax.plot(by_digit["digit"], by_digit["10 eights"], "s", fillstyle="none",
+            markersize=10, label="trained on 10 eights")
+    ax.set_xticks(by_digit["digit"])
+    ax.set_xlabel("digit")
+    ax.set_ylabel("validation accuracy")
+    ax.legend()
+
+
+plot_by_digit()
+plt.show()
+```
+
+The [accuracy](@lds:def-accuracy) of the two networks of @sol-few-eights on each digit of the [validation set](@lds:def-validation-set).
+
+:::
+
+```{python}
+#| include: false
+# Stop the render if the figure's alt text stops being true.
+gap_by_digit = (full_by_digit - few_by_digit).to_numpy()
+assert gap_by_digit.argmax() == 8
+other_gaps = np.delete(gap_by_digit, 8)
+assert np.abs(other_gaps).max() < gap_by_digit[8] / 2
 ```
 
 ::: {#tbl-by-digit}
@@ -23,17 +56,17 @@ print(worst_digit, best_digit, fewest_images, most_images)
 knitr::kable(py$by_digit, digits = 2)
 ```
 
-The [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) of the two networks of @sol-few-eights on each digit of the [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set).
+The numbers behind @fig-by-digit.
 
 :::
 
 @tbl-by-digit is a [disaggregated evaluation](#def-disaggregated-evaluation) of the two networks,
 with the digits as the groups.
-Removing eights lowers the [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) on eights most.
+Removing eights reduces the [accuracy](@lds:def-accuracy) on eights most, as @fig-by-digit shows.
 Even the network trained on every eight does better on some digits than on others,
 from `r sprintf("%.0f%%", 100 * py$full_by_digit[[as.character(py$worst_digit)]])` on `r py$worst_digit`s
 to `r sprintf("%.0f%%", 100 * py$full_by_digit[[as.character(py$best_digit)]])` on `r py$best_digit`s.
-Each digit has between `r py$fewest_images` and `r py$most_images` images in the [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set),
+Each digit has between `r py$fewest_images` and `r py$most_images` images in the [validation set](@lds:def-validation-set),
 so one image moves a digit's accuracy by more than one percentage point,
 and differences of a point or two between digits could change with another random split.
 

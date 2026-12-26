@@ -6,7 +6,9 @@ pue, kg_co2e_per_kwh = 1.10, 0.429
 total_mwh = gpu_mwh * pue
 tonnes_co2e = total_mwh * 1000 * kg_co2e_per_kwh / 1000
 round_trips = tonnes_co2e / 180
-print(total_mwh, tonnes_co2e, round_trips)
+print(f"whole datacenter: {total_mwh:,.0f} megawatt-hours")
+print(f"carbon dioxide equivalent: {tonnes_co2e:,.0f} tonnes")
+print(f"round trips of a jet: {round_trips:.1f}")
 ```
 
 Multiplying the `r format(round(py$gpu_mwh), big.mark = ",")` megawatt-hours of @sol-gpt3-energy by the [PUE](#def-pue) gives `r format(round(py$total_mwh), big.mark = ",")` megawatt-hours for the whole datacenter,

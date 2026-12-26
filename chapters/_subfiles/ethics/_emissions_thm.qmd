@@ -1,0 +1,21 @@
+::: {#thm-emissions}
+
+#### The emissions of training are its computing energy times the PUE times the carbon intensity
+
+<!-- check-literal-math-letters: ignore-file: N, r, P and c are the operations, speed, power and carbon intensity that this section names -->
+
+Let [training](@lds:def-training) take $N$ operations on processors that each do $r$ operations a second and draw $P$ watts,
+in a datacenter with the [PUE](#def-pue) $\text{PUE}$ whose electricity has carbon intensity $c$,
+in kilograms of carbon dioxide equivalent a joule.
+The kilograms that training emits are its computing energy, $N P / r$ joules,
+times the PUE times the carbon intensity [@patterson2021carbon, section 2.5]:
+
+$$
+\text{emissions} = \frac{N}{r} \cdot P \cdot \text{PUE} \cdot c.
+$$ {#eq-emissions}
+
+:::
+
+::: proof
+By @sol-emissions.
+:::
