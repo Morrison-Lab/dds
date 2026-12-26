@@ -4,9 +4,10 @@
 
 #### The gradient of rescaled weights
 
-Suppose the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) depends on a weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt$ only through the [batch normalization](#def-batch-norm) of $\mnnwt \vhidval$,
+Suppose the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) depends on a weight [matrix](@lads:def-matrix) $\mnnwt$ only through the [batch normalization](#def-batch-norm) of $\mnnwt \vhidval$,
 with $\smallconst = 0$.
-How does the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) with respect to $\mnnwt$ change
+
+How does the [gradient](@lds:def-gradient) with respect to $\mnnwt$ change
 when $\mnnwt$ is multiplied by $c > 0$?
 
 :::

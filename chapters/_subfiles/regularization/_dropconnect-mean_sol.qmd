@@ -7,13 +7,13 @@ So
 $$
 \begin{aligned}
 \E{u_k}
-&= \sum_{j=1}^{L} \nnwt_{kj} x_j \E{m_{kj}} + \nnintof{k} \E{m_{0k}}
+&= \sumto{j}{L} \nnwt_{kj} x_j \E{m_{kj}} + \nnintof{k} \E{m_{0k}}
 && \text{(linearity of expectation)}
 \\
-&= \sum_{j=1}^{L} \nnwt_{kj} x_j (1 - p) + \nnintof{k} (1 - p)
+&= \sumto{j}{L} \nnwt_{kj} x_j (1 - p) + \nnintof{k} (1 - p)
 && \text{(the mean of a Bernoulli variable is its success probability)}
 \\
-&= (1 - p) \paren{\sum_{j=1}^{L} \nnwt_{kj} x_j + \nnintof{k}}
+&= (1 - p) \paren{\sumto{j}{L} \nnwt_{kj} x_j + \nnintof{k}}
 && \text{(factor out } 1 - p \text{)}
 \\
 &= (1 - p) \, a_k
@@ -30,3 +30,5 @@ and do not rescale the kept ones
 [@wan2013regularization, section 3.1].
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: k, j and L index and count connections, m is a keep indicator and p the drop rate, and they have no macros -->

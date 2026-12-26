@@ -4,7 +4,10 @@
 
 Use the setup of @exr-residual-connection.
 
-Now set every [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) in $\mnnwtof{2}, \ldots, \mnnwtof{K}$ to zero with $f = \sigmoid$,
-and say what each block adds to its [input](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) instead. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+Now set every [weight](@lds:def-parameter) in $\mnnwtof{2}, \ldots, \mnnwtof{K}$ to zero with $f = \sigmoid$. <!-- hybrid-ok: a setting for the exercise, not a result -->
+
+What does each block add to its [input](@mcs:def-argument) instead? <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: f is a block's function and K the number of blocks, which have no macros -->

@@ -5,6 +5,8 @@ Substituting the first equation into the second, $\vhidgrad^{(k-1)} = \paren{I +
 $$\vhidgrad^{(1)}
   = \paren{I + \mnnwtof{2}_{1:L,:} F^{(2)}}
     \paren{I + \mnnwtof{3}_{1:L,:} F^{(3)}} \cdots
-    \paren{I + \mnnwtof{K}_{1:L,:} F^{(K)}} \vhidgrad^{(K)}.$$
+    \paren{I + \mnnwtof{K}_{1:L,:} F^{(K)}} \vhidgrad^{(K)}.$$ {#eq-residual-product}
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: k and L index layers and count units, F, I and f are a diagonal matrix, the identity and an activation, and they have no macros here -->

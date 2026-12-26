@@ -8,16 +8,16 @@ So
 $$
 \begin{aligned}
 \Var{u_k}
-&= \sum_{j=1}^{L} \Var{m_{kj} \nnwt_{kj} x_j} + \Var{m_{0k} \nnintof{k}}
+&= \sumto{j}{L} \Var{m_{kj} \nnwt_{kj} x_j} + \Var{m_{0k} \nnintof{k}}
 && \text{(the variance of a sum of independent terms)}
 \\
-&= \sum_{j=1}^{L} \nnwt_{kj}^2 x_j^2 \Var{m_{kj}} + \nnintof{k}^2 \Var{m_{0k}}
+&= \sumto{j}{L} \nnwt_{kj}^2 x_j^2 \Var{m_{kj}} + \nnintof{k}^2 \Var{m_{0k}}
 && \text{(a constant factor comes out of a variance squared)}
 \\
-&= \sum_{j=1}^{L} \nnwt_{kj}^2 x_j^2 \, p (1 - p) + \nnintof{k}^2 \, p (1 - p)
+&= \sumto{j}{L} \nnwt_{kj}^2 x_j^2 \, p (1 - p) + \nnintof{k}^2 \, p (1 - p)
 && \text{(the variance of } \dBernf{1 - p} \text{ is } p (1 - p) \text{)}
 \\
-&= p (1 - p) \paren{\sum_{j=1}^{L} \nnwt_{kj}^2 x_j^2 + \nnintof{k}^2}
+&= p (1 - p) \paren{\sumto{j}{L} \nnwt_{kj}^2 x_j^2 + \nnintof{k}^2}
 && \text{(factor out } p (1 - p) \text{)}.
 \end{aligned}
 $$ {#eq-dropconnect-variance}
@@ -29,3 +29,5 @@ written for a whole [layer](https://morrison-lab.github.io/lds/chapters/neural-n
 [@wan2013regularization, section 3.2].
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: k, j and L index and count connections, m is a keep indicator and p the drop rate, and they have no macros -->

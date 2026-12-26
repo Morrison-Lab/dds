@@ -1,18 +1,22 @@
 ::: {#sol-residual-connection}
 
-Write $\mnnwtof{k}_{1:L,:}$ for $\mnnwtof{k}$ without its [bias](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), as in @sol-vanishing-gradient,
-and $F^{(k)} = \diag(f'(\va^{(k)}))$.
+<!-- restated-ok: a step that the later parts of this exercise use, not a result to cite on its own -->
+
+Let $\mnnwtof{k}_{1:L,:}$ denote $\mnnwtof{k}$ without its [bias](@mds:def-intercept-term) [row](@lads:def-matrix-row), as in @sol-vanishing-gradient, <!-- check-term-links: allow: denote in its ordinary sense -->
+and let $F^{(k)} = \diag(f'(\va^{(k)}))$. <!-- hybrid-ok: two definitions of symbols, not a result -->
 The output of the block depends on its [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) twice: directly, and through $\va^{(k)}$. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 So
 
 $$\derivf{\vhidval^{(k)}}{\vhidval^{(k-1)}}
-  = I + F^{(k)} \pt{\mnnwtof{k}_{1:L,:}},$$
+  = I + F^{(k)} \pt{\mnnwtof{k}_{1:L,:}},$$ {#eq-residual-block-jacobian}
 
 and the chain rule gives the recursion
 
 $$\vbackerr^{(k)} = f'\paren{\va^{(k)}} \odot \vhidgrad^{(k)},
   \qquad
   \vhidgrad^{(k-1)} = \vhidgrad^{(k)}
-    + \mnnwtof{k}_{1:L,:} \, \vbackerr^{(k)}.$$
+    + \mnnwtof{k}_{1:L,:} \, \vbackerr^{(k)}.$$ {#eq-residual-recursion}
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: k and L index layers and count units, F, I and f are a diagonal matrix, the identity and an activation, and they have no macros here -->

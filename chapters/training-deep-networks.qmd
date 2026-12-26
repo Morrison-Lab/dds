@@ -36,11 +36,11 @@ from the output down.
 This chapter asks what that recursion does to the gradient in a [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) network,
 and works through the fixes.
 
-This chapter keeps the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [shape](pytorch-basics.qmd#def-shape) of the DATA 571 notes,
+This chapter keeps the [matrix](@lads:def-matrix) [shape](pytorch-basics.qmd#def-shape) of the [DATA 571 notes](https://morrison-lab.github.io/lds/),
 so that its formulas match the ones they derive: <!-- check-term-links: allow: ordinary sense, not logical formulas -->
-$\mnnwtof{k}$ has one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) per [unit](feedforward-networks.qmd#def-unit) of layer $k$,
-one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) to the layer,
-and a first row that holds the [biases](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset).
+$\mnnwtof{k}$ has one [column](@lads:def-matrix-column) per [unit](feedforward-networks.qmd#def-unit) of layer $k$,
+one [row](@lads:def-matrix-row) per [input](@pds:def-input) to the layer,
+and a first row that holds the [biases](@lads:def-affine-offset).
 The remark [Writing a layer](feedforward-networks.qmd#rem-layer-notation) gives the other shape,
 which the other chapters use for a layer.
 
@@ -65,7 +65,7 @@ Whether it matters in practice is a question about real initialized [networks](h
 so we measure it on $200$ [sigmoid](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) networks with $10$ [hidden layers](feedforward-networks.qmd#def-hidden-layer) of $20$ [units](feedforward-networks.qmd#def-unit), $20$ [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) and $3$ [classes](https://morrison-lab.github.io/sds/classification.html#def-class), <!-- check-term-links: allow: a verb here -->
 each [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) drawn from $\ndist{0, 1/(\text{fan-in} + 1)}$,
 each fed one standard [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) input against one uniformly chosen one-hot [target](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-output-variable) under [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) and [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
-We report the [Frobenius norm](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-frobenius-norm) of $\derivf{\loss}{\mnnwtof{k}}$, averaged over the $200$ networks,
+We report the [Frobenius norm](@lads:def-frobenius-norm) of $\derivf{\loss}{\mnnwtof{k}}$, averaged over the $200$ networks,
 together with the geometric [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the ratios between consecutive [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 
 Replacing the sigmoid with $\max(a, 0)$ gives the [ReLU](feedforward-networks.qmd#def-relu) figures of @exr-relu-fix.
@@ -1067,8 +1067,8 @@ but the chain rule works for any variable it is applied to.
 Run the same backward sweep one step further, across $\mnnwt$,
 and it returns the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) with respect to the **[input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)**:
 
-$$\derivf{\loss}{\vx_{1:\ninputvars}}
-  = \mnnwt_{1:\ninputvars,\,:}\;\vbackerr^{\,a}.$$
+<!-- check-literal-math-letters: allow: the superscript a names the pre-activations, as in the DATA 571 notes -->
+$$\derivf{\loss}{\vx_{1:\ninputvars}} = \mnnwt_{1:\ninputvars,\,:}\;\vbackerr^{\,a}.$$ {#eq-input-gradient}
 
 That crossing is the one the
 [hidden-gradient exercise](https://morrison-lab.github.io/lds/chapters/backpropagation.html#exr-hidden-gradient)

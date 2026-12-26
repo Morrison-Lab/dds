@@ -4,6 +4,8 @@ Writing $F^{(k)} = \diagf{f'(\va^{(k)})}$,
 
 $$\vbackerr^{(1)} = F^{(1)} \paren{\mnnwtof{2}_{1:L,:}}
   F^{(2)} \paren{\mnnwtof{3}_{1:L,:}} \cdots
-  F^{(K)} \paren{\mnnwtof{K+1}_{1:L,:}} \vbackerr^{(K+1)}.$$
+  F^{(K)} \paren{\mnnwtof{K+1}_{1:L,:}} \vbackerr^{(K+1)}.$$ {#eq-vanishing-product}
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: k and L index layers and count units, F, I and f are a diagonal matrix, the identity and an activation, and they have no macros here -->
