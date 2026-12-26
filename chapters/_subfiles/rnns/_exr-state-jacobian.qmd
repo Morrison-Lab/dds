@@ -8,3 +8,5 @@ The Jacobian $\derivf{\vhidval_t}{\vhidval_{t-1}}$ is the $H \times H$ [matrix](
 Find $\derivf{\vhidval_t}{\vhidval_{t-1}}$.
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: the letters are those of the recurrent layer in the DATA 471 notes, which have no macros -->

@@ -16,3 +16,5 @@ $$\derivf{\vhidval_T}{\vhidval_k} = \matr{D}_T \hidwt\, \matr{D}_{T-1} \hidwt \c
 ::: proof
 By @sol-state-jacobian and @sol-state-jacobian-part2. <!-- check-solution-citations: allow -->
 :::
+
+<!-- check-literal-math-letters: ignore-file: t, T and k are time steps, i and j are matrix entries, and D is a diagonal matrix of slopes, which have no macros -->

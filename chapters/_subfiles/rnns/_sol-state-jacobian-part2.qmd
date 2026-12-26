@@ -9,3 +9,5 @@ $$\derivf{\vhidval_T}{\vhidval_k}
 It is a product of $T - k$ matrices, all built from the one matrix $\hidwt$. <!-- check-term-links: allow: a product of matrices, linked in the first part -->
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: t, T and k are time steps, i and j are matrix entries, and D is a diagonal matrix of slopes, which have no macros -->

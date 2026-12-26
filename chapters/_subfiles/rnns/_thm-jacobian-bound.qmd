@@ -15,3 +15,5 @@ the gradient of a loss $\loss$ at step $T$ with respect to earlier states vanish
 ::: proof
 By @sol-jacobian-bound, @sol-jacobian-bound-part1b and @sol-jacobian-bound-part2. <!-- check-solution-citations: allow -->
 :::
+
+<!-- check-literal-math-letters: ignore-file: t, T and k are time steps, i and j are matrix entries, and D is a diagonal matrix of slopes, which have no macros -->

@@ -9,3 +9,5 @@ $$\derivf{\loss}{(\hidwt)_{ij}} = \sumto{t}{T} \derivf{\loss}{(\va_t)_i}\, \hidv
 Each step contributes one [outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product), and the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) is their sum. <!-- check-term-links: allow: a sum of matrices, in the ordinary sense -->
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: t, T and k are time steps, i and j are matrix entries, and D is a diagonal matrix of slopes, which have no macros -->

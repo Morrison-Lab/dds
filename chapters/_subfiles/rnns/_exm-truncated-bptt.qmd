@@ -51,3 +51,5 @@ That bound holds whatever the [inputs](https://morrison-lab.github.io/pds/loss-r
 On these returns, each printed difference is also smaller than $\norm{\hidwt}^k$, which the third column prints. <!-- check-term-links: allow: a column of the printed table, not a matrix column -->
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: t, T and k are time steps, i and j are matrix entries, and D is a diagonal matrix of slopes, which have no macros -->

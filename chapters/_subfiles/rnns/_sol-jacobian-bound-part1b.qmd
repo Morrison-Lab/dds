@@ -12,3 +12,5 @@ so each of the $T - k$ factors is at most $\norm{\hidwt}$:
 $$\norm{\derivf{\vhidval_T}{\vhidval_k}} \le \norm{\hidwt}^{T-k}.$$ {#eq-jacobian-norm-power}
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: t, T and k are time steps, i and j are matrix entries, and D is a diagonal matrix of slopes, which have no macros -->

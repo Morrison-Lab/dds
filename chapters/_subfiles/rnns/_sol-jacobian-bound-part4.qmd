@@ -5,3 +5,5 @@ so $\norm{\hidwt^{T-k}} \ge \abs{\lambda}^{T-k}$ and the [gradient](@lds:def-gra
 With $\tanh$, the factors $\matr{D}_t$ shrink the product, and the bound of @sol-jacobian-bound-part1b does not rule out growth: it only limits it. <!-- check-term-links: allow: the product of the Jacobian factors, in the ordinary sense -->
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: T and k are time steps, lambda is an eigenvalue, and D is a diagonal matrix of slopes, which have no macros -->

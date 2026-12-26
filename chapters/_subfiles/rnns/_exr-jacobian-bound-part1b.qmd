@@ -7,3 +7,5 @@ Use the setup of @exr-jacobian-bound and the bound on $\norm{\matr{D}_t}$ from @
 Find an upper bound on $\norm{\derivf{\vhidval_T}{\vhidval_k}}$ in terms of $\norm{\hidwt}$. <!-- check-term-links: allow: an upper limit, in its ordinary sense -->
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: t, T and k are time steps, i and j are matrix entries, and D is a diagonal matrix of slopes, which have no macros -->

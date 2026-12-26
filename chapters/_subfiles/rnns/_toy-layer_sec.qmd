@@ -27,3 +27,5 @@ def rnn_run(z, W_h, w_x):
 
 print(z_py[:3].round(3))
 ```
+
+<!-- check-literal-math-letters: ignore-file: the subscript x marks the input weights, as in the DATA 471 notes -->

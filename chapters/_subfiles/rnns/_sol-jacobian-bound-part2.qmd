@@ -6,3 +6,5 @@ and so a [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-l
 The [gradient vanishes](backpropagation.qmd#def-vanishing-gradient).
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: t, T and k are time steps, i and j are matrix entries, and D is a diagonal matrix of slopes, which have no macros -->

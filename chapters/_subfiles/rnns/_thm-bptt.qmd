@@ -16,3 +16,5 @@ $$\derivf{\loss}{\hidwt} = \sumto{t}{T} \vg_t\, \tp{\vhidval_{t-1}}.$$ {#eq-bptt
 ::: proof
 By @sol-bptt-weight, @sol-bptt-weight-part1b and @sol-bptt-weight-part2. <!-- check-solution-citations: allow -->
 :::
+
+<!-- check-literal-math-letters: ignore-file: t, T and k are time steps, i and j are matrix entries, and D is a diagonal matrix of slopes, which have no macros -->
