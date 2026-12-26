@@ -1,6 +1,6 @@
 ::: {#sol-gradient-clipping-part3}
 
 That compares with the $`r sig3(eta_example * scaled$two$norms[1])`$ of @sol-exploding-gradient-part4 of @exr-exploding-gradient-part4,
-which was about the size of $\mnnwtof{1}$ itself. <!-- check-term-links: allow: ordinary sense, not the size of a set -->
+which was about the size of $\mnnwtof{1}$ itself.
 
 :::

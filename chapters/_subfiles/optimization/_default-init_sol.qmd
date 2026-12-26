@@ -1,6 +1,6 @@
 ::: {#sol-default-init}
 
-A weight $\nnwt$ drawn [uniformly](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) from $(-a, a)$ has mean 0,
+A weight $\nnwt$ drawn [uniformly](@pds:def-uniform) from $(-a, a)$ has mean 0,
 so its variance is
 
 $$
@@ -14,7 +14,7 @@ $$
 && \text{(integrate $\nnwt^2$ from $-a$ to $a$)} \\
 &= \frac{a^2}{3},
 \end{aligned}
-$$
+$$ {#eq-default-init-variance}
 
 so with $a = 1 / \sqrt{n_{\text{in}}}$ each weight has variance $1 / (3 n_{\text{in}})$.
 

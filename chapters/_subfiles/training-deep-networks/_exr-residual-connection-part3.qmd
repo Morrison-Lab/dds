@@ -4,7 +4,8 @@
 
 Use the setup of @exr-residual-connection.
 
-With $f = \mathrm{ReLU}$, set every [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) in $\mnnwtof{2}, \ldots, \mnnwtof{K}$ to zero.
+With $f = \relu$, set every [weight](@lds:def-parameter) in $\mnnwtof{2}, \ldots, \mnnwtof{K}$ to zero.
+
 What does the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) compute?
 
 :::

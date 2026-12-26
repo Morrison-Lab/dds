@@ -8,7 +8,7 @@ the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-f
 
 $$
 \lossf{c \mnnwt} = \lossf{\mnnwt} \quad \text{for every } \mnnwt.
-$$
+$$ {#eq-scale-gradient-loss}
 
 Differentiate both sides with respect to $\mnnwt$.
 The chain rule gives a factor of $c$ on the left:
@@ -20,7 +20,7 @@ c \, \grad \lossf{c \mnnwt} &= \grad \lossf{\mnnwt}
 \grad \lossf{c \mnnwt} &= \frac{1}{c} \grad \lossf{\mnnwt}
 && \text{(divide by $c$)}.
 \end{aligned}
-$$
+$$ {#eq-scale-gradient}
 
 ```{python}
 #| code-fold: show

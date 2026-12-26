@@ -7,6 +7,7 @@ each computing $\reluf{\mnnwt \vhidval}$
 with [width](@lds:def-width) 256 and no bias.
 Every weight is drawn independently from a normal distribution
 with mean 0 and standard deviation $\sigma$.
+
 How does the standard deviation of the values change from layer to layer,
 for $\sigma = 0.01$,
 for $\sigma = \sqrt{2 / n_{\text{in}}}$,
