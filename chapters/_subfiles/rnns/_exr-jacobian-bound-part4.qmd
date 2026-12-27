@@ -4,6 +4,6 @@
 
 Use the setup of @exr-jacobian-bound.
 
-With the identity activation, what happens to the [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of $\derivf{\vhidval_T}{\vhidval_k}$ if $\hidwt$ has an eigenvalue of absolute value greater than $1$? <!-- check-term-links: allow: the identity function, which has no definition div -->
+With the identity activation, what happens to the [norm](@lads:def-norm) of $\derivf{\vhidval_T}{\vhidval_k}$ if $\hidwt$ has an eigenvalue of absolute value greater than $1$? <!-- check-term-links: allow: the identity function, which has no definition div -->
 
 :::

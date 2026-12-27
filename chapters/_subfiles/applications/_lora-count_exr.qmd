@@ -2,9 +2,10 @@
 
 #### A low-rank update
 
-[Fine-tuning](cnns.qmd#def-fine-tuning) a $768 \times 768$ weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt$ [trains](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) all of its entries.
+[Fine-tuning](cnns.qmd#def-fine-tuning) a $768 \times 768$ weight [matrix](@lads:def-matrix) $\mnnwt$ [trains](@lds:def-training) all of its entries.
 Suppose instead that the update to $\mnnwt$ is the product $\matr{B}\matr{A}$
 of a $768 \times 8$ matrix $\matr{B}$ and an $8 \times 768$ matrix $\matr{A}$.
+
 How many numbers does training the update learn?
 
 :::

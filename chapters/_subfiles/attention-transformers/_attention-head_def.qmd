@@ -3,7 +3,7 @@
 #### Attention head
 
 An **attention head** is [scaled dot-product attention](#def-attention) applied to [queries](#def-query), [keys](#def-key), and [values](#def-value)
-that its own three [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt_Q$, $\mnnwt_K$, and $\mnnwt_V$ compute from the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)
+that its own three [matrices](@lads:def-matrix) $\mnnwt_Q$, $\mnnwt_K$, and $\mnnwt_V$ compute from the [input](@pds:def-input)
 [@vaswani2017attention, section 3.2.2].
 Each matrix has $d$ [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) and $d_h$ [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column).
 Here $d$ is the [dimension](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension) of each [input vector](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature-vector),

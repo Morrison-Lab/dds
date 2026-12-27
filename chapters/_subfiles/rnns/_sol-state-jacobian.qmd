@@ -5,6 +5,8 @@ where $\matr{D}_t = \diagf{1 - \hidvalof{t,1}^2, \dots, 1 - \hidvalof{t,H}^2}$.
 Also $\derivf{\va_t}{\vhidval_{t-1}} = \hidwt$.
 The chain rule multiplies the two:
 
-$$\derivf{\vhidval_t}{\vhidval_{t-1}} = \derivf{\vhidval_t}{\va_t}\,\derivf{\va_t}{\vhidval_{t-1}} = \matr{D}_t \hidwt.$$
+$$\derivf{\vhidval_t}{\vhidval_{t-1}} = \derivf{\vhidval_t}{\va_t}\,\derivf{\va_t}{\vhidval_{t-1}} = \matr{D}_t \hidwt.$$ {#eq-state-jacobian-step}
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: t, T and k are time steps, i and j are matrix entries, and D is a diagonal matrix of slopes, which have no macros -->

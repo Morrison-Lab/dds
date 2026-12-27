@@ -4,6 +4,8 @@
 
 Use the setup of @exr-jacobian-bound and the bound on $\norm{\matr{D}_t}$ from @sol-jacobian-bound. <!-- check-term-links: allow: the bound of the first part, an upper limit in its ordinary sense -->
 
-Bound $\norm{\derivf{\vhidval_T}{\vhidval_k}}$ in terms of $\norm{\hidwt}$. <!-- check-term-links: allow: bound used as a verb, in its ordinary sense -->
+Find an upper bound on $\norm{\derivf{\vhidval_T}{\vhidval_k}}$ in terms of $\norm{\hidwt}$. <!-- check-term-links: allow: an upper limit, in its ordinary sense -->
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: t, T and k are time steps, i and j are matrix entries, and D is a diagonal matrix of slopes, which have no macros -->

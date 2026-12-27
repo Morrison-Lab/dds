@@ -2,6 +2,8 @@
 
 #### Self-attention
 
+<!-- wiktionary-link: allow: the definition cites Wikipedia's article on attention, which covers it -->
+
 **Self-attention** is [scaled dot-product attention](#def-attention) whose queries, keys and values all come from the same sequence.
 For a sequence of $n$ vectors in $\reals^d$,
 the rows of an $n \times d$ matrix $\matr{X}$,
@@ -13,14 +15,17 @@ $$
 \matr{K} = \matr{X} \mnnwt_K,
 \qquad
 \matr{V} = \matr{X} \mnnwt_V,
-$$
+$$ {#eq-self-attention-projections}
 
 and returns $\attentionf{\matr{Q}, \matr{K}, \matr{V}}$,
-where the matrices $\mnnwt_Q$, $\mnnwt_K$ and $\mnnwt_V$,
-of size $d \times d_k$, $d \times d_k$ and $d \times d_v$,
+where the matrices $\mnnwt_Q$, $\mnnwt_K$, and $\mnnwt_V$,
+of size $d \times d_k$, $d \times d_k$, and $d \times d_v$,
 are [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) learned in training
-[@vaswani2017attention, section 3.2.3].
+[@vaswani2017attention, section 3.2.3;
+@wikipedia_attention_machine_learning].
 Each position's output is a weighted average over every position of the sequence,
 itself included.
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: Q, K, V and d are the letters of the paper that defines attention, and have no macros -->

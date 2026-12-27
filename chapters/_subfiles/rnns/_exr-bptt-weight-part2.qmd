@@ -5,6 +5,7 @@
 Use the setup of @exr-bptt-weight.
 
 The matrix $\hidwt$ is used at every step. <!-- check-term-links: allow: matrix is linked in the first part of this exercise -->
+
 Find $\derivf{\loss}{\hidwt}$.
 
 :::
