@@ -1,0 +1,20 @@
+::: {#thm-receptive-field-size}
+
+#### Each stride-1 layer adds $k - 1$ pixels to the side of a receptive field
+
+<!-- check-literal-math-letters: ignore-file: k, C and L are the filter size, channel count and layer count, which have no macros -->
+
+Stack $L$ [convolutional layers](@lds:def-convolutional-layer) with [stride](@lds:def-stride) 1,
+each with $k \times k$ [filters](@lds:def-filter).
+Away from the edges of the [input](@pds:def-input),
+the [receptive field](#def-receptive-field) of a [unit](feedforward-networks.qmd#def-unit) of the last [layer](@lds:def-layer) fits in a square whose sides are $r_L$ pixels long: <!-- check-term-links: allow: the shape, not a square matrix or a squared number -->
+
+$$
+r_L = 1 + L(k - 1).
+$$ {#eq-receptive-field-size}
+
+:::
+
+::: proof
+By @sol-receptive-field-size.
+:::

@@ -2,6 +2,8 @@
 
 #### Fewer channels for the costly layer
 
+<!-- no-figure: the example compares two parameter counts -->
+
 ```{python}
 #| code-fold: show
 bottleneck = nn.Sequential(
@@ -14,7 +16,8 @@ plain_pair = nn.Sequential(
     nn.Conv2d(256, 256, 3, padding=1, bias=False),
 )
 n_bottleneck, n_pair = n_params(bottleneck), n_params(plain_pair)
-print(n_bottleneck, n_pair)
+print("bottleneck:", n_bottleneck)
+print("plain pair:", n_pair)
 ```
 
 The deeper ResNets use blocks like `bottleneck` [@he2016resnet, section 4.1]. <!-- check-term-links: allow: blocks of layers, not block matrices -->

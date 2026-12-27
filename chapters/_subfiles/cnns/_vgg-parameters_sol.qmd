@@ -6,7 +6,9 @@ n_vgg_convs = n_params(vgg_convs)
 n_vgg_dense = n_params(vgg_dense)
 n_vgg = n_vgg_convs + n_vgg_dense
 n_vgg_first = n_params(vgg_dense[1])
-print(n_vgg_convs, n_vgg_dense, n_vgg_first)
+print("convolutional:", n_vgg_convs)
+print("fully connected:", n_vgg_dense)
+print("first fully connected:", n_vgg_first)
 ```
 
 ```{python}

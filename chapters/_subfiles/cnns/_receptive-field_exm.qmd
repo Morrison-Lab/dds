@@ -2,6 +2,8 @@
 
 #### Receptive fields in `make_cnn()`
 
+<!-- no-figure: the example compares the side lengths of two squares -->
+
 ```{python}
 #| code-fold: show
 def field_size(layers, row, col):
@@ -16,7 +18,8 @@ def field_size(layers, row, col):
 conv_net = make_cnn()
 before_pool = field_size(conv_net[:4], row=4, col=4)
 after_pool = field_size(conv_net[:5], row=2, col=2)
-print(before_pool, after_pool)
+print("before pooling:", before_pool)
+print("after pooling:", after_pool)
 ```
 
 `make_cnn()` stacks two $3 \times 3$ [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer),

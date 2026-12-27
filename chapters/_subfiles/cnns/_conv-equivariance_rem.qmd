@@ -1,0 +1,9 @@
+::: {#rem-conv-equivariance-edges}
+
+#### Real images have edges
+
+On an image with edges, @eq-conv-equivariance can fail for the outputs whose patch crosses an edge,
+as it did in column 0 of @sol-shift-conv. <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+There the [layer](@lds:def-layer) reads [padding](@lds:def-padding) instead of pixels that moved.
+
+:::

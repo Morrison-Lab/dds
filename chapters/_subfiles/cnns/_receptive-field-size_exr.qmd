@@ -1,0 +1,16 @@
+::: {#exr-receptive-field-size}
+
+#### The size of a receptive field
+
+<!-- check-literal-math-letters: ignore-file: k, C and L are the filter size, channel count and layer count, which have no macros -->
+
+<!-- no-figure: the picture of the squares would give the answer away -->
+
+Stack $L$ [convolutional layers](@lds:def-convolutional-layer) with [stride](@lds:def-stride) 1,
+each with $k \times k$ [filters](@lds:def-filter).
+Away from the edges of the [input](@pds:def-input),
+the [receptive field](#def-receptive-field) of a [unit](feedforward-networks.qmd#def-unit) of the last layer fits in a square of pixels. <!-- check-term-links: allow: the shape, not a square matrix or a squared number -->
+
+How many pixels long are the sides of that square? <!-- check-term-links: allow: the shape, not a square matrix or a squared number -->
+
+:::

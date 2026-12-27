@@ -2,6 +2,8 @@
 
 #### A smaller learning rate for the reused layers
 
+<!-- no-figure: the example sets two options of an optimizer -->
+
 ```{python}
 #| code-fold: show
 tuned, _ = new_head(train_all=True)
@@ -14,7 +16,7 @@ optimizer = torch.optim.SGD(
     momentum=0.9,
 )
 group_lrs = [group["lr"] for group in optimizer.param_groups]
-print(group_lrs)
+print("learning rates:", group_lrs)
 ```
 
 @sol-fine-tune ran [fine-tuning](#def-fine-tuning)

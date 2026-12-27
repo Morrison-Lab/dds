@@ -92,9 +92,23 @@ The exercises are new.
 
 {{< include _subfiles/cnns/_receptive-field_exm.qmd >}}
 
+## Many stacked layers
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/cnns/_receptive-field-size_exr.qmd >}}
+
 {{< slidebreak >}}
 
-{{< include _subfiles/cnns/_receptive-field-stacks_fig.qmd >}}
+{{< include _subfiles/cnns/_receptive-field-size_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_receptive-field-size_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_receptive-field-size_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -128,7 +142,27 @@ The exercises are new.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/cnns/_conv-equivariance_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_conv-equivariance_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_conv-equivariance_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_conv-equivariance_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/cnns/_equivariance_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_pooling-equivariance_exm.qmd >}}
 
 ## A convolutional network and an MLP
 
@@ -233,6 +267,10 @@ The exercises are new.
 {{< slidebreak >}}
 
 {{< include _subfiles/cnns/_fine-tune_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_fine-tune-draws_fig.qmd >}}
 
 {{< slidebreak >}}
 

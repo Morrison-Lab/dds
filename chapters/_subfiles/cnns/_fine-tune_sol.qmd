@@ -9,7 +9,7 @@ for draw in range(n_draws):
     _ = train(net, x_few, y_few, n_epochs=30, params=params)
     tuned_accs.append(accuracy(net, x_high_test, y_high_test))
 tuned_acc = np.mean(tuned_accs)
-print(np.round(tuned_accs, 3))
+print("accuracy per draw:", np.round(tuned_accs, 2))
 ```
 
 ```{python}

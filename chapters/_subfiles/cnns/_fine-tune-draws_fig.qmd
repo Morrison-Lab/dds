@@ -1,0 +1,33 @@
+@fig-fine-tune-draws shows the [accuracy](@lds:def-accuracy) on every draw in @sol-fine-tune.
+
+::: {#fig-fine-tune-draws}
+
+```{python}
+#| code-fold: true
+#| fig-alt: "Test accuracy for three ways of training a network, with one gray line for each of 10 draws of 20 images and a thick blue line for their mean. The mean is lowest with random starting weights, and higher when the reused layers are fixed or are trained too. The gray lines are spread farthest apart with random starting weights."
+strategy_names = ["random,\ntrain all layers", "reused,\ntrain last layer", "reused,\ntrain all layers"]
+draw_accs = np.array([scratch_accs, frozen_accs, tuned_accs])
+mean_accs = draw_accs.mean(axis=1)
+fig, ax = plt.subplots(figsize=(6.5, 3.4), layout="constrained")
+for accs in draw_accs.T:
+    ax.plot(strategy_names, accs, color="gray", marker="o", markersize=3, linewidth=0.8);
+ax.plot(strategy_names, mean_accs, color="#0072B2", marker="o", linewidth=3, label="mean of the draws");
+ax.set_xlabel("starting weights of the convolutional layers, and layers trained");
+ax.set_ylabel("test accuracy");
+_ = ax.legend(loc="lower right")
+plt.show()
+```
+
+```{python}
+#| include: false
+# The alt text and the caption say these; stop the render if one is false.
+draw_ranges = np.ptp(draw_accs, axis=1)
+assert mean_accs.argmin() == 0
+assert draw_ranges.argmax() == 0
+```
+
+[Test](@lds:def-test-set) [accuracy](@lds:def-accuracy) on the digits 5 to 9 for the three choices of starting [weights](@lds:def-parameter) and trained [layers](@lds:def-layer).
+Each gray line is one draw of 20 images. <!-- check-term-links: allow: a line drawn in the figure -->
+The accuracy depends less on the draw when the [network](@lds:def-neural-network) starts from reused weights.
+
+:::

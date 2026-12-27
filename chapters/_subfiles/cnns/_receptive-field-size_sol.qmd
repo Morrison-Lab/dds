@@ -1,0 +1,32 @@
+::: {#sol-receptive-field-size}
+
+<!-- check-literal-math-letters: ignore-file: k, C and L are the filter size, channel count and layer count, which have no macros -->
+
+Let $r_\ell$ be the length of each side after $\ell$ [layers](@lds:def-layer). <!-- check-term-links: allow: a length in pixels, not the length of a vector -->
+A [unit](feedforward-networks.qmd#def-unit) of the first layer reads $k \times k$ pixels,
+so $r_1 = k$.
+
+A unit of layer $\ell$ reads a $k \times k$ block of units of layer $\ell - 1$. <!-- check-term-links: allow: a square patch of units, in the ordinary sense -->
+With [stride](@lds:def-stride) 1,
+neighboring units read squares that are 1 pixel apart. <!-- check-term-links: allow: the shape, not a square matrix or a squared number -->
+So the first of $k$ neighbors reads $r_{\ell - 1}$ columns, <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+and each of the other $k - 1$ adds one more:
+
+$$
+r_\ell = r_{\ell - 1} + (k - 1).
+$$ {#eq-receptive-field-step}
+
+Apply @eq-receptive-field-step to each of the $L - 1$ layers after the first:
+
+$$
+\begin{aligned}
+r_L &= r_1 + (L - 1)(k - 1)
+&& \text{(} L - 1 \text{ more layers)}\\
+&= 1 + (k - 1) + (L - 1)(k - 1)
+&& \text{(} r_1 = k = 1 + (k - 1) \text{)}\\
+&= 1 + L(k - 1)
+&& \text{(collect the terms in } k - 1 \text{)}
+\end{aligned}
+$$ {#eq-receptive-field-size-sol}
+
+:::

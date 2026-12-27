@@ -10,7 +10,6 @@ A [max pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-poo
 and the last one returns 512 [feature maps](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-feature-map) of $7 \times 7$ pixels.
 Then come 3 [fully connected layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-fully-connected),
 with 4,096, 4,096, and 1,000 outputs.
-Which have more [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), the convolutional layers or the fully connected ones? <!-- check-term-links: allow: linked as a whole phrase earlier in this div -->
 
 ```{python}
 #| code-fold: show
@@ -35,7 +34,9 @@ with torch.device("meta"):
         nn.Linear(4096, 4096), nn.ReLU(),
         nn.Linear(4096, 1000),
     )
-print(vgg_maps.shape)
+print("shape after the last pooling layer:", tuple(vgg_maps.shape))
 ```
+
+Which have more [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), the convolutional layers or the fully connected ones? <!-- check-term-links: allow: linked as a whole phrase earlier in this div -->
 
 :::

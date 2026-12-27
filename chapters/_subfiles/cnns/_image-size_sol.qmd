@@ -8,13 +8,14 @@ size_net = make_cnn()
 large_digit = nn.functional.pad(x_test[:1], (2, 2, 2, 2))
 with torch.no_grad():
     large_maps = size_net[:5](large_digit)
-    print(large_digit.shape, large_maps.shape)
+    print("input:", tuple(large_digit.shape))
+    print("feature maps:", tuple(large_maps.shape))
     try:
         size_net(large_digit)
         size_error = None
     except RuntimeError as error:
         size_error = str(error)
-print(size_error)
+print("error:", size_error)
 ```
 
 ```{python}

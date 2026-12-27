@@ -4,7 +4,7 @@
 #| code-fold: show
 conv = nn.Conv2d(1, 8, 3, padding=1)
 conv_out = conv(x_train[:32])
-print(conv_out.shape)
+print("output shape:", tuple(conv_out.shape))
 ```
 
 `conv_out` has [shape](pytorch-basics.qmd#def-shape) $32 \times 8 \times 8 \times 8$:

@@ -1,0 +1,47 @@
+::: {#exm-pooling-equivariance}
+
+#### Max pooling is not equivariant
+
+A $2 \times 2$ [max pooling](@lds:def-pooling) layer is not translation equivariant.
+A shift of one input pixel is half an output pixel,
+and no whole-pixel shift of the [pooled](@lds:def-pooling) image matches a half-pixel shift.
+In @fig-equivariance-pooling, shifting and then pooling gives a different image from pooling and then shifting.
+
+::: {#fig-equivariance-pooling}
+
+```{python}
+#| code-fold: true
+#| fig-alt: "Three 4 by 4 grayscale images made from one test digit: the digit max-pooled, the digit shifted right and then max-pooled, and the digit max-pooled and then shifted right. The second image differs from the first and from the third."
+pool = nn.MaxPool2d(2)
+pooled_digit = pool(digit)
+moved_digit = shift_right(digit)
+pooled_after_shift = pool(moved_digit)
+shifted_after_pool = shift_right(pooled_digit)
+pooled_panels = {
+    "pool": pooled_digit,
+    "shift, then pool": pooled_after_shift,
+    "pool, then shift": shifted_after_pool,
+}
+fig, axes = plt.subplots(1, 3, figsize=(6, 2.3), layout="constrained")
+for ax, name in zip(axes, pooled_panels):
+    ax.imshow(pooled_panels[name][0, 0], cmap="gray_r", vmin=0, vmax=1);
+    ax.set_title(name);
+    ax.set_xticks([]);
+    ax.set_yticks([]);
+plt.show()
+```
+
+```{python}
+#| include: false
+# The alt text and the caption say these images differ; stop the render if they do not.
+assert not torch.equal(pooled_after_shift, pooled_digit)
+assert not torch.equal(pooled_after_shift, shifted_after_pool)
+```
+
+One [test](@lds:def-test-set) digit under $2 \times 2$ [max pooling](@lds:def-pooling) and a shift of one pixel.
+The last two images differ,
+so max pooling is not [translation equivariant](#def-equivariance).
+
+:::
+
+:::
