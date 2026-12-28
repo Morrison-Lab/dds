@@ -45,8 +45,8 @@ with the same operations and the same processors.
 :::
 
 Table 4 of @patterson2021carbon gives the [PUE](#def-pue) and the carbon intensity of the electricity for five datacenters.
-By @thm-emissions,
-the same [training](@lds:def-training) emits more wherever the product of those two numbers is larger.
+The same [training](@lds:def-training) emits more wherever the product of those two numbers is larger,
+as @thm-emissions states.
 It would emit `r format(round(py$least), big.mark = ",")` tonnes in North Carolina and `r format(round(py$most), big.mark = ",")` in Taiwan,
 `r sprintf("%.1f", py$most / py$least)` times as much,
 as @fig-emissions shows.

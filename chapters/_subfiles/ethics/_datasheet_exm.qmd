@@ -13,7 +13,7 @@ from the description that comes with them [@alpaydin1998optdigits]:
   each an 8 by 8 grid of counts from 0 to 16,
   with its digit as the label.
   In all, 43 people wrote them.
-  Of those, 30 wrote the 3,823 images of the [training set](@lds:def-training-set),
+  Of those 43 writers, 30 wrote the 3,823 images of the [training set](@lds:def-training-set),
   and the other 13 wrote the 1,797 images of the [test set](@lds:def-test-set) used on this page.
   No other facts about the writers are recorded.
 - **Collection:** the digits were written on a preprinted form,
