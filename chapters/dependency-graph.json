@@ -345,6 +345,15 @@
    "external": false
   },
   {
+   "id": "dds/dl-experiments#cor-seeds-needed",
+   "site": "dds",
+   "page": "dl-experiments",
+   "div": "cor-seeds-needed",
+   "kind": "cor",
+   "title": "The number of seeds needed grows like $1/d^2$",
+   "external": false
+  },
+  {
    "id": "dds/dl-experiments#def-compute-bound",
    "site": "dds",
    "page": "dl-experiments",
@@ -378,6 +387,15 @@
    "div": "def-scientific-hyperparameter",
    "kind": "def",
    "title": "Scientific hyperparameter",
+   "external": false
+  },
+  {
+   "id": "dds/dl-experiments#thm-gap-se",
+   "site": "dds",
+   "page": "dl-experiments",
+   "div": "thm-gap-se",
+   "kind": "thm",
+   "title": "The standard error of a difference between two mean scores shrinks like $1/\\sqrt{n}$",
    "external": false
   },
   {
@@ -1699,6 +1717,10 @@
   [
    "dds/data-loading#def-data-loader",
    "dds/data-loading#def-map-style-dataset"
+  ],
+  [
+   "dds/dl-experiments#cor-seeds-needed",
+   "dds/dl-experiments#thm-gap-se"
   ],
   [
    "dds/dl-experiments#def-nuisance-hyperparameter",
