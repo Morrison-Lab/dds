@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26
+Last modified: 2026-12-28
 
 This page is a reading overview of the [Attention and Transformers](../chapters/attention-transformers.llms.md) lecture, not a lecture of its own. That lecture defines [scaled dot-product attention](../chapters/attention-transformers.llms.md#def-attention), [multi-head attention](../chapters/attention-transformers.llms.md#def-multi-head-attention) and [positional encoding](../chapters/attention-transformers.llms.md#def-positional-encoding), and holds an exercise and its solution for each step, so this page links to them rather than repeating them.
 
@@ -411,6 +411,35 @@ This section computes [scaled dot-product attention](../chapters/attention-trans
 >     [1] 0.402 0.549 0.237
 >
 > `lake` gets the largest of the other [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight), 0.243, against 0.171 for each `the` and 0.168 for `by`. `crane`’s weight on itself, 0.247, is larger still, since in this example none of the five [embeddings](../chapters/rnns.llms.md#def-embedding) has a larger [inner product](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-inner-product) with `crane`’s embedding than that embedding itself, and the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) gives the largest score the largest weight. The two copies of `the` get the same weight, because a static embedding gives every copy of a word the same [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector).
+>
+> [Figure 1](#fig-crane-weights) shows all five rows of weights. In the rows for `crane` and `lake`, the two largest weights are the ones on `crane` and `lake`. In the other three rows, the three largest weights are the ones on `the`, `by`, and `the`.
+>
+> > **NOTE:**
+> >
+> > Code: draw the attention weights as a heat map
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > tokens = ["the", "crane", "by", "the", "lake"]
+> > fig, ax = plt.subplots(figsize=(5, 4.2))
+> > image = ax.imshow(weights, cmap="Blues", vmin=0.1, vmax=0.32)
+> > for query, row in enumerate(weights):
+> >     for key, weight in enumerate(row):
+> >         label = ax.text(key, query, f"{weight:.2f}", ha="center", va="center")
+> > positions = [0, 1, 2, 3, 4]
+> > ticks = ax.set_xticks(positions, tokens)
+> > ticks = ax.set_yticks(positions, tokens)
+> > label = ax.set_xlabel("Key token")
+> > label = ax.set_ylabel("Query token")
+> > bar = fig.colorbar(image, label="Attention weight")
+> > fig.tight_layout()
+> > plt.show()
+> > ```
+> >
+> > [![Heat map with five rows, one per query token, and five columns, one per key token, for the sentence "the crane by the lake". Each cell shows its weight. In the rows for crane and lake, the darkest cells are the ones for crane and lake. In the other three rows, the darkest cells are the ones for the, by, and the.](attention-overview_files/figure-html/unnamed-chunk-4-1.png)](attention-overview_files/figure-html/unnamed-chunk-4-1.png "Figure 1: Each cell shows a weight that scaled dot-product attention computes for “the crane by the lake”.  Each row holds the weights that one query puts on the five keys,   and adds up to 1.")
+> >
+> > Figure 1: Each cell shows a [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) that [scaled dot-product attention](../chapters/attention-transformers.llms.md#def-attention) computes for “the crane by the lake”. Each row holds the weights that one [query](../chapters/attention-transformers.llms.md#def-query) puts on the five [keys](../chapters/attention-transformers.llms.md#def-key), and adds up to 1.
 >
 > The function `softmax_rows` subtracts each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row)’s maximum before exponentiating. That subtraction changes nothing mathematically, because the constant cancels between numerator and denominator. Without it, a score of a few hundred overflows to `Inf`, and the whole row becomes `NaN`. Every [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) used in practice does this subtraction.
 

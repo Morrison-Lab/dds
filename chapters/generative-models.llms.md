@@ -1366,7 +1366,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 >
 > > **TIP:**
 > >
-> > Two $\dNf{0, 1}$ variables $\noise$ and $\noise_t$ with a [joint](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) and [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) $\rho$ have $\condE{\noise_t}{\noise} = \rho \, \noise$.
+> > Two $\dNf{0, 1}$ variables $\noise$ and $\noise_t$ with a [joint](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) and [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) $\rho$ have $\condE{\noise_t}{\noise} = \rho \, \noise$.
 
 > **NOTE:**
 >

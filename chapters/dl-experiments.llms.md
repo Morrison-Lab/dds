@@ -143,7 +143,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> *Solution 3*. The [variance of](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of $n$ [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) values is the variance of one value divided by $n$ ([pds](https://morrison-lab.github.io/pds/limit-theorems.html#cor-mean-iid-moments)). The variance of a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) values is the sum of their [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ([pds](https://morrison-lab.github.io/pds/variance-covariance.html#cor-var-sum-indpt)). So:
+> *Solution 3*. The [variance of](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of $n$ [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) values is the variance of one value divided by $n$ ([pds](https://morrison-lab.github.io/pds/limit-theorems.html#cor-mean-iid-moments)). The variance of a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) values is the sum of their [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ([pds](https://morrison-lab.github.io/pds/covariance-matrix.html#cor-var-sum-indpt)). So:
 >
 > $$\begin{aligned}
 > \Var{\samplemean{U}{n} - \samplemean{V}{n}}
