@@ -2,8 +2,12 @@
 
 #### Disaggregated evaluation
 
-A **disaggregated evaluation** reports a model's performance separately for each group of its inputs,
+<!-- def-prose-ok: a way to report results, not a quantity -->
+
+A **disaggregated evaluation** reports a [model](@lds:def-model)'s performance separately for each group of its inputs,
 such as each group of people or each condition the inputs were recorded under,
-as well as over the whole evaluation set [@mitchell2019model, section 4.7].
+as well as over the whole evaluation set
+[@mitchell2019model, section 4.7;
+@wiktionary_disaggregated; @wiktionary_evaluation].
 
 :::

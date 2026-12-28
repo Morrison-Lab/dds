@@ -17,7 +17,9 @@ def sci(value):
 
 
 seconds_text, joules_text = sci(gpu_seconds), sci(joules)
-print(seconds_text, gpu_years, days_on_10k, joules_text, gpu_mwh)
+print(f"{gpu_seconds:.2e} GPU-seconds, or {gpu_years:.0f} GPU-years")
+print(f"{days_on_10k:.1f} days on 10,000 GPUs")
+print(f"{joules:.2e} joules, or {gpu_mwh:,.0f} megawatt-hours")
 ```
 
 Dividing the operations by the rate gives `r py$seconds_text` GPU-seconds,

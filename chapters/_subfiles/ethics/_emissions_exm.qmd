@@ -1,0 +1,55 @@
+::: {#exm-emissions}
+
+#### GPT-3's training in five datacenters
+
+```{python}
+#| code-fold: show
+places = pd.DataFrame({
+    "place": ["Google Taiwan", "Microsoft, for GPT-3", "Google Georgia, October 2020",
+              "Google Georgia, December 2019", "Google North Carolina"],
+    "pue": [1.12, 1.10, 1.10, 1.09, 1.09],
+    "kg_per_kwh": [0.545, 0.429, 0.403, 0.415, 0.201],
+})
+places["tonnes"] = gpu_mwh * places["pue"] * places["kg_per_kwh"]
+places = places.sort_values("tonnes")
+most, least = places["tonnes"].max(), places["tonnes"].min()
+print(places.round({"tonnes": 0}).to_string(index=False))
+```
+
+```{python}
+#| include: false
+# Stop the render if the figure's alt text stops being true.
+assert places["place"].iloc[0] == "Google North Carolina"
+assert places["place"].iloc[-1] == "Google Taiwan"
+assert most > 2.5 * least
+```
+
+::: {#fig-emissions}
+
+```{python}
+#| fig-alt: "Five horizontal bars, the tonnes of carbon dioxide equivalent that training GPT-3 would emit in each of five datacenters. The shortest bar is Google North Carolina and the longest is Google Taiwan, more than twice as long. The other three are close to one another in between."
+def plot_emissions():
+    fig, ax = plt.subplots(figsize=(6, 2.6), layout="constrained")
+    ax.barh(places["place"], places["tonnes"])
+    ax.set_xlabel("tonnes of carbon dioxide equivalent")
+    ax.set_ylabel("datacenter")
+
+
+plot_emissions()
+plt.show()
+```
+
+Emissions from [training](@lds:def-training) GPT-3 in each datacenter,
+with the same operations and the same processors.
+
+:::
+
+Table 4 of @patterson2021carbon gives the [PUE](#def-pue) and the carbon intensity of the electricity for five datacenters.
+@thm-emissions shows that the same [training](@lds:def-training) emits more wherever the product of those two numbers is larger.
+It would emit `r format(round(py$least), big.mark = ",")` tonnes in North Carolina and `r format(round(py$most), big.mark = ",")` in Taiwan,
+`r sprintf("%.1f", py$most / py$least)` times as much,
+as @fig-emissions shows.
+Most of that difference comes from the electricity,
+since the five values of the PUE are within `r sprintf("%.0f%%", 100 * (max(py$places$pue) / min(py$places$pue) - 1))` of one another.
+
+:::

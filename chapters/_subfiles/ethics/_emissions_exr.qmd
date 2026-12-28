@@ -1,0 +1,15 @@
+::: {#exr-emissions}
+
+#### A formula for the emissions of training
+
+<!-- check-literal-math-letters: ignore-file: N, r, P and c are the operations, speed, power and carbon intensity that this section names -->
+
+[Training](@lds:def-training) takes $N$ floating-point operations in all.
+Each processor does $r$ operations a second and draws $P$ watts.
+The datacenter has the [PUE](#def-pue) $\text{PUE}$,
+and its electricity has carbon intensity $c$,
+the kilograms of carbon dioxide equivalent emitted for each joule.
+
+Express the kilograms of carbon dioxide equivalent that training emits in terms of $N$, $r$, $P$, $\text{PUE}$, and $c$.
+
+:::

@@ -1,6 +1,6 @@
 ::: {#sol-membership}
 
-Compute the network's [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) on the image.
+Compute the network's [loss](@lds:def-loss-function) on the image.
 Training pushes the loss down on the training images themselves,
 so an image with an unusually small loss is more likely to be one of them.
 
@@ -25,7 +25,8 @@ outsiders_above = (outsider_loss > member_loss.max()).float().mean().item()
 member_log = member_loss.clamp(min=1e-8).log10()
 outsider_log = outsider_loss.clamp(min=1e-8).log10()
 n_members_floor = (member_log == -8).sum().item()
-print(member_loss.median().item(), outsider_loss.median().item(), member_acc, outsider_acc)
+print(f"trained on:     median loss {member_loss.median().item():.2g}, accuracy {member_acc:.2f}")
+print(f"not trained on: median loss {outsider_loss.median().item():.2g}, accuracy {outsider_acc:.2f}")
 ```
 
 ```{python}
@@ -52,15 +53,15 @@ fig.tight_layout();
 plt.show()
 ```
 
-The [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) of one network on the `r py$n_members` digits it was trained on and on `r py$n_members` digits it was not.
+The [loss](@lds:def-loss-function) of one network on the `r py$n_members` digits it was trained on and on `r py$n_members` digits it was not.
 Losses below $10^{-8}$ are drawn at $-8$.
 
 :::
 
 Here a network with a [hidden layer](feedforward-networks.qmd#def-hidden-layer) of `r py$target_width` [units](feedforward-networks.qmd#def-unit) is trained on `r py$n_members` digits,
 and compared on those and on `r py$n_members` others.
-Its median [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) is `r format(py$loss_ratio, big.mark = ",", digits = 2)` times larger on the digits it was not trained on.
-`r sprintf("%.0f%%", 100 * py$outsiders_above)` of those other digits have a larger [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) than any digit it was trained on,
+Its median [cross-entropy loss](@lds:def-cross-entropy-loss) is `r format(py$loss_ratio, big.mark = ",", digits = 2)` times larger on the digits it was not trained on.
+`r sprintf("%.0f%%", 100 * py$outsiders_above)` of those other digits have a larger [loss](@lds:def-loss-function) than any digit it was trained on,
 as @fig-member-loss shows.
 
 :::

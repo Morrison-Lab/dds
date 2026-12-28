@@ -42,16 +42,16 @@ def digit_accuracy(net, rows):
     return pd.Series(correct(net, rows).numpy()).groupby(y[rows].numpy()).mean()
 
 
-print(n_train, n_val)
+print(f"training images: {n_train}, validation images: {n_val}")
 ```
 
 The examples use the `r format(nrow(py$digits), big.mark = ",")` digits of [`data/optdigits-test.csv`](data/optdigits-test.csv),
 each an 8 by 8 image,
 written by 13 people [@alpaydin1998optdigits].
-`r format(py$n_train, big.mark = ",")` random images form a [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set),
-and the other `r py$n_val` form a [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set).
+`r format(py$n_train, big.mark = ",")` random images form a [training set](@lds:def-training-set),
+and the other `r py$n_val` form a [validation set](@lds:def-validation-set).
 `fit()` trains a network with one [hidden layer](feedforward-networks.qmd#def-hidden-layer) of [ReLU](feedforward-networks.qmd#def-relu) [units](feedforward-networks.qmd#def-unit),
 `r py$default_width` of them unless `width` says otherwise,
-on the given rows by `r py$default_steps` steps of full-batch [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam).
+on the given rows by `r py$default_steps` steps of full-batch [Adam](@vcods:def-adam).
 `accuracy()` gives the share of the rows that a network classifies correctly,
 and `digit_accuracy()` gives that share for each digit separately.

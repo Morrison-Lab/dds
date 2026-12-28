@@ -12,7 +12,8 @@ full_eights = digit_accuracy(full_net, val_idx)[8]
 few_eights = digit_accuracy(few_net, val_idx)[8]
 n_eights_train = len(eights)
 n_eights_val = (y[val_idx] == 8).sum().item()
-print(full_acc, few_acc, full_eights, few_eights)
+print(f"trained on every eight: accuracy {full_acc:.3f}, on eights {full_eights:.3f}")
+print(f"trained on 10 eights:   accuracy {few_acc:.3f}, on eights {few_eights:.3f}")
 ```
 
 ```{python}
@@ -22,14 +23,14 @@ assert full_acc - few_acc < 0.03
 assert full_eights - few_eights > 0.15
 ```
 
-Hardly.
-The [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) holds `r py$n_eights_train` eights.
+No: it falls too little to notice.
+The [training set](@lds:def-training-set) holds `r py$n_eights_train` eights.
 Trained on all of them,
-the network classifies `r sprintf("%.1f%%", 100 * py$full_acc)` of the validation digits correctly;
-trained on 10 of them,
-`r sprintf("%.1f%%", 100 * py$few_acc)`.
-On the `r py$n_eights_val` eights of the [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set) alone,
-its [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) falls from `r sprintf("%.0f%%", 100 * py$full_eights)` to `r sprintf("%.0f%%", 100 * py$few_eights)`.
+the [network](@lds:def-neural-network) [classifies](@sds:def-classification) `r sprintf("%.1f%%", 100 * py$full_acc)` of the [validation](@lds:def-validation-set) digits correctly.
+Trained on 10 of them,
+it classifies `r sprintf("%.1f%%", 100 * py$few_acc)` correctly.
+On the `r py$n_eights_val` eights of the [validation set](@lds:def-validation-set) alone,
+its [accuracy](@lds:def-accuracy) falls from `r sprintf("%.0f%%", 100 * py$full_eights)` to `r sprintf("%.0f%%", 100 * py$few_eights)`.
 Eights are only `r sprintf("%.0f%%", 100 * py$n_eights_val / py$n_val)` of the validation set,
 so a large drop on them is a small drop overall.
 

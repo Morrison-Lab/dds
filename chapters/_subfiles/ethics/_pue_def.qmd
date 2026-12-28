@@ -2,9 +2,16 @@
 
 #### Power usage effectiveness (PUE)
 
+<!-- check-literal-math-letters: ignore-file: E is energy, named here -->
+
 The **power usage effectiveness**,
 or **PUE**,
-of a datacenter is the energy it uses in all
-divided by the energy its computing equipment uses [@patterson2021carbon, section 2.3].
+of a datacenter is all the energy that the datacenter uses, $E_{\text{all}}$,
+[divided](@mds:def-fraction) by the energy that its computing equipment uses, $E_{\text{computing}}$
+[@patterson2021carbon, section 2.3; @wikipedia_power_usage_effectiveness]:
+
+$$
+\text{PUE} \eqdef \frac{E_{\text{all}}}{E_{\text{computing}}}.
+$$ {#eq-pue}
 
 :::

@@ -2,7 +2,10 @@
 
 #### Membership inference attack
 
+<!-- def-prose-ok: a kind of attack, not a quantity -->
+
 A **membership inference attack** uses a trained model's outputs on a data point
-to guess whether that point was in the model's [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) [@shokri2017membership].
+to guess whether that point was in the model's [training set](@lds:def-training-set)
+[@shokri2017membership; @wikipedia_membership_inference_attack].
 
 :::

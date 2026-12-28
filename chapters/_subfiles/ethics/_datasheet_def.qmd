@@ -2,7 +2,10 @@
 
 #### Datasheet
 
-A **datasheet** for a data set is a document that answers questions about seven topics [@gebru2021datasheets, section 3]:
+<!-- def-prose-ok: a kind of document -->
+
+A **datasheet** for a [data set](@sds:def-data-set) is a document that answers questions about seven topics
+[@gebru2021datasheets, section 3; @wiktionary_datasheet]:
 
 - why the data set was made;
 - what it holds;
