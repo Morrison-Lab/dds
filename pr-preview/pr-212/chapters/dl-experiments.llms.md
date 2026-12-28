@@ -324,7 +324,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Corollary 1 (The number of seeds needed grows like** $1/d^2$) By [Theorem 1](#thm-gap-se), a difference $d > 0$ between the mean scores of two choices of settings is at least two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the difference between their [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) exactly when the number of [seeds](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed) for each choice, $n$, is at least four times the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the two [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), divided by $d^2$:
+> **Corollary 1 (The number of seeds needed grows like** $1/d^2$) By [Theorem 1](#thm-gap-se), a difference $d > 0$ between the mean scores of two choices of settings is at least two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the difference between their [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) exactly when the number of [seeds](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed) for each choice, $n$, is at least four times the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\Var{U}$ and $\Var{V}$, divided by $d^2$:
 >
 > $$n \ge \frac{4 \paren{\Var{U} + \Var{V}}}{d^2}.
 > \tag{5}$$
