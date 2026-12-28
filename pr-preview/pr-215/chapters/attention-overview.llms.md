@@ -423,7 +423,7 @@ This section computes [scaled dot-product attention](../chapters/attention-trans
 > >
 > > tokens = ["the", "crane", "by", "the", "lake"]
 > > fig, ax = plt.subplots(figsize=(5, 4.2))
-> > image = ax.imshow(weights, cmap="Blues", vmin=0.1, vmax=0.35)
+> > image = ax.imshow(weights, cmap="Blues", vmin=0.1, vmax=0.32)
 > > for query, row in enumerate(weights):
 > >     for key, weight in enumerate(row):
 > >         label = ax.text(key, query, f"{weight:.2f}", ha="center", va="center")
@@ -437,9 +437,9 @@ This section computes [scaled dot-product attention](../chapters/attention-trans
 > > plt.show()
 > > ```
 > >
-> > [![Heat map with five rows, one per query token, and five columns, one per key token, for the sentence "the crane by the lake". Each cell shows its weight, from 0.15 to 0.25. In the rows for crane and lake, the darkest cells are the ones for crane and lake. In the other three rows, the darkest cells are the ones for the, by, and the.](attention-overview_files/figure-html/unnamed-chunk-4-1.png)](attention-overview_files/figure-html/unnamed-chunk-4-1.png "Figure 1: The weights that scaled dot-product attention computes for “the crane by the lake”.  Each row holds the weights that one query puts on the five keys,   and adds up to 1.")
+> > [![Heat map with five rows, one per query token, and five columns, one per key token, for the sentence "the crane by the lake". Each cell shows its weight. In the rows for crane and lake, the darkest cells are the ones for crane and lake. In the other three rows, the darkest cells are the ones for the, by, and the.](attention-overview_files/figure-html/unnamed-chunk-4-1.png)](attention-overview_files/figure-html/unnamed-chunk-4-1.png "Figure 1: Each cell shows a weight that scaled dot-product attention computes for “the crane by the lake”.  Each row holds the weights that one query puts on the five keys,   and adds up to 1.")
 > >
-> > Figure 1: The [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) that [scaled dot-product attention](../chapters/attention-transformers.llms.md#def-attention) computes for “the crane by the lake”. Each row holds the weights that one [query](../chapters/attention-transformers.llms.md#def-query) puts on the five [keys](../chapters/attention-transformers.llms.md#def-key), and adds up to 1.
+> > Figure 1: Each cell shows a [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) that [scaled dot-product attention](../chapters/attention-transformers.llms.md#def-attention) computes for “the crane by the lake”. Each row holds the weights that one [query](../chapters/attention-transformers.llms.md#def-query) puts on the five [keys](../chapters/attention-transformers.llms.md#def-key), and adds up to 1.
 >
 > The function `softmax_rows` subtracts each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row)’s maximum before exponentiating. That subtraction changes nothing mathematically, because the constant cancels between numerator and denominator. Without it, a score of a few hundred overflows to `Inf`, and the whole row becomes `NaN`. Every [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) used in practice does this subtraction.
 
