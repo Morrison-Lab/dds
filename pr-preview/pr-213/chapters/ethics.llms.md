@@ -456,7 +456,7 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> *Solution 6*. The processors run for $N / r$ processor-seconds in all. A watt is a joule a second, so they use this much energy:
+> *Solution 6*. [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) keeps processors busy for $N / r$ processor-seconds in all. A watt is a joule a second, so they use this much energy:
 >
 > $$E_{\text{computing}} = \frac{N}{r} P.
 > \tag{2}$$
@@ -529,11 +529,11 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 > >
 > > Figure 3: Emissions from [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) GPT-3 in each datacenter, with the same operations and the same processors.
 >
-> Table 4 of Patterson et al. [\[10\]](#ref-patterson2021carbon) gives the [PUE](#def-pue) and the carbon intensity of the electricity for five datacenters. By [Theorem 1](#thm-emissions), the same [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) emits more wherever the product of those two numbers is larger. It would emit 256 tonnes in North Carolina and 714 in Taiwan, 2.8 times as much, as [Figure 3](#fig-emissions) shows. Most of that difference comes from the electricity, since the five values of the PUE are within 3% of one another.
+> Table 4 of Patterson et al. [\[10\]](#ref-patterson2021carbon) gives the [PUE](#def-pue) and the carbon intensity of the electricity for five datacenters. [Theorem 1](#thm-emissions) shows that the same [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) emits more wherever the product of those two numbers is larger. It would emit 256 tonnes in North Carolina and 714 in Taiwan, 2.8 times as much, as [Figure 3](#fig-emissions) shows. Most of that difference comes from the electricity, since the five values of the PUE are within 3% of one another.
 
 > **NOTE:**
 >
-> *Remark 3* (What sweeps cost). A sweep multiplies the cost of training by the number of trials. Strubell et al. [\[12\]](#ref-strubell2019energy) add up one research project that ran 123 small hyperparameter grid searches, 4,789 training runs in all, which used 27 GPU-years over six months. They recommend that papers report training time and how sensitive a model is to its hyperparameters [\[12, Sec. 5\]](#ref-strubell2019energy), so that readers can weigh what a result cost. Patterson et al. [\[10\]](#ref-patterson2021carbon) find that the choice of model, datacenter, and processor can change the carbon footprint of training by up to 100 to 1,000 times, which fits [Theorem 1](#thm-emissions): savings in separate factors multiply. [Running Deep Learning Experiments](../chapters/dl-experiments.llms.md) shows how to plan a sweep so that each trial answers a question.
+> *Remark 3* (What sweeps cost). A sweep multiplies the cost of training by the number of trials. Strubell et al. [\[12\]](#ref-strubell2019energy) add up one research project that ran 123 small hyperparameter grid searches, 4,789 training runs in all, which used 27 GPU-years over six months. They recommend that papers report training time and how sensitive a model is to its hyperparameters [\[12, Sec. 5\]](#ref-strubell2019energy), so that readers can weigh what a result cost. Patterson et al. [\[10\]](#ref-patterson2021carbon) find that the choice of model, datacenter, and processor can change the carbon footprint of training by up to 100 to 1,000 times. Their finding fits [Theorem 1](#thm-emissions), where savings in separate factors multiply. [Running Deep Learning Experiments](../chapters/dl-experiments.llms.md) shows how to plan a sweep so that each trial answers a question.
 
 # 5 Documenting a model
 
@@ -611,7 +611,7 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 > **Example 6 (A datasheet for the digits)** Part of a [datasheet](#def-datasheet) for the digits of this page, from the description that comes with them [\[1\]](#ref-alpaydin1998optdigits):
 >
 > - **Why:** the description does not say. The first use it lists is a 1995 thesis on combining [classifiers](https://morrison-lab.github.io/sds/classification.html#def-classification-rule) to recognize handwritten digits.
-> - **What:** 5,620 images of digits in all, each an 8 by 8 grid of counts from 0 to 16, with its digit as the label. In all, 43 people wrote them. Of those, 30 wrote the 3,823 images of the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set), and the other 13 wrote the 1,797 images of the [test set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) used on this page. No other facts about the writers are recorded.
+> - **What:** 5,620 images of digits in all, each an 8 by 8 grid of counts from 0 to 16, with its digit as the label. In all, 43 people wrote them. Of those 43 writers, 30 wrote the 3,823 images of the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set), and the other 13 wrote the 1,797 images of the [test set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) used on this page. No other facts about the writers are recorded.
 > - **Collection:** the digits were written on a preprinted form, and programs from the United States National Institute of Standards and Technology turned them into 32 by 32 bitmaps.
 > - **Cleaning:** each 32 by 32 image was cut into 4 by 4 blocks, and the number of on pixels in each block counted.
 > - **Uses:** the authors kept the test writers apart from the training writers, to measure [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) on new writers.
