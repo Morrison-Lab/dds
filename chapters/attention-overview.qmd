@@ -12,9 +12,10 @@ engine: knitr
 
 ```{r}
 #| include: false
-# The Python chunks on this page import numpy; reticulate provisions it.
+# The Python chunks on this page import numpy and matplotlib; reticulate
+# provisions them.
 library(reticulate)
-py_require("numpy")
+py_require(c("numpy", "matplotlib"))
 ```
 
 ::: notes
@@ -25,8 +26,6 @@ and [positional encoding](attention-transformers.qmd#def-positional-encoding),
 and holds an exercise and its solution for each step,
 so this page links to them rather than repeating them.
 :::
-
-<!-- check-page-figures: allow: dds#203 tracks the attention weight figure this page needs -->
 
 ::: {.callout-note appearance='simple' collapse=true}
 # Source

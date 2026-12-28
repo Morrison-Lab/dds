@@ -81,6 +81,12 @@ and the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logisti
 The two copies of `the` get the same weight,
 because a static embedding gives every copy of a word the same [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector).
 
+@fig-crane-weights shows all five rows of weights. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+In the rows for `crane` and `lake`, the two largest weights are the ones on `crane` and `lake`. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+In the other three rows, the three largest weights are the ones on `the`, `by`, and `the`. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+{{< include _subfiles/attention-overview/_crane-weights_fig.qmd >}}
+
 The function `softmax_rows` subtracts each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row)'s maximum before exponentiating. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 That subtraction changes nothing mathematically, because the constant cancels between <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 numerator and denominator. <!-- check-term-links: allow: an ordinary word here, not the defined term -->
