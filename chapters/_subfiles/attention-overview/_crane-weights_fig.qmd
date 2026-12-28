@@ -17,16 +17,17 @@ image = ax.imshow(weights, cmap="Blues", vmin=0.1, vmax=0.3)
 for query, row in enumerate(weights):
     for key, weight in enumerate(row):
         label = ax.text(key, query, f"{weight:.2f}", ha="center", va="center")
-ticks = ax.set_xticks(range(5), tokens)
-ticks = ax.set_yticks(range(5), tokens)
+positions = [0, 1, 2, 3, 4]
+ticks = ax.set_xticks(positions, tokens)
+ticks = ax.set_yticks(positions, tokens)
 label = ax.set_xlabel("Key token")
 label = ax.set_ylabel("Query token")
 bar = fig.colorbar(image, label="Attention weight")
 plt.show()
 ```
 
-The attention [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) of "the crane by the lake".
-Each row holds the weights that one [query](attention-transformers.qmd#def-query) puts on the five [keys](attention-transformers.qmd#def-key), <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+The [weights](@lads:def-weight) that [scaled dot-product attention](attention-transformers.qmd#def-attention) computes for "the crane by the lake". <!-- check-forward-crossrefs: allow: this overview page links ahead to the lecture that defines the term -->
+Each row holds the weights that one [query](attention-transformers.qmd#def-query) puts on the five [keys](attention-transformers.qmd#def-key), <!-- check-forward-crossrefs: allow: this overview page links ahead to the lecture that defines the term --> <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 and adds up to 1.
 
 :::
