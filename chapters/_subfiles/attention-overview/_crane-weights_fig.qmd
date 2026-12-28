@@ -6,14 +6,14 @@
 #| fig-alt: >-
 #|   Heat map with five rows, one per query token, and five columns, one per
 #|   key token, for the sentence "the crane by the lake". Each cell shows its
-#|   weight, from 0.15 to 0.25. In the rows for crane and lake, the darkest
+#|   weight. In the rows for crane and lake, the darkest
 #|   cells are the ones for crane and lake. In the other three rows, the
 #|   darkest cells are the ones for the, by, and the.
 import matplotlib.pyplot as plt
 
 tokens = ["the", "crane", "by", "the", "lake"]
 fig, ax = plt.subplots(figsize=(5, 4.2))
-image = ax.imshow(weights, cmap="Blues", vmin=0.1, vmax=0.35)
+image = ax.imshow(weights, cmap="Blues", vmin=0.1, vmax=0.3)
 for query, row in enumerate(weights):
     for key, weight in enumerate(row):
         label = ax.text(key, query, f"{weight:.2f}", ha="center", va="center")
@@ -27,7 +27,7 @@ fig.tight_layout()
 plt.show()
 ```
 
-The [weights](@lads:def-weight) that [scaled dot-product attention](attention-transformers.qmd#def-attention) computes for "the crane by the lake". <!-- check-forward-crossrefs: allow: this overview page links ahead to the lecture that defines the term -->
+Each cell shows a [weight](@lads:def-weight) that [scaled dot-product attention](attention-transformers.qmd#def-attention) computes for "the crane by the lake". <!-- check-forward-crossrefs: allow: this overview page links ahead to the lecture that defines the term -->
 Each row holds the weights that one [query](attention-transformers.qmd#def-query) puts on the five [keys](attention-transformers.qmd#def-key), <!-- check-forward-crossrefs: allow: this overview page links ahead to the lecture that defines the term --> <!-- check-term-links: allow: an ordinary word here, not the defined term -->
 and adds up to 1.
 
