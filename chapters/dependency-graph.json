@@ -444,6 +444,15 @@
    "external": false
   },
   {
+   "id": "dds/ethics#thm-emissions",
+   "site": "dds",
+   "page": "ethics",
+   "div": "thm-emissions",
+   "kind": "thm",
+   "title": "The emissions of training are its computing energy times the PUE times the carbon intensity",
+   "external": false
+  },
+  {
    "id": "dds/feedforward-networks#def-activation-function",
    "site": "dds",
    "page": "feedforward-networks",
@@ -1729,6 +1738,10 @@
   [
    "dds/ethics#def-model-card",
    "dds/ethics#def-disaggregated-evaluation"
+  ],
+  [
+   "dds/ethics#thm-emissions",
+   "dds/ethics#def-pue"
   ],
   [
    "dds/feedforward-networks#def-activation-function",
