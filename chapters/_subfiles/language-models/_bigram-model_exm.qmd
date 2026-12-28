@@ -14,7 +14,8 @@ after_t = counted[index["t"]]
 top_after_t = chars[after_t.argmax().item()]
 p_top_after_t = after_t.max().item()
 p_u_after_q = counted[index["q"], index["u"]].item()
-print(repr(top_after_t), p_top_after_t, p_u_after_q)
+print(f"most likely after t: {top_after_t!r}, probability {p_top_after_t:.2f}")
+print(f"probability of u after q: {p_u_after_q:.2f}")
 ```
 
 ::: {#fig-bigram-model}

@@ -8,7 +8,9 @@ divisors = [0.5, 1.0, 2.0]
 softened = [torch.softmax(z / d, dim=0) for d in divisors]
 top = z.argsort(descending=True)[:10]
 top_p = [p[top[0]].item() for p in softened]
-print(repr(chars[top[0].item()]), top_p)
+print("most likely character:", repr(chars[top[0].item()]))
+for d, p in zip(divisors, top_p):
+    print(f"logits divided by {d}: probability {p:.2f}")
 ```
 
 ```{python}

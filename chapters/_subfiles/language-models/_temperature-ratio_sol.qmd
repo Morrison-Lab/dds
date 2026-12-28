@@ -1,0 +1,20 @@
+::: {#sol-temperature-ratio}
+
+<!-- check-literal-math-letters: ignore-file: T is the temperature and p_i(T) a probability, as this section defines them -->
+
+The two [softmax](@lds:def-softmax) probabilities have the same denominator, <!-- check-term-links: allow: a part of the fraction, in the ordinary sense -->
+so their [ratio](@mds:def-ratio) is the ratio of the [numerators](@mds:def-numerator):
+
+$$
+\begin{aligned}
+\frac{p_i(T)}{p_j(T)}
+&= \frac{\e{z_i / T}}{\e{z_j / T}}
+&& \text{(same denominator)}\\
+&= \paren{\frac{\e{z_i}}{\e{z_j}}}^{1/T}
+&& \text{(} \e{ab} = (\e{a})^b \text{)}\\
+&= \paren{\frac{p_i(1)}{p_j(1)}}^{1/T}
+&& \text{(first line, } T = 1 \text{)}
+\end{aligned}
+$$ {#eq-temperature-ratio-sol}
+
+:::

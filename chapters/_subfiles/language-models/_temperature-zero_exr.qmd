@@ -1,0 +1,11 @@
+::: {#exr-temperature-zero}
+
+#### A very low temperature
+
+<!-- check-literal-math-letters: ignore-file: T is the temperature and p_i(T) a probability, as this section defines them -->
+
+Suppose that symbol $i$ is more likely than every other symbol.
+
+What does its [probability](@pds:def-probability) $p_i(T)$ approach as the [temperature](#def-temperature) $T$ falls to 0?
+
+:::

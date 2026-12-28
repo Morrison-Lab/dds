@@ -1,0 +1,18 @@
+::: {#exm-sequence-probability}
+
+#### The uniform model and a word
+
+<!-- no-figure: the example is one product of three equal numbers -->
+
+```{python}
+#| code-fold: show
+uniform_the = (1 / n_chars) ** 3
+print(f"probability of 'the': {uniform_the:.2g}")
+```
+
+The uniform [model](@lds:def-model) of @exm-language-model gives `"the"` [probability](@pds:def-probability) $(1 / `r py$n_chars`)^3$,
+or 1 in `r format(py$n_chars^3, big.mark = ",")`,
+the same as any other string of three characters,
+such as `"qzx"`.
+
+:::

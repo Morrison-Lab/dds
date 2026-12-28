@@ -1,0 +1,11 @@
+::: {#exr-perplexity-root}
+
+#### Perplexity and the probability of the sequence
+
+<!-- check-literal-math-letters: ignore-file: n, t and x index and name the symbols of a sequence, as in the definition of a language model -->
+
+Let $p$ be the [probability](@pds:def-probability) that a [language model](#def-language-model) gives the whole [sequence](@mcs:def-sequence) $x_1, \dots, x_n$.
+
+What is the [model](@lds:def-model)'s [perplexity](#def-perplexity) on the sequence, in terms of $p$ and $n$?
+
+:::

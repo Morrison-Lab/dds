@@ -2,12 +2,15 @@
 
 #### Drawing at three temperatures
 
+<!-- no-figure: the table holds the three shares -->
+
 ```{python}
 #| code-fold: show
 temperatures = [0.5, 1.0, 1.5]
 draws = [sample(lm, prompt, 1000, temperature=t) for t in temperatures]
 shares = [real_word_share(d) for d in draws]
-print(shares)
+for t, share in zip(temperatures, shares):
+    print(f"temperature {t}: {share:.0%} of the words are in the training text")
 print(draws[0][:200])
 print(draws[2][:200])
 ```

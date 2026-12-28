@@ -1,0 +1,24 @@
+::: {#sol-perplexity-root}
+
+<!-- check-literal-math-letters: ignore-file: n, t and x index and name the symbols of a sequence, as in the definition of a language model -->
+
+Let $p_t = \condPr{X_t = x_t}{x_1, \dots, x_{t-1}}$.
+By @thm-sequence-probability, $p$ is the product of the $p_t$, so:
+
+$$
+\begin{aligned}
+\perplexity
+&= \expf{-\avgtof{t}{n}{\logf{p_t}}}
+&& \text{(definition)}\\
+&= \expf{-\frac{1}{n} \logf{\prodto{t}{n} p_t}}
+&& \text{(sum of logs)}\\
+&= \expf{-\frac{1}{n} \logf{p}}
+&& \text{(product of the } p_t \text{)}\\
+&= \paren{\expf{\logf{p}}}^{-\frac{1}{n}}
+&& \text{(} \e{ab} = (\e{a})^b \text{)}\\
+&= p^{-\frac{1}{n}}
+&& \text{(exp undoes log)}
+\end{aligned}
+$$ {#eq-perplexity-root-sol}
+
+:::

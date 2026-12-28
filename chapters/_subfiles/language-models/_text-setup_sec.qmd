@@ -21,7 +21,8 @@ def decode(t):
     return "".join(chars[i] for i in t.tolist())
 
 
-print(n_chars, len(text))
+print("distinct characters:", n_chars)
+print("characters:", len(text))
 print(text[:120])
 ```
 

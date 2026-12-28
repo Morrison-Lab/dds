@@ -7,8 +7,6 @@ for each position $t$ in a sequence of symbols $x_1, \dots, x_n$,
 a probability distribution $\condPr{X_t = x}{x_1, \dots, x_{t-1}}$ over the symbol $x$ at that position,
 given the symbols before it
 [@goodfellow2016deep, section 12.4].
-By the [chain rule of probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events),
-the product of these probabilities over $t = 1, \dots, n$ is the probability of the whole sequence.
 The symbols,
 often called tokens,
 can be characters or words;

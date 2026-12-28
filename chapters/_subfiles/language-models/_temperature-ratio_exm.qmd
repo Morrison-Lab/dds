@@ -1,0 +1,25 @@
+::: {#exm-temperature-ratio}
+
+#### The two most likely characters
+
+<!-- check-literal-math-letters: ignore-file: T is the temperature and p_i(T) a probability, as this section defines them -->
+
+<!-- no-figure: the example compares two numbers -->
+
+```{python}
+#| code-fold: show
+ratio_at_1 = (softened[1][top[0]] / softened[1][top[1]]).item()
+ratio_at_half = (softened[0][top[0]] / softened[0][top[1]]).item()
+print(f"ratio at temperature 1:   {ratio_at_1:.2f}")
+print(f"ratio at temperature 0.5: {ratio_at_half:.2f}")
+```
+
+```{python}
+#| include: false
+assert abs(ratio_at_half - ratio_at_1 ** 2) < 0.001
+```
+
+After the prompt of @sol-sharpen, the most likely character is `r sprintf("%.2f", py$ratio_at_1)` times as likely as the second.
+At [temperature](#def-temperature) 0.5, @thm-temperature-ratio squares that ratio, to `r sprintf("%.2f", py$ratio_at_half)`. <!-- check-term-links: allow: the arithmetic square of a number -->
+
+:::

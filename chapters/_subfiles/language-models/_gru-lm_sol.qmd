@@ -6,7 +6,8 @@ lm = make_lm()
 untrained_ppl = math.exp(-lm_log_probs(lm).mean().item())
 train_lm(lm, 400)
 gru_ppl = math.exp(-lm_log_probs(lm).mean().item())
-print(untrained_ppl, gru_ppl)
+print(f"perplexity before training: {untrained_ppl:.1f}")
+print(f"perplexity after training:  {gru_ppl:.1f}")
 ```
 
 ```{python}

@@ -1,0 +1,11 @@
+::: {#sol-temperature-infinity}
+
+<!-- check-literal-math-letters: ignore-file: T is the temperature and p_i(T) a probability, as this section defines them -->
+
+By @eq-temperature-inverse, which holds for every symbol $i$,
+$1 / p_i(T)$ is 1 plus $K - 1$ [ratios](@mds:def-ratio), each raised to the [power](@mds:def-power) $1/T$.
+As $T$ grows, $1/T$ goes to 0, so each of those powers goes to 1.
+So $1 / p_i(T)$ goes to $1 + (K - 1) = K$,
+and $p_i(T)$ goes to $1/K$.
+
+:::

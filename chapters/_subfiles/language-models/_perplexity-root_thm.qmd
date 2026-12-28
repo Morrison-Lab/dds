@@ -1,0 +1,18 @@
+::: {#thm-perplexity-root}
+
+#### Perplexity is the probability of the sequence to the power $-1/n$
+
+<!-- check-literal-math-letters: ignore-file: n, t and x index and name the symbols of a sequence, as in the definition of a language model -->
+
+If a [language model](#def-language-model) gives a [sequence](@mcs:def-sequence) of $n$ symbols [probability](@pds:def-probability) $p$,
+then its [perplexity](#def-perplexity) on that sequence is $p$ to the [power](@mds:def-power) $-1/n$:
+
+$$
+\perplexity = p^{-\frac{1}{n}}.
+$$ {#eq-perplexity-root}
+
+:::
+
+::: proof
+By @sol-perplexity-root.
+:::

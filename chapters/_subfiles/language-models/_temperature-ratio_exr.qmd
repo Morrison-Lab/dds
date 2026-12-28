@@ -1,0 +1,11 @@
+::: {#exr-temperature-ratio}
+
+#### Two symbols at temperature $T$
+
+<!-- check-literal-math-letters: ignore-file: T is the temperature and p_i(T) a probability, as this section defines them -->
+
+At [temperature](#def-temperature) 1, symbol $i$ is $p_i(1) / p_j(1)$ times as likely as symbol $j$.
+
+How many times as likely as symbol $j$ is symbol $i$ at temperature $T$?
+
+:::

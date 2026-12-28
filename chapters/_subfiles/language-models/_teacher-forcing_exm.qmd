@@ -2,6 +2,8 @@
 
 #### The loss on one window
 
+<!-- no-figure: the example reports the sizes of two arrays and one loss -->
+
 ```{python}
 #| code-fold: show
 x = train_ids[0:seq_len].unsqueeze(0)
@@ -10,7 +12,9 @@ logits, _ = lm(x)
 window_loss = nn.functional.cross_entropy(
     logits.reshape(-1, n_chars), y.reshape(-1)
 ).item()
-print(logits.shape, y.shape, window_loss)
+print("logits:", tuple(logits.shape))
+print("targets:", tuple(y.shape))
+print(f"average loss: {window_loss:.2f}")
 ```
 
 `train_lm()` uses [teacher forcing](#def-teacher-forcing).

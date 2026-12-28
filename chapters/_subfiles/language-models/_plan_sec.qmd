@@ -1,9 +1,8 @@
-The [recurrent networks chapter](rnns.qmd) read whole sequences and classified them,
-and ended by turning symbols into vectors with an [embedding layer](rnns.qmd#def-embedding).
-This lecture predicts text one character at a time:
+The [recurrent networks chapter](rnns.qmd) [classified](@lds:def-classification) whole [sequences](@mcs:def-sequence).
+The topic here is [predicting](@lds:def-prediction) text one character at a time:
 
-1.  the probability of a string, built from the probability of each next character;
+1.  the [probability](@pds:def-probability) of a string;
 2.  [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) that count which character follows which;
-3.  a number that scores how well a model predicts held-out text;
+3.  a score for a model on [held-out](@lds:def-validation-set) text;
 4.  a recurrent network that predicts each next character;
-5.  ways to write new text with that network.
+5.  ways to write new text.

@@ -1,0 +1,18 @@
+::: {#thm-temperature-ratio}
+
+#### Temperature $T$ raises the ratio of two probabilities to the power $1/T$
+
+<!-- check-literal-math-letters: ignore-file: T is the temperature and p_i(T) a probability, as this section defines them -->
+
+For any two symbols $i$ and $j$,
+[temperature](#def-temperature) $T > 0$ raises the [ratio](@mds:def-ratio) of their two [probabilities](@pds:def-probability) to the [power](@mds:def-power) $1/T$:
+
+$$
+\frac{p_i(T)}{p_j(T)} = \paren{\frac{p_i(1)}{p_j(1)}}^{1/T}.
+$$ {#eq-temperature-ratio}
+
+:::
+
+::: proof
+By @sol-temperature-ratio.
+:::

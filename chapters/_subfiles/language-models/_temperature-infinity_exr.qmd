@@ -1,0 +1,11 @@
+::: {#exr-temperature-infinity}
+
+#### A very high temperature
+
+<!-- check-literal-math-letters: ignore-file: T is the temperature and p_i(T) a probability, as this section defines them -->
+
+There are $K$ possible symbols.
+
+What does the [probability](@pds:def-probability) $p_i(T)$ of symbol $i$ approach as the [temperature](#def-temperature) $T$ grows?
+
+:::

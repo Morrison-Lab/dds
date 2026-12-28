@@ -43,6 +43,14 @@ The exercises are new.
 
 <!-- heading shares the slide; do not re-flag -->
 
+{{< include _subfiles/language-models/_language-model_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_language-model_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/language-models/_chain_exr.qmd >}}
 
 {{< slidebreak >}}
@@ -51,11 +59,11 @@ The exercises are new.
 
 {{< slidebreak >}}
 
-{{< include _subfiles/language-models/_language-model_def.qmd >}}
+{{< include _subfiles/language-models/_sequence-probability_thm.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/language-models/_language-model_exm.qmd >}}
+{{< include _subfiles/language-models/_sequence-probability_exm.qmd >}}
 
 ## Counting pairs
 
@@ -112,6 +120,22 @@ The exercises are new.
 {{< slidebreak >}}
 
 {{< include _subfiles/language-models/_perplexity_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_perplexity-root_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_perplexity-root_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_perplexity-root_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_perplexity-root_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -220,6 +244,56 @@ The exercises are new.
 {{< slidebreak >}}
 
 {{< include _subfiles/language-models/_temperature_exm.qmd >}}
+
+## The most and the least random draws
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/language-models/_temperature-ratio_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_temperature-ratio_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_temperature-ratio_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_temperature-ratio_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_temperature-zero_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_temperature-zero_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_temperature-zero_cor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_temperature-zero_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_temperature-infinity_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_temperature-infinity_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_temperature-infinity_cor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/language-models/_temperature-infinity_exm.qmd >}}
 
 # References
 
