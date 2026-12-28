@@ -44,9 +44,9 @@ The dashed line marks the difference that ten seeds showed in @sol-one-seed. <!-
 :::
 
 In @sol-one-seed, the two mean [accuracies](@lds:def-accuracy) differ by `r sprintf("%.4f", py$mean_gap)`.
-If that were the true difference,
-and the scores really varied as much as those ten runs of each [width](@lds:def-width),
-@cor-seeds-needed says that each width would need `r py$seeds_needed` [seeds](@sds:def-seed).
+Take that as the true difference,
+and the [sample variances](@sds:def-sample-variance) of those ten runs of each [width](@lds:def-width) as the true ones.
+Then @cor-seeds-needed says that each width would need `r py$seeds_needed` [seeds](@sds:def-seed).
 @fig-seeds-needed shows why:
 only from there on is the difference at least two [standard errors](@sds:def-SE).
 

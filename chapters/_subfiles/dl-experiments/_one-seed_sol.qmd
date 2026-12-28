@@ -19,6 +19,8 @@ assert abs(wide_seed0 - narrow_seed0) < seed_high - seed_low
 assert abs(mean_gap) < 2 * gap_se
 # Stop the render if the figure's alt text stops being true.
 assert narrow_scores.max() > wide_scores.min() and wide_scores.max() > narrow_scores.min()
+for row_scores in [narrow_scores, wide_scores]:
+    assert abs(mean_gap) < (row_scores.max() - row_scores.min()).item()
 ```
 
 ::: {#fig-one-seed}
