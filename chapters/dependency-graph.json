@@ -615,6 +615,24 @@
    "external": false
   },
   {
+   "id": "dds/language-models#cor-temperature-infinity",
+   "site": "dds",
+   "page": "language-models",
+   "div": "cor-temperature-infinity",
+   "kind": "cor",
+   "title": "As the temperature grows, the $K$ symbols become equally likely",
+   "external": false
+  },
+  {
+   "id": "dds/language-models#cor-temperature-zero",
+   "site": "dds",
+   "page": "language-models",
+   "div": "cor-temperature-zero",
+   "kind": "cor",
+   "title": "The most likely symbol takes all the probability as the temperature falls to 0",
+   "external": false
+  },
+  {
    "id": "dds/language-models#def-add-one-smoothing",
    "site": "dds",
    "page": "language-models",
@@ -684,6 +702,33 @@
    "div": "def-temperature",
    "kind": "def",
    "title": "Temperature",
+   "external": false
+  },
+  {
+   "id": "dds/language-models#thm-perplexity-root",
+   "site": "dds",
+   "page": "language-models",
+   "div": "thm-perplexity-root",
+   "kind": "thm",
+   "title": "Perplexity is the probability of the sequence to the power $-1/n$",
+   "external": false
+  },
+  {
+   "id": "dds/language-models#thm-sequence-probability",
+   "site": "dds",
+   "page": "language-models",
+   "div": "thm-sequence-probability",
+   "kind": "thm",
+   "title": "The probability of a sequence is the product of its next-symbol probabilities",
+   "external": false
+  },
+  {
+   "id": "dds/language-models#thm-temperature-ratio",
+   "site": "dds",
+   "page": "language-models",
+   "div": "thm-temperature-ratio",
+   "kind": "thm",
+   "title": "Temperature $T$ raises the ratio of two probabilities to the power $1/T$",
    "external": false
   },
   {
@@ -1020,16 +1065,6 @@
    "external": false
   },
   {
-   "id": "itds/entropy#def-perplexity",
-   "site": "itds",
-   "page": "entropy",
-   "div": "def-perplexity",
-   "kind": "def",
-   "title": "perplexity",
-   "external": true,
-   "url": "https://morrison-lab.github.io/itds/entropy.html#def-perplexity"
-  },
-  {
    "id": "lads/linear-algebra-angles#def-angle",
    "site": "lads",
    "page": "linear-algebra-angles",
@@ -1298,16 +1333,6 @@
    "title": "probability",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-probability"
-  },
-  {
-   "id": "pds/probability-basics#thm-chain-rule-events",
-   "site": "pds",
-   "page": "probability-basics",
-   "div": "thm-chain-rule-events",
-   "kind": "thm",
-   "title": "chain rule events",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events"
   },
   {
    "id": "pds/random-variables#def-continuous-rv",
@@ -1804,6 +1829,22 @@
    "pds/variance-covariance#def-cov-vec-x"
   ],
   [
+   "dds/language-models#cor-temperature-infinity",
+   "dds/language-models#def-temperature"
+  ],
+  [
+   "dds/language-models#cor-temperature-infinity",
+   "dds/language-models#thm-temperature-ratio"
+  ],
+  [
+   "dds/language-models#cor-temperature-zero",
+   "dds/language-models#def-temperature"
+  ],
+  [
+   "dds/language-models#cor-temperature-zero",
+   "dds/language-models#thm-temperature-ratio"
+  ],
+  [
    "dds/language-models#def-add-one-smoothing",
    "dds/language-models#def-bigram-model"
   ],
@@ -1818,10 +1859,6 @@
   [
    "dds/language-models#def-greedy-decoding",
    "pds/notation#def-random"
-  ],
-  [
-   "dds/language-models#def-language-model",
-   "pds/probability-basics#thm-chain-rule-events"
   ],
   [
    "dds/language-models#def-ngram-model",
@@ -1840,10 +1877,6 @@
    "dds/language-models#def-language-model"
   ],
   [
-   "dds/language-models#def-perplexity",
-   "itds/entropy#def-perplexity"
-  ],
-  [
    "dds/language-models#def-teacher-forcing",
    "dds/language-models#def-language-model"
   ],
@@ -1852,8 +1885,20 @@
    "dds/feedforward-networks#def-logits"
   ],
   [
-   "dds/language-models#def-temperature",
-   "dds/language-models#def-greedy-decoding"
+   "dds/language-models#thm-perplexity-root",
+   "dds/language-models#def-language-model"
+  ],
+  [
+   "dds/language-models#thm-perplexity-root",
+   "dds/language-models#def-perplexity"
+  ],
+  [
+   "dds/language-models#thm-sequence-probability",
+   "dds/language-models#def-language-model"
+  ],
+  [
+   "dds/language-models#thm-temperature-ratio",
+   "dds/language-models#def-temperature"
   ],
   [
    "dds/normalization#def-batch-norm",

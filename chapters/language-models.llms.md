@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25
+Last modified: 2026-12-27
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; this page covers the part of his module on recurrent networks that deals with language modeling. The exercises are new.
 
@@ -15,13 +15,13 @@ Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which
 
 ## 1.1 Plan for this lecture
 
-The [recurrent networks chapter](../chapters/rnns.llms.md) read whole sequences and classified them, and ended by turning symbols into vectors with an [embedding layer](../chapters/rnns.llms.md#def-embedding). This lecture predicts text one character at a time:
+The [recurrent networks chapter](../chapters/rnns.llms.md) [classified](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) whole [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence). The topic here is [predicting](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) text one character at a time:
 
-1.  the probability of a string, built from the probability of each next character;
+1.  the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a string;
 2.  [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) that count which character follows which;
-3.  a number that scores how well a model predicts held-out text;
+3.  a score for a model on [held-out](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set) text;
 4.  a recurrent network that predicts each next character;
-5.  ways to write new text with that network.
+5.  ways to write new text.
 
 ## 1.2 The text
 
@@ -49,10 +49,18 @@ def decode(t):
     return "".join(chars[i] for i in t.tolist())
 
 
-print(n_chars, len(text))
+print("distinct characters:", n_chars)
 ```
 
-    61 100000
+    distinct characters: 61
+
+Show code
+
+``` python
+print("characters:", len(text))
+```
+
+    characters: 100000
 
 Show code
 
@@ -77,6 +85,14 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
+> **Definition 1 (Language model)** A **language model** gives, for each position $t$ in a sequence of symbols $x_1, \dots, x_n$, a probability distribution $\condPr{X_t = x}{x_1, \dots, x_{t-1}}$ over the symbol $x$ at that position, given the symbols before it [\[2, Sec. 12.4\]](#ref-goodfellow2016deep). The symbols, often called tokens, can be characters or words; these notes use characters.
+
+> **NOTE:**
+>
+> **Example 1 (A uniform language model)** The simplest [language model](#def-language-model) for this text gives each of the 61 characters probability $1 / 61$ at every position, whatever came before.
+
+> **NOTE:**
+>
 > **Exercise 1 (The probability of a word)** Let $X_1, X_2, X_3$ be the next three characters of a text. Use the [chain rule of probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events) to write $\Prf{X_1 = \texttt{t}, X_2 = \texttt{h}, X_3 = \texttt{e}}$ as a product of three probabilities, each about one character.
 
 > **NOTE:**
@@ -94,22 +110,29 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Definition 1 (Language model)** A **language model** gives, for each position $t$ in a sequence of symbols $x_1, \dots, x_n$, a probability distribution $\condPr{X_t = x}{x_1, \dots, x_{t-1}}$ over the symbol $x$ at that position, given the symbols before it [\[2, Sec. 12.4\]](#ref-goodfellow2016deep). By the [chain rule of probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events), the product of these probabilities over $t = 1, \dots, n$ is the probability of the whole sequence. The symbols, often called tokens, can be characters or words; these notes use characters.
+> **Theorem 1 (The probability of a sequence is the product of its next-symbol probabilities)** A [language model](#def-language-model) gives a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $x_1, \dots, x_n$ the product of its next-symbol [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) as its probability:
+>
+> $$\Prf{X_1 = x_1, \dots, X_n = x_n} = \prodto{t}{n} \condPr{X_t = x_t}{x_1, \dots, x_{t-1}}.
+> \tag{1}$$
 
 > **NOTE:**
 >
-> **Example 1 (A uniform language model)**  
+> *Proof*. By the [chain rule of probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events), as in [Solution 1](#sol-chain) for three symbols.
+
+> **NOTE:**
+>
+> **Example 2 (The uniform model and a word)**  
 >
 > Show code
 >
 > ``` python
 > uniform_the = (1 / n_chars) ** 3
-> print(uniform_the)
+> print(f"probability of 'the': {uniform_the:.2g}")
 > ```
 >
->     4.40565509888493e-06
+>     probability of 'the': 4.4e-06
 >
-> The simplest [language model](#def-language-model) for this text gives each of the 61 characters probability $1 / 61$ at every position, whatever came before. It gives `"the"` probability $(1 / 61)^3$, or 1 in 226,981, the same as any other string of three characters, such as `"qzx"`.
+> The uniform [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) of [Example 1](#exm-language-model) gives `"the"` [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(1 / 61)^3$, or 1 in 226,981, the same as any other string of three characters, such as `"qzx"`.
 
 ## 2.2 Counting pairs
 
@@ -127,10 +150,18 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 > after_q = train_ids[1:][train_ids[:-1] == index["q"]]
 > n_q = len(after_q)
 > share_u = (after_q == index["u"]).float().mean().item()
-> print(n_q, decode(after_q))
+> print("number of q's:", n_q)
 > ```
 >
->     32 uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu
+>     number of q's: 32
+>
+> Show code
+>
+> ``` python
+> print("next characters:", decode(after_q))
+> ```
+>
+>     next characters: uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu
 >
 > 100% of the 32 `q`s in the training text are followed by a `u`. So the share of `q`s followed by `u` estimates $\condPr{X_t = \texttt{u}}{X_{t-1} = \texttt{q}}$ as 1.00.
 
@@ -144,7 +175,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Example 2 (A bigram model of the training text)**  
+> **Example 3 (A bigram model of the training text)**  
 >
 > Show code
 >
@@ -159,10 +190,18 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 > top_after_t = chars[after_t.argmax().item()]
 > p_top_after_t = after_t.max().item()
 > p_u_after_q = counted[index["q"], index["u"]].item()
-> print(repr(top_after_t), p_top_after_t, p_u_after_q)
+> print(f"most likely after t: {top_after_t!r}, probability {p_top_after_t:.2f}")
 > ```
 >
->     'h' 0.33165013790130615 1.0
+>     most likely after t: 'h', probability 0.33
+>
+> Show code
+>
+> ``` python
+> print(f"probability of u after q: {p_u_after_q:.2f}")
+> ```
+>
+>     probability of u after q: 1.00
 >
 > > **NOTE:**
 > >
@@ -211,7 +250,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 >
 >     12
 >
-> At 12 of the 9,999 positions after the first, the pair of characters never occurs in the training text. The counting estimate of [Example 2](#exm-bigram-model) gives each of those 12 pairs probability 0, and so the whole validation text probability 0.
+> At 12 of the 9,999 positions after the first, the pair of characters never occurs in the training text. The counting estimate of [Example 3](#exm-bigram-model) gives each of those 12 pairs probability 0, and so the whole validation text probability 0.
 
 > **NOTE:**
 >
@@ -223,7 +262,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Example 3 (The smoothed bigram model)**  
+> **Example 4 (The smoothed bigram model)**  
 >
 > Show code
 >
@@ -231,10 +270,18 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 > bigram = (pair_counts + 1) / (row_totals + n_chars)
 > p_u_after_q_smoothed = bigram[index["q"], index["u"]].item()
 > p_unseen_min = bigram[~seen].min().item()
-> print(p_u_after_q_smoothed, p_unseen_min)
+> print(f"probability of u after q: {p_u_after_q_smoothed:.2f}")
 > ```
 >
->     0.35483869910240173 7.509198621846735e-05
+>     probability of u after q: 0.35
+>
+> Show code
+>
+> ``` python
+> print(f"smallest probability of an unseen pair: {p_unseen_min:.1e}")
+> ```
+>
+>     smallest probability of an unseen pair: 7.5e-05
 >
 > With [add-one smoothing](#def-add-one-smoothing), the [bigram model](#def-bigram-model) gives a `u` after a `q` probability 0.35 rather than 1.00. There are only 32 `q`s to count, so the 61 added ones are a large part of the row. The pairs the training text never shows now get probabilities of at least 1 in 13,317.
 
@@ -244,7 +291,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Exercise 4 (Scoring held-out text)** For each validation character after the first, take the natural log of the probability the smoothed [bigram model](#def-bigram-model) of [Example 3](#exm-add-one-smoothing) gives it, given the character before it. What is the average of the negatives of these logs?
+> **Exercise 4 (Scoring held-out text)** For each validation character after the first, take the natural log of the probability the smoothed [bigram model](#def-bigram-model) of [Example 4](#exm-add-one-smoothing) gives it, given the character before it. What is the average of the negatives of these logs?
 
 > **NOTE:**
 >
@@ -256,50 +303,112 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 > bigram_log_probs = torch.log(bigram[val_ids[:-1], val_ids[1:]])
 > bigram_nll = -bigram_log_probs.mean().item()
 > uniform_nll = math.log(n_chars)
-> print(bigram_nll, uniform_nll)
+> print(f"bigram average:  {bigram_nll:.2f}")
 > ```
 >
->     2.3827016353607178 4.110873864173311
+>     bigram average:  2.38
+>
+> Show code
+>
+> ``` python
+> print(f"uniform average: {uniform_nll:.2f}")
+> ```
+>
+>     uniform average: 4.11
 >
 > The average is 2.38. The uniform model of [Example 1](#exm-language-model) gives every character probability $1 / 61$, so its average is $\log 61 = 4.11$. The lower average means the [bigram model](#def-bigram-model) gives the validation text higher probability. This average is the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) of the model’s predictions of the validation characters.
 
 > **NOTE:**
 >
-> **Definition 4 (Perplexity)** The **[perplexity](https://morrison-lab.github.io/itds/entropy.html#def-perplexity)** of a [language model](#def-language-model) on a sequence $x_1, \dots, x_n$ is
+> **Definition 4 (Perplexity)** The **[perplexity](https://morrison-lab.github.io/itds/entropy.html#def-perplexity)** of a [language model](#def-language-model) on a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $x_1, \dots, x_n$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the average negative [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) per symbol [\[3, Sec. 3.3\]](#ref-jurafsky2026slp), [\[4\]](#ref-wiktionary_perplexity):
 >
-> $$\expf{-\avgtof{t}{n}{\logf{\condPr{X_t = x_t}{x_1, \dots, x_{t-1}}}}},$$
+> $$\perplexity \eqdef \expf{-\avgtof{t}{n}{\logf{\condPr{X_t = x_t}{x_1, \dots, x_{t-1}}}}}.
+> \tag{2}$$
 >
-> the exponential of the average negative log probability per symbol [\[3, Sec. 3.3\]](#ref-jurafsky2026slp). It equals the probability of the whole sequence raised to the power $-1/n$, and it is the same number when the logs are base 2 and the exponential is $2^{(\cdot)}$. The DATA 471 notes define it for any classifier in [the same way](https://morrison-lab.github.io/lds/chapters/sequence-metrics.html#eq-perplexity), and find that a model which gives probability $1/K$ to each of $K$ symbols has perplexity $K$.
+> The DATA 471 notes define it for any classifier in [the same way](https://morrison-lab.github.io/lds/chapters/sequence-metrics.html#eq-perplexity), and show that [the base of the logs does not change it](https://morrison-lab.github.io/lds/chapters/sequence-metrics.html#prp-perplexity-base).
 
 > **NOTE:**
 >
-> **Example 4 (Perplexity of the two counting models)**  
+> **Example 5 (Perplexity of the two counting models)**  
 >
 > Show code
 >
 > ``` python
 > bigram_ppl = math.exp(bigram_nll)
 > uniform_ppl = math.exp(uniform_nll)
-> print(bigram_ppl, uniform_ppl)
+> print(f"bigram perplexity:  {bigram_ppl:.1f}")
 > ```
 >
->     10.834133238705657 61.00000000000001
+>     bigram perplexity:  10.8
+>
+> Show code
+>
+> ``` python
+> print(f"uniform perplexity: {uniform_ppl:.1f}")
+> ```
+>
+>     uniform perplexity: 61.0
 >
 > On the validation text after its first character, the uniform model of [Example 1](#exm-language-model) has [perplexity](#def-perplexity) 61.0, the number of distinct characters. The smoothed [bigram model](#def-bigram-model) has perplexity 10.8: on average the bigram model is as unsure of the next character as a model choosing evenly among about 11 characters.
 
 > **NOTE:**
 >
-> *Remark 1* (Comparing two perplexities). A [perplexity](#def-perplexity) belongs to a [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) and a text together. Of two [language models](#def-language-model) that use the same symbols and are scored on the same text, the one with the lower perplexity gives that text the higher [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), because the perplexity is that probability raised to the power $-1/n$. Perplexities are comparable only between models with the same set of possible symbols [\[3, Sec. 3.3\]](#ref-jurafsky2026slp). So the perplexity of a model of characters says nothing about whether it beats a model of words.
+> **Exercise 5 (Perplexity and the probability of the sequence)** Let $p$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a [language model](#def-language-model) gives the whole [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $x_1, \dots, x_n$.
+>
+> What is the [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model)’s [perplexity](#def-perplexity) on the sequence, in terms of $p$ and $n$?
+
+> **NOTE:**
+>
+> *Solution 5*. Let $p_t = \condPr{X_t = x_t}{x_1, \dots, x_{t-1}}$. By [Theorem 1](#thm-sequence-probability), $p$ is the product of the $p_t$, so:
+>
+> $$\begin{aligned}
+> \perplexity
+> &= \expf{-\avgtof{t}{n}{\logf{p_t}}}
+> && \text{(definition)}\\
+> &= \expf{-\frac{1}{n} \logf{\prodto{t}{n} p_t}}
+> && \text{(sum of logs)}\\
+> &= \expf{-\frac{1}{n} \logf{p}}
+> && \text{(product of the } p_t \text{)}\\
+> &= \paren{\expf{\logf{p}}}^{-\frac{1}{n}}
+> && \text{(} \e{ab} = (\e{a})^b \text{)}\\
+> &= p^{-\frac{1}{n}}
+> && \text{(exp undoes log)}
+> \end{aligned}
+> \tag{3}$$
+
+> **NOTE:**
+>
+> **Theorem 2 (Perplexity is the probability of the sequence to the power** $-1/n$) If a [language model](#def-language-model) gives a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of $n$ symbols [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p$, then its [perplexity](#def-perplexity) on that sequence is $p$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $-1/n$:
+>
+> $$\perplexity = p^{-\frac{1}{n}}.
+> \tag{4}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Solution 5](#sol-perplexity-root).
+
+> **NOTE:**
+>
+> **Example 6 (The perplexity of the uniform model)** The uniform [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) of [Example 1](#exm-language-model) gives a string of $n$ characters [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(1 / 61)^n$. So its [perplexity](#def-perplexity) is
+>
+> $$\paren{(1 / 61)^n}^{-\frac{1}{n}} = 61,
+> \tag{5}$$
+>
+> the number of characters, whatever the string.
+
+> **NOTE:**
+>
+> *Remark 1* (Comparing two perplexities). A [perplexity](#def-perplexity) belongs to a [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) and a text together. Of two [language models](#def-language-model) that use the same symbols and are scored on the same text, the one with the lower perplexity gives that text the higher [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), by [Theorem 2](#thm-perplexity-root). Perplexities are comparable only between models with the same set of possible symbols [\[3, Sec. 3.3\]](#ref-jurafsky2026slp). So the perplexity of a model of characters says nothing about whether it beats a model of words.
 
 ## 3.2 Longer contexts
 
 > **NOTE:**
 >
-> **Exercise 5 (Reading more than one earlier character)** A [bigram model](#def-bigram-model) looks at one earlier character. Count instead how often each character follows each run of $m$ characters in the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) text, adding 1 to every count. Which $m$ from 0 to 5 gives the lowest [perplexity](#def-perplexity) on the validation text?
+> **Exercise 6 (Reading more than one earlier character)** A [bigram model](#def-bigram-model) looks at one earlier character. Count instead how often each character follows each run of $m$ characters in the [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) text, adding 1 to every count. Which $m$ from 0 to 5 gives the lowest [perplexity](#def-perplexity) on the validation text?
 
 > **NOTE:**
 >
-> *Solution 5*.
+> *Solution 6*.
 >
 > Show code
 >
@@ -329,18 +438,16 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 > run_lengths = list(range(6))
 > run_ppls, unseen_shares = zip(*[score_runs(m) for m in run_lengths])
 > best_m = run_ppls.index(min(run_ppls))
-> print([round(ppl, 2) for ppl in run_ppls])
+> for m in run_lengths:
+>     print(f"m = {m}: perplexity {run_ppls[m]:.1f}, unseen {unseen_shares[m]:.1%}")
 > ```
 >
->     [27.75, 10.83, 7.86, 9.5, 15.01, 22.75]
->
-> Show code
->
-> ``` python
-> print([round(share, 4) for share in unseen_shares])
-> ```
->
->     [0.0, 0.0012, 0.0156, 0.085, 0.2276, 0.4001]
+>     m = 0: perplexity 27.7, unseen 0.0%
+>     m = 1: perplexity 10.8, unseen 0.1%
+>     m = 2: perplexity 7.9, unseen 1.6%
+>     m = 3: perplexity 9.5, unseen 8.5%
+>     m = 4: perplexity 15.0, unseen 22.8%
+>     m = 5: perplexity 22.7, unseen 40.0%
 >
 > > **NOTE:**
 > >
@@ -372,7 +479,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Example 5 (A trigram model of the training text)**  
+> **Example 7 (A trigram model of the training text)**  
 >
 > Show code
 >
@@ -381,18 +488,18 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 > n_th, n_the = pair_runs["th"], triples["the"]
 > p_e_after_th = n_the / n_th
 > n_pairs_seen, n_pairs_possible = len(pair_runs), n_chars ** 2
-> print(n_th, n_the, p_e_after_th)
+> print(f"th: {n_th}, the: {n_the}, share: {p_e_after_th:.2f}")
 > ```
 >
->     1839 1060 0.5764002175095161
+>     th: 1839, the: 1060, share: 0.58
 >
 > Show code
 >
 > ``` python
-> print(n_pairs_seen, n_pairs_possible)
+> print(f"pairs seen: {n_pairs_seen} of {n_pairs_possible}")
 > ```
 >
->     940 3721
+>     pairs seen: 940 of 3721
 >
 > Using two earlier characters makes an $n$-gram model with $n = 3$. The [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) text follows `th` with some character 1,839 times, and 1,060 of those times the character is `e`. So before smoothing the model gives `e` after `th` [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.58. Its table needs a [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each of the $61^2$, or 3,721, possible [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of earlier characters, and the training text shows only 940 of them.
 
@@ -477,11 +584,11 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Exercise 6 (A recurrent language model)** Train `make_lm()` for 400 steps with `train_lm()`. Is its [perplexity](#def-perplexity) on the validation text lower than the [bigram model](#def-bigram-model)’s?
+> **Exercise 7 (A recurrent language model)** Train `make_lm()` for 400 steps with `train_lm()`. Is its [perplexity](#def-perplexity) on the validation text lower than the [bigram model](#def-bigram-model)’s?
 
 > **NOTE:**
 >
-> *Solution 6*.
+> *Solution 7*.
 >
 > Show code
 >
@@ -490,22 +597,30 @@ print(make_lm())
 > untrained_ppl = math.exp(-lm_log_probs(lm).mean().item())
 > train_lm(lm, 400)
 > gru_ppl = math.exp(-lm_log_probs(lm).mean().item())
-> print(untrained_ppl, gru_ppl)
+> print(f"perplexity before training: {untrained_ppl:.1f}")
 > ```
 >
->     62.06655063632067 5.192073376728205
+>     perplexity before training: 62.1
 >
-> Yes. After training, the network’s [perplexity](#def-perplexity) on the validation text is 5.2, against 10.8 for the [bigram model](#def-bigram-model) and 7.9 for the best add-one counting [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) of [Solution 5](#sol-longer-contexts). Before training it was 62.1, close to the 61 of the uniform model. The best counting model sees 2 earlier characters. The network’s [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) can carry information from every earlier character.
+> Show code
+>
+> ``` python
+> print(f"perplexity after training:  {gru_ppl:.1f}")
+> ```
+>
+>     perplexity after training:  5.2
+>
+> Yes. After training, the network’s [perplexity](#def-perplexity) on the validation text is 5.2, against 10.8 for the [bigram model](#def-bigram-model) and 7.9 for the best add-one counting [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) of [Solution 6](#sol-longer-contexts). Before training it was 62.1, close to the 61 of the uniform model. The best counting model sees 2 earlier characters. The network’s [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) can carry information from every earlier character.
 
 ## 4.3 Inputs and targets
 
 > **NOTE:**
 >
-> **Exercise 7 (What the network is asked to predict)** `train_lm()` asks the network, at each position of a window, for the character that comes next in the text. For a window holding the first 20 characters of the text, what are the 20 targets?
+> **Exercise 8 (What the network is asked to predict)** `train_lm()` asks the network, at each position of a window, for the character that comes next in the text. For a window holding the first 20 characters of the text, what are the 20 targets?
 
 > **NOTE:**
 >
-> *Solution 7*.
+> *Solution 8*.
 >
 > Show code
 >
@@ -533,7 +648,7 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Example 6 (The loss on one window)**  
+> **Example 8 (The loss on one window)**  
 >
 > Show code
 >
@@ -544,10 +659,26 @@ print(make_lm())
 > window_loss = nn.functional.cross_entropy(
 >     logits.reshape(-1, n_chars), y.reshape(-1)
 > ).item()
-> print(logits.shape, y.shape, window_loss)
+> print("logits:", tuple(logits.shape))
 > ```
 >
->     torch.Size([1, 64, 61]) torch.Size([1, 64]) 1.2528027296066284
+>     logits: (1, 64, 61)
+>
+> Show code
+>
+> ``` python
+> print("targets:", tuple(y.shape))
+> ```
+>
+>     targets: (1, 64)
+>
+> Show code
+>
+> ``` python
+> print(f"average loss: {window_loss:.2f}")
+> ```
+>
+>     average loss: 1.25
 >
 > `train_lm()` uses [teacher forcing](#def-teacher-forcing). For one window of 64 characters, the network returns 64 rows of 61 [logits](../chapters/feedforward-networks.llms.md#def-logits), one row per position, and the [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) compares each row with the true next character. For the first window of the text, the trained network’s average loss is 1.25.
 
@@ -557,7 +688,7 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Exercise 8 (Writing new lines)** Draw 1,000 characters from the trained network of [Solution 6](#sol-gru-lm) with `sample(lm, "MENENIUS:\n", 1000)`. What share of the drawn words occur somewhere in the training text?
+> **Exercise 9 (Writing new lines)**  
 >
 > Show code
 >
@@ -586,10 +717,12 @@ print(make_lm())
 >     xClm.&?;AfTRSGsIvewantsvqxEjtHWvjpyiHCnd
 >
 > `sample` draws each character from the network’s [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) over the next character, given the prompt and the characters drawn so far; the untrained network above draws characters close to at random.
+>
+> Draw 1,000 characters from the trained network of [Solution 7](#sol-gru-lm) with `sample(lm, "MENENIUS:\n", 1000)`. What share of the drawn words occur somewhere in the training text?
 
 > **NOTE:**
 >
-> *Solution 8*.
+> *Solution 9*.
 >
 > Show code
 >
@@ -626,26 +759,26 @@ print(make_lm())
 > Show code
 >
 > ``` python
-> print(drawn_share)
+> print(f"words in the training text: {drawn_share:.0%}")
 > ```
 >
->     0.5645161290322581
+>     words in the training text: 56%
 >
 > Counting a word as a run of letters, ignoring case, 56% of the drawn words occur in the training text. The rest do not occur there; many of them are not English words. Like the play, the draw puts names in capitals followed by a colon on lines of their own.
 
 > **NOTE:**
 >
-> Karpathy [\[4\]](#ref-karpathy2015unreasonable) trains character-level recurrent language models on Shakespeare, Wikipedia and source code, and shows what they write.
+> Karpathy [\[5\]](#ref-karpathy2015unreasonable) trains character-level recurrent language models on Shakespeare, Wikipedia and source code, and shows what they write.
 
 ## 5.2 The most likely character
 
 > **NOTE:**
 >
-> **Exercise 9 (Taking the most likely character every time)** What does the trained [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) write after `"MENENIUS:\n"` if each step takes the most likely next character instead of drawing one?
+> **Exercise 10 (Taking the most likely character every time)** What does the trained [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) write after `"MENENIUS:\n"` if each step takes the most likely next character instead of drawing one?
 
 > **NOTE:**
 >
-> *Solution 9*.
+> *Solution 10*.
 >
 > Show code
 >
@@ -698,7 +831,7 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Example 7 (Greedy decoding from the bigram model)**  
+> **Example 9 (Greedy decoding from the bigram model)**  
 >
 > Show code
 >
@@ -712,17 +845,17 @@ print(make_lm())
 >
 >     'the the the the the t'
 >
-> With the [bigram model](#def-bigram-model) of [Example 2](#exm-bigram-model), [greedy decoding](#def-greedy-decoding) from `t` repeats 4 characters forever. That [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) looks only at the last character, so the text starts to loop as soon as any character comes back.
+> With the [bigram model](#def-bigram-model) of [Example 3](#exm-bigram-model), [greedy decoding](#def-greedy-decoding) from `t` repeats 4 characters forever. That [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) looks only at the last character, so the text starts to loop as soon as any character comes back.
 
 ## 5.3 Temperature
 
 > **NOTE:**
 >
-> **Exercise 10 (Dividing the logits)** Let $\vz$ be the [logits](../chapters/feedforward-networks.llms.md#def-logits) that the trained [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) gives for the character after `"MENENIUS:\n"`. Of the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax)es of $\vz / 0.5$, $\vz$ and $\vz / 2$, which gives the most likely character the most [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)?
+> **Exercise 11 (Dividing the logits)** Let $\vz$ be the [logits](../chapters/feedforward-networks.llms.md#def-logits) that the trained [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) gives for the character after `"MENENIUS:\n"`. Of the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax)es of $\vz / 0.5$, $\vz$ and $\vz / 2$, which gives the most likely character the most [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)?
 
 > **NOTE:**
 >
-> *Solution 10*.
+> *Solution 11*.
 >
 > Show code
 >
@@ -733,10 +866,21 @@ print(make_lm())
 > softened = [torch.softmax(z / d, dim=0) for d in divisors]
 > top = z.argsort(descending=True)[:10]
 > top_p = [p[top[0]].item() for p in softened]
-> print(repr(chars[top[0].item()]), top_p)
+> print("most likely character:", repr(chars[top[0].item()]))
 > ```
 >
->     'W' [0.19636023044586182, 0.12053836137056351, 0.07360269874334335]
+>     most likely character: 'W'
+>
+> Show code
+>
+> ``` python
+> for d, p in zip(divisors, top_p):
+>     print(f"logits divided by {d}: probability {p:.2f}")
+> ```
+>
+>     logits divided by 0.5: probability 0.20
+>     logits divided by 1.0: probability 0.12
+>     logits divided by 2.0: probability 0.07
 >
 > > **NOTE:**
 > >
@@ -763,11 +907,16 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Definition 8 (Temperature)** Sampling at **temperature** $T > 0$ draws the next symbol from the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of $\vz / T$, where $\vz$ is the vector of the model’s [logits](../chapters/feedforward-networks.llms.md#def-logits). Hinton et al. [\[5, Sec. 2\]](#ref-hinton2015distilling) use this softmax with temperature $T$, and note that a higher $T$ gives a softer distribution. At $T = 1$ sampling uses the model’s own distribution. As $T$ falls toward 0, the distribution puts more of its weight on the most likely symbol, which is the one [greedy decoding](#def-greedy-decoding) takes [\[3, Sec. 7.6.3\]](#ref-jurafsky2026slp). As $T$ grows, the distribution approaches the uniform distribution.
+> **Definition 8 (Temperature)** Let $\vz$ be the [vector](https://morrison-lab.github.io/lads/#def-vector) of a [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model)’s [logits](../chapters/feedforward-networks.llms.md#def-logits) for the next symbol. Sampling at **temperature** $T > 0$ draws symbol $i$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_i(T)$, from the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of $\vz / T$ [\[6\]](#ref-wiktionary_temperature):
+>
+> $$p_i(T) \eqdef \softmaxf{\vz / T}_i.
+> \tag{6}$$
+>
+> Hinton et al. [\[7, Sec. 2\]](#ref-hinton2015distilling) use this softmax with temperature $T$, and note that a higher $T$ gives a softer distribution. At $T = 1$ sampling uses the model’s own distribution.
 
 > **NOTE:**
 >
-> **Example 8 (Drawing at three temperatures)**  
+> **Example 10 (Drawing at three temperatures)**  
 >
 > Show code
 >
@@ -775,10 +924,13 @@ print(make_lm())
 > temperatures = [0.5, 1.0, 1.5]
 > draws = [sample(lm, prompt, 1000, temperature=t) for t in temperatures]
 > shares = [real_word_share(d) for d in draws]
-> print(shares)
+> for t, share in zip(temperatures, shares):
+>     print(f"temperature {t}: {share:.0%} of the words are in the training text")
 > ```
 >
->     [0.8781725888324873, 0.5645161290322581, 0.34146341463414637]
+>     temperature 0.5: 88% of the words are in the training text
+>     temperature 1.0: 56% of the words are in the training text
+>     temperature 1.5: 34% of the words are in the training text
 >
 > Show code
 >
@@ -820,6 +972,173 @@ print(make_lm())
 >
 > At temperature 0.5 most of the network’s words are ones it has seen. At 1.5 most of its words are not in the training text, and the spelling breaks down.
 
+## 5.4 The most and the least random draws
+
+> **NOTE:**
+>
+> **Exercise 12 (Two symbols at temperature** $T$) At [temperature](#def-temperature) 1, symbol $i$ is $p_i(1) / p_j(1)$ times as likely as symbol $j$.
+>
+> How many times as likely as symbol $j$ is symbol $i$ at temperature $T$?
+
+> **NOTE:**
+>
+> *Solution 12*. The two [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) probabilities have the same denominator, so their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is the ratio of the [numerators](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator):
+>
+> $$\begin{aligned}
+> \frac{p_i(T)}{p_j(T)}
+> &= \frac{\e{z_i / T}}{\e{z_j / T}}
+> && \text{(same denominator)}\\
+> &= \paren{\frac{\e{z_i}}{\e{z_j}}}^{1/T}
+> && \text{(} \e{ab} = (\e{a})^b \text{)}\\
+> &= \paren{\frac{p_i(1)}{p_j(1)}}^{1/T}
+> && \text{(first line, } T = 1 \text{)}
+> \end{aligned}
+> \tag{7}$$
+
+> **NOTE:**
+>
+> **Theorem 3 (Temperature** $T$ raises the ratio of two probabilities to the power $1/T$) For any two symbols $i$ and $j$, [temperature](#def-temperature) $T > 0$ raises the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $1/T$:
+>
+> $$\frac{p_i(T)}{p_j(T)} = \paren{\frac{p_i(1)}{p_j(1)}}^{1/T}.
+> \tag{8}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Solution 12](#sol-temperature-ratio).
+
+> **NOTE:**
+>
+> **Example 11 (The two most likely characters)**  
+>
+> Show code
+>
+> ``` python
+> ratio_at_1 = (softened[1][top[0]] / softened[1][top[1]]).item()
+> ratio_at_half = (softened[0][top[0]] / softened[0][top[1]]).item()
+> print(f"ratio at temperature 1:   {ratio_at_1:.2f}")
+> ```
+>
+>     ratio at temperature 1:   1.08
+>
+> Show code
+>
+> ``` python
+> print(f"ratio at temperature 0.5: {ratio_at_half:.2f}")
+> ```
+>
+>     ratio at temperature 0.5: 1.17
+>
+> After the prompt of [Solution 11](#sol-sharpen), the most likely character is 1.08 times as likely as the second. At [temperature](#def-temperature) 0.5, [Theorem 3](#thm-temperature-ratio) squares that ratio, to 1.17.
+
+> **NOTE:**
+>
+> **Exercise 13 (A very low temperature)** Suppose that symbol $i$ is more likely than every other symbol.
+>
+> What does its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_i(T)$ approach as the [temperature](#def-temperature) $T$ falls to 0?
+
+> **NOTE:**
+>
+> *Solution 13*. The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of all the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_j(T)$ is 1. Divide both sides by $p_i(T)$ and apply [Theorem 3](#thm-temperature-ratio):
+>
+> $$\begin{aligned}
+> \frac{1}{p_i(T)}
+> &= \sum_j \frac{p_j(T)}{p_i(T)}
+> && \text{(divide by } p_i(T) \text{)}\\
+> &= 1 + \sum_{j \ne i} \paren{\frac{p_j(1)}{p_i(1)}}^{1/T}
+> && \text{(ratios at temperature } T \text{)}
+> \end{aligned}
+> \tag{9}$$
+>
+> Each [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) in the last sum is below 1, and $1/T$ grows without [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) as $T$ falls to 0, so each term goes to 0, and $1 / p_i(T)$ and $p_i(T)$ go to 1.
+
+> **NOTE:**
+>
+> **Corollary 1 (The most likely symbol takes all the probability as the temperature falls to 0)** By [Theorem 3](#thm-temperature-ratio), if symbol $i$ is more likely than every other symbol, then symbol $i$ takes all the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_i(T)$ as the [temperature](#def-temperature) $T$ falls to 0:
+>
+> $$\lim_{T \to 0^+} p_i(T) = 1.
+> \tag{10}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Solution 13](#sol-temperature-zero).
+
+> **NOTE:**
+>
+> **Example 12 (Cooling the network down)**  
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > def plot_temperatures(temps, n_shown=3):
+> >     # The probabilities of the likeliest characters at each temperature.
+> >     probs = torch.stack([torch.softmax(z / t, dim=0) for t in temps])
+> >     fig, ax = plt.subplots(figsize=(6, 3.2), layout="constrained")
+> >     for i in top[:n_shown].tolist():
+> >         name = repr(chars[i])
+> >         ax.plot(temps, probs[:, i], label=name);
+> >     ax.set_xlabel("temperature, T");
+> >     ax.set_ylabel("probability");
+> >     return ax, probs
+> >
+> >
+> > cool_temps = torch.linspace(0.01, 1, 200)
+> > ax, cool_probs = plot_temperatures(cool_temps)
+> > _ = ax.legend(title="next character")
+> > plt.show()
+> > ```
+> >
+> > [![Line graph of the probabilities of the three most likely next characters against temperature, from 0.01 to 1. At temperature 1 the three lines are close together near the bottom. As the temperature falls to 0, the line of the most likely character rises to 1 and the other two fall to 0.](language-models_files/figure-html/unnamed-chunk-37-7.png)](language-models_files/figure-html/unnamed-chunk-37-7.png "Figure 4: Probabilities of the network’s three most likely characters after the prompt, at temperatures from 0.01 to 1.")
+> >
+> > Figure 4: [Probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)’s three most likely characters after the prompt, at [temperatures](#def-temperature) from 0.01 to 1.
+>
+> In [Figure 4](#fig-temperature-zero), the most likely character has nearly all the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at the lowest [temperature](#def-temperature). Sampling then nearly always takes the same character as [greedy decoding](#def-greedy-decoding) [\[3, Sec. 7.6.3\]](#ref-jurafsky2026slp).
+
+> **NOTE:**
+>
+> **Exercise 14 (A very high temperature)** There are $K$ possible symbols.
+>
+> What does the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_i(T)$ of symbol $i$ approach as the [temperature](#def-temperature) $T$ grows?
+
+> **NOTE:**
+>
+> *Solution 14*. By [Equation 9](#eq-temperature-inverse), which holds for every symbol $i$, $1 / p_i(T)$ is 1 plus $K - 1$ [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio), each raised to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $1/T$. As $T$ grows, $1/T$ goes to 0, so each of those powers goes to 1. So $1 / p_i(T)$ goes to $1 + (K - 1) = K$, and $p_i(T)$ goes to $1/K$.
+
+> **NOTE:**
+>
+> **Corollary 2 (As the temperature grows, the** $K$ symbols become equally likely) By [Theorem 3](#thm-temperature-ratio), the $K$ symbols become equally likely as the [temperature](#def-temperature) $T$ grows. Each symbol $i$ has the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit)
+>
+> $$\lim_{T \to \infty} p_i(T) = \frac{1}{K}.
+> \tag{11}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Solution 14](#sol-temperature-infinity).
+
+> **NOTE:**
+>
+> **Example 13 (Heating the network up)**  
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > hot_temps = torch.linspace(1, 50, 200)
+> > ax, hot_probs = plot_temperatures(hot_temps)
+> > ax.axhline(1 / n_chars, color="gray", linestyle="dashed", label="1 / K");
+> > ax.set_ylim(bottom=0);
+> > _ = ax.legend(title="next character")
+> > plt.show()
+> > ```
+> >
+> > [![Line graph of the probabilities of the three most likely next characters against temperature, from 1 to 50, with a dashed horizontal line at one over the number of characters. All three lines fall toward the dashed line as the temperature grows.](language-models_files/figure-html/unnamed-chunk-39-9.png)](language-models_files/figure-html/unnamed-chunk-39-9.png "Figure 5: Probabilities of the network’s three most likely characters after the prompt, at temperatures from 1 to 50. Dashes mark the value 1/K.")
+> >
+> > Figure 5: [Probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)’s three most likely characters after the prompt, at [temperatures](#def-temperature) from 1 to 50. Dashes mark the value $1/K$.
+>
+> This text has $K = 61$ characters. In [Figure 5](#fig-temperature-infinity), the three [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) fall toward $1 / 61$.
+
 # 6 References
 
 \[1\]
@@ -836,9 +1155,17 @@ D. Jurafsky and J. H. Martin, “Speech and language processing.” Draft of the
 
 \[4\]
 
-A. Karpathy, “The unreasonable effectiveness of recurrent neural networks.” Blog post, 2015. Available: <https://karpathy.github.io/2015/05/21/rnn-effectiveness/>
+Wiktionary contributors, “Perplexity — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/perplexity>
 
 \[5\]
+
+A. Karpathy, “The unreasonable effectiveness of recurrent neural networks.” Blog post, 2015. Available: <https://karpathy.github.io/2015/05/21/rnn-effectiveness/>
+
+\[6\]
+
+Wiktionary contributors, “Temperature — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/temperature>
+
+\[7\]
 
 G. Hinton, O. Vinyals, and J. Dean, “Distilling the knowledge in a neural network.” 2015. Available: <https://arxiv.org/abs/1503.02531>
 
