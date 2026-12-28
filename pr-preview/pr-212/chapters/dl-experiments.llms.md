@@ -324,7 +324,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Corollary 1 (The number of seeds needed grows like** $1/d^2$) By [Theorem 1](#thm-gap-se), a difference $d > 0$ between the mean scores of two choices of settings is at least two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the difference between their [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) exactly when the number of [seeds](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed) for each choice, $n$, is at least a number that grows like $1/d^2$:
+> **Corollary 1 (The number of seeds needed grows like** $1/d^2$) By [Theorem 1](#thm-gap-se), a difference $d > 0$ between the mean scores of two choices of settings is at least two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the difference between their [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) exactly when the number of [seeds](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed) for each choice, $n$, is at least four times the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the two [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), divided by $d^2$:
 >
 > $$n \ge \frac{4 \paren{\Var{U} + \Var{V}}}{d^2}.
 > \tag{5}$$
@@ -374,7 +374,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 > >
 > > Figure 2: Two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the difference in mean [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) between [widths](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 32 and 64, for each number of [seeds](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed). The dashed line marks the difference that ten seeds showed in [Solution 4](#sol-one-seed).
 >
-> In [Solution 4](#sol-one-seed), the two mean [accuracies](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) differ by 0.0072. If that were the true difference, and the scores really varied as much as those ten runs of each [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width), [Corollary 1](#cor-seeds-needed) says that each width would need 14 [seeds](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed). [Figure 2](#fig-seeds-needed) shows why: only from there on is the difference at least two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE).
+> In [Solution 4](#sol-one-seed), the two mean [accuracies](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) differ by 0.0072. Take that as the true difference, and the [sample variances](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of those ten runs of each [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) as the true ones. Then [Corollary 1](#cor-seeds-needed) says that each width would need 14 [seeds](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed). [Figure 2](#fig-seeds-needed) shows why: only from there on is the difference at least two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE).
 
 # 3 Comparing settings fairly
 
