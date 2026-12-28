@@ -6,7 +6,7 @@
 
 By @thm-gap-se,
 a difference $d > 0$ between the mean scores of two choices of settings is at least two [standard errors](@sds:def-SE) of the difference between their [sample means](@sds:def-sample-mean)
-exactly when the number of [seeds](@sds:def-seed) for each choice, $n$, is at least four times the [sum](@mds:def-summation) of the two [variances](@pds:def-variance),
+exactly when the number of [seeds](@sds:def-seed) for each choice, $n$, is at least four times the [sum](@mds:def-summation) of the [variances](@pds:def-variance) $\Var{U}$ and $\Var{V}$,
 divided by $d^2$:
 
 $$
