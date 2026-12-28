@@ -1,0 +1,22 @@
+::: {#thm-gap-se}
+
+#### The standard error of a difference between two mean scores shrinks like $1/\sqrt{n}$
+
+<!-- check-literal-math-letters: ignore-file: U and V are the scores of two settings, n the number of seeds, and d a difference, as this section defines them -->
+
+Let $U_1, \dots, U_n$ and $V_1, \dots, V_n$ be the scores of two choices of settings,
+each [trained](@lds:def-training) with $n$ [seeds](@sds:def-seed).
+If the scores of each choice are [IID](@pds:def-iid)
+with finite [variances](@pds:def-variance) $\Var{U}$ and $\Var{V}$, <!-- check-term-links: allow: a finite number, not a finite set -->
+and the $U_i$ are [independent](@pds:def-indpt) of the $V_i$,
+then the [standard error](@sds:def-SE) $\SE{\samplemean{U}{n} - \samplemean{V}{n}}$ of the difference between their [sample means](@sds:def-sample-mean) shrinks like $1/\sqrt{n}$:
+
+$$
+\SE{\samplemean{U}{n} - \samplemean{V}{n}} = \sqrt{\frac{\Var{U} + \Var{V}}{n}}.
+$$ {#eq-gap-se}
+
+:::
+
+::: proof
+By @sol-gap-se.
+:::

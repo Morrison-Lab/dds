@@ -6,7 +6,8 @@
 #| code-fold: show
 narrow_seed0 = train_and_score(32, 0.1, 0)[-1]
 wide_seed0 = wide_scores[0].item()
-print(narrow_seed0, wide_seed0)
+print(f"accuracy with seed 0, width 32: {narrow_seed0:.3f}")
+print(f"accuracy with seed 0, width 64: {wide_seed0:.3f}")
 ```
 
 With seed 0 and [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) 0.1,

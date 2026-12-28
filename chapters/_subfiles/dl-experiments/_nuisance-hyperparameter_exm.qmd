@@ -2,9 +2,11 @@
 
 #### The learning rate in the sweep
 
+<!-- no-figure: the example names the role one hyperparameter plays, which has no values to plot -->
+
 In @sol-rate-sweep,
-the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) is a [nuisance hyperparameter](#def-nuisance-hyperparameter).
-The sweep tunes it for each [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width), 8 and 512,
-and compares the [widths](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) at their own best rates.
+the [learning rate](@lds:def-learning-rate) is a [nuisance hyperparameter](#def-nuisance-hyperparameter).
+The sweep tunes it for each [width](@lds:def-width), 8 and 512,
+and compares the [widths](@lds:def-width) at their own best rates.
 
 :::

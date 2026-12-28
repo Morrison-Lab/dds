@@ -19,7 +19,9 @@ edge_accuracy_512 = mean_accuracy.loc[3, 512]
 gap_at_01 = mean_accuracy.loc[0.1, 512] - mean_accuracy.loc[0.1, 8]
 gap_at_best = best_accuracy[512] - best_accuracy[8]
 print(mean_accuracy.round(3))
-print(best_rate.to_dict(), gap_at_01, gap_at_best)
+print("best rate for each width:", best_rate.to_dict())
+print(f"width 512 minus width 8, both at rate 0.1:        {gap_at_01:.3f}")
+print(f"width 512 minus width 8, each at its best rate:   {gap_at_best:.3f}")
 ```
 
 ```{python}

@@ -8,7 +8,10 @@ slow_run = train_and_score(512, 0.03, 0, n_epochs=100)
 long_rates = [0.1, 0.3, 1]
 long_scores = [train_and_score(512, lr, 0, n_epochs=100)[-1] for lr in long_rates]
 best_long_tuned = max(long_scores)
-print(slow_run[19], slow_run[-1], long_scores)
+print(f"rate 0.03, after 20 epochs:  {slow_run[19]:.3f}")
+print(f"rate 0.03, after 100 epochs: {slow_run[-1]:.3f}")
+for lr, score in zip(long_rates, long_scores):
+    print(f"rate {lr}, after 100 epochs: {score:.3f}")
 ```
 
 ```{python}

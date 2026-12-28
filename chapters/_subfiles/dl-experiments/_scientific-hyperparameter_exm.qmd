@@ -2,8 +2,10 @@
 
 #### The width in the sweep
 
+<!-- no-figure: the example names the role one hyperparameter plays, which has no values to plot -->
+
 In @sol-rate-sweep,
-the [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) is the [scientific hyperparameter](#def-scientific-hyperparameter):
+the [width](@lds:def-width) is the [scientific hyperparameter](#def-scientific-hyperparameter):
 the sweep asks whether width 512 classifies the digits better than width 8.
 
 :::

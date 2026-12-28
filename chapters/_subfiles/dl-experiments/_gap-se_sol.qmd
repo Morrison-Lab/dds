@@ -1,0 +1,36 @@
+::: {#sol-gap-se}
+
+<!-- check-literal-math-letters: ignore-file: U and V are the scores of two settings, n the number of seeds, and d a difference, as this section defines them -->
+
+The [variance of](@pds:def-variance) a [sample mean](@sds:def-sample-mean) of $n$ [IID](@pds:def-iid) values is the variance of one value divided by $n$
+([pds](@pds:cor-mean-iid-moments)).
+The variance of a [sum](@mds:def-summation) of [independent](@pds:def-indpt) values is the sum of their [variances](@pds:def-variance)
+([pds](@pds:cor-var-sum-indpt)).
+So:
+
+$$
+\begin{aligned}
+\Var{\samplemean{U}{n} - \samplemean{V}{n}}
+&= \Var{\samplemean{U}{n} + (-1) \samplemean{V}{n}}
+&& \text{(subtracting is adding the negative)}\\
+&= \Var{\samplemean{U}{n}} + \Var{(-1) \samplemean{V}{n}}
+&& \text{(the }U_i\text{ and the }V_i\text{ are independent)}\\
+&= \Var{\samplemean{U}{n}} + (-1)^2 \Var{\samplemean{V}{n}}
+&& \text{(a constant factor comes out squared)}\\
+&= \Var{\samplemean{U}{n}} + \Var{\samplemean{V}{n}}
+&& \text{(} (-1)^2 = 1 \text{)}\\
+&= \frac{\Var{U}}{n} + \frac{\Var{V}}{n}
+&& \text{(variance of a sample mean)}\\
+&= \frac{\Var{U} + \Var{V}}{n}
+&& \text{(common denominator)}
+\end{aligned}
+$$ {#eq-gap-var-sol}
+
+The [standard error](@sds:def-SE) is the [standard deviation](@pds:def-sd) of the difference,
+which is the [square root](@mds:def-square-root) of its variance:
+
+$$
+\SE{\samplemean{U}{n} - \samplemean{V}{n}} = \sqrt{\frac{\Var{U} + \Var{V}}{n}}.
+$$ {#eq-gap-se-sol}
+
+:::

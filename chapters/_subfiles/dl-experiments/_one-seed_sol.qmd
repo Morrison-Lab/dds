@@ -2,10 +2,14 @@
 
 ```{python}
 #| code-fold: show
-narrow_scores = torch.tensor([train_and_score(32, 0.1, seed)[-1] for seed in range(10)])
+# Seeds 10 to 19: wide_scores used 0 to 9, and a seed also sets the order of the images.
+narrow_scores = torch.tensor([train_and_score(32, 0.1, seed)[-1] for seed in range(10, 20)])
 mean_gap = (wide_scores.mean() - narrow_scores.mean()).item()
 gap_se = ((wide_scores.var() + narrow_scores.var()) / 10).sqrt().item()
-print(narrow_scores.mean().item(), wide_scores.mean().item(), mean_gap, gap_se)
+print(f"mean accuracy, width 32: {narrow_scores.mean().item():.4f}")
+print(f"mean accuracy, width 64: {wide_scores.mean().item():.4f}")
+print(f"difference:              {mean_gap:.4f}")
+print(f"its standard error:      {gap_se:.4f}")
 ```
 
 ```{python}
@@ -13,16 +17,46 @@ print(narrow_scores.mean().item(), wide_scores.mean().item(), mean_gap, gap_se)
 # Stop the render if the prose below stops being true.
 assert abs(wide_seed0 - narrow_seed0) < seed_high - seed_low
 assert abs(mean_gap) < 2 * gap_se
+# Stop the render if the figure's alt text stops being true.
+assert narrow_scores.max() > wide_scores.min() and wide_scores.max() > narrow_scores.min()
+for row_scores in [narrow_scores, wide_scores]:
+    assert abs(mean_gap) < (row_scores.max() - row_scores.min()).item()
 ```
+
+::: {#fig-one-seed}
+
+```{python}
+#| fig-alt: "Validation accuracy of twenty runs in two rows of ten dots, one row for width 32 and one for width 64. The two rows overlap. A vertical bar marks each row's mean. The two means are closer together than the dots in either row are spread."
+def plot_seed_rows():
+    fig, ax = plt.subplots(figsize=(6, 2.4), layout="constrained")
+    for row, scores in enumerate([narrow_scores, wide_scores]):
+        ax.scatter(scores, [row] * 10, color="C0", alpha=0.6)
+        ax.plot([scores.mean()] * 2, [row - 0.2, row + 0.2], color="black")
+    ax.set_yticks([0, 1], ["32", "64"])
+    ax.set_ylim(-0.5, 1.5)
+    ax.set_xlabel("validation accuracy")
+    ax.set_ylabel("width")
+
+
+plot_seed_rows()
+plt.show()
+```
+
+[Validation](@lds:def-validation-set) [accuracy](@lds:def-accuracy) of ten runs at each [width](@lds:def-width), one dot for each [seed](@sds:def-seed).
+Each vertical bar marks the mean of the dots beside it.
+
+:::
 
 No.
 The two runs differ by `r sprintf("%.3f", abs(py$wide_seed0 - py$narrow_seed0))`,
-less than the `r sprintf("%.3f", py$seed_high - py$seed_low)` that the seed alone moved [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 64 in @sol-seed-spread.
-With ten seeds of each,
-the mean [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) of width 64 is higher by `r sprintf("%.4f", py$mean_gap)`.
-That difference has [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) `r sprintf("%.4f", py$gap_se)`,
-so it is less than two standard errors from 0,
-and ten seeds each do not settle the question either.
-A comparison of single runs measures the two seeds as much as the two [widths](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width).
+less than the `r sprintf("%.3f", py$seed_high - py$seed_low)` that the seed alone moved [width](@lds:def-width) 64 in @sol-seed-spread.
+Ten runs of width 32, with ten other seeds so that the two widths' scores are [independent](@pds:def-indpt), say more:
+the mean [accuracy](@lds:def-accuracy) of width 64 is higher by `r sprintf("%.4f", py$mean_gap)`.
+By @thm-gap-se, with the [sample variances](@sds:def-sample-variance) in place of the true ones,
+that difference has [standard error](@sds:def-SE) `r sprintf("%.4f", py$gap_se)`.
+So the difference is less than two standard errors from 0,
+and ten seeds each do not settle the question either:
+the dots of the two widths in @fig-one-seed overlap.
+A comparison of single runs measures the two seeds as much as the two [widths](@lds:def-width).
 
 :::

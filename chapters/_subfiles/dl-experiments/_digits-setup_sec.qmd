@@ -35,7 +35,7 @@ def train_and_score(width, lr, seed, n_epochs=20, batch_size=50):
     return scores
 
 
-print(n_train, n_val, n_unused)
+print(f"training images: {n_train}, validation images: {n_val}, unused images: {n_unused}")
 ```
 
 The exercises use the `r format(nrow(py$digits), big.mark = ",")` digits of [`data/optdigits-test.csv`](data/optdigits-test.csv) [@alpaydin1998optdigits],

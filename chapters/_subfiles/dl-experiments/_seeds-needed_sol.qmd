@@ -1,0 +1,19 @@
+::: {#sol-seeds-needed}
+
+<!-- check-literal-math-letters: ignore-file: U and V are the scores of two settings, n the number of seeds, and d a difference, as this section defines them -->
+
+By @thm-gap-se, the difference $d$ is at least two [standard errors](@sds:def-SE) when:
+
+$$
+\begin{aligned}
+d &\ge 2 \sqrt{\frac{\Var{U} + \Var{V}}{n}}\\
+\iff d^2 &\ge \frac{4 \paren{\Var{U} + \Var{V}}}{n}
+&& \text{(square both sides, which are positive)}\\
+\iff n d^2 &\ge 4 \paren{\Var{U} + \Var{V}}
+&& \text{(multiply by } n > 0 \text{)}\\
+\iff n &\ge \frac{4 \paren{\Var{U} + \Var{V}}}{d^2}
+&& \text{(divide by } d^2 > 0 \text{)}
+\end{aligned}
+$$ {#eq-seeds-needed-sol}
+
+:::

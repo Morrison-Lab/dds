@@ -5,7 +5,9 @@
 long_run = train_and_score(512, best_rate[512], 0, n_epochs=100)
 at_20, best_long = long_run[19], max(long_run)
 best_epoch = long_run.index(best_long) + 1
-print(at_20, best_long, best_epoch, long_run[-1])
+print(f"accuracy after 20 epochs:  {at_20:.3f}")
+print(f"accuracy after 100 epochs: {long_run[-1]:.3f}")
+print(f"highest accuracy: {best_long:.3f}, at epoch {best_epoch}")
 ```
 
 ```{python}

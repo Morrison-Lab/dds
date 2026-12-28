@@ -58,6 +58,24 @@ The exercises are new.
 
 {{< include _subfiles/dl-experiments/_seed-spread_sol.qmd >}}
 
+## The noise in a comparison
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/dl-experiments/_gap-se_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/dl-experiments/_gap-se_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/dl-experiments/_gap-se_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/dl-experiments/_gap-se_exm.qmd >}}
+
 ## One run of each
 
 <!-- heading shares the slide; do not re-flag -->
@@ -67,6 +85,24 @@ The exercises are new.
 {{< slidebreak >}}
 
 {{< include _subfiles/dl-experiments/_one-seed_sol.qmd >}}
+
+## Seeds for a small difference
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/dl-experiments/_seeds-needed_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/dl-experiments/_seeds-needed_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/dl-experiments/_seeds-needed_cor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/dl-experiments/_seeds-needed_exm.qmd >}}
 
 # Comparing settings fairly
 
