@@ -2,7 +2,12 @@
 
 #### Why divide by $\sqrt{d_k}$?
 
-Draw a query $\vq$ and a key $\vecf{k}$ in $\reals^{d_k}$ with independent standard normal entries.
-How does the variance of $\dprod{\vq}{\vecf{k}}$ depend on $d_k$?
+<!-- check-literal-math-letters: ignore-file: d_k is the notation of Vaswani et al. (2017), which the definition of attention uses -->
+
+Let the [query](#def-query) $\attnquery$ and the [key](#def-key) $\attnkey$ be [random vectors](@pds:def-random-vector) in $\reals^{d_k}$.
+Their entries are [independent](@pds:def-indpt),
+and each has a [standard Gaussian distribution](@pds:def-std-normal).
+
+How does the [variance of](@pds:def-variance) $\dprod{\attnquery}{\attnkey}$ depend on $d_k$?
 
 :::

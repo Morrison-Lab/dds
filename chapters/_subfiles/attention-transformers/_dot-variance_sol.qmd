@@ -1,5 +1,7 @@
 ::: {#sol-dot-variance}
 
+<!-- check-literal-math-letters: ignore-file: d_k is the notation of Vaswani et al. (2017), which the definition of attention uses -->
+
 Since $q_j$ and $k_j$ are independent,
 each term $q_j k_j$ has mean $\E{q_j k_j} = \E{q_j} \E{k_j} = 0$.
 Its variance is
@@ -19,12 +21,12 @@ so their variances add:
 
 $$
 \begin{aligned}
-\Var{\dprod{\vq}{\vecf{k}}}
-&= \Var{\sumto{j}{d_k} q_j k_j} \\
+\Var{\dprod{\attnquery}{\attnkey}}
+&= \Var{\sumto{j}{d_k} q_j k_j} && \text{(dot product)} \\
 &= \sumto{j}{d_k} \Var{q_j k_j} && \text{(independent terms)} \\
 &= d_k. && \text{(each variance is 1)}
 \end{aligned}
-$$
+$$ {#eq-dot-variance}
 
 @vaswani2017attention [section 3.2.1, footnote 4] give the same argument.
 
