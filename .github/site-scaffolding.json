@@ -260,6 +260,15 @@
       "source_url": "https://github.com/d-morrison/equation-anchors/blob/2965b72dd95b0d4329334efd5231e396369aeed6/_extensions/equation-anchors/equation-anchors.lua",
       "source_repo": "d-morrison/equation-anchors",
       "source_ref": "main"
+    },
+    {
+      "path": "chapters/dependency-graph.js",
+      "source_path": "build-dependency-graph/dependency-graph.js",
+      "commit": "0357951ec1c9e4ae9436388ffa4a67ad5f3e76e9",
+      "sha256": "1c132e58a44744f7c9105874ae8dcd1bff026b440609ec4749e9204ea3c316ea",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/0357951ec1c9e4ae9436388ffa4a67ad5f3e76e9/build-dependency-graph/dependency-graph.js",
+      "source_repo": "Morrison-Lab/gha",
+      "source_ref": "main"
     }
   ]
 }

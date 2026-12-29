@@ -1,9 +1,10 @@
 # Update this site's copies of the lab's Quarto extensions, such as
-# Morrison-Lab/qwx, from the repositories that own them (gha#3009).
+# Morrison-Lab/qwx, and of gha's dependency-graph.js,
+# from the repositories that own them (gha#3009, gha#2976).
 # The weekly run (or a manual dispatch) copies each file at its pinned
 # upstream commit, records the commit and sha256 hash in the manifest,
 # and opens a PR only when something changed.
-# Do not hand-edit those copies here; edit them in the extension's repository.
+# Do not hand-edit those copies here; edit them in the repository that owns them.
 name: Sync site scaffolding
 
 on:
@@ -19,6 +20,8 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/sync-shared-fragments.yml@v3
     with:
       bundles: quarto-extensions
+      # The script sits beside the pages here, not at the root as on the other sites.
+      dest-files: Morrison-Lab/gha:build-dependency-graph/dependency-graph.js=chapters/dependency-graph.js
       manifest-path: .github/site-scaffolding.json
       pr-branch: automated/sync-site-scaffolding
     secrets:
