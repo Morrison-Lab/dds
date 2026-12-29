@@ -228,19 +228,19 @@ The output units and universal approximation follow *Deep Learning*, Chapter 6 [
 
 {{< slidebreak >}}
 
-{{< include _subfiles/feedforward-networks/_log-softmax_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/feedforward-networks/_log-softmax_sol.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include _subfiles/feedforward-networks/_log-sum-exp_def.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/feedforward-networks/_log-sum-exp_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/feedforward-networks/_log-softmax_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/feedforward-networks/_log-softmax_sol.qmd >}}
 
 {{< slidebreak >}}
 

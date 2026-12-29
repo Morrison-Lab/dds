@@ -2,9 +2,14 @@
 
 #### Computing log-sum-exp without overflow
 
-Let $c$ be any number.
-Write $\operatorname{LSE}(\vz)$ in terms of $c$
-and $\operatorname{LSE}$ of the shifted vector $\vz - c$,
+The [exponential](@mds:def-exponential-function) of a large [logit](#def-logits) overflows,
+and [log-sum-exp](#def-log-sum-exp) adds up such exponentials.
+Subtracting a number $c$ from every entry of the [vector](@lads:def-column-vector) $\vz$
+gives the shifted vector $\vz - c$,
 whose entries are $z_k - c$.
 
+Express $\logsumexpf{\vz}$ in terms of $c$ and $\logsumexpf{\vz - c}$.
+
 :::
+
+<!-- check-literal-math-letters: ignore-file: z holds the logits, k and m index the classes, C counts them, and c is a shift, as this section defines them -->

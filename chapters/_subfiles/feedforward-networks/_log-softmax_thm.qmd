@@ -1,15 +1,19 @@
 ::: {#thm-log-softmax}
 
-#### Log softmax
+#### The log of a softmax probability is the logit minus log-sum-exp
 
+The [log](@mds:def-logarithm) of a [softmax](@lds:def-softmax) [probability](@pds:def-probability) $\softmaxf{\vz}_m$
+is its [logit](#def-logits) $z_m$ minus the [log-sum-exp](#def-log-sum-exp) of all the logits.
 For $\vz \in \reals^C$ and $m = 1, \dots, C$,
 
 $$
-\log \softmaxf{\vz}_m = z_m - \operatorname{LSE}(\vz).
-$$
+\log \softmaxf{\vz}_m = z_m - \logsumexpf{\vz}.
+$$ {#eq-log-softmax}
 
 :::
 
 ::: proof
 By @sol-log-softmax and @def-log-sum-exp.
 :::
+
+<!-- check-literal-math-letters: ignore-file: z holds the logits, k and m index the classes, C counts them, and c is a shift, as this section defines them -->
