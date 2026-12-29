@@ -106,6 +106,9 @@ Every executed chunk must run in seconds on a CPU, since CI has no GPU (`AUTHORI
 Rendering needs R with `knitr`, `rmarkdown` and `reticulate`;
 a page declares its Python packages with `reticulate::py_require()`.
 The PDF handouts need a LaTeX toolchain (`quarto install tinytex`) and `rsvg-convert`.
+The PDF build stops at a character that its fonts lack, instead of leaving a blank.
+Quarto then names a `.log` file next to the page, whose "Missing character" line gives the character.
+Use math for a Greek letter or other symbol, or map the character in the `newunicodechar` block in `_quarto-website.yml`.
 In a cloud session the SessionStart hook `.claude/hooks/render-toolchain.sh` installs these
 (see [`.claude/render-toolchain.md`](.claude/render-toolchain.md)).
 

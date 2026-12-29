@@ -430,6 +430,28 @@ format:
     # The shared math macros, for the preamble (tools/build_math_macros.py).
     include-in-header:
       - _math-macros.tex
+      # The PDF fonts have no glyph for some characters that pages use, and LaTeX
+      # leaves a blank with only a warning in its log (Morrison-Lab/psw#395).
+      # This maps the common ones, as the site template does.
+      # The last line stops the build at any other character the fonts lack:
+      # map it here, or write it as math.
+      - text: |
+          \usepackage{newunicodechar}
+          \usepackage{pifont}
+          \usepackage{xcolor}
+          \newunicodechar{✅}{\textcolor{green!50!black}{\ding{51}}}
+          \newunicodechar{❌}{\textcolor{red!70!black}{\ding{55}}}
+          \newunicodechar{─}{-}
+          \newunicodechar{│}{|}
+          \newunicodechar{├}{+}
+          \newunicodechar{└}{+}
+          \newunicodechar{≤}{\ensuremath{\le}}
+          \newunicodechar{≥}{\ensuremath{\ge}}
+          \newunicodechar{≠}{\ensuremath{\ne}}
+          \newunicodechar{≈}{\ensuremath{\approx}}
+          \newunicodechar{→}{\ensuremath{\rightarrow}}
+          \newunicodechar{−}{\ensuremath{-}}
+          \tracinglostchars=3
       # Wrap long lines of code and of printed output at a space.
       # LaTeX leaves them unwrapped by default, so they ran through the margin
       # and sometimes off the paper. fvextra adds `breaklines` to the two
