@@ -2,18 +2,20 @@
 
 $$
 \begin{aligned}
-\operatorname{LSE}(\vz)
+\logsumexpf{\vz}
 &= \log \sumto{k}{C} \e{z_k}
-&& \text{(definition of $\operatorname{LSE}$)} \\
+&& \text{(definition of $\logsumexp$)} \\
 &= \log \sumto{k}{C} \e{c} \e{z_k - c}
 && \text{(add and subtract $c$ in each exponent)} \\
 &= \log \paren{\e{c} \sumto{k}{C} \e{z_k - c}}
 && \text{(take $\e{c}$ out of the sum)} \\
 &= c + \log \sumto{k}{C} \e{z_k - c}
 && \text{(log of a product)} \\
-&= c + \operatorname{LSE}(\vz - c)
-&& \text{(definition of $\operatorname{LSE}$)}
+&= c + \logsumexpf{\vz - c}
+&& \text{(definition of $\logsumexp$)}
 \end{aligned}
-$$
+$$ {#eq-shift-lse-steps}
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: z holds the logits, k and m index the classes, C counts them, and c is a shift, as this section defines them -->

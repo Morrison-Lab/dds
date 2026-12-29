@@ -1,6 +1,7 @@
 ::: {#exm-shift-lse}
 
 #### The confident logits again
+<!-- no-figure: the example checks that two numbers agree -->
 
 ```{python}
 #| code-fold: show
@@ -11,7 +12,7 @@ print(torch.log_softmax(z, dim=0))
 ```
 
 For the [logits](#def-logits) times 1,000 of @sol-naive-softmax,
-shifting by their largest entry gives $\operatorname{LSE} = `r sprintf("%.1f", py$shifted_lse)`$,
+shifting by their largest entry gives $\logsumexp = `r sprintf("%.1f", py$shifted_lse)`$,
 the same value `torch.logsumexp` returns,
 and `torch.log_softmax` gives finite log probabilities
 where the formula gave `nan`.

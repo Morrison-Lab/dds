@@ -3,8 +3,8 @@
 #### Adding up over two arrows
 
 [The log softmax theorem](feedforward-networks.qmd#thm-log-softmax) writes the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) of one image as <!-- check-term-links: allow: a picture of a digit, not the image of a function -->
-$\loss = \operatorname{LSE}(\vz^{(2)}) - z^{(2)}_y$,
-where $\operatorname{LSE}$ is [log-sum-exp](feedforward-networks.qmd#def-log-sum-exp).
+$\loss = \logsumexpf{\vz^{(2)}} - z^{(2)}_y$,
+where $\logsumexp$ is [log-sum-exp](feedforward-networks.qmd#def-log-sum-exp).
 On the [computational graph](#def-computational-graph) of that formula, <!-- check-term-links: allow: ordinary word -->
 the [logits](feedforward-networks.qmd#def-logits) $\vz^{(2)}$ have an arrow to each of the two terms.
 
@@ -44,3 +44,5 @@ Their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation),
 is the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of @thm-ce-logit-grad.
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: z holds the logits, k and m index the classes, C counts them, and c is a shift, as this section defines them -->

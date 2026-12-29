@@ -2,6 +2,8 @@
 
 #### Choosing the shift
 
-Which $c$ in @thm-shift-lse keeps every exponential in $\operatorname{LSE}(\vz - c)$ from overflowing?
+Which $c$ in @thm-shift-lse keeps every [exponential](@mds:def-exponential-function) in $\logsumexpf{\vz - c}$ from overflowing?
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: z holds the logits, k and m index the classes, C counts them, and c is a shift, as this section defines them -->
