@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25
+Last modified: 2026-12-29
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; this page covers the layered networks of his module on [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) fundamentals. The exercises are new. The output units and universal approximation follow *Deep Learning*, Chapter 6 [\[1\]](#ref-goodfellow2016deep).
 
@@ -85,9 +85,9 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(weight.shape, bias.shape, stack_gap)
 > ```
 >
->     torch.Size([10, 64]) torch.Size([10]) 1.4901161193847656e-07
+>     torch.Size([10, 64]) torch.Size([10]) 1.341104507446289e-07
 >
-> On the 597 test images, the stack and the single layer agree to within 1.5e-07, a rounding error. `nn.Linear` stores $\mnnwt$ with one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per output, and computes `x @ weight.T + bias` for a [tensor](../chapters/pytorch-basics.llms.md#def-tensor) `x` with one row per image.
+> On the 597 test images, the stack and the single layer agree to within 1.3e-07, a rounding error. `nn.Linear` stores $\mnnwt$ with one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per output, and computes `x @ weight.T + bias` for a [tensor](../chapters/pytorch-basics.llms.md#def-tensor) `x` with one row per image.
 
 ## 2.2 A function between the layers
 
@@ -117,9 +117,9 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(gap_linear, gap_logistic, mean_abs_pre)
 > ```
 >
->     5.960464477539063e-08 0.0003224015235900879 0.2633136212825775
+>     2.9802322387695312e-08 0.0003224611282348633 0.2633136212825775
 >
-> No. Take the first two test images, which show the digits 2 and 8. For them, the stack with nothing between its layers maps their midpoint to the midpoint of their outputs, to within 6e-08, a rounding error. With $\sigmoid$ between the layers it misses by up to 0.00032, far more than a rounding error, so it is not an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map). Even so, $\sigmoid$ bends the untrained stack only a little. The untrained first layer’s numbers for these two images have a mean absolute value of 0.26, and near 0, $\sigmoid$ is close to its tangent line, $\frac{1}{2} + \frac{z}{4}$. Training can move the numbers to where $\sigmoid$ bends.
+> No. Take the first two test images, which show the digits 2 and 8. For them, the stack with nothing between its layers maps their midpoint to the midpoint of their outputs, to within 3e-08, a rounding error. With $\sigmoid$ between the layers it misses by up to 0.00032, far more than a rounding error, so it is not an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map). Even so, $\sigmoid$ bends the untrained stack only a little. The untrained first layer’s numbers for these two images have a mean absolute value of 0.26, and near 0, $\sigmoid$ is close to its tangent line, $\frac{1}{2} + \frac{z}{4}$. Training can move the numbers to where $\sigmoid$ bends.
 >
 > The [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function) bends each of the 32 numbers, so each of the 10 outputs is an affine function of 32 bent [features](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-feature), not of the pixels. Training moves $\mnnwtof{1}$ and $\vnnintof{1}$ as well as $\mnnwtof{2}$ and $\vnnintof{2}$, so it chooses those features.
 
@@ -733,7 +733,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(start_loss, np.log(10))
 > ```
 >
->     2.307016611099243 2.302585092994046
+>     2.3070170879364014 2.302585092994046
 >
 > `nn.functional.cross_entropy` takes the [logits](#def-logits) and the true digits, and returns the mean loss over the [test set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set), 2.307, close to $\log 10 \approx 2.303$. A training run whose first loss is far from $\log C$, for $C$ classes, is worth checking for a bug before it runs further.
 
@@ -789,6 +789,31 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
+> **Definition 8 (Log-sum-exp)** The **log-sum-exp** function maps a vector $\vz \in \reals^C$ to
+>
+> $$\logsumexpf{\vz} = \log \sumto{k}{C} \e{z_k}
+> \tag{2}$$
+>
+> [\[1, Sec. 6.2.2.3\]](#ref-goodfellow2016deep). It is the log of the denominator of the [softmax function](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax). PyTorch provides it as `torch.logsumexp`. $\logsumexp$ is [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable). $\logsumexpf{\vz}$ is at least the largest entry of $\vz$ and at most that entry plus $\log C$. So it is called a smooth maximum.
+
+> **NOTE:**
+>
+> **Example 10 (Log-sum-exp of the logits)**  
+>
+> Show code
+>
+> ``` python
+> lse = torch.logsumexp(logits[0], dim=0).item()
+> largest_logit = logits[0].max().item()
+> print(lse, largest_logit, largest_logit + np.log(10))
+> ```
+>
+>     2.360166072845459 0.4042101502418518 2.7067952432358977
+>
+> For the first test image’s [logits](#def-logits), $\logsumexp$ is 2.360, between the largest [logit](#def-logits), 0.404, and that logit plus $\log 10$.
+
+> **NOTE:**
+>
 > **Exercise 12 (The log of a softmax probability)** The [cross-entropy loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-cross-entropy-loss) needs $\log \softmaxf{\vz}_m$, not the probability itself. Write $\log \softmaxf{\vz}_m$ without a [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction).
 
 > **NOTE:**
@@ -807,33 +832,10 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Definition 8 (Log-sum-exp)** The **log-sum-exp** function maps a vector $\vz \in \reals^C$ to
+> **Theorem 2 (The log of a softmax probability is the logit minus log-sum-exp)** The [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\softmaxf{\vz}_m$ is its [logit](#def-logits) $z_m$ minus the [log-sum-exp](#def-log-sum-exp) of all the logits. For $\vz \in \reals^C$ and $m = 1, \dots, C$,
 >
-> $$\operatorname{LSE}(\vz) = \log \sumto{k}{C} \e{z_k}$$
->
-> [\[1, Sec. 6.2.2.3\]](#ref-goodfellow2016deep). It is the log of the denominator of the [softmax function](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax). PyTorch provides it as `torch.logsumexp`. $\operatorname{LSE}$ is differentiable. $\operatorname{LSE}(\vz)$ is at least the largest entry of $\vz$ and at most that entry plus $\log C$. So it is called a smooth maximum.
-
-> **NOTE:**
->
-> **Example 10 (Log-sum-exp of the logits)**  
->
-> Show code
->
-> ``` python
-> lse = torch.logsumexp(logits[0], dim=0).item()
-> largest_logit = logits[0].max().item()
-> print(lse, largest_logit, largest_logit + np.log(10))
-> ```
->
->     2.360166072845459 0.4042102098464966 2.7067953028405425
->
-> For the first test image’s [logits](#def-logits), $\operatorname{LSE}$ is 2.360, between the largest [logit](#def-logits), 0.404, and that logit plus $\log 10$.
-
-> **NOTE:**
->
-> **Theorem 2 (Log softmax)** For $\vz \in \reals^C$ and $m = 1, \dots, C$,
->
-> $$\log \softmaxf{\vz}_m = z_m - \operatorname{LSE}(\vz).$$
+> $$\log \softmaxf{\vz}_m = z_m - \logsumexpf{\vz}.
+> \tag{3}$$
 
 > **NOTE:**
 >
@@ -866,29 +868,33 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Exercise 13 (Computing log-sum-exp without overflow)** Let $c$ be any number. Write $\operatorname{LSE}(\vz)$ in terms of $c$ and $\operatorname{LSE}$ of the shifted vector $\vz - c$, whose entries are $z_k - c$.
+> **Exercise 13 (Computing log-sum-exp without overflow)** The [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of a large [logit](#def-logits) overflows, and [log-sum-exp](#def-log-sum-exp) adds up such exponentials. Subtracting a number $c$ from every entry of the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vz$ gives the shifted vector $\vz - c$, whose entries are $z_k - c$.
+>
+> Express $\logsumexpf{\vz}$ in terms of $c$ and $\logsumexpf{\vz - c}$.
 
 > **NOTE:**
 >
 > *Solution 13*. $$\begin{aligned}
-> \operatorname{LSE}(\vz)
+> \logsumexpf{\vz}
 > &= \log \sumto{k}{C} \e{z_k}
-> && \text{(definition of $\operatorname{LSE}$)} \\
+> && \text{(definition of $\logsumexp$)} \\
 > &= \log \sumto{k}{C} \e{c} \e{z_k - c}
 > && \text{(add and subtract $c$ in each exponent)} \\
 > &= \log \paren{\e{c} \sumto{k}{C} \e{z_k - c}}
 > && \text{(take $\e{c}$ out of the sum)} \\
 > &= c + \log \sumto{k}{C} \e{z_k - c}
 > && \text{(log of a product)} \\
-> &= c + \operatorname{LSE}(\vz - c)
-> && \text{(definition of $\operatorname{LSE}$)}
-> \end{aligned}$$
+> &= c + \logsumexpf{\vz - c}
+> && \text{(definition of $\logsumexp$)}
+> \end{aligned}
+> \tag{4}$$
 
 > **NOTE:**
 >
-> **Theorem 3 (Shifting log-sum-exp)** For $\vz \in \reals^C$ and any $c \in \reals$,
+> **Theorem 3 (The log-sum-exp of shifted logits is shifted by the same number)** Subtracting a number $c$ from all the [logits](#def-logits) subtracts it from their [log-sum-exp](#def-log-sum-exp). For $\vz \in \reals^C$ and any $c \in \reals$,
 >
-> $$\operatorname{LSE}(\vz) = c + \operatorname{LSE}(\vz - c).$$
+> $$\logsumexpf{\vz} = c + \logsumexpf{\vz - c}.
+> \tag{5}$$
 
 > **NOTE:**
 >
@@ -896,7 +902,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Exercise 14 (Choosing the shift)** Which $c$ in [Theorem 3](#thm-shift-lse) keeps every exponential in $\operatorname{LSE}(\vz - c)$ from overflowing?
+> **Exercise 14 (Choosing the shift)** Which $c$ in [Theorem 3](#thm-shift-lse) keeps every [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) in $\logsumexpf{\vz - c}$ from overflowing?
 
 > **NOTE:**
 >
@@ -914,7 +920,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(shifted_lse, torch.logsumexp(z, dim=0).item())
 > ```
 >
->     404.210205078125 404.210205078125
+>     404.21014404296875 404.21014404296875
 >
 > Show code
 >
@@ -922,10 +928,10 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(torch.log_softmax(z, dim=0))
 > ```
 >
->     tensor([-403.7620, -428.0197, -292.4267, -324.3522,    0.0000, -364.2654,
->             -537.2988, -308.9669, -359.2179, -561.8228])
+>     tensor([-403.7620, -428.0196, -292.4266, -324.3521,    0.0000, -364.2654,
+>             -537.2988, -308.9669, -359.2179, -561.8227])
 >
-> For the [logits](#def-logits) times 1,000 of [Solution 11](#sol-naive-softmax), shifting by their largest entry gives $\operatorname{LSE} = 404.2$, the same value `torch.logsumexp` returns, and `torch.log_softmax` gives finite log probabilities where the formula gave `nan`.
+> For the [logits](#def-logits) times 1,000 of [Solution 11](#sol-naive-softmax), shifting by their largest entry gives $\logsumexp = 404.2$, the same value `torch.logsumexp` returns, and `torch.log_softmax` gives finite log probabilities where the formula gave `nan`.
 
 > **NOTE:**
 >
@@ -995,7 +1001,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 > print(loss.item(), test_accuracy)
 > ```
 >
->     0.044963546097278595 0.9698492288589478
+>     0.044963538646698 0.9698492288589478
 >
 > The trained network classifies 97.0% of the 597 test images correctly, against 10% for guessing. The loop is the [training step](../chapters/pytorch-basics.llms.md#def-training-step) of the PyTorch chapter, and the predicted digit is the one with the largest [logit](#def-logits), which is also the one with the largest softmax probability.
 

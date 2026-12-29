@@ -530,7 +530,7 @@
    "page": "feedforward-networks",
    "div": "thm-log-softmax",
    "kind": "thm",
-   "title": "Log softmax",
+   "title": "The log of a softmax probability is the logit minus log-sum-exp",
    "external": false
   },
   {
@@ -539,7 +539,7 @@
    "page": "feedforward-networks",
    "div": "thm-shift-lse",
    "kind": "thm",
-   "title": "Shifting log-sum-exp",
+   "title": "The log-sum-exp of shifted logits is shifted by the same number",
    "external": false
   },
   {
@@ -1802,6 +1802,18 @@
   [
    "dds/feedforward-networks#thm-log-softmax",
    "dds/feedforward-networks#def-log-sum-exp"
+  ],
+  [
+   "dds/feedforward-networks#thm-log-softmax",
+   "dds/feedforward-networks#def-logits"
+  ],
+  [
+   "dds/feedforward-networks#thm-shift-lse",
+   "dds/feedforward-networks#def-log-sum-exp"
+  ],
+  [
+   "dds/feedforward-networks#thm-shift-lse",
+   "dds/feedforward-networks#def-logits"
   ],
   [
    "dds/feedforward-networks#thm-universal-approximation",

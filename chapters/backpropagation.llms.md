@@ -194,12 +194,12 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> *Solution 2*. By [the log softmax theorem](../chapters/feedforward-networks.llms.md#thm-log-softmax), $\loss = \operatorname{LSE}(\vz) - z_y$, where $\operatorname{LSE}$ is [log-sum-exp](../chapters/feedforward-networks.llms.md#def-log-sum-exp).
+> *Solution 2*. By [the log softmax theorem](../chapters/feedforward-networks.llms.md#thm-log-softmax), $\loss = \logsumexpf{\vz} - z_y$, where $\logsumexp$ is [log-sum-exp](../chapters/feedforward-networks.llms.md#def-log-sum-exp).
 >
 > $$\begin{aligned}
-> \derivf{\operatorname{LSE}(\vz)}{z_m}
+> \derivf{\logsumexpf{\vz}}{z_m}
 > &= \derivf{}{z_m} \log \sumto{k}{C} \e{z_k}
-> && \text{(definition of $\operatorname{LSE}$)} \\
+> && \text{(definition of $\logsumexp$)} \\
 > &= \frac{1}{\sumto{k}{C} \e{z_k}} \derivf{}{z_m} \sumto{k}{C} \e{z_k}
 > && \text{(chain rule for $\log$)} \\
 > &= \frac{1}{\sumto{k}{C} \e{z_k}} \derivf{}{z_m} \e{z_m}
@@ -208,7 +208,8 @@ The exercises use the same digits, split and network as the [feedforward network
 > && \text{(derivative of the exponential)} \\
 > &= \softmaxf{\vz}_m
 > && \text{(definition of softmax)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1}$$
 >
 > The second term, $z_y$, has derivative 1 with respect to $z_y$ and 0 with respect to every other [logit](../chapters/feedforward-networks.llms.md#def-logits). So
 >
@@ -408,7 +409,7 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> **Example 5 (Adding up over two arrows)** [The log softmax theorem](../chapters/feedforward-networks.llms.md#thm-log-softmax) writes the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) of one image as $\loss = \operatorname{LSE}(\vz^{(2)}) - z^{(2)}_y$, where $\operatorname{LSE}$ is [log-sum-exp](../chapters/feedforward-networks.llms.md#def-log-sum-exp). On the [computational graph](#def-computational-graph) of that formula, the [logits](../chapters/feedforward-networks.llms.md#def-logits) $\vz^{(2)}$ have an arrow to each of the two terms.
+> **Example 5 (Adding up over two arrows)** [The log softmax theorem](../chapters/feedforward-networks.llms.md#thm-log-softmax) writes the [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) of one image as $\loss = \logsumexpf{\vz^{(2)}} - z^{(2)}_y$, where $\logsumexp$ is [log-sum-exp](../chapters/feedforward-networks.llms.md#def-log-sum-exp). On the [computational graph](#def-computational-graph) of that formula, the [logits](../chapters/feedforward-networks.llms.md#def-logits) $\vz^{(2)}$ have an arrow to each of the two terms.
 >
 > > **NOTE:**
 > >
@@ -477,9 +478,9 @@ The exercises use the same digits, split and network as the [feedforward network
 > print(backprop_seconds, difference_seconds, fd_gap)
 > ```
 >
->     0.0006328158999963307 0.0467855540000528 0.0004717642441391945
+>     0.00034287980000158313 0.02725456200005283 0.00042344233952462673
 >
-> One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took 0.63 milliseconds, for every parameter of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network). Finite differences for only the 320 entries of $\mnnwtof{2}$ took 47 milliseconds, 74 times as long, and agree with backpropagation only to within 0.00047, mostly because rounding error in the loss is divided by the small step. Timings vary from run to run; the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
+> One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took 0.34 milliseconds, for every parameter of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network). Finite differences for only the 320 entries of $\mnnwtof{2}$ took 27 milliseconds, 79 times as long, and agree with backpropagation only to within 0.00042, mostly because rounding error in the loss is divided by the small step. Timings vary from run to run; the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
 
 > **NOTE:**
 >
