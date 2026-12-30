@@ -326,6 +326,10 @@ format:
       - table-roles.html
       - tabset-code-fold.html
       - text: '<script>(function(){var s=document.querySelector("script[src*=site_libs]");var r=s?s.getAttribute("src").split("site_libs/")[0]:"";var e=document.createElement("script");e.src=r+"chapters/dependency-graph.js";document.body.appendChild(e);})();</script>'
+    # A panel under each page title opens or folds every definition, exercise,
+    # solution, and so on (fold-controls.lua, bundled with callouty-theorem).
+    # HTML only: decks and handouts are unchanged.
+    fold-controls: true
     toc: true
     toc-location: right
     toc-depth: 3
