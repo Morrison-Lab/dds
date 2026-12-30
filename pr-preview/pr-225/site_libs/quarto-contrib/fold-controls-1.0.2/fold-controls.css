@@ -21,8 +21,10 @@
   cursor: pointer;
 }
 
-.callouty-folds input {
-  margin-right: 0.35em;
+/* Quarto's own styles set a checkbox's margins, and one of them loads after
+   this file, so the selector is more specific than theirs. */
+.callouty-folds label > input[type="checkbox"] {
+  margin: 0 0.35em 0 0;
 }
 
 @media print {
