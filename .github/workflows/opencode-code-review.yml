@@ -41,7 +41,16 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/opencode-code-review.yml@v3
     secrets:
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
-      SUBMODULES_TOKEN: ${{ secrets.SUBMODULES_TOKEN }}
     with:
       pr-number: ${{ github.event.pull_request.number || inputs.pr_number }}
+      # `latex-macros` is public, so its checkout needs no token.
       checkout-submodules: true
+      # The full rules have one copy, in claude-review.yml.
+      prompt-addendum: |
+        This repository is public, and students read it.
+        Nothing that reveals an answer to a graded item may enter it.
+        Before you review the diff, read the `prompt-addendum` in
+        `.github/workflows/claude-review.yml` and apply all of it. It lists
+        the leaks to look for: stored outputs of a notebook, hidden content
+        in a `.pptx` file, and worked solutions of graded exercises.
+        A check that has not finished is never a finding.
