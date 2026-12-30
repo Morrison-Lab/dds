@@ -1,0 +1,32 @@
+/* The panel of fold-controls.js. It takes its colors from the page, so it
+   follows a dark theme. */
+.callouty-folds {
+  margin-bottom: 1rem;
+  font-size: 0.9em;
+}
+
+.callouty-folds > summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.callouty-folds > fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.5rem 0 0;
+}
+
+.callouty-folds label {
+  cursor: pointer;
+}
+
+.callouty-folds input {
+  margin-right: 0.35em;
+}
+
+@media print {
+  .callouty-folds {
+    display: none;
+  }
+}
