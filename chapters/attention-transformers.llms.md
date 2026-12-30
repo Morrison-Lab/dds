@@ -222,7 +222,9 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Exercise 2 (Why divide by** $\sqrt{d_k}$?) Draw a query $\vq$ and a key $\vecf{k}$ in $\reals^{d_k}$ with independent standard normal entries. How does the variance of $\dprod{\vq}{\vecf{k}}$ depend on $d_k$?
+> **Exercise 2 (Why divide by** $\sqrt{d_k}$?) Let the [query](#def-query) $\attnquery$ and the [key](#def-key) $\attnkey$ be [random vectors](https://morrison-lab.github.io/pds/random-vectors.html#def-random-vector) in $\reals^{d_k}$. Their entries are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and each has a [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).
+>
+> How does the [variance of](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\dprod{\attnquery}{\attnkey}$ depend on $d_k$?
 
 > **NOTE:**
 >
@@ -239,11 +241,12 @@ The exercises use the text of the [language models chapter](../chapters/language
 > The $d_k$ terms are independent, so their variances add:
 >
 > $$\begin{aligned}
-> \Var{\dprod{\vq}{\vecf{k}}}
-> &= \Var{\sumto{j}{d_k} q_j k_j} \\
+> \Var{\dprod{\attnquery}{\attnkey}}
+> &= \Var{\sumto{j}{d_k} q_j k_j} && \text{(dot product)} \\
 > &= \sumto{j}{d_k} \Var{q_j k_j} && \text{(independent terms)} \\
 > &= d_k. && \text{(each variance is 1)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{2}$$
 >
 > Vaswani et al. [\[2, Sec. 3.2.1\]](#ref-vaswani2017attention), footnote 4 give the same argument.
 >
@@ -346,7 +349,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 > \matr{K} = \matr{X} \mnnwt_K,
 > \qquad
 > \matr{V} = \matr{X} \mnnwt_V,
-> \tag{2}$$
+> \tag{3}$$
 >
 > and returns $\attentionf{\matr{Q}, \matr{K}, \matr{V}}$, where the matrices $\mnnwt_Q$, $\mnnwt_K$, and $\mnnwt_V$, of size $d \times d_k$, $d \times d_k$, and $d \times d_v$, are [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) learned in training [\[2, Sec. 3.2.3\]](#ref-vaswani2017attention), [\[6\]](#ref-wikipedia_attention_machine_learning). Each position’s output is a weighted average over every position of the sequence, itself included.
 
@@ -400,9 +403,9 @@ The exercises use the text of the [language models chapter](../chapters/language
 > print(reverse_gap)
 > ```
 >
->     5.960464477539063e-08
+>     1.1920928955078125e-07
 >
-> The outputs come out in reverse order and are otherwise unchanged: the largest difference between the new outputs and the old ones reversed is 6e-08, a rounding error. Each character’s output is a weighted average whose weights depend on the vectors and not on where they sit, so [self-attention](#def-self-attention) on its own cannot tell `"First Citizen"` from `"nezitiC tsriF"`.
+> The outputs come out in reverse order and are otherwise unchanged: the largest difference between the new outputs and the old ones reversed is 1e-07, a rounding error. Each character’s output is a weighted average whose weights depend on the vectors and not on where they sit, so [self-attention](#def-self-attention) on its own cannot tell `"First Citizen"` from `"nezitiC tsriF"`.
 
 > **NOTE:**
 >
@@ -424,9 +427,9 @@ The exercises use the text of the [language models chapter](../chapters/language
 > print(gru_gap)
 > ```
 >
->     0.5011376738548279
+>     0.5011376142501831
 >
-> A [GRU](../chapters/rnns.llms.md#def-gru) layer given the same 13 vectors forwards and backwards does not just reverse its outputs: the largest difference between the two is 0.50, against 6e-08 for [self-attention](#def-self-attention) in [Solution 5](#sol-reverse). Each [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) depends on the vectors before it, so the GRU is not [permutation equivariant](#def-permutation-equivariance).
+> A [GRU](../chapters/rnns.llms.md#def-gru) layer given the same 13 vectors forwards and backwards does not just reverse its outputs: the largest difference between the two is 0.50, against 1e-07 for [self-attention](#def-self-attention) in [Solution 5](#sol-reverse). Each [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) depends on the vectors before it, so the GRU is not [permutation equivariant](#def-permutation-equivariance).
 
 ## 3.3 Positions
 
@@ -461,9 +464,9 @@ The exercises use the text of the [language models chapter](../chapters/language
 > print(pos_gap)
 > ```
 >
->     0.8557268381118774
+>     0.8557267785072327
 >
-> With a learnable (here untrained) [positional encoding](#def-positional-encoding) added to each character’s vector, the outputs for the reversed line are no longer the old outputs reversed: the largest difference is 0.86, against 6e-08 without it.
+> With a learnable (here untrained) [positional encoding](#def-positional-encoding) added to each character’s vector, the outputs for the reversed line are no longer the old outputs reversed: the largest difference is 0.86, against 1e-07 without it.
 
 > **NOTE:**
 >
@@ -672,7 +675,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 > \matr{H}' &= \matr{H} + \multiheadf{\layernormf{\matr{H}}}, \\
 > \transformerblockf{\matr{H}} &= \matr{H}' + \ffnf{\layernormf{\matr{H}'}},
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 >
 > where $\multihead$ is [multi-head attention](#def-multi-head-attention), $\layernorm$ is [layer normalization](../chapters/normalization.llms.md#def-layer-norm) of each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), and $\ffn$ is a [feedforward network](../chapters/feedforward-networks.llms.md#def-feedforward-network) (also called an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network)) with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer), applied to each row. Vaswani et al. [\[2, Secs. 3.1, 3.3\]](#ref-vaswani2017attention) build each step this way, but normalize after each sum instead of before each step. The order here is the Pre-LN Transformer of Xiong et al. [\[10, Sec. 3\]](#ref-xiong2020layer), which they find trains without a warm-up of the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate).
 
@@ -818,9 +821,9 @@ print(n_params(transformer), n_params(gru_lm))
 > print(transformer_ppl, gru_ppl)
 > ```
 >
->     5.103005322814633 5.42139819197611
+>     5.078182333358948 5.448328173785684
 >
-> The Transformer. Its validation [perplexity](../chapters/language-models.llms.md#def-perplexity) is 5.10, against 5.42 for the [GRU](../chapters/rnns.llms.md#def-gru), after the same number of steps on the same windows. The Transformer also has about 1.7 times as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), so this comparison does not separate the architecture from the size.
+> The Transformer. Its validation [perplexity](../chapters/language-models.llms.md#def-perplexity) is 5.08, against 5.45 for the [GRU](../chapters/rnns.llms.md#def-gru), after the same number of steps on the same windows. The Transformer also has about 1.7 times as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), so this comparison does not separate the architecture from the size.
 
 ## 5.3 Inside the first block
 
@@ -853,7 +856,7 @@ print(n_params(transformer), n_params(gru_lm))
 > print(previous_share)
 > ```
 >
->     [0.1746167093515396, 0.028563043102622032, 0.9625473022460938, 0.9875016212463379]
+>     [0.16548001766204834, 0.03492312133312225, 0.9533673524856567, 0.9868413209915161]
 >
 > > **NOTE:**
 > >
@@ -875,7 +878,7 @@ print(n_params(transformer), n_params(gru_lm))
 > >
 > > Figure 5: The weights of the four heads of the first block over the first 32 validation characters. Row $i$ shows the weights that the query at character $i$ puts on each character $j$.
 >
-> Every map is 0 above the diagonal, from the [causal mask](#def-causal-mask). The heads differ. The average weight that each query puts on the character just before it is 0.17, 0.03, 0.96, 0.99 for heads 1 to 4. Of the four heads, 2 put more than 0.9 of their weight there, so those heads pass each position information about the character before it. No one taught the network to do that; training on the next character found it.
+> Every map is 0 above the diagonal, from the [causal mask](#def-causal-mask). The heads differ. The average weight that each query puts on the character just before it is 0.17, 0.03, 0.95, 0.99 for heads 1 to 4. Of the four heads, 2 put more than 0.9 of their weight there, so those heads pass each position information about the character before it. No one taught the network to do that; training on the next character found it.
 
 # 6 Targets from text
 
