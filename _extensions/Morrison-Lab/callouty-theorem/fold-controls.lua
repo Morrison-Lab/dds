@@ -16,7 +16,7 @@ function Meta(meta)
   if option == nil or pandoc.utils.stringify(option) ~= "true" then return nil end
   quarto.doc.add_html_dependency({
     name = "fold-controls",
-    version = "1.0.1",
+    version = "1.0.2",
     stylesheets = { "fold-controls.css" },
     scripts = { "fold-controls.js" },
   })
