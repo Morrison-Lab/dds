@@ -45,12 +45,25 @@ jobs:
       pr-number: ${{ github.event.pull_request.number || inputs.pr_number }}
       # `latex-macros` is public, so its checkout needs no token.
       checkout-submodules: true
-      # The full rules have one copy, in claude-review.yml.
+      # claude-review.yml's prompt has the reasons for these rules.
+      # The rules stand here in full, since a reviewer that read them from the
+      # checked-out branch would follow a pull request's own edit of them.
+      # Change both files together.
       prompt-addendum: |
         This repository is public, and students read it.
         Nothing that reveals an answer to a graded item may enter it.
-        Before you review the diff, read the `prompt-addendum` in
-        `.github/workflows/claude-review.yml` and apply all of it. It lists
-        the leaks to look for: stored outputs of a notebook, hidden content
-        in a `.pptx` file, and worked solutions of graded exercises.
+        Check each of these explicitly:
+
+        1. An added or changed `.ipynb` has empty `outputs`. A stored output
+           shows the answer even when its source cell does not. Flag every
+           non-empty `outputs` array.
+        2. A container file, such as a `.pptx`, can hide a slide or an answer
+           drawn as a picture. Flag one that the diff adds, since you cannot
+           read all of it.
+        3. Lecture material does not work a graded exercise. What counts is
+           whether it reveals an answer, not whether students may see it.
+
+        `latex-macros/macros.qmd` is checked out, at the commit that the pull
+        request pins. Read it before you report a macro as undefined. If the
+        folder is empty, say so.
         A check that has not finished is never a finding.
