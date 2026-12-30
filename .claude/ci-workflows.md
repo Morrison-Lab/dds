@@ -27,4 +27,6 @@ read it before editing that workflow.
 - **Review.**
   `claude-review.yml` reviews each pull request, and `claude-bot.yml` answers `@claude` mentions.
   Both need the `CLAUDE_CODE_OAUTH_TOKEN` (or `ANTHROPIC_API_KEY`) secret.
+  `opencode-code-review.yml` is a second reviewer, which needs the `OPENCODE_API_KEY` secret,
+  and `pr-ci-watchdog.yml` starts either review when GitHub never started it.
   `annotation-gate.yml` fails any finished run that left a CI annotation not on its allowlist.

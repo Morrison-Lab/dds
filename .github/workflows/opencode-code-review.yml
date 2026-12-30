@@ -1,0 +1,69 @@
+# OpenCode review of pull requests -- thin caller (gha#2294).
+#
+# Runs Morrison-Lab/gha's read-only OpenCode reviewer on a free OpenCode Zen
+# model. Its clean verdict on the PR head is what ai-config's
+# check-pr-fully-clean.py credits as the non-Claude read, so a merge no
+# longer needs a hand-run cross-harness review when this run is clean.
+# A failed or timed-out run posts a failure comment and is never credited.
+#
+# Secrets are named one by one rather than `secrets: inherit`, so the
+# reviewer receives only the keys it uses.
+
+name: OpenCode Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+  # The reusable workflow skips a push whose sender is a Bot (an app or a
+  # workflow token), as claude-code-review.yml's does. That is on purpose:
+  # whoever made the push starts the review by hand, once, with
+  # `gh workflow run opencode-code-review.yml -f pr_number=<N>`.
+  # A push with a person's token has that person as sender and is reviewed.
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Pull request number to review'
+        required: true
+        type: string
+
+# No top-level `concurrency:` block: the reusable workflow's `review` job
+# declares its own per-PR group, and a matching caller-level group
+# deadlocks the run (gha#437).
+
+permissions: {}
+
+jobs:
+  review:
+    permissions:
+      contents: read
+      pull-requests: write  # post the review comment
+      issues: write
+    uses: Morrison-Lab/gha/.github/workflows/opencode-code-review.yml@v3
+    secrets:
+      OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+    with:
+      pr-number: ${{ github.event.pull_request.number || inputs.pr_number }}
+      # `latex-macros` is public, so its checkout needs no token.
+      checkout-submodules: true
+      # claude-review.yml's prompt has the reasons for these rules.
+      # The rules stand here in full, since a reviewer that read them from the
+      # checked-out branch would follow a pull request's own edit of them.
+      # Change both files together.
+      prompt-addendum: |
+        This repository is public, and students read it.
+        Nothing that reveals an answer to a graded item may enter it.
+        Check each of these explicitly:
+
+        1. An added or changed `.ipynb` has empty `outputs`. A stored output
+           shows the answer even when its source cell does not. Flag every
+           non-empty `outputs` array.
+        2. A container file, such as a `.pptx`, can hide a slide or an answer
+           drawn as a picture. Flag one that the diff adds, since you cannot
+           read all of it.
+        3. Lecture material does not work a graded exercise. What counts is
+           whether it reveals an answer, not whether students may see it.
+
+        `latex-macros/macros.qmd` is checked out, at the commit that the pull
+        request pins. Read it before you report a macro as undefined. If the
+        folder is empty, say so.
+        A check that has not finished is never a finding.

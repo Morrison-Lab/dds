@@ -22,6 +22,7 @@ on:  # zizmor: ignore[dangerous-triggers] -- the job checks out nothing and runs
       - Check for secrets
       - Clean up PR Previews
       - Lint Workflows
+      - PR CI watchdog
       - Quarto Publish
       - Sync site scaffolding
     types: [completed]
