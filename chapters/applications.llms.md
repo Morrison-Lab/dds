@@ -209,7 +209,7 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 
 > **NOTE:**
 >
-> **Example 3 (Adapting to mirrored digits)**  
+> **Example 3 (Adapting to mirrored digits)**
 >
 > Show code
 >
@@ -289,7 +289,7 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 
 > **NOTE:**
 >
-> **Example 4 (A spoken seven)**  
+> **Example 4 (A spoken seven)**
 >
 > Show code
 >
@@ -379,7 +379,7 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 
 > **NOTE:**
 >
-> **Example 5 (A small ViT for the digits)**  
+> **Example 5 (A small ViT for the digits)**
 >
 > Show code
 >

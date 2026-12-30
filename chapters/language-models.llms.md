@@ -89,7 +89,9 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Example 1 (A uniform language model)** The simplest [language model](#def-language-model) for this text gives each of the 61 characters probability $1 / 61$ at every position, whatever came before.
+> **Example 1 (A uniform language model)**
+>
+> The simplest [language model](#def-language-model) for this text gives each of the 61 characters probability $1 / 61$ at every position, whatever came before.
 
 > **NOTE:**
 >
@@ -110,7 +112,9 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Theorem 1 (The probability of a sequence is the product of its next-symbol probabilities)** A [language model](#def-language-model) gives a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $x_1, \dots, x_n$ the product of its next-symbol [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) as its probability:
+> **Theorem 1 (The probability of a sequence is the product of its next-symbol probabilities)**
+>
+> A [language model](#def-language-model) gives a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $x_1, \dots, x_n$ the product of its next-symbol [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) as its probability:
 >
 > $$\Prf{X_1 = x_1, \dots, X_n = x_n} = \prodto{t}{n} \condPr{X_t = x_t}{x_1, \dots, x_{t-1}}.
 > \tag{1}$$
@@ -121,7 +125,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Example 2 (The uniform model and a word)**  
+> **Example 2 (The uniform model and a word)**
 >
 > Show code
 >
@@ -175,7 +179,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Example 3 (A bigram model of the training text)**  
+> **Example 3 (A bigram model of the training text)**
 >
 > Show code
 >
@@ -262,7 +266,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Example 4 (The smoothed bigram model)**  
+> **Example 4 (The smoothed bigram model)**
 >
 > Show code
 >
@@ -320,7 +324,9 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Definition 4 (Perplexity)** The **[perplexity](https://morrison-lab.github.io/itds/entropy.html#def-perplexity)** of a [language model](#def-language-model) on a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $x_1, \dots, x_n$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the average negative [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) per symbol [\[3, Sec. 3.3\]](#ref-jurafsky2026slp), [\[4\]](#ref-wiktionary_perplexity):
+> **Definition 4 (Perplexity)**
+>
+> The **[perplexity](https://morrison-lab.github.io/itds/entropy.html#def-perplexity)** of a [language model](#def-language-model) on a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $x_1, \dots, x_n$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the average negative [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) per symbol [\[3, Sec. 3.3\]](#ref-jurafsky2026slp), [\[4\]](#ref-wiktionary_perplexity):
 >
 > $$\perplexity \eqdef \expf{-\avgtof{t}{n}{\logf{\condPr{X_t = x_t}{x_1, \dots, x_{t-1}}}}}.
 > \tag{2}$$
@@ -329,7 +335,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Example 5 (Perplexity of the two counting models)**  
+> **Example 5 (Perplexity of the two counting models)**
 >
 > Show code
 >
@@ -353,13 +359,17 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Exercise 5 (Perplexity and the probability of the sequence)** Let $p$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a [language model](#def-language-model) gives the whole [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $x_1, \dots, x_n$.
+> **Exercise 5 (Perplexity and the probability of the sequence)**
+>
+> Let $p$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a [language model](#def-language-model) gives the whole [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $x_1, \dots, x_n$.
 >
 > What is the [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model)’s [perplexity](#def-perplexity) on the sequence, in terms of $p$ and $n$?
 
 > **NOTE:**
 >
-> *Solution 5*. Let $p_t = \condPr{X_t = x_t}{x_1, \dots, x_{t-1}}$. By [Theorem 1](#thm-sequence-probability), $p$ is the product of the $p_t$, so:
+> *Solution 5*.
+>
+> Let $p_t = \condPr{X_t = x_t}{x_1, \dots, x_{t-1}}$. By [Theorem 1](#thm-sequence-probability), $p$ is the product of the $p_t$, so:
 >
 > $$\begin{aligned}
 > \perplexity
@@ -378,7 +388,9 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Theorem 2 (Perplexity is the probability of the sequence to the power** $-1/n$) If a [language model](#def-language-model) gives a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of $n$ symbols [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p$, then its [perplexity](#def-perplexity) on that sequence is $p$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $-1/n$:
+> **Theorem 2 (Perplexity is the probability of the sequence to the power** $-1/n$)
+>
+> If a [language model](#def-language-model) gives a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of $n$ symbols [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p$, then its [perplexity](#def-perplexity) on that sequence is $p$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $-1/n$:
 >
 > $$\perplexity = p^{-\frac{1}{n}}.
 > \tag{4}$$
@@ -389,7 +401,9 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Example 6 (The perplexity of the uniform model)** The uniform [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) of [Example 1](#exm-language-model) gives a string of $n$ characters [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(1 / 61)^n$. So its [perplexity](#def-perplexity) is
+> **Example 6 (The perplexity of the uniform model)**
+>
+> The uniform [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) of [Example 1](#exm-language-model) gives a string of $n$ characters [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(1 / 61)^n$. So its [perplexity](#def-perplexity) is
 >
 > $$\paren{(1 / 61)^n}^{-\frac{1}{n}} = 61,
 > \tag{5}$$
@@ -479,7 +493,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Example 7 (A trigram model of the training text)**  
+> **Example 7 (A trigram model of the training text)**
 >
 > Show code
 >
@@ -648,7 +662,7 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Example 8 (The loss on one window)**  
+> **Example 8 (The loss on one window)**
 >
 > Show code
 >
@@ -688,7 +702,7 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Exercise 9 (Writing new lines)**  
+> **Exercise 9 (Writing new lines)**
 >
 > Show code
 >
@@ -831,7 +845,7 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Example 9 (Greedy decoding from the bigram model)**  
+> **Example 9 (Greedy decoding from the bigram model)**
 >
 > Show code
 >
@@ -907,7 +921,9 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Definition 8 (Temperature)** Let $\vz$ be the [vector](https://morrison-lab.github.io/lads/#def-vector) of a [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model)’s [logits](../chapters/feedforward-networks.llms.md#def-logits) for the next symbol. Sampling at **temperature** $T > 0$ draws symbol $i$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_i(T)$, from the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of $\vz / T$ [\[6\]](#ref-wiktionary_temperature):
+> **Definition 8 (Temperature)**
+>
+> Let $\vz$ be the [vector](https://morrison-lab.github.io/lads/#def-vector) of a [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model)’s [logits](../chapters/feedforward-networks.llms.md#def-logits) for the next symbol. Sampling at **temperature** $T > 0$ draws symbol $i$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_i(T)$, from the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of $\vz / T$ [\[6\]](#ref-wiktionary_temperature):
 >
 > $$p_i(T) \eqdef \softmaxf{\vz / T}_i.
 > \tag{6}$$
@@ -916,7 +932,7 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Example 10 (Drawing at three temperatures)**  
+> **Example 10 (Drawing at three temperatures)**
 >
 > Show code
 >
@@ -976,13 +992,17 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Exercise 12 (Two symbols at temperature** $T$) At [temperature](#def-temperature) 1, symbol $i$ is $p_i(1) / p_j(1)$ times as likely as symbol $j$.
+> **Exercise 12 (Two symbols at temperature** $T$)
+>
+> At [temperature](#def-temperature) 1, symbol $i$ is $p_i(1) / p_j(1)$ times as likely as symbol $j$.
 >
 > How many times as likely as symbol $j$ is symbol $i$ at temperature $T$?
 
 > **NOTE:**
 >
-> *Solution 12*. The two [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) probabilities have the same denominator, so their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is the ratio of the [numerators](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator):
+> *Solution 12*.
+>
+> The two [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) probabilities have the same denominator, so their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is the ratio of the [numerators](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator):
 >
 > $$\begin{aligned}
 > \frac{p_i(T)}{p_j(T)}
@@ -997,7 +1017,9 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Theorem 3 (Temperature** $T$ raises the ratio of two probabilities to the power $1/T$) For any two symbols $i$ and $j$, [temperature](#def-temperature) $T > 0$ raises the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $1/T$:
+> **Theorem 3 (Temperature** $T$ raises the ratio of two probabilities to the power $1/T$)
+>
+> For any two symbols $i$ and $j$, [temperature](#def-temperature) $T > 0$ raises the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $1/T$:
 >
 > $$\frac{p_i(T)}{p_j(T)} = \paren{\frac{p_i(1)}{p_j(1)}}^{1/T}.
 > \tag{8}$$
@@ -1008,7 +1030,7 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Example 11 (The two most likely characters)**  
+> **Example 11 (The two most likely characters)**
 >
 > Show code
 >
@@ -1032,13 +1054,17 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Exercise 13 (A very low temperature)** Suppose that symbol $i$ is more likely than every other symbol.
+> **Exercise 13 (A very low temperature)**
+>
+> Suppose that symbol $i$ is more likely than every other symbol.
 >
 > What does its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_i(T)$ approach as the [temperature](#def-temperature) $T$ falls to 0?
 
 > **NOTE:**
 >
-> *Solution 13*. The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of all the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_j(T)$ is 1. Divide both sides by $p_i(T)$ and apply [Theorem 3](#thm-temperature-ratio):
+> *Solution 13*.
+>
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of all the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_j(T)$ is 1. Divide both sides by $p_i(T)$ and apply [Theorem 3](#thm-temperature-ratio):
 >
 > $$\begin{aligned}
 > \frac{1}{p_i(T)}
@@ -1053,7 +1079,9 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Corollary 1 (The most likely symbol takes all the probability as the temperature falls to 0)** By [Theorem 3](#thm-temperature-ratio), if symbol $i$ is more likely than every other symbol, then symbol $i$ takes all the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_i(T)$ as the [temperature](#def-temperature) $T$ falls to 0:
+> **Corollary 1 (The most likely symbol takes all the probability as the temperature falls to 0)**
+>
+> By [Theorem 3](#thm-temperature-ratio), if symbol $i$ is more likely than every other symbol, then symbol $i$ takes all the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_i(T)$ as the [temperature](#def-temperature) $T$ falls to 0:
 >
 > $$\lim_{T \to 0^+} p_i(T) = 1.
 > \tag{10}$$
@@ -1064,7 +1092,7 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Example 12 (Cooling the network down)**  
+> **Example 12 (Cooling the network down)**
 >
 > > **NOTE:**
 > >
@@ -1097,17 +1125,23 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Exercise 14 (A very high temperature)** There are $K$ possible symbols.
+> **Exercise 14 (A very high temperature)**
+>
+> There are $K$ possible symbols.
 >
 > What does the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_i(T)$ of symbol $i$ approach as the [temperature](#def-temperature) $T$ grows?
 
 > **NOTE:**
 >
-> *Solution 14*. By [Equation 9](#eq-temperature-inverse), which holds for every symbol $i$, $1 / p_i(T)$ is 1 plus $K - 1$ [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio), each raised to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $1/T$. As $T$ grows, $1/T$ goes to 0, so each of those powers goes to 1. So $1 / p_i(T)$ goes to $1 + (K - 1) = K$, and $p_i(T)$ goes to $1/K$.
+> *Solution 14*.
+>
+> By [Equation 9](#eq-temperature-inverse), which holds for every symbol $i$, $1 / p_i(T)$ is 1 plus $K - 1$ [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio), each raised to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $1/T$. As $T$ grows, $1/T$ goes to 0, so each of those powers goes to 1. So $1 / p_i(T)$ goes to $1 + (K - 1) = K$, and $p_i(T)$ goes to $1/K$.
 
 > **NOTE:**
 >
-> **Corollary 2 (As the temperature grows, the** $K$ symbols become equally likely) By [Theorem 3](#thm-temperature-ratio), the $K$ symbols become equally likely as the [temperature](#def-temperature) $T$ grows. Each symbol $i$ has the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit)
+> **Corollary 2 (As the temperature grows, the** $K$ symbols become equally likely)
+>
+> By [Theorem 3](#thm-temperature-ratio), the $K$ symbols become equally likely as the [temperature](#def-temperature) $T$ grows. Each symbol $i$ has the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit)
 >
 > $$\lim_{T \to \infty} p_i(T) = \frac{1}{K}.
 > \tag{11}$$
@@ -1118,7 +1152,7 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Example 13 (Heating the network up)**  
+> **Example 13 (Heating the network up)**
 >
 > > **NOTE:**
 > >

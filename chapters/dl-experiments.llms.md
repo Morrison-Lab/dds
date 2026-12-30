@@ -137,13 +137,17 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 3 (The noise in a difference of two means)** [Train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with one choice of settings once for each of $n$ [seeds](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed), and let $U_1, \dots, U_n$ be the [validation](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set) [accuracies](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy). Do the same with another choice of settings and $n$ other seeds, for accuracies $V_1, \dots, V_n$. Take the accuracies of each choice as [IID](https://morrison-lab.github.io/pds/independence.html#def-iid), with [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\Var{U}$ and $\Var{V}$, and the $U_i$ as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the $V_i$.
+> **Exercise 3 (The noise in a difference of two means)**
+>
+> [Train](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) a [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) with one choice of settings once for each of $n$ [seeds](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed), and let $U_1, \dots, U_n$ be the [validation](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set) [accuracies](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy). Do the same with another choice of settings and $n$ other seeds, for accuracies $V_1, \dots, V_n$. Take the accuracies of each choice as [IID](https://morrison-lab.github.io/pds/independence.html#def-iid), with [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\Var{U}$ and $\Var{V}$, and the $U_i$ as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the $V_i$.
 >
 > What is the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the difference between the two [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean), $\samplemean{U}{n} - \samplemean{V}{n}$?
 
 > **NOTE:**
 >
-> *Solution 3*. The [variance of](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of $n$ [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) values is the variance of one value divided by $n$ ([pds](https://morrison-lab.github.io/pds/limit-theorems.html#cor-mean-iid-moments)). The variance of a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) values is the sum of their [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ([pds](https://morrison-lab.github.io/pds/covariance-matrix.html#cor-var-sum-indpt)). So:
+> *Solution 3*.
+>
+> The [variance of](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of $n$ [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) values is the variance of one value divided by $n$ ([pds](https://morrison-lab.github.io/pds/limit-theorems.html#cor-mean-iid-moments)). The variance of a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) values is the sum of their [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ([pds](https://morrison-lab.github.io/pds/covariance-matrix.html#cor-var-sum-indpt)). So:
 >
 > $$\begin{aligned}
 > \Var{\samplemean{U}{n} - \samplemean{V}{n}}
@@ -169,7 +173,9 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Theorem 1 (The standard error of a difference between two mean scores shrinks like** $1/\sqrt{n}$) Let $U_1, \dots, U_n$ and $V_1, \dots, V_n$ be the scores of two choices of settings, each [trained](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) with $n$ [seeds](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed). If the scores of each choice are [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) with finite [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\Var{U}$ and $\Var{V}$, and the $U_i$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the $V_i$, then the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) $\SE{\samplemean{U}{n} - \samplemean{V}{n}}$ of the difference between their [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) shrinks like $1/\sqrt{n}$:
+> **Theorem 1 (The standard error of a difference between two mean scores shrinks like** $1/\sqrt{n}$)
+>
+> Let $U_1, \dots, U_n$ and $V_1, \dots, V_n$ be the scores of two choices of settings, each [trained](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) with $n$ [seeds](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed). If the scores of each choice are [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) with finite [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\Var{U}$ and $\Var{V}$, and the $U_i$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the $V_i$, then the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) $\SE{\samplemean{U}{n} - \samplemean{V}{n}}$ of the difference between their [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) shrinks like $1/\sqrt{n}$:
 >
 > $$\SE{\samplemean{U}{n} - \samplemean{V}{n}} = \sqrt{\frac{\Var{U} + \Var{V}}{n}}.
 > \tag{3}$$
@@ -180,7 +186,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Example 1 (Two settings that vary like width 64)**  
+> **Example 1 (Two settings that vary like width 64)**
 >
 > Show code
 >
@@ -211,7 +217,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 4 (One run of each)**  
+> **Exercise 4 (One run of each)**
 >
 > Show code
 >
@@ -303,13 +309,17 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Exercise 5 (Seeds for a small difference)** Two choices of settings have mean [validation](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set) [accuracies](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) that differ by $d > 0$. Their scores have [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\Var{U}$ and $\Var{V}$, as in [Theorem 1](#thm-gap-se).
+> **Exercise 5 (Seeds for a small difference)**
+>
+> Two choices of settings have mean [validation](https://morrison-lab.github.io/lds/chapters/generalization.html#def-validation-set) [accuracies](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) that differ by $d > 0$. Their scores have [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\Var{U}$ and $\Var{V}$, as in [Theorem 1](#thm-gap-se).
 >
 > How many [seeds](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed) $n$ does each choice need for the difference $d$ to be at least two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the difference between their [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean)?
 
 > **NOTE:**
 >
-> *Solution 5*. By [Theorem 1](#thm-gap-se), the difference $d$ is at least two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) when:
+> *Solution 5*.
+>
+> By [Theorem 1](#thm-gap-se), the difference $d$ is at least two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) when:
 >
 > $$\begin{aligned}
 > d &\ge 2 \sqrt{\frac{\Var{U} + \Var{V}}{n}}\\
@@ -324,7 +334,9 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Corollary 1 (The number of seeds needed grows like** $1/d^2$) By [Theorem 1](#thm-gap-se), a difference $d > 0$ between the mean scores of two choices of settings is at least two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the difference between their [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) exactly when the number of [seeds](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed) for each choice, $n$, is at least four times the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\Var{U}$ and $\Var{V}$, divided by $d^2$:
+> **Corollary 1 (The number of seeds needed grows like** $1/d^2$)
+>
+> By [Theorem 1](#thm-gap-se), a difference $d > 0$ between the mean scores of two choices of settings is at least two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the difference between their [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) exactly when the number of [seeds](https://morrison-lab.github.io/sds/simulation-studies.html#def-seed) for each choice, $n$, is at least four times the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\Var{U}$ and $\Var{V}$, divided by $d^2$:
 >
 > $$n \ge \frac{4 \paren{\Var{U} + \Var{V}}}{d^2}.
 > \tag{5}$$
@@ -335,7 +347,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Example 2 (Seeds for comparing widths 32 and 64)**  
+> **Example 2 (Seeds for comparing widths 32 and 64)**
 >
 > Show code
 >
@@ -486,7 +498,9 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Example 3 (The width in the sweep)** In [Solution 7](#sol-rate-sweep), the [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) is the [scientific hyperparameter](#def-scientific-hyperparameter): the sweep asks whether width 512 classifies the digits better than width 8.
+> **Example 3 (The width in the sweep)**
+>
+> In [Solution 7](#sol-rate-sweep), the [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) is the [scientific hyperparameter](#def-scientific-hyperparameter): the sweep asks whether width 512 classifies the digits better than width 8.
 
 > **NOTE:**
 >
@@ -494,7 +508,9 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Example 4 (The learning rate in the sweep)** In [Solution 7](#sol-rate-sweep), the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) is a [nuisance hyperparameter](#def-nuisance-hyperparameter). The sweep tunes it for each [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width), 8 and 512, and compares the [widths](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) at their own best rates.
+> **Example 4 (The learning rate in the sweep)**
+>
+> In [Solution 7](#sol-rate-sweep), the [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) is a [nuisance hyperparameter](#def-nuisance-hyperparameter). The sweep tunes it for each [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width), 8 and 512, and compares the [widths](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) at their own best rates.
 
 > **NOTE:**
 >
@@ -502,7 +518,9 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Example 5 (What the sweep held fixed)** In [Solution 7](#sol-rate-sweep), the [fixed hyperparameters](#def-fixed-hyperparameter) include the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) size of 50, the 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch), the single [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) and the choice of [SGD](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-sgd). So the sweep shows that [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 512 beats width 8 after 20 epochs of SGD with [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) of 50. It does not show it for 5 epochs, or for [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam).
+> **Example 5 (What the sweep held fixed)**
+>
+> In [Solution 7](#sol-rate-sweep), the [fixed hyperparameters](#def-fixed-hyperparameter) include the [minibatch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) size of 50, the 20 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch), the single [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) and the choice of [SGD](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-sgd). So the sweep shows that [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 512 beats width 8 after 20 epochs of SGD with [minibatches](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-minibatch) of 50. It does not show it for 5 epochs, or for [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam).
 
 > **NOTE:**
 >
@@ -608,7 +626,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Example 6 (A slow rate is not the problem)**  
+> **Example 6 (A slow rate is not the problem)**
 >
 > Show code
 >

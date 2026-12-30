@@ -265,7 +265,7 @@ print(autoencoder)
 
 > **NOTE:**
 >
-> **Example 1 (Checking the formula)**  
+> **Example 1 (Checking the formula)**
 >
 > Show code
 >
@@ -297,7 +297,7 @@ print(autoencoder)
 
 > **NOTE:**
 >
-> **Example 2 (Autograd through the draw)**  
+> **Example 2 (Autograd through the draw)**
 >
 > Show code
 >
@@ -322,7 +322,7 @@ print(autoencoder)
 
 > **NOTE:**
 >
-> **Example 3 (A variational autoencoder for the digits)**  
+> **Example 3 (A variational autoencoder for the digits)**
 >
 > Show code
 >
@@ -847,7 +847,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> **Example 4 (A GAN for Old Faithful)**  
+> **Example 4 (A GAN for Old Faithful)**
 >
 > Show code
 >
@@ -1152,7 +1152,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> **Example 6 (Where the GAN’s discriminator ended up)**  
+> **Example 6 (Where the GAN’s discriminator ended up)**
 >
 > Show code
 >
@@ -1185,7 +1185,9 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> *Solution 20*. Moving the point changes nothing. On $[0, 1]$ the real density is $\pf{x} = 0$ and the generator’s is $\gendensf{x} = 1$, so by [Theorem 3](#thm-best-discriminator)
+> *Solution 20*.
+>
+> Moving the point changes nothing. On $[0, 1]$ the real density is $\pf{x} = 0$ and the generator’s is $\gendensf{x} = 1$, so by [Theorem 3](#thm-best-discriminator)
 >
 > $$\optdiscf{x} = \frac{0}{0 + 1} = 0.
 > \tag{4}$$
@@ -1260,7 +1262,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> **Example 7 (A noise schedule)**  
+> **Example 7 (A noise schedule)**
 >
 > Show code
 >
@@ -1285,7 +1287,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> **Example 8 (Noising the eruptions)**  
+> **Example 8 (Noising the eruptions)**
 >
 > > **NOTE:**
 > >
@@ -1452,7 +1454,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> **Example 9 (A noise predictor for Old Faithful)**  
+> **Example 9 (A noise predictor for Old Faithful)**
 >
 > Show code
 >
@@ -1558,7 +1560,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> **Example 10 (The way back from noise)**  
+> **Example 10 (The way back from noise)**
 >
 > Show code
 >
@@ -1604,7 +1606,7 @@ The rest of the lecture uses smaller data: a local copy, [`data/faithful.csv`](d
 
 > **NOTE:**
 >
-> **Example 11 (One jump from noise)**  
+> **Example 11 (One jump from noise)**
 >
 > Show code
 >

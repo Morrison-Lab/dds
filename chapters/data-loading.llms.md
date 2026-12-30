@@ -120,7 +120,7 @@ A [random](https://morrison-lab.github.io/pds/notation.html#def-random) 300 cars
 
 > **NOTE:**
 >
-> **Example 1 (A list and a set of car names)**  
+> **Example 1 (A list and a set of car names)**
 >
 > Show code
 >

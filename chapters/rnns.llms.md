@@ -412,7 +412,9 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Example 1 (Gradient norms over thirty trading days)** Take four hidden units, with $\hidwt = \rho \matr{Q}$ for a rotation matrix $\matr{Q}$, so that $\norm{\hidwt} = \rho$ exactly. Drive the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with the $30$ [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) returns, with [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $(0.5, -0.3, 0.4, 0.2)$ chosen for illustration. Compute $\norm{\derivf{\vhidval_m}{\vhidval_0}}$ for $m = 1, 5, 10, 20, 30$ and $\rho = 0.5, 0.9, 1, 1.5$, and compare it with the bound $\rho^m$.
+> **Example 1 (Gradient norms over thirty trading days)**
+>
+> Take four hidden units, with $\hidwt = \rho \matr{Q}$ for a rotation matrix $\matr{Q}$, so that $\norm{\hidwt} = \rho$ exactly. Drive the [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with the $30$ [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) returns, with [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $(0.5, -0.3, 0.4, 0.2)$ chosen for illustration. Compute $\norm{\derivf{\vhidval_m}{\vhidval_0}}$ for $m = 1, 5, 10, 20, 30$ and $\rho = 0.5, 0.9, 1, 1.5$, and compare it with the bound $\rho^m$.
 >
 > ``` python
 > def rot(a):
@@ -514,7 +516,9 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Example 2 (Checking the backward recursion on a small layer)** Take a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $H = 2$ [unit](../chapters/feedforward-networks.llms.md#def-unit)s and $T = 3$ steps, [scalar](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar) [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)s, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \sum_i \hidvalof{T,i}$. Compute $\derivf{\loss}{\hidwt}$ by the recursion of [Theorem 2](#thm-bptt), and compare it with a finite difference of the loss:
+> **Example 2 (Checking the backward recursion on a small layer)**
+>
+> Take a tanh [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer) with $H = 2$ [unit](../chapters/feedforward-networks.llms.md#def-unit)s and $T = 3$ steps, [scalar](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar) [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)s, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \sum_i \hidvalof{T,i}$. Compute $\derivf{\loss}{\hidwt}$ by the recursion of [Theorem 2](#thm-bptt), and compare it with a finite difference of the loss:
 >
 > ``` python
 > import numpy as np
@@ -556,7 +560,9 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Example 3 (Checking BPTT against finite differences)** Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $10$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \hidvalof{10,1}$, the first coordinate of the last state. [Example 2](#exm-bptt-gradient-check) checked the recursion of [Theorem 2](#thm-bptt) on a random layer with three steps. This example runs the whole [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) of [Definition 1](#def-bptt) on real returns, over ten steps. Compute $\derivf{\loss}{\hidwt}$ by BPTT, and compare it with a central finite difference in each of the four entries of $\hidwt$.
+> **Example 3 (Checking BPTT against finite differences)**
+>
+> Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $10$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \hidvalof{10,1}$, the first coordinate of the last state. [Example 2](#exm-bptt-gradient-check) checked the recursion of [Theorem 2](#thm-bptt) on a random layer with three steps. This example runs the whole [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) of [Definition 1](#def-bptt) on real returns, over ten steps. Compute $\derivf{\loss}{\hidwt}$ by BPTT, and compare it with a central finite difference in each of the four entries of $\hidwt$.
 >
 > ``` python
 > def last_state(z, W_h, w_x):
@@ -606,7 +612,9 @@ print(z_py[:3].round(3))
 
 > **NOTE:**
 >
-> **Example 4 (Truncating BPTT on the stock-market returns)** Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $30$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \hidvalof{30,1}$, the first coordinate of the last state. Compute [Equation 11](#eq-truncated-bptt) by [truncated BPTT](#def-truncated-bptt) for several truncation lengths $k$, and compare each result with the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) $\derivf{\loss}{\hidwt}$ that [BPTT](#def-bptt) computes, as in [Example 3](#exm-bptt).
+> **Example 4 (Truncating BPTT on the stock-market returns)**
+>
+> Take the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) of the DATA 471 notes on the first $30$ days, and the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) $\loss = \hidvalof{30,1}$, the first coordinate of the last state. Compute [Equation 11](#eq-truncated-bptt) by [truncated BPTT](#def-truncated-bptt) for several truncation lengths $k$, and compare each result with the full [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) $\derivf{\loss}{\hidwt}$ that [BPTT](#def-bptt) computes, as in [Example 3](#exm-bptt).
 >
 > Show code
 >
@@ -699,7 +707,9 @@ print(v_h, v_x, sep="\n")
 
 > **NOTE:**
 >
-> **Example 5 (A deep input on the stock-market returns)** Take $\phi\paren{z_t} = \tanhf{\vw_x z_t}$, one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of two [units](../chapters/feedforward-networks.llms.md#def-unit) with the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $\vw_x$ of the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence). Feed $\phi\paren{z_1}, \dots, \phi\paren{z_{30}}$ to the second [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer), [Equation 12](#eq-toy-second-layer), in place of the toy layer’s [states](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state). The result is a [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn) with a [deep input](#def-deep-input). Run it over the first $30$ days, and compare $\phi\paren{z_t}$ with the toy layer run with $\hidwt = \matr{0}$.
+> **Example 5 (A deep input on the stock-market returns)**
+>
+> Take $\phi\paren{z_t} = \tanhf{\vw_x z_t}$, one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of two [units](../chapters/feedforward-networks.llms.md#def-unit) with the [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $\vw_x$ of the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence). Feed $\phi\paren{z_1}, \dots, \phi\paren{z_{30}}$ to the second [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer), [Equation 12](#eq-toy-second-layer), in place of the toy layer’s [states](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state). The result is a [recurrent neural network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-rnn) with a [deep input](#def-deep-input). Run it over the first $30$ days, and compare $\phi\paren{z_t}$ with the toy layer run with $\hidwt = \matr{0}$.
 >
 > Show code
 >
@@ -734,7 +744,9 @@ print(v_h, v_x, sep="\n")
 
 > **NOTE:**
 >
-> **Example 6 (A deep transition on the stock-market returns)** Take the [feedforward network](../chapters/feedforward-networks.llms.md#def-feedforward-network)
+> **Example 6 (A deep transition on the stock-market returns)**
+>
+> Take the [feedforward network](../chapters/feedforward-networks.llms.md#def-feedforward-network)
 >
 > $$\psi\paren{\begin{bmatrix} \vhidval \\ z \end{bmatrix}} = \tanhf{\matr{V}_x \tanhf{\hidwt \vhidval + \vw_x z}}, \tag{15}$$
 >
@@ -767,7 +779,9 @@ print(v_h, v_x, sep="\n")
 
 > **NOTE:**
 >
-> **Example 7 (A deep output on the stock-market returns)** Read a [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) from each [state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) $\vhidval_t$ of the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) through
+> **Example 7 (A deep output on the stock-market returns)**
+>
+> Read a [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) from each [state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) $\vhidval_t$ of the [toy layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#eq-toy-recurrence) through
 >
 > $$\chi\paren{\vhidval} = \dprod{\vw_y}{\tanhf{\matr{V}_x \vhidval}},
 >   \qquad \vw_y = \begin{bmatrix} 1 \\ -1 \end{bmatrix}, \tag{17}$$
@@ -821,7 +835,9 @@ print(v_h, v_x, sep="\n")
 
 > **NOTE:**
 >
-> **Definition 6 (Gated recurrent unit (GRU))** A **gated recurrent unit** (GRU) layer keeps only a [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) $\vhidval_t \in \reals^{H}$, with no separate [cell state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm), and two [gates](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-gate) [\[12\]](#ref-cho2014gru). In the form PyTorch computes [\[13\]](#ref-pytorch_gru),
+> **Definition 6 (Gated recurrent unit (GRU))**
+>
+> A **gated recurrent unit** (GRU) layer keeps only a [hidden state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-hidden-state) $\vhidval_t \in \reals^{H}$, with no separate [cell state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm), and two [gates](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-gate) [\[12\]](#ref-cho2014gru). In the form PyTorch computes [\[13\]](#ref-pytorch_gru),
 >
 > $$\begin{aligned}
 > \vupdategate_t &= \sigmoidf{\gateinwt{\updategate} \vx_t + \gatehidwt{\updategate} \vhidval_{t-1} + \gatebias{\updategate}}, &&\text{(update gate)} \\
@@ -834,7 +850,7 @@ print(v_h, v_x, sep="\n")
 
 > **NOTE:**
 >
-> **Example 8 (Parameters of `nn.GRU` and `nn.LSTM`)**  
+> **Example 8 (Parameters of `nn.GRU` and `nn.LSTM`)**
 >
 > Show code
 >
@@ -957,7 +973,7 @@ print(v_h, v_x, sep="\n")
 
 > **NOTE:**
 >
-> **Example 9 (`nn.Embedding`)**  
+> **Example 9 (`nn.Embedding`)**
 >
 > Show code
 >

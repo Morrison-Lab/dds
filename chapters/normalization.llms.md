@@ -194,7 +194,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 
 > **NOTE:**
 >
-> **Example 1 (`nn.BatchNorm1d` on a minibatch)**  
+> **Example 1 (`nn.BatchNorm1d` on a minibatch)**
 >
 > Show code
 >
@@ -416,7 +416,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 
 > **NOTE:**
 >
-> **Example 2 (The running mean of one unit)**  
+> **Example 2 (The running mean of one unit)**
 >
 > Show code
 >
@@ -570,7 +570,7 @@ The exercises use the digits split of the [feedforward networks chapter](../chap
 
 > **NOTE:**
 >
-> **Example 4 (`nn.LayerNorm` on one image)**  
+> **Example 4 (`nn.LayerNorm` on one image)**
 >
 > Show code
 >

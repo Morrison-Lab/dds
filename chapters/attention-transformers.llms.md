@@ -164,7 +164,9 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 3 (Value)** In an attention step, a **value** is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\attnvalue$ of an item that goes into the [query](#def-query)’s [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average), with the weight that the score of the item’s [key](#def-key) earns [\[2, Sec. 3.2\]](#ref-vaswani2017attention). An item’s key decides how much it is read, and its value decides what is read.
+> **Definition 3 (Value)**
+>
+> In an attention step, a **value** is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\attnvalue$ of an item that goes into the [query](#def-query)’s [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average), with the weight that the score of the item’s [key](#def-key) earns [\[2, Sec. 3.2\]](#ref-vaswani2017attention). An item’s key decides how much it is read, and its value decides what is read.
 
 > **NOTE:**
 >
@@ -202,7 +204,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Example 4 (Attention in PyTorch)**  
+> **Example 4 (Attention in PyTorch)**
 >
 > Show code
 >
@@ -222,13 +224,17 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Exercise 2 (Why divide by** $\sqrt{d_k}$?) Let the [query](#def-query) $\attnquery$ and the [key](#def-key) $\attnkey$ be [random vectors](https://morrison-lab.github.io/pds/random-vectors.html#def-random-vector) in $\reals^{d_k}$. Their entries are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and each has a [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).
+> **Exercise 2 (Why divide by** $\sqrt{d_k}$?)
+>
+> Let the [query](#def-query) $\attnquery$ and the [key](#def-key) $\attnkey$ be [random vectors](https://morrison-lab.github.io/pds/random-vectors.html#def-random-vector) in $\reals^{d_k}$. Their entries are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and each has a [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).
 >
 > How does the [variance of](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\dprod{\attnquery}{\attnkey}$ depend on $d_k$?
 
 > **NOTE:**
 >
-> *Solution 2*. Since $q_j$ and $k_j$ are independent, each term $q_j k_j$ has mean $\E{q_j k_j} = \E{q_j} \E{k_j} = 0$. Its variance is
+> *Solution 2*.
+>
+> Since $q_j$ and $k_j$ are independent, each term $q_j k_j$ has mean $\E{q_j k_j} = \E{q_j} \E{k_j} = 0$. Its variance is
 >
 > $$\begin{aligned}
 > \Var{q_j k_j}
@@ -303,7 +309,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Example 5 (Three queries and five keys)**  
+> **Example 5 (Three queries and five keys)**
 >
 > Show code
 >
@@ -342,7 +348,9 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Definition 6 (Self-attention)** **Self-attention** is [scaled dot-product attention](#def-attention) whose queries, keys and values all come from the same sequence. For a sequence of $n$ vectors in $\reals^d$, the rows of an $n \times d$ matrix $\matr{X}$, it computes
+> **Definition 6 (Self-attention)**
+>
+> **Self-attention** is [scaled dot-product attention](#def-attention) whose queries, keys and values all come from the same sequence. For a sequence of $n$ vectors in $\reals^d$, the rows of an $n \times d$ matrix $\matr{X}$, it computes
 >
 > $$\matr{Q} = \matr{X} \mnnwt_Q,
 > \qquad
@@ -355,7 +363,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Example 6 (Self-attention over “First Citizen”)**  
+> **Example 6 (Self-attention over “First Citizen”)**
 >
 > Show code
 >
@@ -413,7 +421,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Example 7 (A GRU is not permutation equivariant)**  
+> **Example 7 (A GRU is not permutation equivariant)**
 >
 > Show code
 >
@@ -447,7 +455,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Example 8 (Order matters once positions are added)**  
+> **Example 8 (Order matters once positions are added)**
 >
 > Show code
 >
@@ -501,7 +509,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Example 9 (Fast entries and slow entries)**  
+> **Example 9 (Fast entries and slow entries)**
 >
 > Show code
 >
@@ -555,7 +563,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Example 10 (Masked weights for five characters)**  
+> **Example 10 (Masked weights for five characters)**
 >
 > Show code
 >
@@ -605,15 +613,19 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Example 11 (The weights of one head)** Take [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) $d = 64$ and a [head](#def-attention-head) of width $d_h = 16$. Each of $\mnnwt_Q$, $\mnnwt_K$, and $\mnnwt_V$ is a $64 \times 16$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), so the head has $3 \times 64 \times 16 = 3{,}072$ [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter). Its [queries](#def-query), [keys](#def-key), and [values](#def-value) each have 16 entries per position, against the input’s 64.
+> **Example 11 (The weights of one head)**
+>
+> Take [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) $d = 64$ and a [head](#def-attention-head) of width $d_h = 16$. Each of $\mnnwt_Q$, $\mnnwt_K$, and $\mnnwt_V$ is a $64 \times 16$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), so the head has $3 \times 64 \times 16 = 3{,}072$ [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter). Its [queries](#def-query), [keys](#def-key), and [values](#def-value) each have 16 entries per position, against the input’s 64.
 
 > **NOTE:**
 >
-> **Definition 12 (Multi-head attention)** **Multi-head attention** with $h$ [heads](#def-attention-head) runs $h$ copies of [scaled dot-product attention](#def-attention) side by side, head $i$ with its own [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt_Q^{(i)}$, $\mnnwt_K^{(i)}$, and $\mnnwt_V^{(i)}$ of size $d \times d / h$ [\[9\]](#ref-wikipedia_multi_head_attention). It joins the $h$ outputs, each $n \times d / h$, into one $n \times d$ matrix, and multiplies that by a $d \times d$ matrix $\mnnwt_O$ of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each head can weight the positions in its own way.
+> **Definition 12 (Multi-head attention)**
+>
+> **Multi-head attention** with $h$ [heads](#def-attention-head) runs $h$ copies of [scaled dot-product attention](#def-attention) side by side, head $i$ with its own [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt_Q^{(i)}$, $\mnnwt_K^{(i)}$, and $\mnnwt_V^{(i)}$ of size $d \times d / h$ [\[9\]](#ref-wikipedia_multi_head_attention). It joins the $h$ outputs, each $n \times d / h$, into one $n \times d$ matrix, and multiplies that by a $d \times d$ matrix $\mnnwt_O$ of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) [\[2, Sec. 3.2.2\]](#ref-vaswani2017attention). Each head can weight the positions in its own way.
 
 > **NOTE:**
 >
-> **Example 12 (Counting the parameters)**  
+> **Example 12 (Counting the parameters)**
 >
 > Show code
 >
@@ -681,7 +693,7 @@ The exercises use the text of the [language models chapter](../chapters/language
 
 > **NOTE:**
 >
-> **Example 13 (One block in PyTorch)**  
+> **Example 13 (One block in PyTorch)**
 >
 > Show code
 >
@@ -898,7 +910,7 @@ print(n_params(transformer), n_params(gru_lm))
 
 > **NOTE:**
 >
-> **Example 14 (Hiding characters)**  
+> **Example 14 (Hiding characters)**
 >
 > Show code
 >

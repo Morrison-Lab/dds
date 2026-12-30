@@ -147,7 +147,7 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> **Example 2 (The graph PyTorch records)**  
+> **Example 2 (The graph PyTorch records)**
 >
 > Show code
 >
@@ -229,7 +229,7 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> **Example 3 (Checking the gradient at the logits)**  
+> **Example 3 (Checking the gradient at the logits)**
 >
 > Show code
 >
@@ -380,7 +380,9 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> **Definition 2 (Backpropagation (backprop))** **[Backpropagation](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-backpropagation)**, or **backprop**, computes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of a scalar, such as a loss, with respect to every node of a [computational graph](#def-computational-graph): it visits the nodes in the reverse of the order the forward computation made them, and at each node applies the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule). Each arrow out of the node leads into an operation, and contributes that operation’s [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) combined with the gradient with respect to that operation’s output. The gradient with respect to the node is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the contributions of all its arrows [\[1, Sec. 6.5\]](#ref-goodfellow2016deep), [\[3\]](#ref-rumelhart1986learning).
+> **Definition 2 (Backpropagation (backprop))**
+>
+> **[Backpropagation](https://morrison-lab.github.io/lds/chapters/backpropagation.html#def-backpropagation)**, or **backprop**, computes the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of a scalar, such as a loss, with respect to every node of a [computational graph](#def-computational-graph): it visits the nodes in the reverse of the order the forward computation made them, and at each node applies the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule). Each arrow out of the node leads into an operation, and contributes that operation’s [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) combined with the gradient with respect to that operation’s output. The gradient with respect to the node is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the contributions of all its arrows [\[1, Sec. 6.5\]](#ref-goodfellow2016deep), [\[3\]](#ref-rumelhart1986learning).
 >
 > Backpropagation is reverse-mode [automatic differentiation](../chapters/pytorch-basics.llms.md#def-automatic-differentiation) applied to a network’s loss, and PyTorch’s `.backward()` runs it. Some sources use “backpropagation” for the whole training algorithm, including the [parameter](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) update; these notes use it only for computing the gradient.
 
@@ -620,7 +622,7 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> **Example 6 (Checking the predicted factor)**  
+> **Example 6 (Checking the predicted factor)**
 >
 > Show code
 >
@@ -687,7 +689,9 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> **Example 7 (The deep logistic network)** The 10-hidden-layer logistic network of [Solution 9](#sol-deep-grad-norms) has a [vanishing gradient](#def-vanishing-gradient): its first layer’s weight [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) is about $10^{-8}$ times its last layer’s.
+> **Example 7 (The deep logistic network)**
+>
+> The 10-hidden-layer logistic network of [Solution 9](#sol-deep-grad-norms) has a [vanishing gradient](#def-vanishing-gradient): its first layer’s weight [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) is about $10^{-8}$ times its last layer’s.
 
 > **NOTE:**
 >

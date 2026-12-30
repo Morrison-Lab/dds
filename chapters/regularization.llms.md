@@ -145,11 +145,13 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Definition 1 (Early stopping)** **[Early stopping](https://morrison-lab.github.io/lds/chapters/ml-experimentation.html#def-early-stopping)** records the validation loss after every [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of training, and returns the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) from the epoch with the lowest validation loss [\[1, Sec. 7.8\]](#ref-goodfellow2016deep).
+> **Definition 1 (Early stopping)**
+>
+> **[Early stopping](https://morrison-lab.github.io/lds/chapters/ml-experimentation.html#def-early-stopping)** records the validation loss after every [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) of training, and returns the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) from the epoch with the lowest validation loss [\[1, Sec. 7.8\]](#ref-goodfellow2016deep).
 
 > **NOTE:**
 >
-> **Example 1 (Stopping at the lowest validation loss)**  
+> **Example 1 (Stopping at the lowest validation loss)**
 >
 > Show code
 >
@@ -247,7 +249,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Example 2 (How sparse the digits network already is)**  
+> **Example 2 (How sparse the digits network already is)**
 >
 > Show code
 >
@@ -363,11 +365,13 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Definition 3 (Dropout)** **[Dropout](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-dropout)** with rate $p$ sets each [unit](../chapters/feedforward-networks.llms.md#def-unit) of a layer to 0 independently with probability $p$ at each [training step](../chapters/pytorch-basics.llms.md#def-training-step), and multiplies the [unit](../chapters/feedforward-networks.llms.md#def-unit)s it keeps by $1 / (1 - p)$. When the network makes predictions, dropout leaves the layer unchanged [\[1, Sec. 7.12\]](#ref-goodfellow2016deep), [\[7\]](#ref-srivastava2014dropout). Srivastava et al. [\[7\]](#ref-srivastava2014dropout) write $p$ for the probability of keeping a unit, and multiply the weights out of the layer at prediction time instead, which gives the same expected values; PyTorch’s `nn.Dropout` scales during training [\[8\]](#ref-pytorch_dropout).
+> **Definition 3 (Dropout)**
+>
+> **[Dropout](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-dropout)** with rate $p$ sets each [unit](../chapters/feedforward-networks.llms.md#def-unit) of a layer to 0 independently with probability $p$ at each [training step](../chapters/pytorch-basics.llms.md#def-training-step), and multiplies the [unit](../chapters/feedforward-networks.llms.md#def-unit)s it keeps by $1 / (1 - p)$. When the network makes predictions, dropout leaves the layer unchanged [\[1, Sec. 7.12\]](#ref-goodfellow2016deep), [\[7\]](#ref-srivastava2014dropout). Srivastava et al. [\[7\]](#ref-srivastava2014dropout) write $p$ for the probability of keeping a unit, and multiply the weights out of the layer at prediction time instead, which gives the same expected values; PyTorch’s `nn.Dropout` scales during training [\[8\]](#ref-pytorch_dropout).
 
 > **NOTE:**
 >
-> **Example 3 (`nn.Dropout` in training and in evaluation)**  
+> **Example 3 (`nn.Dropout` in training and in evaluation)**
 >
 > Show code
 >
@@ -683,11 +687,13 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Definition 5 (Data augmentation)** **[Data augmentation](https://morrison-lab.github.io/lds/chapters/regularization.html#def-data-augmentation)** trains on transformed copies of the training inputs, made by transformations that should not change the target [\[1, Sec. 7.4\]](#ref-goodfellow2016deep). Usually a new random transformation is drawn for each input at each [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch).
+> **Definition 5 (Data augmentation)**
+>
+> **[Data augmentation](https://morrison-lab.github.io/lds/chapters/regularization.html#def-data-augmentation)** trains on transformed copies of the training inputs, made by transformations that should not change the target [\[1, Sec. 7.4\]](#ref-goodfellow2016deep). Usually a new random transformation is drawn for each input at each [epoch](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch).
 
 > **NOTE:**
 >
-> **Example 5 (Noise and shifts for the digits)**  
+> **Example 5 (Noise and shifts for the digits)**
 >
 > Show code
 >

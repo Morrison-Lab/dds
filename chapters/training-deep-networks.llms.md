@@ -703,7 +703,9 @@ The diagnosis names the cause precisely enough to suggest a remedy: if $\max_a f
 
 > **NOTE:**
 >
-> **Definition 3 (Glorot initialization)** **Glorot initialization** takes the scale of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [random](https://morrison-lab.github.io/pds/notation.html#def-random) [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) from the layer’s [shape](../chapters/pytorch-basics.llms.md#def-shape) rather than from experiment [\[5\]](#ref-glorot2010understanding). For a layer with $n_{\text{in}}$ [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) and $n_{\text{out}}$ outputs, draw each weight with [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) zero and
+> **Definition 3 (Glorot initialization)**
+>
+> **Glorot initialization** takes the scale of a [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer)’s [random](https://morrison-lab.github.io/pds/notation.html#def-random) [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) from the layer’s [shape](../chapters/pytorch-basics.llms.md#def-shape) rather than from experiment [\[5\]](#ref-glorot2010understanding). For a layer with $n_{\text{in}}$ [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) and $n_{\text{out}}$ outputs, draw each weight with [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) zero and
 >
 > $$\Var{\nnwt} = \frac{2}{n_{\text{in}} + n_{\text{out}}}, \tag{2}$$
 >
@@ -875,7 +877,9 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 
 > **NOTE:**
 >
-> **Example 3 (Slope of the hyperbolic tangent at zero)** Since $\tanhf{0} = 0$, [Proposition 1](#prp-tanh-derivative) gives
+> **Example 3 (Slope of the hyperbolic tangent at zero)**
+>
+> Since $\tanhf{0} = 0$, [Proposition 1](#prp-tanh-derivative) gives
 >
 > $$\tanh'(0) = 1 - \tanhf{0}^2 = 1.$$
 
@@ -1101,7 +1105,9 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 
 > **NOTE:**
 >
-> **Example 5 (A unit that would be dead on the cars with above-average horsepower)** Let one hidden [unit](../chapters/feedforward-networks.llms.md#def-unit) read [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) `horsepower` in the `Auto` data [\[8\]](#ref-james2021islr), with [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $\nnwt = -1$ and [bias](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $0$, so its [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation) is $a = -z$. Count the cars that give the unit a zero [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) under [ReLU](../chapters/feedforward-networks.llms.md#def-relu), and the gradient each car passes under a [leaky ReLU](#def-leaky-relu) with $\leak = 0.01$:
+> **Example 5 (A unit that would be dead on the cars with above-average horsepower)**
+>
+> Let one hidden [unit](../chapters/feedforward-networks.llms.md#def-unit) read [standardized](https://morrison-lab.github.io/lds/chapters/learning-problems.html#def-standardization) `horsepower` in the `Auto` data [\[8\]](#ref-james2021islr), with [weight](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $\nnwt = -1$ and [bias](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $0$, so its [pre-activation](../chapters/feedforward-networks.llms.md#def-pre-activation) is $a = -z$. Count the cars that give the unit a zero [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) under [ReLU](../chapters/feedforward-networks.llms.md#def-relu), and the gradient each car passes under a [leaky ReLU](#def-leaky-relu) with $\leak = 0.01$:
 >
 > ``` python
 > import numpy as np
@@ -1170,7 +1176,9 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 
 > **NOTE:**
 >
-> *Solution 57*. Let $\mnnwtof{k}_{1:L,:}$ denote $\mnnwtof{k}$ without its [bias](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), as in [Solution 1](#sol-vanishing-gradient), and let $F^{(k)} = \diag(f'(\va^{(k)}))$. The output of the block depends on its [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) twice: directly, and through $\va^{(k)}$. So
+> *Solution 57*.
+>
+> Let $\mnnwtof{k}_{1:L,:}$ denote $\mnnwtof{k}$ without its [bias](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), as in [Solution 1](#sol-vanishing-gradient), and let $F^{(k)} = \diag(f'(\va^{(k)}))$. The output of the block depends on its [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) twice: directly, and through $\va^{(k)}$. So
 >
 > $$\derivf{\vhidval^{(k)}}{\vhidval^{(k-1)}}
 >   = I + F^{(k)} \pt{\mnnwtof{k}_{1:L,:}}, \tag{3}$$

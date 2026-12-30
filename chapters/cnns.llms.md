@@ -278,7 +278,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Example 1 (Receptive fields in `make_cnn()`)**  
+> **Example 1 (Receptive fields in `make_cnn()`)**
 >
 > Show code
 >
@@ -314,13 +314,17 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Exercise 5 (The size of a receptive field)** Stack $L$ [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1, each with $k \times k$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter). Away from the edges of the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), the [receptive field](#def-receptive-field) of a [unit](../chapters/feedforward-networks.llms.md#def-unit) of the last layer fits in a square of pixels.
+> **Exercise 5 (The size of a receptive field)**
+>
+> Stack $L$ [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1, each with $k \times k$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter). Away from the edges of the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), the [receptive field](#def-receptive-field) of a [unit](../chapters/feedforward-networks.llms.md#def-unit) of the last layer fits in a square of pixels.
 >
 > How many pixels long are the sides of that square?
 
 > **NOTE:**
 >
-> *Solution 5*. Let $r_\ell$ be the length of each side after $\ell$ [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). A [unit](../chapters/feedforward-networks.llms.md#def-unit) of the first layer reads $k \times k$ pixels, so $r_1 = k$.
+> *Solution 5*.
+>
+> Let $r_\ell$ be the length of each side after $\ell$ [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). A [unit](../chapters/feedforward-networks.llms.md#def-unit) of the first layer reads $k \times k$ pixels, so $r_1 = k$.
 >
 > A unit of layer $\ell$ reads a $k \times k$ block of units of layer $\ell - 1$. With [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1, neighboring units read squares that are 1 pixel apart. So the first of $k$ neighbors reads $r_{\ell - 1}$ columns, and each of the other $k - 1$ adds one more:
 >
@@ -341,7 +345,9 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Theorem 1 (Each stride-1 layer adds** $k - 1$ pixels to the side of a receptive field) Stack $L$ [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1, each with $k \times k$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter). Away from the edges of the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), the [receptive field](#def-receptive-field) of a [unit](../chapters/feedforward-networks.llms.md#def-unit) of the last [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) fits in a square whose sides are $r_L$ pixels long:
+> **Theorem 1 (Each stride-1 layer adds** $k - 1$ pixels to the side of a receptive field)
+>
+> Stack $L$ [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1, each with $k \times k$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter). Away from the edges of the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), the [receptive field](#def-receptive-field) of a [unit](../chapters/feedforward-networks.llms.md#def-unit) of the last [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) fits in a square whose sides are $r_L$ pixels long:
 >
 > $$r_L = 1 + L(k - 1).
 > \tag{3}$$
@@ -352,7 +358,9 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Example 2 (Receptive fields of one, two, and three layers)** With $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter), $k = 3$, so [Theorem 1](#thm-receptive-field-size) gives sides of $1 + 2L$ pixels: 3, 5, and 7 for one, two, and three [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). [Figure 3](#fig-receptive-field-stacks) shows the pixels that a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) reaches from the center output.
+> **Example 2 (Receptive fields of one, two, and three layers)**
+>
+> With $3 \times 3$ [filters](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter), $k = 3$, so [Theorem 1](#thm-receptive-field-size) gives sides of $1 + 2L$ pixels: 3, 5, and 7 for one, two, and three [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer). [Figure 3](#fig-receptive-field-stacks) shows the pixels that a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) reaches from the center output.
 >
 > > **NOTE:**
 > >
@@ -400,7 +408,9 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> *Solution 6*. A $k \times k$ layer from $C$ [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) to $C$ channels has one $k \times k \times C$ [filter](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) per output [channel](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel), so $k^2 C^2$ weights. The two designs therefore have these numbers of weights:
+> *Solution 6*.
+>
+> A $k \times k$ layer from $C$ [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) to $C$ channels has one $k \times k \times C$ [filter](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) per output [channel](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel), so $k^2 C^2$ weights. The two designs therefore have these numbers of weights:
 >
 > $$\begin{aligned}
 > \text{two } 3 \times 3 \text{ layers:} && 2 \cd 3^2 C^2 &= 18 C^2\\
@@ -504,14 +514,18 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Definition 2 (Translation equivariance)** Let $f$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that turns an image into an image, and let a shift $\tau$ move every pixel of an image by the same number of rows and the same number of columns. The function $f$ is **translation equivariant** if shifting its [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) shifts its output by the same amount, for every image $X$ and every shift $\tau$ [\[4, Sec. 9.2\]](#ref-goodfellow2016deep):
+> **Definition 2 (Translation equivariance)**
+>
+> Let $f$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that turns an image into an image, and let a shift $\tau$ move every pixel of an image by the same number of rows and the same number of columns. The function $f$ is **translation equivariant** if shifting its [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) shifts its output by the same amount, for every image $X$ and every shift $\tau$ [\[4, Sec. 9.2\]](#ref-goodfellow2016deep):
 >
 > $$f(\tau(X)) = \tau(f(X)).
 > \tag{5}$$
 
 > **NOTE:**
 >
-> **Exercise 8 (Shifting the input of any convolution)** To leave the edges out, let an image $X$ have a pixel $X_{ij}$ for every pair of [integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) $i$ and $j$. A shift $\tau$ by $s$ rows and $t$ columns gives the image with pixels $\tau(X)_{ij} = X_{i - s, j - t}$. A [convolution](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolution) with a $k \times k$ [filter](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) $K$, [bias](https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-affine-offset) $b$, and [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1 gives:
+> **Exercise 8 (Shifting the input of any convolution)**
+>
+> To leave the edges out, let an image $X$ have a pixel $X_{ij}$ for every pair of [integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) $i$ and $j$. A shift $\tau$ by $s$ rows and $t$ columns gives the image with pixels $\tau(X)_{ij} = X_{i - s, j - t}$. A [convolution](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolution) with a $k \times k$ [filter](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-filter) $K$, [bias](https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-affine-offset) $b$, and [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1 gives:
 >
 > $$f(X)_{ij} = b + \sumto{u}{k} \sumto{v}{k} K_{uv} \, X_{i + u - 1, j + v - 1}.
 > \tag{6}$$
@@ -520,7 +534,9 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> *Solution 8*. Compare one pixel of the two images, with $f$ defined by [Equation 6](#eq-conv-all-integers):
+> *Solution 8*.
+>
+> Compare one pixel of the two images, with $f$ defined by [Equation 6](#eq-conv-all-integers):
 >
 > $$\begin{aligned}
 > f(\tau(X))_{ij}
@@ -541,7 +557,9 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Theorem 2 (A convolution with stride 1 is translation equivariant)** Let $f$ be a [convolution](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolution) with [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1 on images with a pixel for every pair of [integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers). Then $f$ is [translation equivariant](#def-equivariance): for every image $X$ and every shift $\tau$,
+> **Theorem 2 (A convolution with stride 1 is translation equivariant)**
+>
+> Let $f$ be a [convolution](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolution) with [stride](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-stride) 1 on images with a pixel for every pair of [integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers). Then $f$ is [translation equivariant](#def-equivariance): for every image $X$ and every shift $\tau$,
 >
 > $$f(\tau(X)) = \tau(f(X)).
 > \tag{8}$$
@@ -556,7 +574,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Example 3 (ReLU is equivariant)**  
+> **Example 3 (ReLU is equivariant)**
 >
 > Show code
 >
@@ -787,7 +805,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Example 5 (One network for two image sizes)**  
+> **Example 5 (One network for two image sizes)**
 >
 > Show code
 >
@@ -877,7 +895,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Example 6 (Fewer channels for the costly layer)**  
+> **Example 6 (Fewer channels for the costly layer)**
 >
 > Show code
 >
@@ -972,7 +990,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Exercise 14 (Reusing the convolutional layers)**  
+> **Exercise 14 (Reusing the convolutional layers)**
 >
 > Show code
 >
@@ -1038,7 +1056,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Example 7 (Fixing layers with `requires_grad`)**  
+> **Example 7 (Fixing layers with `requires_grad`)**
 >
 > Show code
 >
@@ -1125,7 +1143,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Example 8 (A smaller learning rate for the reused layers)**  
+> **Example 8 (A smaller learning rate for the reused layers)**
 >
 > Show code
 >

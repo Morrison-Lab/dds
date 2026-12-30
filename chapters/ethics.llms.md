@@ -122,11 +122,13 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> **Definition 1 (Disaggregated evaluation)** A **disaggregated evaluation** reports a [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model)’s performance separately for each group of its inputs, such as each group of people or each condition the inputs were recorded under, as well as over the whole evaluation set [\[2, Sec. 4.7\]](#ref-mitchell2019model), [\[3\]](#ref-wiktionary_disaggregated), [\[4\]](#ref-wiktionary_evaluation).
+> **Definition 1 (Disaggregated evaluation)**
+>
+> A **disaggregated evaluation** reports a [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model)’s performance separately for each group of its inputs, such as each group of people or each condition the inputs were recorded under, as well as over the whole evaluation set [\[2, Sec. 4.7\]](#ref-mitchell2019model), [\[3\]](#ref-wiktionary_disaggregated), [\[4\]](#ref-wiktionary_evaluation).
 
 > **NOTE:**
 >
-> **Example 1 (Accuracy for each digit)**  
+> **Example 1 (Accuracy for each digit)**
 >
 > Show code
 >
@@ -278,11 +280,15 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> **Definition 2 (Membership inference attack)** A **membership inference attack** uses a trained model’s outputs on a data point to guess whether that point was in the model’s [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set) [\[6\]](#ref-shokri2017membership), [\[7\]](#ref-wikipedia_membership_inference_attack).
+> **Definition 2 (Membership inference attack)**
+>
+> A **membership inference attack** uses a trained model’s outputs on a data point to guess whether that point was in the model’s [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set) [\[6\]](#ref-shokri2017membership), [\[7\]](#ref-wikipedia_membership_inference_attack).
 
 > **NOTE:**
 >
-> **Example 2 (Attacks on machine learning services)** Shokri et al. [\[6, Sec. I\]](#ref-shokri2017membership) ran [membership inference attacks](#def-membership-inference) on classifiers trained by Google’s and Amazon’s [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) services, which do not reveal the models they train. Against those models, their attacks guessed membership with a median [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) of 94% and 74%. On a data set of hospital stays in Texas, where knowing that a record was in the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set) is itself sensitive, their attack was right over 70% of the time.
+> **Example 2 (Attacks on machine learning services)**
+>
+> Shokri et al. [\[6, Sec. I\]](#ref-shokri2017membership) ran [membership inference attacks](#def-membership-inference) on classifiers trained by Google’s and Amazon’s [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) services, which do not reveal the models they train. Against those models, their attacks guessed membership with a median [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) of 94% and 74%. On a data set of hospital stays in Texas, where knowing that a record was in the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set) is itself sensitive, their attack was right over 70% of the time.
 
 ## 3.2 Choosing a threshold
 
@@ -394,14 +400,18 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> **Definition 3 (Power usage effectiveness (PUE))** The **power usage effectiveness**, or **PUE**, of a datacenter is all the energy that the datacenter uses, $E_{\text{all}}$, [divided](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) by the energy that its computing equipment uses, $E_{\text{computing}}$ [\[10, Sec. 2.3\]](#ref-patterson2021carbon), [\[11\]](#ref-wikipedia_power_usage_effectiveness):
+> **Definition 3 (Power usage effectiveness (PUE))**
+>
+> The **power usage effectiveness**, or **PUE**, of a datacenter is all the energy that the datacenter uses, $E_{\text{all}}$, [divided](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) by the energy that its computing equipment uses, $E_{\text{computing}}$ [\[10, Sec. 2.3\]](#ref-patterson2021carbon), [\[11\]](#ref-wikipedia_power_usage_effectiveness):
 >
 > $$\text{PUE} \eqdef \frac{E_{\text{all}}}{E_{\text{computing}}}.
 > \tag{1}$$
 
 > **NOTE:**
 >
-> **Example 3 (Two datacenters)** Patterson et al. [\[10, Sec. 2.3\]](#ref-patterson2021carbon) give 1.58 as the average [PUE](#def-pue) of datacenters in the United States in 2018, and 1.11 for the Google datacenter in Iowa where they trained one of their models. For each kilowatt-hour its computers used, the Iowa datacenter used 1.11 in all. The other 0.11 went to overhead, beyond powering the computing equipment.
+> **Example 3 (Two datacenters)**
+>
+> Patterson et al. [\[10, Sec. 2.3\]](#ref-patterson2021carbon) give 1.58 as the average [PUE](#def-pue) of datacenters in the United States in 2018, and 1.11 for the Google datacenter in Iowa where they trained one of their models. For each kilowatt-hour its computers used, the Iowa datacenter used 1.11 in all. The other 0.11 went to overhead, beyond powering the computing equipment.
 
 > **NOTE:**
 >
@@ -450,13 +460,17 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> **Exercise 6 (A formula for the emissions of training)** [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) takes $N$ floating-point operations in all. Each processor does $r$ operations a second and draws $P$ watts. The datacenter has the [PUE](#def-pue) $\text{PUE}$, and its electricity has carbon intensity $c$, the kilograms of carbon dioxide equivalent emitted for each joule.
+> **Exercise 6 (A formula for the emissions of training)**
+>
+> [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) takes $N$ floating-point operations in all. Each processor does $r$ operations a second and draws $P$ watts. The datacenter has the [PUE](#def-pue) $\text{PUE}$, and its electricity has carbon intensity $c$, the kilograms of carbon dioxide equivalent emitted for each joule.
 >
 > Express the kilograms of carbon dioxide equivalent that training emits in terms of $N$, $r$, $P$, $\text{PUE}$, and $c$.
 
 > **NOTE:**
 >
-> *Solution 6*. [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) keeps processors busy for $N / r$ processor-seconds in all. A watt is a joule a second, so they use this much energy:
+> *Solution 6*.
+>
+> [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) keeps processors busy for $N / r$ processor-seconds in all. A watt is a joule a second, so they use this much energy:
 >
 > $$E_{\text{computing}} = \frac{N}{r} P.
 > \tag{2}$$
@@ -474,7 +488,9 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> **Theorem 1 (The emissions of training are its computing energy times the PUE times the carbon intensity)** Let [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) take $N$ operations on processors that each do $r$ operations a second and draw $P$ watts, in a datacenter with the [PUE](#def-pue) $\text{PUE}$ whose electricity has carbon intensity $c$, in kilograms of carbon dioxide equivalent a joule. The kilograms that training emits are its computing energy, $N P / r$ joules, times the PUE times the carbon intensity [\[10, Sec. 2.5\]](#ref-patterson2021carbon):
+> **Theorem 1 (The emissions of training are its computing energy times the PUE times the carbon intensity)**
+>
+> Let [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) take $N$ operations on processors that each do $r$ operations a second and draw $P$ watts, in a datacenter with the [PUE](#def-pue) $\text{PUE}$ whose electricity has carbon intensity $c$, in kilograms of carbon dioxide equivalent a joule. The kilograms that training emits are its computing energy, $N P / r$ joules, times the PUE times the carbon intensity [\[10, Sec. 2.5\]](#ref-patterson2021carbon):
 >
 > $$\text{emissions} = \frac{N}{r} \cdot P \cdot \text{PUE} \cdot c.
 > \tag{4}$$
@@ -485,7 +501,7 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> **Example 4 (GPT-3’s training in five datacenters)**  
+> **Example 4 (GPT-3’s training in five datacenters)**
 >
 > Show code
 >
@@ -549,7 +565,9 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> **Definition 4 (Model card)** A **model card** is a short document released with a trained model that reports its intended uses and its performance, including [disaggregated evaluations](#def-disaggregated-evaluation) for each kind of [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) that matters for those uses [\[2\]](#ref-mitchell2019model), [\[13\]](#ref-wiktionary_model_card). Mitchell et al. [\[2, Sec. 4\]](#ref-mitchell2019model) suggest nine sections:
+> **Definition 4 (Model card)**
+>
+> A **model card** is a short document released with a trained model that reports its intended uses and its performance, including [disaggregated evaluations](#def-disaggregated-evaluation) for each kind of [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) that matters for those uses [\[2\]](#ref-mitchell2019model), [\[13\]](#ref-wiktionary_model_card). Mitchell et al. [\[2, Sec. 4\]](#ref-mitchell2019model) suggest nine sections:
 >
 > - model details;
 > - intended use;
@@ -563,7 +581,7 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> **Example 5 (A model card for the digit network)**  
+> **Example 5 (A model card for the digit network)**
 >
 > Show code
 >
@@ -596,7 +614,9 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> **Definition 5 (Datasheet)** A **datasheet** for a [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is a document that answers questions about seven topics [\[14, Sec. 3\]](#ref-gebru2021datasheets), [\[15\]](#ref-wiktionary_datasheet):
+> **Definition 5 (Datasheet)**
+>
+> A **datasheet** for a [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is a document that answers questions about seven topics [\[14, Sec. 3\]](#ref-gebru2021datasheets), [\[15\]](#ref-wiktionary_datasheet):
 >
 > - why the data set was made;
 > - what it holds;
@@ -608,7 +628,9 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> **Example 6 (A datasheet for the digits)** Part of a [datasheet](#def-datasheet) for the digits of this page, from the description that comes with them [\[1\]](#ref-alpaydin1998optdigits):
+> **Example 6 (A datasheet for the digits)**
+>
+> Part of a [datasheet](#def-datasheet) for the digits of this page, from the description that comes with them [\[1\]](#ref-alpaydin1998optdigits):
 >
 > - **Why:** the description does not say. The first use it lists is a 1995 thesis on combining [classifiers](https://morrison-lab.github.io/sds/classification.html#def-classification-rule) to recognize handwritten digits.
 > - **What:** 5,620 images of digits in all, each an 8 by 8 grid of counts from 0 to 16, with its digit as the label. In all, 43 people wrote them. Of those 43 writers, 30 wrote the 3,823 images of the [training set](https://morrison-lab.github.io/lds/chapters/first-model.html#def-training-set), and the other 13 wrote the 1,797 images of the [test set](https://morrison-lab.github.io/lds/chapters/generalization.html#def-test-set) used on this page. No other facts about the writers are recorded.

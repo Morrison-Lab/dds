@@ -77,7 +77,7 @@ print(
 
 > **NOTE:**
 >
-> **Exercise 3 (Comparing three cutoffs)**  
+> **Exercise 3 (Comparing three cutoffs)**
 >
 > Show code
 >
@@ -204,7 +204,9 @@ print(
 
 > **NOTE:**
 >
-> **Exercise 6 (The log loss against the cutoff)** Swap the 0-or-1 rule for a soft version. It gives an image with [center ink](../chapters/course-overview.llms.md#sol-zero-or-one) $\predvar$ the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\hprob$ of being a 1:
+> **Exercise 6 (The log loss against the cutoff)**
+>
+> Swap the 0-or-1 rule for a soft version. It gives an image with [center ink](../chapters/course-overview.llms.md#sol-zero-or-one) $\predvar$ the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\hprob$ of being a 1:
 >
 > $$\hprob = \sigmoidf{\predvar - \param},$$
 >
@@ -378,7 +380,7 @@ print(
 
 > **NOTE:**
 >
-> **Exercise 10 (When every image votes)**  
+> **Exercise 10 (When every image votes)**
 >
 > Show code
 >

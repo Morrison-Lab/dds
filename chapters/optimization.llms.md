@@ -385,7 +385,7 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> **Example 1 (Warmup to 0.1 over 100 steps)**  
+> **Example 1 (Warmup to 0.1 over 100 steps)**
 >
 > Show code
 >

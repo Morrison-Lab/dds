@@ -12,8 +12,8 @@
 <link href="../site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/qwx-a11y-0.18.0/a11y.js"></script>
 <link href="../site_libs/quarto-contrib/qwx-a11y-0.18.0/a11y.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
-<link href="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/callouty-theorem-1.10.2/callouty-theorem.js"></script>
+<link href="../site_libs/quarto-contrib/callouty-theorem-1.10.2/callouty-theorem.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -283,54 +283,23 @@
   .reveal div.callout-proof.callout-style-default .callout-icon::before, .reveal div.callout-proof.callout-titled .callout-icon::before {
     background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
   }
-  .reveal div.callout-exm.callout {
-    border-left-color: #6A1B9A;
+  .reveal div.callout-remark.callout {
+    border-left-color: #AD1457;
   }
-  .reveal div.callout-exm.callout-style-default .callout-title {
-    background-color: rgba(106, 27, 154, 0.13);
+  .reveal div.callout-remark.callout-style-default .callout-title {
+    background-color: rgba(173, 20, 87, 0.13);
   }
-  .reveal div.callout-exm.callout-style-default .callout-icon::before, .reveal div.callout-exm.callout-titled .callout-icon::before {
-    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  .reveal div.callout-remark.callout-style-default .callout-icon::before, .reveal div.callout-remark.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
   }
-  .reveal div.callout-cnj.callout {
-    border-left-color: #558B2F;
-  }
-  .reveal div.callout-cnj.callout-style-default .callout-title {
-    background-color: rgba(85, 139, 47, 0.13);
-  }
-  .reveal div.callout-cnj.callout-style-default .callout-icon::before, .reveal div.callout-cnj.callout-titled .callout-icon::before {
-    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-  }
-  .reveal div.callout-videos.callout {
-    border-left-color: #283593;
-  }
-  .reveal div.callout-videos.callout-style-default .callout-title {
-    background-color: rgba(40, 53, 147, 0.13);
-  }
-  .reveal div.callout-videos.callout-style-default .callout-icon::before, .reveal div.callout-videos.callout-titled .callout-icon::before {
-    font-family: 'Font Awesome 7 Free';
-    font-weight: 900;
-    font-style: normal;
-    content: '\f144' !important;
-    background-image: none;
-  }
-  .reveal div.callout-fig.callout {
+  .reveal div.callout-tbl.callout {
     border-left-color: #757575;
   }
-  .reveal div.callout-fig.callout-style-default .callout-title {
+  .reveal div.callout-tbl.callout-style-default .callout-title {
     background-color: rgba(117, 117, 117, 0.13);
   }
-  .reveal div.callout-fig.callout-style-default .callout-icon::before, .reveal div.callout-fig.callout-titled .callout-icon::before {
+  .reveal div.callout-tbl.callout-style-default .callout-icon::before, .reveal div.callout-tbl.callout-titled .callout-icon::before {
     background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-  }
-  .reveal div.callout-exr.callout {
-    border-left-color: #FFA500;
-  }
-  .reveal div.callout-exr.callout-style-default .callout-title {
-    background-color: rgba(255, 165, 0, 0.13);
-  }
-  .reveal div.callout-exr.callout-style-default .callout-icon::before, .reveal div.callout-exr.callout-titled .callout-icon::before {
-    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
   }
   .reveal div.callout-lem.callout {
     border-left-color: #1565C0;
@@ -341,6 +310,15 @@
   .reveal div.callout-lem.callout-style-default .callout-icon::before, .reveal div.callout-lem.callout-titled .callout-icon::before {
     background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
   }
+  .reveal div.callout-fig.callout {
+    border-left-color: #757575;
+  }
+  .reveal div.callout-fig.callout-style-default .callout-title {
+    background-color: rgba(117, 117, 117, 0.13);
+  }
+  .reveal div.callout-fig.callout-style-default .callout-icon::before, .reveal div.callout-fig.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  }
   .reveal div.callout-cor.callout {
     border-left-color: #00838F;
   }
@@ -349,19 +327,6 @@
   }
   .reveal div.callout-cor.callout-style-default .callout-icon::before, .reveal div.callout-cor.callout-titled .callout-icon::before {
     background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-  }
-  .reveal div.callout-grad-only.callout {
-    border-left-color: #8D6E00;
-  }
-  .reveal div.callout-grad-only.callout-style-default .callout-title {
-    background-color: rgba(141, 110, 0, 0.13);
-  }
-  .reveal div.callout-grad-only.callout-style-default .callout-icon::before, .reveal div.callout-grad-only.callout-titled .callout-icon::before {
-    font-family: 'Font Awesome 7 Free';
-    font-weight: 900;
-    font-style: normal;
-    content: '\f19d' !important;
-    background-image: none;
   }
   .reveal div.callout-prp.callout {
     border-left-color: #827717;
@@ -372,14 +337,23 @@
   .reveal div.callout-prp.callout-style-default .callout-icon::before, .reveal div.callout-prp.callout-titled .callout-icon::before {
     background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
   }
-  .reveal div.callout-remark.callout {
-    border-left-color: #AD1457;
+  .reveal div.callout-exr.callout {
+    border-left-color: #FFA500;
   }
-  .reveal div.callout-remark.callout-style-default .callout-title {
-    background-color: rgba(173, 20, 87, 0.13);
+  .reveal div.callout-exr.callout-style-default .callout-title {
+    background-color: rgba(255, 165, 0, 0.13);
   }
-  .reveal div.callout-remark.callout-style-default .callout-icon::before, .reveal div.callout-remark.callout-titled .callout-icon::before {
-    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  .reveal div.callout-exr.callout-style-default .callout-icon::before, .reveal div.callout-exr.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  }
+  .reveal div.callout-cnj.callout {
+    border-left-color: #558B2F;
+  }
+  .reveal div.callout-cnj.callout-style-default .callout-title {
+    background-color: rgba(85, 139, 47, 0.13);
+  }
+  .reveal div.callout-cnj.callout-style-default .callout-icon::before, .reveal div.callout-cnj.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
   }
   .reveal div.callout-reading.callout {
     border-left-color: #00695C;
@@ -394,6 +368,15 @@
     content: '\f518' !important;
     background-image: none;
   }
+  .reveal div.callout-exm.callout {
+    border-left-color: #6A1B9A;
+  }
+  .reveal div.callout-exm.callout-style-default .callout-title {
+    background-color: rgba(106, 27, 154, 0.13);
+  }
+  .reveal div.callout-exm.callout-style-default .callout-icon::before, .reveal div.callout-exm.callout-titled .callout-icon::before {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+  }
   .reveal div.callout-solution.callout {
     border-left-color: #4E342E;
   }
@@ -403,6 +386,32 @@
   .reveal div.callout-solution.callout-style-default .callout-icon::before, .reveal div.callout-solution.callout-titled .callout-icon::before {
     background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
   }
+  .reveal div.callout-grad-only.callout {
+    border-left-color: #8D6E00;
+  }
+  .reveal div.callout-grad-only.callout-style-default .callout-title {
+    background-color: rgba(141, 110, 0, 0.13);
+  }
+  .reveal div.callout-grad-only.callout-style-default .callout-icon::before, .reveal div.callout-grad-only.callout-titled .callout-icon::before {
+    font-family: 'Font Awesome 7 Free';
+    font-weight: 900;
+    font-style: normal;
+    content: '\f19d' !important;
+    background-image: none;
+  }
+  .reveal div.callout-videos.callout {
+    border-left-color: #283593;
+  }
+  .reveal div.callout-videos.callout-style-default .callout-title {
+    background-color: rgba(40, 53, 147, 0.13);
+  }
+  .reveal div.callout-videos.callout-style-default .callout-icon::before, .reveal div.callout-videos.callout-titled .callout-icon::before {
+    font-family: 'Font Awesome 7 Free';
+    font-weight: 900;
+    font-style: normal;
+    content: '\f144' !important;
+    background-image: none;
+  }
   .reveal div.callout-def.callout {
     border-left-color: #1B5E20;
   }
@@ -411,15 +420,6 @@
   }
   .reveal div.callout-def.callout-style-default .callout-icon::before, .reveal div.callout-def.callout-titled .callout-icon::before {
     background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-  }
-  .reveal div.callout-tbl.callout {
-    border-left-color: #757575;
-  }
-  .reveal div.callout-tbl.callout-style-default .callout-title {
-    background-color: rgba(117, 117, 117, 0.13);
-  }
-  .reveal div.callout-tbl.callout-style-default .callout-icon::before, .reveal div.callout-tbl.callout-titled .callout-icon::before {
-    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
   }
   </style>
 </head>
@@ -557,7 +557,7 @@
 </div>
 <div class="callout-content">
 <div id="sol-overfit-curves" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span></p>
+<p><span class="proof-title"><em>Solution 1</em>. </span><span class="callouty-title-only"></span></p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a>plain_net <span class="op">=</span> make_net()</span>
 <span id="cb3-2"><a aria-label="2"></a>plain_history, plain_best_state <span class="op">=</span> fit(plain_net)</span>
@@ -604,7 +604,8 @@
 </div>
 <div class="callout-content">
 <div id="def-early-stopping" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Early stopping)</strong></span> <strong><a href="https://morrison-lab.github.io/lds/chapters/ml-experimentation.html#def-early-stopping">Early stopping</a></strong> records the validation loss after every <a href="https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch">epoch</a> of training, and returns the <a href="https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter">parameters</a> from the epoch with the lowest validation loss <span class="citation" data-cites="goodfellow2016deep"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 7.8]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 1 (Early stopping)</strong></span> <span class="callouty-title-only"></span></p>
+<p><strong><a href="https://morrison-lab.github.io/lds/chapters/ml-experimentation.html#def-early-stopping">Early stopping</a></strong> records the validation loss after every <a href="https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch">epoch</a> of training, and returns the <a href="https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter">parameters</a> from the epoch with the lowest validation loss <span class="citation" data-cites="goodfellow2016deep"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 7.8]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -618,7 +619,7 @@
 </div>
 <div class="callout-content">
 <div id="exm-early-stopping" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Stopping at the lowest validation loss)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 1 (Stopping at the lowest validation loss)</strong></span> <span class="callouty-title-only"></span></p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a>stopped_net <span class="op">=</span> make_net()</span>
 <span id="cb6-2"><a aria-label="2"></a>_ <span class="op">=</span> stopped_net.load_state_dict(plain_best_state)</span>
@@ -687,7 +688,7 @@
 </div>
 <div class="callout-content">
 <div id="sol-weight-decay-sweep" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<p><span class="proof-title"><em>Solution 2</em>. </span><span class="callouty-title-only"></span></p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="kw">def</span> weight_norm(net):</span>
 <span id="cb8-2"><a aria-label="2"></a>    <span class="co"># Euclidean norm of all the weights, leaving out the biases.</span></span>
@@ -802,7 +803,7 @@
 </div>
 <div class="callout-content">
 <div id="exm-sparse-representation" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (How sparse the digits network already is)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 2 (How sparse the digits network already is)</strong></span> <span class="callouty-title-only"></span></p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a>_ <span class="op">=</span> plain_net.<span class="bu">eval</span>()</span>
 <span id="cb10-2"><a aria-label="2"></a><span class="cf">with</span> torch.no_grad():</span>
@@ -848,7 +849,7 @@
 </div>
 <div class="callout-content">
 <div id="sol-activation-penalty-sweep" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span></p>
+<p><span class="proof-title"><em>Solution 4</em>. </span><span class="callouty-title-only"></span></p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="kw">def</span> fit_sparse(net, penalty, n_epochs<span class="op">=</span><span class="dv">300</span>):</span>
 <span id="cb12-2"><a aria-label="2"></a>    <span class="co"># fit() with the activation penalty of eq-activation-penalty added to the loss.</span></span>
@@ -913,6 +914,7 @@
 <span id="cb14-7"><a aria-label="7"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"test images"</span>)<span class="op">;</span></span>
 <span id="cb14-8"><a aria-label="8"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
+<div data-fig-alt="Two histograms of the number of nonzero hidden units per test image. Without the penalty, every image has most of its 256 units nonzero, in a narrow peak toward the right of the axis. With the penalty weight 0.001, every image has only a small share of its units nonzero, in a narrow peak near the left, well apart from the first histogram.">
 <div class="callout callout-fig no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
@@ -923,6 +925,7 @@ Figure&nbsp;1: Number of nonzero hidden units, out of 256, at each test image, f
 <a href="regularization_files/figure-html/fig-activation-penalty-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: Number of nonzero hidden units, out of 256, at each test image, for the digits network trained without and with a penalty weight of 0.001 on its hidden values."><img data-src="regularization_files/figure-html/fig-activation-penalty-3.png" alt="Two histograms of the number of nonzero hidden units per test image. Without the penalty, every image has most of its 256 units nonzero, in a narrow peak toward the right of the axis. With the penalty weight 0.001, every image has only a small share of its units nonzero, in a narrow peak near the left, well apart from the first histogram." width="576"></a>
 </div>
 </figure>
+</div>
 </div>
 </div>
 </div>
@@ -983,7 +986,8 @@ Figure&nbsp;1: Number of nonzero hidden units, out of 256, at each test image, f
 </div>
 <div class="callout-content">
 <div id="def-dropout" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Dropout)</strong></span> <strong><a href="https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-dropout">Dropout</a></strong> with rate <span class="math inline">\(p\)</span> sets each <a href="../chapters/feedforward-networks.html#def-unit">unit</a> of a layer to 0 independently with probability <span class="math inline">\(p\)</span> at each <a href="../chapters/pytorch-basics.html#def-training-step">training step</a>, and multiplies the <a href="../chapters/feedforward-networks.html#def-unit">unit</a>s it keeps by <span class="math inline">\(1 / (1 - p)\)</span>. When the network makes predictions, dropout leaves the layer unchanged <span class="citation" data-cites="srivastava2014dropout goodfellow2016deep"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 7.12]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. <span class="citation" data-cites="srivastava2014dropout">Srivastava et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> write <span class="math inline">\(p\)</span> for the probability of keeping a unit, and multiply the weights out of the layer at prediction time instead, which gives the same expected values; PyTorch’s <code>nn.Dropout</code> scales during training <span class="citation" data-cites="pytorch_dropout"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Dropout)</strong></span> <span class="callouty-title-only"></span></p>
+<p><strong><a href="https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-dropout">Dropout</a></strong> with rate <span class="math inline">\(p\)</span> sets each <a href="../chapters/feedforward-networks.html#def-unit">unit</a> of a layer to 0 independently with probability <span class="math inline">\(p\)</span> at each <a href="../chapters/pytorch-basics.html#def-training-step">training step</a>, and multiplies the <a href="../chapters/feedforward-networks.html#def-unit">unit</a>s it keeps by <span class="math inline">\(1 / (1 - p)\)</span>. When the network makes predictions, dropout leaves the layer unchanged <span class="citation" data-cites="srivastava2014dropout goodfellow2016deep"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 7.12]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. <span class="citation" data-cites="srivastava2014dropout">Srivastava et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> write <span class="math inline">\(p\)</span> for the probability of keeping a unit, and multiply the weights out of the layer at prediction time instead, which gives the same expected values; PyTorch’s <code>nn.Dropout</code> scales during training <span class="citation" data-cites="pytorch_dropout"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -997,7 +1001,7 @@ Figure&nbsp;1: Number of nonzero hidden units, out of 256, at each test image, f
 </div>
 <div class="callout-content">
 <div id="exm-dropout" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (<code>nn.Dropout</code> in training and in evaluation)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 3 (<code>nn.Dropout</code> in training and in evaluation)</strong></span> <span class="callouty-title-only"></span></p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-label="1"></a>dropout <span class="op">=</span> nn.Dropout(p<span class="op">=</span><span class="fl">0.5</span>)</span>
 <span id="cb15-2"><a aria-label="2"></a>ones <span class="op">=</span> torch.ones(<span class="dv">8</span>)</span>
@@ -1093,7 +1097,7 @@ Figure&nbsp;1: Number of nonzero hidden units, out of 256, at each test image, f
 </div>
 <div class="callout-content">
 <div id="sol-dropout-best" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span></p>
+<p><span class="proof-title"><em>Solution 7</em>. </span><span class="callouty-title-only"></span></p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-label="1"></a><span class="kw">def</span> make_dropout_net(p_drop<span class="op">=</span><span class="fl">0.5</span>, seed<span class="op">=</span><span class="dv">1</span>):</span>
 <span id="cb21-2"><a aria-label="2"></a>    <span class="co"># make_net() with dropout after the hidden layer.</span></span>
@@ -1145,7 +1149,7 @@ Figure&nbsp;1: Number of nonzero hidden units, out of 256, at each test image, f
 </div>
 <div class="callout-content">
 <div id="sol-dropout-final" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span></p>
+<p><span class="proof-title"><em>Solution 8</em>. </span><span class="callouty-title-only"></span></p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-label="1"></a><span class="co"># One run can favor either network, so compare them on several random seeds.</span></span>
 <span id="cb23-2"><a aria-label="2"></a><span class="co"># The two runs above used seed 1, so train only seeds 2 to 5 here.</span></span>
@@ -1406,6 +1410,7 @@ u_k = \sumto{j}{L} m_{kj} \nnwt_{kj} x_j + m_{0k} \nnintof{k} .
 <span id="cb29-9"><a aria-label="9"></a>ax.set_ylabel(<span class="st">"density"</span>)<span class="op">;</span></span>
 <span id="cb29-10"><a aria-label="10"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
+<div data-fig-alt="A histogram of the pre-activations of one hidden unit, roughly bell-shaped and straddling zero, with a Gaussian density curve that follows its outline. A dashed vertical line at zero marks where the ReLU starts to pass values through.">
 <div class="callout callout-fig no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
@@ -1416,6 +1421,7 @@ Figure&nbsp;2: Pre-activations of one hidden unit of the digits network at the f
 <a href="regularization_files/figure-html/fig-dropconnect-5.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: Pre-activations of one hidden unit of the digits network at the first test image, over 10,000 DropConnect masks at rate 0.5, with the Gaussian density of the same mean and variance."><img data-src="regularization_files/figure-html/fig-dropconnect-5.png" alt="A histogram of the pre-activations of one hidden unit, roughly bell-shaped and straddling zero, with a Gaussian density curve that follows its outline. A dashed vertical line at zero marks where the ReLU starts to pass values through." width="576"></a>
 </div>
 </figure>
+</div>
 </div>
 </div>
 </div>
@@ -1440,7 +1446,7 @@ Figure&nbsp;2: Pre-activations of one hidden unit of the digits network at the f
 </div>
 <div class="callout-content">
 <div id="rem-dropconnect" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (DropConnect at prediction time, and its tie to dropout). </span></p>
+<p><span class="proof-title"><em>Remark 2</em> (DropConnect at prediction time, and its tie to dropout). </span><span class="callouty-title-only"></span></p>
 <ul>
 <li>At <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction">prediction</a> time, <span class="citation" data-cites="wan2013regularization">Wan et al. <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> draw no masks. To stand in for the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected value</a> over the keep masks, they treat each <a href="../chapters/feedforward-networks.html#def-pre-activation">pre-activation</a> as a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian</a> variable with the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> that <a href="#/sol-dropconnect-mean" class="quarto-xref">Solution&nbsp;9</a> finds and the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> that <a href="#/sol-dropconnect-variance" class="quarto-xref">Solution&nbsp;10</a> finds, draw <span class="math inline">\(1000\)</span> values from it, put each through the <a href="../chapters/feedforward-networks.html#def-activation-function">activation function</a>, and pass on the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">average</a> of the results <span class="citation" data-cites="wan2013regularization wan2013regularization"><a href="#/references" role="doc-biblioref" onclick="">[9, Sec. 3.2]</a>, <a href="#/references" role="doc-biblioref" onclick="">[9, Sec. 6]</a></span>. They put the draws through the activation function before <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">averaging</a> because, as <a href="#/exm-dropconnect" class="quarto-xref">Example&nbsp;4</a> shows, putting the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> pre-activation through it gives a different value.</li>
 <li>Sources write the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">rate</a> two ways. These notes give the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(p\)</span> that a connection is dropped, as for <a href="#/def-dropout">dropout</a>. <span class="citation" data-cites="wan2013regularization">Wan et al. <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> let <span class="math inline">\(p\)</span> denote the probability that it is kept.</li>
@@ -1500,7 +1506,8 @@ Figure&nbsp;2: Pre-activations of one hidden unit of the digits network at the f
 </div>
 <div class="callout-content">
 <div id="def-data-augmentation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Data augmentation)</strong></span> <strong><a href="https://morrison-lab.github.io/lds/chapters/regularization.html#def-data-augmentation">Data augmentation</a></strong> trains on transformed copies of the training inputs, made by transformations that should not change the target <span class="citation" data-cites="goodfellow2016deep"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 7.4]</a></span>. Usually a new random transformation is drawn for each input at each <a href="https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch">epoch</a>.</p>
+<p><span class="theorem-title"><strong>Definition 5 (Data augmentation)</strong></span> <span class="callouty-title-only"></span></p>
+<p><strong><a href="https://morrison-lab.github.io/lds/chapters/regularization.html#def-data-augmentation">Data augmentation</a></strong> trains on transformed copies of the training inputs, made by transformations that should not change the target <span class="citation" data-cites="goodfellow2016deep"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 7.4]</a></span>. Usually a new random transformation is drawn for each input at each <a href="https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch">epoch</a>.</p>
 </div>
 </div>
 </div>
@@ -1514,7 +1521,7 @@ Figure&nbsp;2: Pre-activations of one hidden unit of the digits network at the f
 </div>
 <div class="callout-content">
 <div id="exm-data-augmentation" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Noise and shifts for the digits)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 5 (Noise and shifts for the digits)</strong></span> <span class="callouty-title-only"></span></p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a aria-label="1"></a><span class="kw">def</span> add_noise(images, generator, sd<span class="op">=</span><span class="fl">0.2</span>):</span>
 <span id="cb30-2"><a aria-label="2"></a>    <span class="co"># Add independent normal noise with standard deviation `sd` to every pixel.</span></span>
@@ -1585,7 +1592,7 @@ Figure&nbsp;2: Pre-activations of one hidden unit of the digits network at the f
 </div>
 <div class="callout-content">
 <div id="sol-noise-augment" class="proof solution">
-<p><span class="proof-title"><em>Solution 12</em>. </span></p>
+<p><span class="proof-title"><em>Solution 12</em>. </span><span class="callouty-title-only"></span></p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a aria-label="1"></a>noise_net <span class="op">=</span> make_net()</span>
 <span id="cb31-2"><a aria-label="2"></a>noise_history, _ <span class="op">=</span> fit(noise_net, transform<span class="op">=</span>add_noise)</span>
@@ -1628,7 +1635,7 @@ Figure&nbsp;2: Pre-activations of one hidden unit of the digits network at the f
 </div>
 <div class="callout-content">
 <div id="sol-shift-augment" class="proof solution">
-<p><span class="proof-title"><em>Solution 13</em>. </span></p>
+<p><span class="proof-title"><em>Solution 13</em>. </span><span class="callouty-title-only"></span></p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a aria-label="1"></a><span class="kw">def</span> random_shift(images, generator):</span>
 <span id="cb33-2"><a aria-label="2"></a>    <span class="co"># Move each image by its own random (rows, cols), each -1, 0 or 1.</span></span>

@@ -125,13 +125,15 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Definition 1 (Hidden layer)** A **[hidden layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-hidden-layer)** of a network is a vector that the network computes from its input on the way to its output, and that is neither the input nor the output [\[1, Ch. 6\]](#ref-goodfellow2016deep).
+> **Definition 1 (Hidden layer)**
+>
+> A **[hidden layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-hidden-layer)** of a network is a vector that the network computes from its input on the way to its output, and that is neither the input nor the output [\[1, Ch. 6\]](#ref-goodfellow2016deep).
 >
 > The [training data](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training-data) give an input and a target output for each example, but no target for a hidden layer: training chooses the [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) that compute it. These notes write a hidden layer as $\vhidval$.
 
 > **NOTE:**
 >
-> **Example 1 (The 32 hidden values of one digit)**  
+> **Example 1 (The 32 hidden values of one digit)**
 >
 > Show code
 >
@@ -156,7 +158,9 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Definition 2 (Unit (neuron))** A **[unit](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-unit)**, or **neuron**, is one entry of a [hidden layer](#def-hidden-layer) [\[1, Ch. 6\]](#ref-goodfellow2016deep). The number of units in a hidden layer is its [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width).
+> **Definition 2 (Unit (neuron))**
+>
+> A **[unit](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-unit)**, or **neuron**, is one entry of a [hidden layer](#def-hidden-layer) [\[1, Ch. 6\]](#ref-goodfellow2016deep). The number of units in a hidden layer is its [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width).
 
 > **NOTE:**
 >
@@ -164,7 +168,9 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Definition 3 (Activation function (nonlinearity))** An **[activation function](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation-function)**, or **nonlinearity**, is a fixed function $g: \reals \to \reals$, not an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map), that a network applies to each entry of an affine function of the layer before, so that a [hidden layer](#def-hidden-layer) is
+> **Definition 3 (Activation function (nonlinearity))**
+>
+> An **[activation function](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-activation-function)**, or **nonlinearity**, is a fixed function $g: \reals \to \reals$, not an [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map), that a network applies to each entry of an affine function of the layer before, so that a [hidden layer](#def-hidden-layer) is
 >
 > $$\vhidval = g\paren{\mnnwt \vx + \vnnint},$$
 >
@@ -172,7 +178,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Example 3 (The logistic function as an activation function)**  
+> **Example 3 (The logistic function as an activation function)**
 >
 > Show code
 >
@@ -195,7 +201,9 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Definition 4 (Pre-activation)** The **[pre-activation](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-pre-activation)** of a [hidden layer](#def-hidden-layer) $\vhidval = g\paren{\mnnwt \vx + \vnnint}$ is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mnnwt \vx + \vnnint$ that goes into its [activation function](#def-activation-function) $g$.
+> **Definition 4 (Pre-activation)**
+>
+> The **[pre-activation](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-pre-activation)** of a [hidden layer](#def-hidden-layer) $\vhidval = g\paren{\mnnwt \vx + \vnnint}$ is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mnnwt \vx + \vnnint$ that goes into its [activation function](#def-activation-function) $g$.
 
 > **NOTE:**
 >
@@ -256,7 +264,9 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Definition 5 (Rectified linear unit (ReLU))** The **[rectified linear unit](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu)**, or **ReLU**, is the [activation function](#def-activation-function)
+> **Definition 5 (Rectified linear unit (ReLU))**
+>
+> The **[rectified linear unit](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-relu)**, or **ReLU**, is the [activation function](#def-activation-function)
 >
 > $$\reluf{z} = \maxf{0, z}$$
 >
@@ -264,7 +274,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Example 5 (ReLU on the digits)**  
+> **Example 5 (ReLU on the digits)**
 >
 > Show code
 >
@@ -387,7 +397,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Example 7 (An MLP for the digits)**  
+> **Example 7 (An MLP for the digits)**
 >
 > Show code
 >
@@ -694,7 +704,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Example 9 (Shifting the logits)**  
+> **Example 9 (Shifting the logits)**
 >
 > Show code
 >
@@ -798,7 +808,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Example 10 (Log-sum-exp of the logits)**  
+> **Example 10 (Log-sum-exp of the logits)**
 >
 > Show code
 >
@@ -843,7 +853,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Example 11 (Log softmax of the logits)**  
+> **Example 11 (Log softmax of the logits)**
 >
 > Show code
 >
@@ -910,7 +920,7 @@ The exercises use the 1,797 handwritten digits from the [course overview](../cha
 
 > **NOTE:**
 >
-> **Example 12 (The confident logits again)**  
+> **Example 12 (The confident logits again)**
 >
 > Show code
 >
