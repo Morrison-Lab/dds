@@ -1,5 +1,6 @@
 # Update this site's copies of the lab's Quarto extensions, such as
-# Morrison-Lab/qwx, and of gha's dependency graph (its script, builder, and test),
+# Morrison-Lab/qwx, of gha's dependency graph (its script, builder, and test),
+# and of qwt's tools/install-extensions.py, which fetches custom-callout,
 # from the repositories that own them (gha#3009, gha#2976, gha#1797).
 # The weekly run (or a manual dispatch) copies each file at its pinned
 # upstream commit, records the commit and sha256 hash in the manifest,
@@ -23,7 +24,14 @@ jobs:
         quarto-extensions
         dependency-graph
       # The script sits beside the pages here, not at the root as on the other sites.
-      dest-files: Morrison-Lab/gha:build-dependency-graph/dependency-graph.js=chapters/dependency-graph.js
+      dest-files: |
+        Morrison-Lab/gha:build-dependency-graph/dependency-graph.js=chapters/dependency-graph.js
+        Morrison-Lab/qwt:tools/install-extensions.py=tools/install-extensions.py
+        Morrison-Lab/qwt:tools/install_extensions/__init__.py=tools/install_extensions/__init__.py
+        Morrison-Lab/qwt:tools/install_extensions/config.py=tools/install_extensions/config.py
+        Morrison-Lab/qwt:tools/install_extensions/fix_font_path.py=tools/install_extensions/fix_font_path.py
+        Morrison-Lab/qwt:tools/install_extensions/install.py=tools/install_extensions/install.py
+        Morrison-Lab/qwt:tools/install_extensions/run.py=tools/install_extensions/run.py
       manifest-path: .github/site-scaffolding.json
       pr-branch: automated/sync-site-scaffolding
     secrets:

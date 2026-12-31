@@ -52,7 +52,9 @@ so never link the videos or name the login here.
 - `tools/` --- the checkers (`check_site.py` and `check_code_examples.py`), the dependency-graph builder,
   their self-tests in `tools/tests/`,
   and the `pre-render` scripts:
-  `install-extensions.py` fetches the unlicensed `custom-callout` extension at a pinned commit,
+  `install-extensions.py`, with its helpers in `install_extensions/`, fetches the `custom-callout` extension at a pinned commit,
+  since a committed copy would have to ship the text of its license, the AGPL
+  (`.github/workflows/sync-site-scaffolding.yml` copies the script from [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt), so edit it there),
   `skip-pdf-in-previews.py` drops the PDF format from a pull request's preview
   and links each page to its handout (Quarto stops linking it once the format is gone),
   `set-mtimes-from-git.py` makes `date: last-modified` show a page's last commit,
