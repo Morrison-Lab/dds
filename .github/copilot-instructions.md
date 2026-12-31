@@ -183,8 +183,9 @@ so every agent and author follows these rules for new prose and checks old prose
   and, for more than a sentence of adapted structure, a Source note (see above).
   A passage with no source in mind that you cannot derive yourself is a warning sign, not a license.
 - Quote only with quotation marks (or a blockquote) and a `[@key, locator]` citation, and keep quotes short.
-- Run `python3 tools/check_source_overlap.py --corpus <dir of extracted .txt> --git-diff origin/main`
+- Run `python3 ../gha/check-source-overlap/check_source_overlap.py --corpus <dir of extracted .txt> --git-diff origin/main`
   before pushing prose.
+  It needs a clone of [`Morrison-Lab/gha`](https://github.com/Morrison-Lab/gha) beside this one.
   The corpus is text from the textbooks in `Morrison-Lab/mlr`, extracted with `pdftotext` into a scratch directory;
   never commit that text.
   Fix every flagged paragraph by rewriting it from scratch, or quote and cite it.

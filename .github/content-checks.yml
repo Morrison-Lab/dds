@@ -13,13 +13,10 @@ checks:
   check-duplicate-definitions: false
   check-index-parens: false
   check-new-line-breaks: false
-  # tools/check_list_markers.py applies a stricter form of this rule, in
-  # check-list-markers.yml.
-  check-list-markers: false
-  # check-examples-after-defs.yml already applies this check's other rule,
-  # missing-example.
+  # An example must follow a definition, and an example or exercise must
+  # follow a result, as in lds. The check only warns by default.
   check-example-placement:
-    rules: 'misplaced-example,orphan-example,stray-example'
+    fail: true
   check-self-credits: false
   check-term-links: false
   # Most scripts in tools/ define several functions, and this check judges a

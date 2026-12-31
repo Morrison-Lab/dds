@@ -15,9 +15,7 @@ on:  # zizmor: ignore[dangerous-triggers] -- the job checks out nothing and runs
       - Check caller permissions
       - Check Dependency Graph
       - Check duplicate definitions
-      - Check examples after definitions
       - Check junk files
-      - Check list markers
       - Check Quarto links
       - Check for secrets
       - Clean up PR Previews
