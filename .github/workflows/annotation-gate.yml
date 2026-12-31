@@ -47,6 +47,9 @@ jobs:
       run-attempt: ${{ github.event.workflow_run.run_attempt }}
       head-sha: ${{ github.event.workflow_run.head_sha || inputs.head-sha }}
       all-runs: true
+      # Only the last gate of a burst does the work (gha#1313). This caller
+      # triggers on every workflow, which the input requires.
+      defer-while-running: true
       # Tracked exception (gha#1103): the only submodule, Morrison-Lab/macros,
       # is public, so the review workflow's anonymous-clone notice is harmless.
       # Remove this if a private submodule is ever added.
