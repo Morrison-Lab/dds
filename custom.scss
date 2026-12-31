@@ -339,6 +339,12 @@ pre.sourceCode:not(.number-lines) > code > span::before {
   user-select: none;
 }
 
+/* The "Hide code" button in a language tab keeps cosmo's blue on the tinted
+   pages, which is 4.4:1 on parchment. Use the palette's link color instead. */
+html[data-palette] body:not(.quarto-dark) .tabset-code-toggle {
+  color: var(--bs-link-color);
+}
+
 /* Land a link target in the upper-middle of the view, not flush against the
    fixed navbar (60px), where it looks missed. scroll-margin-top applies to
    every in-page jump and to the scrollIntoView() in anchor-landing.html. */

@@ -81,6 +81,12 @@ so never link the videos or name the login here.
   `cross-site-xrefs.lua` turns `[Adam](@vcods:def-adam)` into a link to that id on another of the lab's sites,
   and `a11y.lua` (with `a11y.css` and `a11y.js`) makes folded callouts work from the keyboard,
   underlines links in text and raises the contrast of page labels on web pages.
+- `offwhite.scss`, `theme-picker.html`, `anchor-landing.html`, `anchor-index.py` --- vendored from qwt by the same workflow.
+  The first two make the theme menu and its two tinted palettes.
+  Site-specific colors go in `custom.scss`.
+  `anchor-landing.html` keeps the reader's place while a page loads
+  and follows a link to an id that has moved to another page.
+  It looks the id up in `_site/anchor-index.json`, which the `post-render` step `anchor-index.py` writes.
 - `latex-macros/` --- the [`Morrison-Lab/macros`](https://github.com/Morrison-Lab/macros) submodule,
   loaded on every page in every format.
   Prefer a macro wherever one names the concept.
