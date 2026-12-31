@@ -18,6 +18,10 @@ project:
     # and because `set-mtimes-from-git.py` skips files `git status --porcelain`
     # reports as modified once `pdf:` is stripped in place.
     - tools/skip-pdf-in-previews.py
+  post-render:
+    # Writes _site/anchor-index.json, which page holds each id: anchor-landing.html
+    # reads it to follow a link whose target has moved to another page.
+    - anchor-index.py
   # GitHub Pages serves the root 404.html for any missing path; this one sends
   # a closed PR preview's pages to the main site.
   resources:

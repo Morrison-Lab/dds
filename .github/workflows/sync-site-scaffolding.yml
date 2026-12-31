@@ -1,7 +1,8 @@
 # Update this site's copies of the lab's Quarto extensions, such as
 # Morrison-Lab/qwx, of gha's dependency graph (its script, builder, and test),
-# and of qwt's tools/install-extensions.py, which fetches custom-callout,
-# from the repositories that own them (gha#3009, gha#2976, gha#1797).
+# and of qwt's theme files, its anchor files (which follow a link whose target
+# has moved), and tools/install-extensions.py (which fetches custom-callout),
+# from the repositories that own them (gha#3009, gha#2976, gha#1796, gha#1797).
 # The weekly run (or a manual dispatch) copies each file at its pinned
 # upstream commit, records the commit and sha256 hash in the manifest,
 # and opens a PR only when something changed.
@@ -26,6 +27,10 @@ jobs:
       # The script sits beside the pages here, not at the root as on the other sites.
       dest-files: |
         Morrison-Lab/gha:build-dependency-graph/dependency-graph.js=chapters/dependency-graph.js
+        Morrison-Lab/qwt:offwhite.scss=offwhite.scss
+        Morrison-Lab/qwt:theme-picker.html=theme-picker.html
+        Morrison-Lab/qwt:anchor-landing.html=anchor-landing.html
+        Morrison-Lab/qwt:anchor-index.py=anchor-index.py
         Morrison-Lab/qwt:tools/install-extensions.py=tools/install-extensions.py
         Morrison-Lab/qwt:tools/install_extensions/__init__.py=tools/install_extensions/__init__.py
         Morrison-Lab/qwt:tools/install_extensions/config.py=tools/install_extensions/config.py
