@@ -15,7 +15,8 @@ Ensembles of networks,7.11,,9.3,,,,covered-elsewhere,"lds, neural-nets-fitting; 
 Double descent,,5.5,8.4,,,,covered-elsewhere,"lds, neural-nets-fitting; linked from regularization"
 Implicit regularization,,,9.2,,,,link,one source; linked from regularization
 Multi-task learning,7.7,,9.3,,,,covered-elsewhere,"lds, neural nets; linked from regularization"
-Noise injection and label smoothing,7.5,,9.3,,,,covered-elsewhere,lds defines noise injection; linked from regularization
+Noise injection,7.5,,9.3,,,regularization,covered,an exercise adds noise to the images; lds has the definition
+Label smoothing,7.5,,9.3,,,,link,in the chapters linked from regularization
 Bayesian neural networks,5.6,,"9.3, notebook 9.4",,,,link,linked from regularization
 Batch and layer normalization,8.7,8.5,11.4,6,Transformers,normalization,covered,
 Residual connections,,8.6,11.2,6,,"training-deep-networks, normalization",covered,

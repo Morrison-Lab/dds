@@ -1,10 +1,10 @@
 ::: {.reading #read-chapter-7}
 - The chapter on [regularization](https://morrison-lab.github.io/lds/chapters/regularization.html) in the [DATA 471 notes](https://morrison-lab.github.io/lds/) covers penalties on the weights in linear models. <!-- check-term-links: allow: names what a source covers -->
-- The same notes cover four topics that this page leaves out:
+- The same notes cover three topics that this page leaves out:
   [averaging several networks](@lds:sec-ensembling-networks),
   [double descent](@lds:sec-double-descent),
-  [noise injection](@lds:def-noise-injection),
   and [multi-task learning](@lds:def-multi-task-learning).
+  They also define [noise injection](@lds:def-noise-injection), of which adding noise to each image is one kind. <!-- check-term-links: allow: names what a source covers -->
 - [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers explicit penalties, implicit regularization, <!-- check-term-links: allow: names what a source covers -->
   and heuristics such as [dropout](#def-dropout) in chapter 9,
   and has a notebook on the [Bayesian approach](https://github.com/udlbook/udlbook/blob/main/Notebooks/Chap09/9_4_Bayesian_Approach.ipynb) [@prince2023understanding, chapter 9].
