@@ -48,9 +48,9 @@
     {
       "path": "anchor-landing.html",
       "source_path": "anchor-landing.html",
-      "commit": "4520162927a78dca41527432ab9559afb75bf2e8",
-      "sha256": "feea770a4864ff3bf477eb88200a0c95b318e841a817e6c9f94f3b944318a443",
-      "source_url": "https://github.com/Morrison-Lab/qwt/blob/4520162927a78dca41527432ab9559afb75bf2e8/anchor-landing.html",
+      "commit": "7e0ac24b0ce8000f2b3c1b9fc0d8a720defd392e",
+      "sha256": "b882508779c4ad2830cbd6abc27f559f87264db9743181dd22678a317842fe85",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/7e0ac24b0ce8000f2b3c1b9fc0d8a720defd392e/anchor-landing.html",
       "source_repo": "Morrison-Lab/qwt",
       "source_ref": "main"
     },
@@ -66,9 +66,9 @@
     {
       "path": "tools/install-extensions.py",
       "source_path": "tools/install-extensions.py",
-      "commit": "7b7106093026dfd59f633640342328639f01ee6f",
-      "sha256": "ed2f208e4adbfe04f107c96e1b118c21085cb6f9f801859e844cc9e8dbeceef6",
-      "source_url": "https://github.com/Morrison-Lab/qwt/blob/7b7106093026dfd59f633640342328639f01ee6f/tools/install-extensions.py",
+      "commit": "7e0ac24b0ce8000f2b3c1b9fc0d8a720defd392e",
+      "sha256": "8a6e5a1a5ccfdb449338cb2bf7859cf62ccab04fcfcb765e4a425fc6d59bc1d4",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/7e0ac24b0ce8000f2b3c1b9fc0d8a720defd392e/tools/install-extensions.py",
       "source_repo": "Morrison-Lab/qwt",
       "source_ref": "main"
     },
@@ -93,9 +93,9 @@
     {
       "path": "tools/install_extensions/fix_font_path.py",
       "source_path": "tools/install_extensions/fix_font_path.py",
-      "commit": "7b7106093026dfd59f633640342328639f01ee6f",
-      "sha256": "88b313aea289f61211d9fe847012bcd024bd9ecd158e00a73b0d41a092188c3e",
-      "source_url": "https://github.com/Morrison-Lab/qwt/blob/7b7106093026dfd59f633640342328639f01ee6f/tools/install_extensions/fix_font_path.py",
+      "commit": "7e0ac24b0ce8000f2b3c1b9fc0d8a720defd392e",
+      "sha256": "71614932f1fda5fa7b3420727d5176c7b1bec4a8d043d5d448ccd6e94c01a85b",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/7e0ac24b0ce8000f2b3c1b9fc0d8a720defd392e/tools/install_extensions/fix_font_path.py",
       "source_repo": "Morrison-Lab/qwt",
       "source_ref": "main"
     },
