@@ -110,3 +110,16 @@ Learned while writing the dl-experiments, applications and ethics chapters.
   Post the results on the PR as the waiver note before merging.
 - A merge of `main` into the second of two PRs that edit the same list lines conflicts;
   keep both items in page order, render the page, and update the PR body in the same turn.
+
+## Citing a book that has no DOI (dds#242 and dds#243, 2026-12-31)
+
+- **Do:** check a new book's DOI before you cite it.
+  When it has none, open a separate infrastructure PR first
+  that adds the entry to `references.bib` and its key to `exclude-keys` in `check-bibliography-dois.yml`.
+  **Don't:** add the key in the content PR, where `check-pr-concerns` refuses the workflow edit,
+  or put the key alone in the first PR, where a reviewer rejects a key that matches no entry.
+- `run-caller-checks.py` leaves out the sibling sites' terms,
+  so its `check-term-links` reports false `stale-allow` errors and misses real findings.
+  Point `TERM_LINKS_TERMS_DIRS` at clones of those sites to match CI.
+- GitHub Pages publishes a preview some minutes after the build job ends.
+  To read the pages before that, fetch `pr-preview/pr-<N>/` from the `gh-pages` branch.
