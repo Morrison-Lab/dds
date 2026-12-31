@@ -1,0 +1,10 @@
+::: {.reading #read-introductions}
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) introduces the field and its ethics in chapter 1 [@prince2023understanding, chapter 1].
+- [Chapter 1](https://d2l.ai/chapter_introduction/index.html) of @zhang2023dive works from everyday examples
+  to the parts of a learning problem. <!-- check-term-links: allow: names what a source covers -->
+- *Deep Learning*'s [chapter 1](https://www.deeplearningbook.org/contents/intro.html) tells the history of the field up to 2016 [@goodfellow2016deep, chapter 1].
+- Stanford's [CS231n](https://cs231n.stanford.edu/schedule.html) teaches deep learning through computer vision,
+  and posts its slides [@adeli2026cs231n].
+- Stanford's [CS224N](https://web.stanford.edu/class/cs224n/) teaches deep learning through natural language processing,
+  and posts its slides and notes [@yang2026cs224n].
+:::

@@ -1057,6 +1057,8 @@ res_stream <- py$res_stream
 
 {{< include _subfiles/training-deep-networks/_rem-shattered-gradients.qmd >}}
 
+{{< include _subfiles/training-deep-networks/_deep-networks_read.qmd >}}
+
 {{< slidebreak >}}
 
 
@@ -1099,6 +1101,8 @@ GeeksforGeeks explains [saliency maps](https://www.geeksforgeeks.org/machine-lea
 
 A [saliency map](#def-saliency-map) costs one backward sweep and one extra [matrix-vector product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matvec-mult),
 because the computation already exists for [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training). <!-- check-term-links: allow: an ordinary word here, not the defined term -->
+
+{{< include _subfiles/training-deep-networks/_adversarial_read.qmd >}}
 
 # References
 

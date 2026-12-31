@@ -1,0 +1,12 @@
+::: {.reading #read-sequence-to-sequence}
+Two common designs join a pair of recurrent networks. <!-- check-term-links: allow: names what a source covers -->
+A bidirectional network reads the input forward and backward. <!-- check-term-links: allow: names what a source covers -->
+An encoder-decoder network reads one sequence and writes another, such as its translation. <!-- check-term-links: allow: names what a source covers -->
+
+- The [DATA 471 notes](https://morrison-lab.github.io/lds/) define the [bidirectional recurrent network](@lds:def-bidirectional-rnn),
+  which reads a sequence in both directions. <!-- check-term-links: allow: names what a source covers -->
+- @zhang2023dive [sections 10.4, 10.6, 10.7] cover [bidirectional networks](https://d2l.ai/chapter_recurrent-modern/bi-rnn.html),
+  the [encoder-decoder architecture](https://d2l.ai/chapter_recurrent-modern/encoder-decoder.html),
+  and [machine translation](https://d2l.ai/chapter_recurrent-modern/seq2seq.html) with one.
+- *Deep Learning* covers [both designs](https://www.deeplearningbook.org/contents/rnn.html) [@goodfellow2016deep, sections 10.3, 10.4]. <!-- check-term-links: allow: names what a source covers -->
+:::

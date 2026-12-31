@@ -1,0 +1,10 @@
+::: {.reading #read-tokenization}
+Text can be split into characters, into words, or into pieces of words called subwords
+[@jurafsky2026slp, chapter 2].
+
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers tokens in section 12.1, <!-- check-term-links: allow: names what a source covers -->
+  and has a notebook on [tokenization](https://github.com/udlbook/udlbook/blob/main/Notebooks/Chap12/12_3_Tokenization.ipynb) [@prince2023understanding, section 12.1].
+- [Section 15.6](https://d2l.ai/chapter_natural-language-processing-pretraining/subword-embedding.html) of @zhang2023dive
+  builds byte pair encoding step by step. <!-- check-term-links: allow: names what a source covers -->
+- [CS224N](https://web.stanford.edu/class/cs224n/) has a guest lecture on tokenization and multilingual models [@yang2026cs224n]. <!-- check-term-links: allow: names what a source covers -->
+:::

@@ -438,6 +438,11 @@ This section computes [scaled dot-product attention](attention-transformers.qmd#
 
 # Further reading
 
+-   [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/), chapter 12, on Transformers for text and images [@prince2023understanding, chapter 12]
+
+-   @zhang2023dive, [chapter 11](https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html),
+    on attention and Transformers, with code <!-- check-term-links: allow: names what a source covers -->
+
 -   @vaswani2017attention --- the paper the [transformer block](attention-transformers.qmd#def-transformer-block) comes from
 
 -   @lin2022transformers --- a survey of the variants that followed, free on

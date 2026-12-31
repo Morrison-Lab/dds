@@ -1,4 +1,7 @@
-::: {.reading}
-*Deep Learning*'s [section 6.5](https://www.deeplearningbook.org/contents/mlp.html) <!-- check-term-links: allow -->
-covers [backpropagation](#def-backpropagation) on general [computational graph](#def-computational-graph)s [@goodfellow2016deep, section 6.5].
+::: {.reading #read-section-6-5}
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) works through a toy example before the general algorithm in chapter 7 [@prince2023understanding, chapter 7]. <!-- check-term-links: allow: names what a source covers -->
+- [Section 5.3](https://d2l.ai/chapter_multilayer-perceptrons/backprop.html) of @zhang2023dive
+  derives the backward pass of a network with one [hidden layer](feedforward-networks.qmd#def-hidden-layer). <!-- check-term-links: allow: names what a source covers -->
+- *Deep Learning*'s [section 6.5](https://www.deeplearningbook.org/contents/mlp.html) covers [backpropagation](#def-backpropagation)
+  on general [computational graph](#def-computational-graph)s [@goodfellow2016deep, section 6.5].
 :::

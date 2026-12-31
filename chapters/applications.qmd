@@ -71,6 +71,8 @@ so this page is new, exercises included.
 
 {{< include _subfiles/applications/_compute-optimal_rem.qmd >}}
 
+{{< include _subfiles/applications/_scale_read.qmd >}}
+
 ## Tasks from the prompt
 
 <!-- heading shares the slide; do not re-flag -->
@@ -112,6 +114,8 @@ so this page is new, exercises included.
 ## Following instructions
 
 {{< include _subfiles/applications/_instruction-tuning_rem.qmd >}}
+
+{{< include _subfiles/applications/_after-pretraining_read.qmd >}}
 
 # Speech
 

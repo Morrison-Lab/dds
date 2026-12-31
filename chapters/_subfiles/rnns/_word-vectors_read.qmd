@@ -1,0 +1,5 @@
+::: {.reading #read-word-vectors}
+- [Chapter 15](https://d2l.ai/chapter_natural-language-processing-pretraining/index.html) of @zhang2023dive [sections 15.1, 15.5, 15.7]
+  trains word vectors with word2vec and GloVe, and compares similar words. <!-- check-term-links: allow: names what a source covers -->
+- [CS224N](https://web.stanford.edu/class/cs224n/)'s second lecture covers word vectors, with two sets of notes [@yang2026cs224n]. <!-- check-term-links: allow: names what a source covers -->
+:::

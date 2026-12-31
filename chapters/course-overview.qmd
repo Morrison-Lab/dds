@@ -219,6 +219,10 @@ explains [representation learning](#def-representation-learning) and deep learni
 
 {{< include _subfiles/course-overview/_tools_sec.qmd >}}
 
+## Further reading
+
+{{< include _subfiles/course-overview/_overview_read.qmd >}}
+
 # References {#references .unnumbered}
 
 ::: {#refs}

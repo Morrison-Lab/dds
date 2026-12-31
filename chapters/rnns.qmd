@@ -297,6 +297,8 @@ and that reuse is also what makes the [gradient](https://morrison-lab.github.io/
 
 {{< include _subfiles/rnns/_gru-pixels_sol.qmd >}}
 
+{{< include _subfiles/rnns/_sequence-to-sequence_read.qmd >}}
+
 # Symbols as vectors
 
 ## A one-hot vector times a matrix
@@ -316,6 +318,8 @@ and that reuse is also what makes the [gradient](https://morrison-lab.github.io/
 {{< slidebreak >}}
 
 {{< include _subfiles/rnns/_embedding_exm.qmd >}}
+
+{{< include _subfiles/rnns/_word-vectors_read.qmd >}}
 
 ## Further reading
 

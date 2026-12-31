@@ -1,3 +1,5 @@
-::: {.reading}
-*Deep Learning*'s [section 12.4](https://www.deeplearningbook.org/contents/applications.html) covers $n$-gram and neural language models [@goodfellow2016deep]. <!-- check-term-links: allow -->
+::: {.reading #read-section-12-4}
+- [Section 9.3](https://d2l.ai/chapter_recurrent-neural-networks/language-model.html) of @zhang2023dive
+  covers [language model](#def-language-model)s that count words, and [perplexity](#def-perplexity).
+- *Deep Learning*'s [section 12.4](https://www.deeplearningbook.org/contents/applications.html) covers language models that count words, and neural ones [@goodfellow2016deep, section 12.4]. <!-- check-term-links: allow: names what a source covers -->
 :::

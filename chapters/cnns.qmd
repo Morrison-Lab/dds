@@ -228,6 +228,8 @@ The exercises are new.
 
 {{< include _subfiles/cnns/_one-by-one_exm.qmd >}}
 
+{{< include _subfiles/cnns/_dense-prediction_read.qmd >}}
+
 # Starting from another task
 
 ## Few labels
