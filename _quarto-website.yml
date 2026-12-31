@@ -4,8 +4,8 @@ project:
   # Page dates come from git, not the checkout time; and the shared math
   # macros (the latex-macros submodule) become header files for every
   # format; and uv and Python are fetched once, before Julia can load into a
-  # page's R process and break the download. A third-party extension with no
-  # license is fetched, not vendored. See each script.
+  # page's R process and break the download. A third-party extension under
+  # the AGPL is fetched, not vendored. See each script.
   pre-render:
     - tools/install-extensions.py
     - tools/set-mtimes-from-git.py
