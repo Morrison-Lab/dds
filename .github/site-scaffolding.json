@@ -10,6 +10,24 @@
       "source_ref": "main"
     },
     {
+      "path": "tools/build_dependency_graph.py",
+      "source_path": "build-dependency-graph/build_dependency_graph.py",
+      "commit": "90c89a7f096872486b534c9afb064e2a122f3cf8",
+      "sha256": "28b8f64809f9b411ed7413f66ba124fb7beac8b95918c5f16bbae70dbb49141f",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/90c89a7f096872486b534c9afb064e2a122f3cf8/build-dependency-graph/build_dependency_graph.py",
+      "source_repo": "Morrison-Lab/gha",
+      "source_ref": "main"
+    },
+    {
+      "path": "tools/tests/test_build_dependency_graph.py",
+      "source_path": "build-dependency-graph/tests/test_build_dependency_graph.py",
+      "commit": "90c89a7f096872486b534c9afb064e2a122f3cf8",
+      "sha256": "3b00c4f2822a522516749032c3a51206ae9bed5481bf40e48dd7342f071e1f85",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/90c89a7f096872486b534c9afb064e2a122f3cf8/build-dependency-graph/tests/test_build_dependency_graph.py",
+      "source_repo": "Morrison-Lab/gha",
+      "source_ref": "main"
+    },
+    {
       "path": "_extensions/Morrison-Lab/qwx/_extension.yml",
       "source_path": "_extensions/qwx/_extension.yml",
       "commit": "f745dfc811e027b1d336b518a90403cf9896c2c4",
