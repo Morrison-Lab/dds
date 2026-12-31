@@ -26,12 +26,12 @@ Transfer learning and fine-tuning,15.2,14.2,9.3,6,,cnns,covered,
 Object detection,,"14.3, 14.7, 14.8",10.5,9,,,link,"linked from cnns; a computer vision course teaches it; Prince's 10.5 is matched by its title (Applications), not read"
 Semantic segmentation,9.6,"14.9, 14.11",10.5,9,,,link,linked from cnns; a computer vision course teaches it
 "Upsampling, transposed convolution and U-Nets",9.5,14.10,10.4,,,,add,the networks here that output images are fully connected; no page explains a convolutional one
-Style transfer and feature visualization,,14.12,,9,,training-deep-networks,link,"saliency maps are covered; feature visualization is linked beside them, and style transfer from cnns"
+Style transfer and feature visualization,,14.12,,9,,"training-deep-networks, cnns",link,"saliency maps are covered; feature visualization is linked beside them, and style transfer from cnns"
 Adversarial examples,7.13,,notebook 20.4,9,,,add,"one short exercise after saliency maps, which already compute the gradient it needs"
 Recurrent networks and backpropagation through time,"10.2, 10.5","9.4, 9.7, 10.3",,7,Language Models and RNNs,rnns,covered,
 LSTM and GRU,10.10,"10.1, 10.2",,7,,rnns,covered,
 Bidirectional recurrent networks,10.3,10.4,,,,,covered-elsewhere,"lds, cnn-rnn; linked from rnns"
-Encoder-decoder networks and translation,10.4,"10.6, 10.7",12.8,7,,attention-transformers,link,cross-attention is covered; the recurrent version is linked from rnns
+Encoder-decoder networks and translation,10.4,"10.6, 10.7",12.8,7,,"attention-transformers, rnns",link,cross-attention is covered; the recurrent version is linked from rnns
 n-gram and neural language models,12.4,9.3,,7,Language Models and RNNs,language-models,covered,
 Greedy decoding and temperature,,10.8,notebook 12.4,,,language-models,covered,
 Beam search and other decoding methods,,10.8,notebook 12.4,,,,link,linked from language-models
