@@ -1,6 +1,124 @@
 {
  "site": "dds",
+ "pages": "",
+ "base": "https://morrison-lab.github.io/dds/chapters/",
  "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
+ "modules": [
+  {
+   "title": "Home",
+   "pages": [
+    {
+     "page": "index",
+     "title": "Deep Learning"
+    }
+   ]
+  },
+  {
+   "title": "Notes",
+   "pages": [
+    {
+     "page": "module-basics",
+     "title": "Module 1: Introduction and Machine Learning Basics"
+    },
+    {
+     "page": "course-overview",
+     "title": "Course Overview: What Is Deep Learning?"
+    },
+    {
+     "page": "ml-review",
+     "title": "Machine Learning Review"
+    },
+    {
+     "page": "pytorch-basics",
+     "title": "Tensors, Automatic Differentiation and Training"
+    },
+    {
+     "page": "module-feedforward",
+     "title": "Module 2: Deep Feedforward Networks"
+    },
+    {
+     "page": "feedforward-networks",
+     "title": "Feedforward Networks"
+    },
+    {
+     "page": "backpropagation",
+     "title": "Backpropagation"
+    },
+    {
+     "page": "training-deep-networks",
+     "title": "Training Deep Networks"
+    },
+    {
+     "page": "module-optimization",
+     "title": "Module 3: Optimization and Regularization"
+    },
+    {
+     "page": "optimization",
+     "title": "Optimization"
+    },
+    {
+     "page": "data-loading",
+     "title": "Loading Data in Minibatches"
+    },
+    {
+     "page": "regularization",
+     "title": "Regularization"
+    },
+    {
+     "page": "normalization",
+     "title": "Normalization and residual connections"
+    },
+    {
+     "page": "module-cnns-rnns",
+     "title": "Module 4: Convolutional and Recurrent Networks"
+    },
+    {
+     "page": "cnns",
+     "title": "Convolutional networks"
+    },
+    {
+     "page": "rnns",
+     "title": "Recurrent networks"
+    },
+    {
+     "page": "language-models",
+     "title": "Language models"
+    },
+    {
+     "page": "module-practice",
+     "title": "Module 5: Practical Methodology and Applications"
+    },
+    {
+     "page": "dl-experiments",
+     "title": "Running Deep Learning Experiments"
+    },
+    {
+     "page": "attention-overview",
+     "title": "Attention and Transformers: Overview"
+    },
+    {
+     "page": "attention-transformers",
+     "title": "Attention and Transformers"
+    },
+    {
+     "page": "applications",
+     "title": "Applications and Current Topics"
+    },
+    {
+     "page": "ethics",
+     "title": "Ethics of Deep Learning"
+    },
+    {
+     "page": "module-generative",
+     "title": "Module 6: Deep Generative Models"
+    },
+    {
+     "page": "generative-models",
+     "title": "Generative Models"
+    }
+   ]
+  }
+ ],
  "nodes": [
   {
    "id": "dds/applications#def-in-context-learning",
@@ -9,7 +127,8 @@
    "div": "def-in-context-learning",
    "kind": "def",
    "title": "In-context learning",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/applications#def-large-language-model",
@@ -18,7 +137,8 @@
    "div": "def-large-language-model",
    "kind": "def",
    "title": "Large language model (LLM)",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/applications#def-lora",
@@ -27,7 +147,8 @@
    "div": "def-lora",
    "kind": "def",
    "title": "Low-rank adaptation (LoRA)",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "dds/applications#def-spectrogram",
@@ -36,7 +157,8 @@
    "div": "def-spectrogram",
    "kind": "def",
    "title": "Spectrogram",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "dds/applications#def-vision-transformer",
@@ -45,7 +167,8 @@
    "div": "def-vision-transformer",
    "kind": "def",
    "title": "Vision Transformer (ViT)",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "dds/attention-overview#def-contextualized-embedding",
@@ -54,7 +177,8 @@
    "div": "def-contextualized-embedding",
    "kind": "def",
    "title": "Contextualized embedding",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/attention-overview#def-token",
@@ -63,7 +187,8 @@
    "div": "def-token",
    "kind": "def",
    "title": "Token",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/attention-transformers#def-attention",
@@ -72,7 +197,8 @@
    "div": "def-attention",
    "kind": "def",
    "title": "Scaled dot-product attention",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "dds/attention-transformers#def-attention-head",
@@ -81,7 +207,8 @@
    "div": "def-attention-head",
    "kind": "def",
    "title": "Attention head",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "dds/attention-transformers#def-causal-mask",
@@ -90,7 +217,8 @@
    "div": "def-causal-mask",
    "kind": "def",
    "title": "Causal mask",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "dds/attention-transformers#def-cross-attention",
@@ -99,7 +227,8 @@
    "div": "def-cross-attention",
    "kind": "def",
    "title": "Cross-attention (encoder-decoder attention)",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "dds/attention-transformers#def-key",
@@ -108,7 +237,8 @@
    "div": "def-key",
    "kind": "def",
    "title": "Key",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/attention-transformers#def-multi-head-attention",
@@ -117,7 +247,8 @@
    "div": "def-multi-head-attention",
    "kind": "def",
    "title": "Multi-head attention",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "dds/attention-transformers#def-permutation-equivariance",
@@ -126,7 +257,8 @@
    "div": "def-permutation-equivariance",
    "kind": "def",
    "title": "Permutation equivariance",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "dds/attention-transformers#def-positional-encoding",
@@ -135,7 +267,8 @@
    "div": "def-positional-encoding",
    "kind": "def",
    "title": "Positional encoding",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "dds/attention-transformers#def-pretraining",
@@ -144,7 +277,8 @@
    "div": "def-pretraining",
    "kind": "def",
    "title": "Pretraining",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "dds/attention-transformers#def-query",
@@ -153,7 +287,8 @@
    "div": "def-query",
    "kind": "def",
    "title": "Query",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/attention-transformers#def-self-attention",
@@ -162,7 +297,8 @@
    "div": "def-self-attention",
    "kind": "def",
    "title": "Self-attention",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "dds/attention-transformers#def-sinusoidal-encoding",
@@ -171,7 +307,8 @@
    "div": "def-sinusoidal-encoding",
    "kind": "def",
    "title": "Sinusoidal positional encoding",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "dds/attention-transformers#def-transformer-block",
@@ -180,7 +317,8 @@
    "div": "def-transformer-block",
    "kind": "def",
    "title": "Transformer block",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "dds/attention-transformers#def-value",
@@ -189,7 +327,8 @@
    "div": "def-value",
    "kind": "def",
    "title": "Value",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "dds/backpropagation#def-backpropagation",
@@ -198,7 +337,8 @@
    "div": "def-backpropagation",
    "kind": "def",
    "title": "Backpropagation (backprop)",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "dds/backpropagation#def-computational-graph",
@@ -207,7 +347,8 @@
    "div": "def-computational-graph",
    "kind": "def",
    "title": "Computational graph",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/backpropagation#def-vanishing-gradient",
@@ -216,7 +357,8 @@
    "div": "def-vanishing-gradient",
    "kind": "def",
    "title": "Vanishing gradient",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "dds/backpropagation#thm-ce-logit-grad",
@@ -225,7 +367,8 @@
    "div": "thm-ce-logit-grad",
    "kind": "thm",
    "title": "Gradient of the cross-entropy loss at the logits",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/cnns#def-equivariance",
@@ -234,7 +377,8 @@
    "div": "def-equivariance",
    "kind": "def",
    "title": "Translation equivariance",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "dds/cnns#def-fine-tuning",
@@ -243,7 +387,8 @@
    "div": "def-fine-tuning",
    "kind": "def",
    "title": "Fine-tuning",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "dds/cnns#def-global-average-pooling",
@@ -252,7 +397,8 @@
    "div": "def-global-average-pooling",
    "kind": "def",
    "title": "Global average pooling (GAP)",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "dds/cnns#def-one-by-one-convolution",
@@ -261,7 +407,8 @@
    "div": "def-one-by-one-convolution",
    "kind": "def",
    "title": "One-by-one convolution ($1 \\times 1$ convolution, pointwise convolution)",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "dds/cnns#def-receptive-field",
@@ -270,7 +417,8 @@
    "div": "def-receptive-field",
    "kind": "def",
    "title": "Receptive field",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/cnns#def-transfer-learning",
@@ -279,7 +427,8 @@
    "div": "def-transfer-learning",
    "kind": "def",
    "title": "Transfer learning",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "dds/cnns#thm-conv-equivariance",
@@ -288,7 +437,8 @@
    "div": "thm-conv-equivariance",
    "kind": "thm",
    "title": "A convolution with stride 1 is translation equivariant",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "dds/cnns#thm-receptive-field-size",
@@ -297,7 +447,8 @@
    "div": "thm-receptive-field-size",
    "kind": "thm",
    "title": "Each stride-1 layer adds $k - 1$ pixels to the side of a receptive field",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/course-overview#def-deep-learning",
@@ -306,7 +457,8 @@
    "div": "def-deep-learning",
    "kind": "def",
    "title": "Deep learning",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "dds/course-overview#def-feature-engineering",
@@ -315,7 +467,8 @@
    "div": "def-feature-engineering",
    "kind": "def",
    "title": "Feature engineering",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/course-overview#def-representation-learning",
@@ -324,7 +477,8 @@
    "div": "def-representation-learning",
    "kind": "def",
    "title": "Representation learning (feature learning)",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/data-loading#def-data-loader",
@@ -333,7 +487,8 @@
    "div": "def-data-loader",
    "kind": "def",
    "title": "Data loader",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/data-loading#def-map-style-dataset",
@@ -342,7 +497,8 @@
    "div": "def-map-style-dataset",
    "kind": "def",
    "title": "Map-style dataset",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/dl-experiments#cor-seeds-needed",
@@ -351,7 +507,8 @@
    "div": "cor-seeds-needed",
    "kind": "cor",
    "title": "The number of seeds needed grows like $1/d^2$",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/dl-experiments#def-compute-bound",
@@ -360,7 +517,8 @@
    "div": "def-compute-bound",
    "kind": "def",
    "title": "Compute-bound",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "dds/dl-experiments#def-fixed-hyperparameter",
@@ -369,7 +527,8 @@
    "div": "def-fixed-hyperparameter",
    "kind": "def",
    "title": "Fixed hyperparameter",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "dds/dl-experiments#def-nuisance-hyperparameter",
@@ -378,7 +537,8 @@
    "div": "def-nuisance-hyperparameter",
    "kind": "def",
    "title": "Nuisance hyperparameter",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "dds/dl-experiments#def-scientific-hyperparameter",
@@ -387,7 +547,8 @@
    "div": "def-scientific-hyperparameter",
    "kind": "def",
    "title": "Scientific hyperparameter",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "dds/dl-experiments#thm-gap-se",
@@ -396,7 +557,8 @@
    "div": "thm-gap-se",
    "kind": "thm",
    "title": "The standard error of a difference between two mean scores shrinks like $1/\\sqrt{n}$",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/ethics#def-datasheet",
@@ -405,7 +567,8 @@
    "div": "def-datasheet",
    "kind": "def",
    "title": "Datasheet",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "dds/ethics#def-disaggregated-evaluation",
@@ -414,7 +577,8 @@
    "div": "def-disaggregated-evaluation",
    "kind": "def",
    "title": "Disaggregated evaluation",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/ethics#def-membership-inference",
@@ -423,7 +587,8 @@
    "div": "def-membership-inference",
    "kind": "def",
    "title": "Membership inference attack",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/ethics#def-model-card",
@@ -432,7 +597,8 @@
    "div": "def-model-card",
    "kind": "def",
    "title": "Model card",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "dds/ethics#def-pue",
@@ -441,7 +607,8 @@
    "div": "def-pue",
    "kind": "def",
    "title": "Power usage effectiveness (PUE)",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "dds/ethics#thm-emissions",
@@ -450,7 +617,8 @@
    "div": "thm-emissions",
    "kind": "thm",
    "title": "The emissions of training are its computing energy times the PUE times the carbon intensity",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "dds/feedforward-networks#def-activation-function",
@@ -459,7 +627,8 @@
    "div": "def-activation-function",
    "kind": "def",
    "title": "Activation function (nonlinearity)",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "dds/feedforward-networks#def-feedforward-network",
@@ -468,7 +637,8 @@
    "div": "def-feedforward-network",
    "kind": "def",
    "title": "Feedforward network (multilayer perceptron, MLP)",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "dds/feedforward-networks#def-hidden-layer",
@@ -477,7 +647,8 @@
    "div": "def-hidden-layer",
    "kind": "def",
    "title": "Hidden layer",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/feedforward-networks#def-log-sum-exp",
@@ -486,7 +657,8 @@
    "div": "def-log-sum-exp",
    "kind": "def",
    "title": "Log-sum-exp",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "dds/feedforward-networks#def-logits",
@@ -495,7 +667,8 @@
    "div": "def-logits",
    "kind": "def",
    "title": "Logits",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "dds/feedforward-networks#def-pre-activation",
@@ -504,7 +677,8 @@
    "div": "def-pre-activation",
    "kind": "def",
    "title": "Pre-activation",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "dds/feedforward-networks#def-relu",
@@ -513,7 +687,8 @@
    "div": "def-relu",
    "kind": "def",
    "title": "Rectified linear unit (ReLU)",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "dds/feedforward-networks#def-unit",
@@ -522,7 +697,8 @@
    "div": "def-unit",
    "kind": "def",
    "title": "Unit (neuron)",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/feedforward-networks#thm-log-softmax",
@@ -531,7 +707,8 @@
    "div": "thm-log-softmax",
    "kind": "thm",
    "title": "The log of a softmax probability is the logit minus log-sum-exp",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "dds/feedforward-networks#thm-shift-lse",
@@ -540,7 +717,8 @@
    "div": "thm-shift-lse",
    "kind": "thm",
    "title": "The log-sum-exp of shifted logits is shifted by the same number",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "dds/feedforward-networks#thm-universal-approximation",
@@ -549,7 +727,8 @@
    "div": "thm-universal-approximation",
    "kind": "thm",
    "title": "Universal approximation",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "dds/generative-models#def-diffusion-model",
@@ -558,7 +737,8 @@
    "div": "def-diffusion-model",
    "kind": "def",
    "title": "Denoising diffusion model (denoising diffusion probabilistic model, DDPM)",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "dds/generative-models#def-forward-process",
@@ -567,7 +747,8 @@
    "div": "def-forward-process",
    "kind": "def",
    "title": "Forward diffusion process",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "dds/generative-models#def-gan",
@@ -576,7 +757,8 @@
    "div": "def-gan",
    "kind": "def",
    "title": "Generative adversarial network (GAN)",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "dds/generative-models#def-mode-collapse",
@@ -585,7 +767,8 @@
    "div": "def-mode-collapse",
    "kind": "def",
    "title": "Mode collapse",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "dds/generative-models#def-reparameterization",
@@ -594,7 +777,8 @@
    "div": "def-reparameterization",
    "kind": "def",
    "title": "Reparameterization trick",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/generative-models#def-vae",
@@ -603,7 +787,8 @@
    "div": "def-vae",
    "kind": "def",
    "title": "Variational autoencoder",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "dds/generative-models#thm-best-discriminator",
@@ -612,7 +797,8 @@
    "div": "thm-best-discriminator",
    "kind": "thm",
    "title": "The optimal discriminator",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "dds/generative-models#thm-elbo",
@@ -621,7 +807,8 @@
    "div": "thm-elbo",
    "kind": "thm",
    "title": "The variational lower bound",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "dds/generative-models#thm-forward-marginal",
@@ -630,7 +817,8 @@
    "div": "thm-forward-marginal",
    "kind": "thm",
    "title": "Noise added in one step",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "dds/generative-models#thm-kl-normal",
@@ -639,7 +827,8 @@
    "div": "thm-kl-normal",
    "kind": "thm",
    "title": "KL divergence from the standard normal",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/language-models#cor-temperature-infinity",
@@ -648,7 +837,8 @@
    "div": "cor-temperature-infinity",
    "kind": "cor",
    "title": "As the temperature grows, the $K$ symbols become equally likely",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "dds/language-models#cor-temperature-zero",
@@ -657,7 +847,8 @@
    "div": "cor-temperature-zero",
    "kind": "cor",
    "title": "The most likely symbol takes all the probability as the temperature falls to 0",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "dds/language-models#def-add-one-smoothing",
@@ -666,7 +857,8 @@
    "div": "def-add-one-smoothing",
    "kind": "def",
    "title": "Add-one smoothing (Laplace smoothing)",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "dds/language-models#def-bigram-model",
@@ -675,7 +867,8 @@
    "div": "def-bigram-model",
    "kind": "def",
    "title": "Bigram model",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "dds/language-models#def-greedy-decoding",
@@ -684,7 +877,8 @@
    "div": "def-greedy-decoding",
    "kind": "def",
    "title": "Greedy decoding",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "dds/language-models#def-language-model",
@@ -693,7 +887,8 @@
    "div": "def-language-model",
    "kind": "def",
    "title": "Language model",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/language-models#def-ngram-model",
@@ -702,7 +897,8 @@
    "div": "def-ngram-model",
    "kind": "def",
    "title": "$n$-gram model",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "dds/language-models#def-perplexity",
@@ -711,7 +907,8 @@
    "div": "def-perplexity",
    "kind": "def",
    "title": "Perplexity",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "dds/language-models#def-teacher-forcing",
@@ -720,7 +917,8 @@
    "div": "def-teacher-forcing",
    "kind": "def",
    "title": "Teacher forcing",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "dds/language-models#def-temperature",
@@ -729,7 +927,8 @@
    "div": "def-temperature",
    "kind": "def",
    "title": "Temperature",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "dds/language-models#thm-perplexity-root",
@@ -738,7 +937,8 @@
    "div": "thm-perplexity-root",
    "kind": "thm",
    "title": "Perplexity is the probability of the sequence to the power $-1/n$",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "dds/language-models#thm-sequence-probability",
@@ -747,7 +947,8 @@
    "div": "thm-sequence-probability",
    "kind": "thm",
    "title": "The probability of a sequence is the product of its next-symbol probabilities",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/language-models#thm-temperature-ratio",
@@ -756,7 +957,8 @@
    "div": "thm-temperature-ratio",
    "kind": "thm",
    "title": "Temperature $T$ raises the ratio of two probabilities to the power $1/T$",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "dds/normalization#def-batch-norm",
@@ -765,7 +967,8 @@
    "div": "def-batch-norm",
    "kind": "def",
    "title": "Batch normalization (batch norm)",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/normalization#def-layer-norm",
@@ -774,7 +977,8 @@
    "div": "def-layer-norm",
    "kind": "def",
    "title": "Layer normalization (layer norm)",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "dds/normalization#def-running-average",
@@ -783,7 +987,8 @@
    "div": "def-running-average",
    "kind": "def",
    "title": "Running average (exponential moving average)",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/optimization#def-warmup",
@@ -792,7 +997,8 @@
    "div": "def-warmup",
    "kind": "def",
    "title": "Learning-rate warmup",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/pytorch-basics#def-automatic-differentiation",
@@ -801,7 +1007,8 @@
    "div": "def-automatic-differentiation",
    "kind": "def",
    "title": "Automatic differentiation (autodiff)",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "dds/pytorch-basics#def-broadcasting",
@@ -810,7 +1017,8 @@
    "div": "def-broadcasting",
    "kind": "def",
    "title": "Broadcasting",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "dds/pytorch-basics#def-device",
@@ -819,7 +1027,8 @@
    "div": "def-device",
    "kind": "def",
    "title": "Device",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "dds/pytorch-basics#def-dtype",
@@ -828,7 +1037,8 @@
    "div": "def-dtype",
    "kind": "def",
    "title": "Data type",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "dds/pytorch-basics#def-module",
@@ -837,7 +1047,8 @@
    "div": "def-module",
    "kind": "def",
    "title": "PyTorch module",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "dds/pytorch-basics#def-shape",
@@ -846,7 +1057,8 @@
    "div": "def-shape",
    "kind": "def",
    "title": "Shape",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/pytorch-basics#def-tensor",
@@ -855,7 +1067,8 @@
    "div": "def-tensor",
    "kind": "def",
    "title": "Tensor",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/pytorch-basics#def-training-step",
@@ -864,7 +1077,8 @@
    "div": "def-training-step",
    "kind": "def",
    "title": "Training step",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "dds/pytorch-basics#thm-log-loss-slope",
@@ -873,7 +1087,8 @@
    "div": "thm-log-loss-slope",
    "kind": "thm",
    "title": "The slope of the soft rule's log loss",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "dds/regularization#def-data-augmentation",
@@ -882,7 +1097,8 @@
    "div": "def-data-augmentation",
    "kind": "def",
    "title": "Data augmentation",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "dds/regularization#def-dropconnect",
@@ -891,7 +1107,8 @@
    "div": "def-dropconnect",
    "kind": "def",
    "title": "DropConnect",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "dds/regularization#def-dropout",
@@ -900,7 +1117,8 @@
    "div": "def-dropout",
    "kind": "def",
    "title": "Dropout",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "dds/regularization#def-early-stopping",
@@ -909,7 +1127,8 @@
    "div": "def-early-stopping",
    "kind": "def",
    "title": "Early stopping",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/regularization#def-sparse-representation",
@@ -918,7 +1137,8 @@
    "div": "def-sparse-representation",
    "kind": "def",
    "title": "Sparse representation",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/rnns#def-bptt",
@@ -927,7 +1147,8 @@
    "div": "def-bptt",
    "kind": "def",
    "title": "Backpropagation through time",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "dds/rnns#def-deep-input",
@@ -936,7 +1157,8 @@
    "div": "def-deep-input",
    "kind": "def",
    "title": "Deep input-to-hidden function (deep input)",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "dds/rnns#def-deep-output-rnn",
@@ -945,7 +1167,8 @@
    "div": "def-deep-output-rnn",
    "kind": "def",
    "title": "Deep-output recurrent network (DO-RNN)",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "dds/rnns#def-deep-transition-rnn",
@@ -954,7 +1177,8 @@
    "div": "def-deep-transition-rnn",
    "kind": "def",
    "title": "Deep-transition recurrent network (DT-RNN)",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "dds/rnns#def-embedding",
@@ -963,7 +1187,8 @@
    "div": "def-embedding",
    "kind": "def",
    "title": "Embedding layer",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "dds/rnns#def-gru",
@@ -972,7 +1197,8 @@
    "div": "def-gru",
    "kind": "def",
    "title": "Gated recurrent unit (GRU)",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "dds/rnns#def-truncated-bptt",
@@ -981,7 +1207,8 @@
    "div": "def-truncated-bptt",
    "kind": "def",
    "title": "Truncated backpropagation through time",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "dds/rnns#lem-state-jacobian",
@@ -990,7 +1217,8 @@
    "div": "lem-state-jacobian",
    "kind": "lem",
    "title": "The Jacobian of a tanh recurrent layer's state is a product of one factor $\\matr{D}_t \\hidwt$ per step",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/rnns#thm-bptt",
@@ -999,7 +1227,8 @@
    "div": "thm-bptt",
    "kind": "thm",
    "title": "Backpropagation through time: the gradient for the shared weight matrix is a sum of one outer product per step",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "dds/rnns#thm-jacobian-bound",
@@ -1008,7 +1237,8 @@
    "div": "thm-jacobian-bound",
    "kind": "thm",
    "title": "The Jacobian of a tanh recurrent layer across $T - k$ steps has norm at most $\\norm{\\hidwt}^{T-k}$",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/training-deep-networks#def-exploding-gradient",
@@ -1017,7 +1247,8 @@
    "div": "def-exploding-gradient",
    "kind": "def",
    "title": "Exploding gradient",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "dds/training-deep-networks#def-glorot-initialization",
@@ -1026,7 +1257,8 @@
    "div": "def-glorot-initialization",
    "kind": "def",
    "title": "Glorot initialization",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "dds/training-deep-networks#def-gradient-clipping",
@@ -1035,7 +1267,8 @@
    "div": "def-gradient-clipping",
    "kind": "def",
    "title": "Gradient clipping",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "dds/training-deep-networks#def-he-initialization",
@@ -1044,7 +1277,8 @@
    "div": "def-he-initialization",
    "kind": "def",
    "title": "He initialization",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "dds/training-deep-networks#def-leaky-relu",
@@ -1053,7 +1287,8 @@
    "div": "def-leaky-relu",
    "kind": "def",
    "title": "Leaky ReLU (leaky rectifier)",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "dds/training-deep-networks#def-residual-connection",
@@ -1062,7 +1297,8 @@
    "div": "def-residual-connection",
    "kind": "def",
    "title": "Residual connection (skip connection, shortcut connection)",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "dds/training-deep-networks#def-saliency-map",
@@ -1071,7 +1307,8 @@
    "div": "def-saliency-map",
    "kind": "def",
    "title": "Saliency map",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "dds/training-deep-networks#def-saturation",
@@ -1080,7 +1317,8 @@
    "div": "def-saturation",
    "kind": "def",
    "title": "Saturated unit",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "dds/training-deep-networks#prp-tanh-derivative",
@@ -1089,7 +1327,8 @@
    "div": "prp-tanh-derivative",
    "kind": "prp",
    "title": "The derivative of the hyperbolic tangent is one minus its square",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "lads/linear-algebra-angles#def-angle",
