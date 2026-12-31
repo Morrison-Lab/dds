@@ -119,6 +119,7 @@
    ]
   }
  ],
+ "groupNoun": "module",
  "nodes": [
   {
    "id": "dds/applications#def-in-context-learning",
