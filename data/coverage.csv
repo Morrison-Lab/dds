@@ -7,13 +7,16 @@ Backpropagation,6.5,5.3,7.4,4,Backpropagation and Neural Network Basics,backprop
 "Initialization, vanishing and exploding gradients","8.2, 8.4",5.4,"7.5, 11.3",,Language Models and RNNs,"training-deep-networks, optimization",covered,
 "Minibatch gradient descent, momentum and Adam","8.3, 8.5","12.5, 12.6, 12.10","6.2, 6.3, 6.4",3,,optimization,covered,
 Learning rate schedules,8.3,12.11,,3,,optimization,covered,
-Second-order and approximate second-order methods,8.6,,,,,,covered-elsewhere,lds teaches Newton's method
+Second-order and approximate second-order methods,8.6,12.3,,,,,covered-elsewhere,lds teaches Newton's method
 Data loaders,,"3.3, 4.2",,,,data-loading,covered,
 "Weight decay, dropout and early stopping","7.1, 7.8, 7.12","3.7, 5.5, 5.6","9.1, 9.3",3,,regularization,covered,
 Data augmentation,7.4,14.1,9.3,,,regularization,covered,
 Ensembles of networks,7.11,,9.3,,,,covered-elsewhere,"lds, neural-nets-fitting; linked from regularization"
 Double descent,,5.5,8.4,,,,covered-elsewhere,"lds, neural-nets-fitting; linked from regularization"
 Implicit regularization,,,9.2,,,,link,one source; linked from regularization
+Multi-task learning,7.7,,9.3,,,,covered-elsewhere,"lds, neural nets; linked from regularization"
+Noise injection and label smoothing,7.5,,9.3,,,,covered-elsewhere,lds defines noise injection; linked from regularization
+Bayesian neural networks,5.6,,"9.3, notebook 9.4",,,,link,linked from regularization
 Batch and layer normalization,8.7,8.5,11.4,6,Transformers,normalization,covered,
 Residual connections,,8.6,11.2,6,,"training-deep-networks, normalization",covered,
 Convolution and pooling,"9.1, 9.3, 9.5","7.2, 7.3, 7.5","10.1, 10.2, 10.3",5,,cnns,covered,
@@ -21,8 +24,8 @@ Landmark convolutional architectures,9.11,"8.1, 8.2, 8.4, 8.6",11.5,6,,cnns,cove
 Transfer learning and fine-tuning,15.2,14.2,9.3,6,,cnns,covered,
 Object detection,,"14.3, 14.7, 14.8",10.5,9,,,link,"linked from cnns; a computer vision course teaches it; Prince's 10.5 is matched by its title (Applications), not read"
 Semantic segmentation,9.6,"14.9, 14.11",10.5,9,,,link,linked from cnns; a computer vision course teaches it
-"Upsampling, transposed convolution and U-Nets",9.5,14.10,10.4,,,,add,"the diffusion lecture relies on a network whose output is an image, and no page shows how to build one"
-Style transfer and feature visualization,,14.12,,9,,training-deep-networks,link,saliency maps are covered; CS231n's lecture 9 is linked beside them
+"Upsampling, transposed convolution and U-Nets",9.5,14.10,10.4,,,,add,the networks here that output images are fully connected; no page explains a convolutional one
+Style transfer and feature visualization,,14.12,,9,,training-deep-networks,link,"saliency maps are covered; feature visualization is linked beside them, and style transfer from cnns"
 Adversarial examples,7.13,,notebook 20.4,9,,,add,"one short exercise after saliency maps, which already compute the gradient it needs"
 Recurrent networks and backpropagation through time,"10.2, 10.5","9.4, 9.7, 10.3",,7,Language Models and RNNs,rnns,covered,
 LSTM and GRU,10.10,"10.1, 10.2",,7,,rnns,covered,
@@ -35,7 +38,7 @@ Learned word vectors (word2vec and GloVe),12.4,"15.1, 15.4, 15.5",,,Word Vectors
 Subword tokenization,,15.6,"12.1, notebook 12.3",,Tokenization and Multilinguality,,add,"a short exercise on byte pair encoding, since the notes count the tokens of GPT-2 and GPT-3"
 Attention and Transformers,12.4,"11.1, 11.3, 11.5, 11.6, 11.7","12.2, 12.3, 12.4",8,Transformers,"attention-overview, attention-transformers",covered,
 "Pretraining, masked and causal",15.1,"11.9, 15.8","12.6, 12.7",12,Pretraining,attention-transformers,covered,
-Contrastive and other self-supervised learning,,,,12,,,leave-out,one source
+Self-supervised learning from images,,,9.3,12,,,link,linked from cnns; masked and causal pretraining on text has its own row
 Vision Transformers,,11.8,12.10,8,,applications,covered,
 Vision and language models,,,,16,Multimodality,,link,linked from applications
 Prompting and parameter-efficient fine-tuning,,11.9,12.7,,Efficient Adaptation,applications,covered,

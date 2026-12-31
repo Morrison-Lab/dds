@@ -2,7 +2,7 @@
 - [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) draws what shallow and deep networks compute in chapters 3 and 4, <!-- check-term-links: allow: names what a source covers -->
   and derives their losses in chapter 5 [@prince2023understanding, chapters 3, 4, 5]. <!-- check-term-links: allow: names what a source covers -->
 - [Chapter 5](https://d2l.ai/chapter_multilayer-perceptrons/index.html) of @zhang2023dive [sections 5.1, 5.2]
-  builds the same networks from scratch and then with PyTorch's layers. <!-- check-term-links: allow: names what a source covers -->
+  builds multilayer perceptrons from scratch and then with PyTorch's layers. <!-- check-term-links: allow: names what a source covers -->
 - *Deep Learning*'s [chapter 6](https://www.deeplearningbook.org/contents/mlp.html) covers [feedforward networks](#def-feedforward-network),
   their output units, and their [activation functions](#def-activation-function) [@goodfellow2016deep, chapter 6]. <!-- check-term-links: allow: names what a source covers -->
 :::

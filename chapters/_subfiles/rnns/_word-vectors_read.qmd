@@ -1,5 +1,6 @@
 ::: {.reading #read-word-vectors}
-- [Chapter 15](https://d2l.ai/chapter_natural-language-processing-pretraining/index.html) of @zhang2023dive [sections 15.1, 15.5, 15.7]
-  trains word vectors with word2vec and GloVe, and compares similar words. <!-- check-term-links: allow: names what a source covers -->
+- @zhang2023dive [sections 15.1, 15.4, 15.5, 15.7] train [word2vec](https://d2l.ai/chapter_natural-language-processing-pretraining/word2vec-pretraining.html), <!-- check-term-links: allow: names what a source covers -->
+  explain [GloVe](https://d2l.ai/chapter_natural-language-processing-pretraining/glove.html),
+  and [compare words](https://d2l.ai/chapter_natural-language-processing-pretraining/similarity-analogy.html) with pretrained GloVe vectors. <!-- check-term-links: allow: names what a source covers -->
 - [CS224N](https://web.stanford.edu/class/cs224n/)'s second lecture covers word vectors, with two sets of notes [@yang2026cs224n]. <!-- check-term-links: allow: names what a source covers -->
 :::
