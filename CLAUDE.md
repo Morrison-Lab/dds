@@ -49,8 +49,7 @@ so never link the videos or name the login here.
   move good content there rather than deleting it,
   as a `_`-prefixed subfile, and leave its include disabled where it used to be,
   escaped as well as commented out: `<!-- {{</* include outtakes/_name.qmd */>}} -->`.
-- `tools/` --- the checkers (`check_site.py`, `check_list_markers.py`, `check_example_after_def.py`,
-  `check_code_examples.py`, `check_source_overlap.py`), the dependency-graph builder,
+- `tools/` --- the checkers (`check_site.py` and `check_code_examples.py`), the dependency-graph builder,
   their self-tests in `tools/tests/`,
   and the `pre-render` scripts:
   `install-extensions.py` fetches the unlicensed `custom-callout` extension at a pinned commit,
@@ -92,8 +91,9 @@ git submodule update --init latex-macros
 quarto render chapters/<chapter>.qmd --to html
 quarto render                     # all formats in ONE pass; never split by format
 python3 tools/check_site.py
-python3 tools/check_list_markers.py
-python3 tools/check_example_after_def.py
+# every gha check the workflows call, with this repository's settings;
+# needs a clone of Morrison-Lab/gha beside this one (pull it first)
+python3 ../gha/content-checks/run-caller-checks.py
 for t in tools/tests/test_*.py; do python3 "$t"; done
 typos path/to/changed/files
 ```
