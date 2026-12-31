@@ -111,7 +111,7 @@ Learned while writing the dl-experiments, applications and ethics chapters.
 - A merge of `main` into the second of two PRs that edit the same list lines conflicts;
   keep both items in page order, render the page, and update the PR body in the same turn.
 
-## Citing a book that has no DOI (2026-12-31, dds#242 and dds#243)
+## Citing a book that has no DOI (dds#242 and dds#243, 2026-12-31)
 
 - **Do:** check a new book's DOI before you cite it.
   When it has none, open a separate infrastructure PR first
