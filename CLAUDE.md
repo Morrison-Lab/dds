@@ -149,6 +149,8 @@ CI is not the test.
   Modules follow the book's chapters; each has an overview page, `chapters/module-<key>.qmd`,
   whose tables `tools/module-table.R` builds from that file.
   A renamed or added level-1 heading on a lecture page needs the same update, or the module page's render fails.
+  A new module page also needs a line in `incremental-page-dependencies` in `preview.yml` and in `page-dependencies` in `publish.yml`,
+  so that it runs again when a chapter changes.
 
 `tools/check_site.py` enforces the output-file, deck-naming and render-list rules on a full render.
 
