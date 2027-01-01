@@ -5,7 +5,7 @@
 <!-- check-literal-math-letters: ignore-file: t is the number of the step, as in the definition of a diffusion model -->
 
 An eruption is only 2 numbers, so an [MLP](feedforward-networks.qmd#def-feedforward-network) is enough for `NoisePredictor`.
-@ho2020denoising [section 4] make images, <!-- check-term-links: allow: pictures, not images of a function -->
+@ho2020denoising [section 4] make images,
 and their [network](@lds:def-neural-network) is a [U-Net](cnns.qmd#def-unet),
 a [convolutional network](@lds:def-cnn) that shrinks its [feature maps](@lds:def-feature-map) and then grows them back.
 It is told $t$ too, as `NoisePredictor` is.
