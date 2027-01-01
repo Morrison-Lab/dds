@@ -228,6 +228,142 @@ The exercises are new.
 
 {{< include _subfiles/cnns/_one-by-one_exm.qmd >}}
 
+## Labeling every pixel
+
+### An answer for each pixel
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/cnns/_pixel-outputs_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_pixel-outputs_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_semantic-segmentation_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_semantic-segmentation_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_shrink-then-grow_rem.qmd >}}
+
+{{< slidebreak >}}
+
+### Growing a grid
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/cnns/_upsampling_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_upsampling_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_conv-matrix_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_conv-matrix_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_transpose-product_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_transpose-product_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_transposed-convolution_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_transposed-convolution_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_transposed-convolution_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_transposed-size_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_transposed-size_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_transposed-size_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_transposed-size_exm.qmd >}}
+
+{{< slidebreak >}}
+
+### Losing detail
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/cnns/_grow-digit_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_grow-digit_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_down-up_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_down-up_sol.qmd >}}
+
+{{< slidebreak >}}
+
+### Keeping the detail
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include _subfiles/cnns/_reuse-detail_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_reuse-detail_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_unet_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_unet_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_unet-skip_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_unet-compare_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_unet-compare_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cnns/_mistake-places_exm.qmd >}}
+
 {{< include _subfiles/cnns/_dense-prediction_read.qmd >}}
 
 # Starting from another task

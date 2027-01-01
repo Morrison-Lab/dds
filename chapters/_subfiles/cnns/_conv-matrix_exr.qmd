@@ -1,0 +1,16 @@
+::: {#exr-conv-matrix}
+
+#### A strided convolution as a matrix
+
+<!-- check-literal-math-letters: ignore-file: M is the matrix of this one example -->
+
+<!-- no-figure: the exercise asks for a matrix -->
+
+The [DATA 471 notes](https://morrison-lab.github.io/lds/) write a [convolution](@lds:def-convolution) as a [matrix times the flattened image](@lds:exr-conv-as-matrix).
+Take a [vector](@lads:def-column-vector) of 5 numbers, $\vx$, in place of an image,
+and the [filter](@lds:def-filter) $(1, 2, 3)$ with [stride](@lds:def-stride) 2,
+no [padding](@lds:def-padding), and no [bias](@lads:def-affine-offset).
+
+Which matrix $\matr{M}$ makes $\matr{M} \vx$ the [output](@mcs:def-value)?
+
+:::

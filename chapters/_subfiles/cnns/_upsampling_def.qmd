@@ -1,0 +1,12 @@
+::: {#def-upsampling}
+
+#### Upsampling
+
+<!-- def-prose-ok: a family of operations, with no single formula -->
+
+<!-- wiktionary-link: wrong-sense: Upsampling -->
+
+**Upsampling** is an operation that turns a [feature map](@lds:def-feature-map) into one with more rows and more columns <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+[@zhang2023dive, section 14.10].
+
+:::

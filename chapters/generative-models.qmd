@@ -383,6 +383,10 @@ The exercises are new.
 
 {{< include _subfiles/generative-models/_diffusion-model_exm.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/generative-models/_diffusion-images_rem.qmd >}}
+
 ## Sampling from the model
 
 <!-- heading shares the slide; do not re-flag -->

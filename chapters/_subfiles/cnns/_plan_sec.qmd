@@ -10,4 +10,5 @@ This lecture puts them to work in PyTorch:
 3.  what moving a digit by one pixel does to a [convolutional network](@lds:def-cnn) and to an [MLP](feedforward-networks.qmd#def-feedforward-network);
 4.  where well-known architectures keep their [weights](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter),
     and two kinds of layer that save weights;
-5.  reusing a network trained on one task to start another.
+5.  labeling every pixel of a picture, not only the picture as a whole;
+6.  reusing a [network](@lds:def-neural-network) [trained](@lds:def-training) on one task to start another.

@@ -1,0 +1,15 @@
+::: {#exr-transposed-size}
+
+#### Counting the rows of the output
+
+<!-- check-literal-math-letters: ignore-file: n, k and s are the sizes of the input and the filter and the stride, as in the DATA 471 notes -->
+
+<!-- no-figure: @fig-filter-copies shows the copies that the exercise asks about -->
+
+A grid with $n$ rows goes into a [transposed convolution](#def-transposed-convolution). <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+The [filter](@lds:def-filter) is $k \times k$,
+and the [stride](@lds:def-stride) $s$ is at most $k$. <!-- hybrid-ok: the sentence names the sizes that the question uses -->
+
+How many rows does the [output](@mcs:def-value) have? <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+
+:::

@@ -1,0 +1,18 @@
+::: {#exr-pixel-outputs}
+
+#### One answer for each pixel
+
+<!-- no-figure: the exercise asks for a count -->
+
+`make_cnn()` returns 10 numbers for a picture, one for each digit that the picture could be.
+Two digits side by side make a picture of 8 rows and 16 columns. <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+For each pixel, we want one of 11 answers:
+the digit that the pixel is part of
+if the pixel is dark,
+or "light"
+if it is not.
+
+If a [network](@lds:def-neural-network) returns one number for each answer at each pixel,
+how many numbers does it return for one such picture?
+
+:::

@@ -1,0 +1,15 @@
+::: {#exr-transpose-product}
+
+#### Multiplying by the transposed matrix
+
+<!-- check-literal-math-letters: ignore-file: M is the matrix of this one example -->
+
+<!-- no-figure: the picture of the two copies would give the answer away -->
+
+The matrix $\matr{M}$ of @eq-conv-matrix turns 5 numbers into 2. <!-- check-term-links: allow: a matrix named by its equation -->
+Its [transpose](@lads:def-matrix-transpose) has 5 [rows](@lads:def-matrix-row) and 2 [columns](@lads:def-matrix-column),
+so it turns 2 numbers into 5.
+
+What is $\tprod{\matr{M}}{\vz}$ for $\vz = (2, 3)$?
+
+:::

@@ -1,0 +1,11 @@
+::: {#def-semantic-segmentation}
+
+#### Semantic segmentation
+
+<!-- def-prose-ok: a kind of task, not a quantity -->
+
+**Semantic segmentation** is the [classification](@lds:def-classification) of every pixel of an image:
+it assigns each pixel the [class](@lds:def-class) of the object that the pixel belongs to
+[@zhang2023dive, section 14.9; @wikipedia_image_segmentation].
+
+:::

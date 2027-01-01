@@ -1,0 +1,64 @@
+::: {#sol-down-up}
+
+Mixing up dark and light is more common.
+
+```{python}
+#| code-fold: show
+def train_labeler(make_net, seed, n_epochs=10):
+    # Adam on minibatches of 32 pictures, with every pixel's cross-entropy.
+    _ = torch.manual_seed(seed)
+    net = make_net()
+    weights = net.parameters()
+    optimizer = torch.optim.Adam(weights, lr=0.003)
+    n_pictures = len(pairs_train)
+    for _ in range(n_epochs):
+        for batch in torch.randperm(n_pictures).split(32):
+            optimizer.zero_grad()
+            scores = net(pairs_train[batch])
+            loss = loss_fn(scores, labels_train[batch])
+            loss.backward()
+            optimizer.step()
+    return net
+
+
+def find_mistakes(net):
+    # For each test pixel: are dark and light mixed up, or is the digit wrong?
+    with torch.no_grad():
+        guesses = net(pairs_test).argmax(dim=1)
+    shade_wrong = (guesses == LIGHT) != (labels_test == LIGHT)
+    digit_wrong = (guesses != labels_test) & ~shade_wrong
+    return shade_wrong, digit_wrong
+
+
+def mistake_rates(nets):
+    # Share of the test pixels with each kind of mistake, averaged over nets.
+    mistakes = [find_mistakes(net) for net in nets]
+    shade_rates = [shade.float().mean().item() for shade, _ in mistakes]
+    digit_rates = [digit.float().mean().item() for _, digit in mistakes]
+    return sum(shade_rates) / len(nets), sum(digit_rates) / len(nets)
+
+
+down_ups = [train_labeler(DownUp, seed) for seed in range(3)]
+down_up_shade, down_up_digit = mistake_rates(down_ups)
+print(f"dark or light wrong: {down_up_shade:.3f}")
+print(f"digit wrong: {down_up_digit:.3f}")
+```
+
+```{python}
+#| include: false
+# The prose says which kind of mistake is more common.
+assert down_up_shade > 1.5 * down_up_digit
+assert down_up_shade + down_up_digit < 0.5 * (1 - light_share)
+```
+
+[Averaged](@lads:def-mean) over three [random](@pds:def-random) starts,
+the [network](@lds:def-neural-network) mixes up dark and light at `r sprintf("%.1f%%", 100 * py$down_up_shade)` of the [test](@lds:def-test-set) pixels,
+and names the wrong digit at `r sprintf("%.1f%%", 100 * py$down_up_digit)`.
+It usually knows which digit it sees,
+but not exactly where the strokes are.
+`down` turns each $4 \times 4$ square of pixels into 64 numbers, <!-- check-term-links: allow: the shape, not a square matrix or a squared number -->
+which is room enough for 16 pixels.
+But the network has to learn to store the strokes there and to draw them again,
+and this [training](@lds:def-training) did not teach it to do so exactly.
+
+:::

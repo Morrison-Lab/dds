@@ -24,8 +24,8 @@ Convolution and pooling,"9.1, 9.3, 9.5","7.2, 7.3, 7.5","10.1, 10.2, 10.3",5,,cn
 Landmark convolutional architectures,9.11,"8.1, 8.2, 8.4, 8.6",11.5,6,,cnns,covered,GoogLeNet and DenseNet are only linked
 Transfer learning and fine-tuning,15.2,14.2,9.3,6,,cnns,covered,
 Object detection,,"14.3, 14.7, 14.8",10.5,9,,,link,"linked from cnns; a computer vision course teaches it; Prince's 10.5 is matched by its title (Applications), not read"
-Semantic segmentation,9.6,"14.9, 14.11",10.5,9,,,link,linked from cnns; a computer vision course teaches it
-"Upsampling, transposed convolution and U-Nets",9.5,14.10,10.4,,,,add,the networks here that output images are fully connected; no page explains a convolutional one
+Semantic segmentation,9.6,"14.9, 14.11",10.5,9,,cnns,link,defined in cnns with one small example; a computer vision course teaches the rest
+"Upsampling, transposed convolution and U-Nets",9.5,14.10,10.4,,,cnns,covered,linked from generative-models
 Style transfer and feature visualization,,14.12,,9,,"training-deep-networks, cnns",link,"saliency maps are covered; feature visualization is linked beside them, and style transfer from cnns"
 Adversarial examples,7.13,,notebook 20.4,9,,,add,"one short exercise after saliency maps, which already compute the gradient it needs"
 Recurrent networks and backpropagation through time,"10.2, 10.5","9.4, 9.7, 10.3",,7,Language Models and RNNs,rnns,covered,

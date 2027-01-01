@@ -1,0 +1,13 @@
+::: {#exr-grow-digit}
+
+#### Undoing max pooling
+
+<!-- no-figure: the picture of the result would give the answer away -->
+
+`max_pooled` is the $4 \times 4$ version of a digit from @fig-pooling-compare.
+The [layer](@lds:def-layer) `nn.ConvTranspose2d(1, 1, 2, stride=2, bias=False)` turns it into an $8 \times 8$ picture.
+Suppose that its four [weights](@lds:def-parameter) are all 1.
+
+Does the digit come back?
+
+:::

@@ -1,0 +1,55 @@
+::: {#exr-down-up}
+
+#### Two kinds of mistakes
+
+`DownUp` shrinks its [feature maps](@lds:def-feature-map) to a quarter of the picture's height and width, <!-- check-term-links: allow: the sides of a picture, not of a network -->
+then grows them back with a [transposed convolution](#def-transposed-convolution).
+
+```{python}
+#| code-fold: show
+class DownUp(nn.Module):
+    # Returns 11 numbers for each pixel of a picture.
+
+    def __init__(self, n_mix_in=16):
+        super().__init__()
+        self.first = nn.Conv2d(1, 16, 3, padding=1)
+        self.down = nn.Conv2d(16, 64, 4, stride=4)
+        self.middle = nn.Conv2d(64, 64, 3, padding=1)
+        self.up = nn.ConvTranspose2d(64, 16, 4, stride=4)
+        self.mix = nn.Conv2d(n_mix_in, 32, 3, padding=1)
+        self.answer = nn.Conv2d(32, 11, 1)
+
+    def shrink_and_grow(self, early):
+        small = self.down(early).relu()
+        small = self.middle(small).relu()
+        return self.up(small).relu()
+
+    def forward(self, x):
+        early = self.first(x).relu()
+        grown = self.shrink_and_grow(early)
+        mixed = self.mix(grown).relu()
+        return self.answer(mixed)
+
+
+down_up = DownUp()
+with torch.no_grad():
+    scores = down_up(pairs_test[:1])
+print("numbers for one picture:", tuple(scores.shape))
+```
+
+```{python}
+#| include: false
+# The first exercise of this section says that the network needs this shape.
+assert tuple(scores.shape) == (1, 11, 8, 16)
+```
+
+[Train](@lds:def-training) this [network](@lds:def-neural-network) to [label](@lds:def-output-variable) the pixels of `pairs_train`.
+It makes two kinds of mistakes on the [test](@lds:def-test-set) pictures:
+
+- it takes a dark pixel for a light one, or a light pixel for a dark one;
+- it sees that the pixel is dark,
+  but names the wrong digit.
+
+Which kind is more common?
+
+:::

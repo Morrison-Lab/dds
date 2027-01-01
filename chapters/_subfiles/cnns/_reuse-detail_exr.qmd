@@ -1,0 +1,11 @@
+::: {#exr-reuse-detail}
+
+#### Finding the lost detail
+
+<!-- no-figure: a diagram of the connection would give the answer away -->
+
+`mix` in `DownUp` reads only [feature maps](@lds:def-feature-map) that were shrunk and grown back.
+
+Which earlier [layer](@lds:def-layer) of the [network](@lds:def-neural-network) made maps that still show where the strokes are? <!-- check-term-links: allow: feature maps, linked above -->
+
+:::

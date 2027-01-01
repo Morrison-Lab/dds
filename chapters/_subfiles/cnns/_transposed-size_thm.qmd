@@ -1,0 +1,21 @@
+::: {#thm-transposed-size}
+
+#### A transposed convolution has $(n - 1) s + k$ output rows
+
+<!-- check-literal-math-letters: ignore-file: n, k and s are the sizes of the input and the filter and the stride, as in the DATA 471 notes -->
+
+A [transposed convolution](#def-transposed-convolution) with a $k \times k$ [filter](@lds:def-filter) and [stride](@lds:def-stride) $s \le k$
+turns $n$ rows into <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+
+$$
+(n - 1) s + k
+$$ {#eq-transposed-size}
+
+rows, and the same holds for columns. <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+
+:::
+
+::: proof
+By @sol-transposed-size. <!-- check-solution-citations: allow -->
+The columns follow by the same count. <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+:::

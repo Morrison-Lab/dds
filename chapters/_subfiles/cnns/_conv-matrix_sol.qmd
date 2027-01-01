@@ -1,0 +1,19 @@
+::: {#sol-conv-matrix}
+
+<!-- check-literal-math-letters: ignore-file: M is the matrix of this one example -->
+
+<!-- no-figure: the solution is a matrix -->
+
+The [filter](@lds:def-filter) fits at two positions, 2 apart,
+so the [output](@mcs:def-value) has 2 numbers.
+Each [row of $\matr{M}$](@lads:def-matrix-row) holds the filter at one of those positions, with zeros elsewhere:
+
+$$
+\dims{\matr{M}}{2 \times 5}
+= \sbmat{
+1 & 2 & 3 & 0 & 0 \\
+0 & 0 & 1 & 2 & 3
+}.
+$$ {#eq-conv-matrix}
+
+:::

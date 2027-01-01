@@ -1,0 +1,12 @@
+::: {#rem-shrink-then-grow}
+
+#### Reasons to shrink the grid first
+
+To name the digit at a pixel,
+a [network](@lds:def-neural-network) has to see most of the digit,
+not only the pixels nearby.
+Shrinking the [feature maps](@lds:def-feature-map) makes each [receptive field](#def-receptive-field) grow faster (@rem-receptive-field-growth).
+But each pixel of the picture needs an answer,
+so the network then has to make its feature maps larger again.
+
+:::
