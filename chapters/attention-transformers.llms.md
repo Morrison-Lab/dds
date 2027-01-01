@@ -938,7 +938,12 @@ print(n_params(transformer), n_params(gru_lm))
 
 > **NOTE:**
 >
-> Vaswani et al. [\[2\]](#ref-vaswani2017attention) introduced the Transformer. Bahdanau et al. [\[3\]](#ref-bahdanau2015neural) introduced attention for translation. The draft of Jurafsky and Martin [\[13\]](#ref-jurafsky2026slp) has chapters on Transformers and large language models.
+> - [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers [self-attention](#def-self-attention), encoders, decoders, and Transformers for images in chapter 12 [\[13, Ch. 12\]](#ref-prince2023understanding).
+> - [Chapter 11](https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html) of Zhang et al. [\[14\]](#ref-zhang2023dive) starts from averages weighted by similarity and ends with pretrained Transformers.
+> - [CS224N](https://web.stanford.edu/class/cs224n/) covers Transformers and pretraining in its third and fourth weeks [\[15\]](#ref-yang2026cs224n).
+> - The draft of Jurafsky and Martin [\[16\]](#ref-jurafsky2026slp) has chapters on Transformers and on the [language model](../chapters/language-models.llms.md#def-language-model)s built from them.
+> - Bahdanau et al. [\[3\]](#ref-bahdanau2015neural) introduced attention for translation.
+> - Vaswani et al. [\[2\]](#ref-vaswani2017attention) introduced the Transformer.
 
 # 7 References
 
@@ -991,6 +996,18 @@ PyTorch Contributors, “Torch.nn.TransformerEncoderLayer.” PyTorch documentat
 J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, “BERT: Pre-training of deep bidirectional transformers for language understanding,” in *Proceedings of the 2019 conference of the north American chapter of the association for computational linguistics: Human language technologies*, 2019, pp. 4171–4186. doi: [10.18653/v1/N19-1423](https://doi.org/10.18653/v1/N19-1423).
 
 \[13\]
+
+S. J. D. Prince, *Understanding deep learning*. MIT Press, 2023. Available: <https://udlbook.github.io/udlbook/>
+
+\[14\]
+
+A. Zhang, Z. C. Lipton, M. Li, and A. J. Smola, *Dive into deep learning*. Cambridge University Press, 2023. Available: <https://d2l.ai/>
+
+\[15\]
+
+D. Yang and Y. Choi, “CS224N: Natural language processing with deep learning, winter 2026.” Stanford University, course website, 2026. Available: <https://web.stanford.edu/class/cs224n/>
+
+\[16\]
 
 D. Jurafsky and J. H. Martin, “Speech and language processing.” Draft of the 3rd edition, August 19, 2026, 2026. Available: <https://web.stanford.edu/~jurafsky/slp3/>
 

@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25
+Last modified: 2027-01-01
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; this page covers the part of his module on recurrent networks that deals with training them, and with turning symbols into vectors. The section on [backpropagation through time](#def-bptt) moved here from the DATA 471 notes; the other exercises are new.
 
@@ -175,9 +175,9 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), in
 > print(pixel_acc)
 > ```
 >
->     0.3098827600479126
+>     0.6130653023719788
 >
-> It classifies only 31.0% of the test digits correctly, against 94.3% for the row reader of [Solution 2](#sol-rows). Both see every pixel, and the pixel reader trains for twice as many [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). What differs is the length of each sequence: 64 steps rather than 8. [Theorem 1](#thm-jacobian-bound) bounds how fast a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) can shrink or grow over that many steps.
+> It classifies only 61.3% of the test digits correctly, against 94.3% for the row reader of [Solution 2](#sol-rows). Both see every pixel, and the pixel reader trains for twice as many [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch). What differs is the length of each sequence: 64 steps rather than 8. [Theorem 1](#thm-jacobian-bound) bounds how fast a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) can shrink or grow over that many steps.
 
 # 3 Large gradients
 
@@ -219,7 +219,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), in
 > >
 > > Figure 1: The [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) before each [training step](../chapters/pytorch-basics.llms.md#def-training-step) of the pixel reader.
 >
-> The median [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) is 3.2, but the largest is 197, 62 times the median. 9% of the steps have a norm above 10. Over the last 100 steps the median norm is 1.7, and the reader ends at 31.0% test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy), 63.3 percentage points below the row reader of [Solution 2](#sol-rows).
+> The median [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) is 2.6, but the largest is 96, 37 times the median. 2% of the steps have a norm above 10. Over the last 100 steps the median norm is 3.6, and the reader ends at 61.3% test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy), 33.0 percentage points below the row reader of [Solution 2](#sol-rows).
 
 ## 3.2 Clipping
 
@@ -240,7 +240,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), in
 > print(clipped_acc)
 > ```
 >
->     0.6549413800239563
+>     0.6448911428451538
 >
 > Show code
 >
@@ -263,11 +263,11 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), in
 >
 >     clipping   none   to 1
 >     seed                  
->     1         0.310  0.655
->     2         0.446  0.675
->     3         0.655  0.673
+>     1         0.613  0.645
+>     2         0.685  0.650
+>     3         0.363  0.657
 >
-> With [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping), the pixel reader classifies 65.5% of the test digits correctly, against 31.0% without it. So in this run clipping helps. Over initialization [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed) 1 to 3, the clipped reader is ahead on 3 of the 3, with mean [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) 66.8% against 47.0% without clipping. Without clipping, the accuracies run from 31.0% to 65.5%, so one run cannot show which reader is better. [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) results differ between computers, so your accuracies may differ from the ones above. Clipping caps the size of each [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient), so no gradient [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) sees can be as large as the spikes of [Figure 1](#fig-grad-norms). The reader is still 28.8 percentage points below the row reader of [Solution 2](#sol-rows).
+> With [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping), the pixel reader classifies 64.5% of the test digits correctly, against 61.3% without it. So in this run clipping helps. Over initialization [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed) 1 to 3, the clipped reader is ahead on 2 of the 3, with mean [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) 65.0% against 55.4% without clipping. Without clipping, the accuracies run from 36.3% to 68.5%, so one run cannot show which reader is better. [Training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) results differ between computers, so your accuracies may differ from the ones above. Clipping caps the size of each [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient), so no gradient [Adam](https://morrison-lab.github.io/vcods/optimization-step-length.html#def-adam) sees can be as large as the spikes of [Figure 1](#fig-grad-norms). The reader is still 29.8 percentage points below the row reader of [Solution 2](#sol-rows).
 
 # 4 Backpropagation through time
 
@@ -827,9 +827,9 @@ print(v_h, v_x, sep="\n")
 > print(lstm_acc, max(lstm_norms))
 > ```
 >
->     0.7654941082000732 88.30604553222656
+>     0.8291457295417786 10.462657928466797
 >
-> Yes. The [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) classifies 76.5% of the test digits correctly, against 65.5% for the clipped pixel reader. Its [cell state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) $\vecf{c}_t$ changes only by the [gates’](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-gate) products and sums, with no squashing activation between one step and the next. So a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) can pass back along the cell state through many steps when the [forget gate](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) stays near 1 [\[11, Sec. 10.10.1\]](#ref-goodfellow2016deep). The LSTM’s largest gradient [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) during training was 88.3, smaller than the largest norm of the pixel reader of [Solution 3](#sol-pixels), 197.
+> Yes. The [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) classifies 82.9% of the test digits correctly, against 64.5% for the clipped pixel reader. Its [cell state](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) $\vecf{c}_t$ changes only by the [gates’](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-gate) products and sums, with no squashing activation between one step and the next. So a [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) can pass back along the cell state through many steps when the [forget gate](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) stays near 1 [\[11, Sec. 10.10.1\]](#ref-goodfellow2016deep). The LSTM’s largest gradient [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) during training was 10.5, smaller than the largest norm of the pixel reader of [Solution 3](#sol-pixels), 96.
 
 ## 6.2 Two gates instead of three
 
@@ -887,7 +887,7 @@ print(v_h, v_x, sep="\n")
 > print(gru_acc)
 > ```
 >
->     0.7989949584007263
+>     0.839195966720581
 >
 > Show code
 >
@@ -916,18 +916,26 @@ print(v_h, v_x, sep="\n")
 >
 >     layer    GRU   LSTM
 >     seed               
->     1      0.799  0.765
->     2      0.893  0.827
->     3      0.811  0.839
+>     1      0.839  0.829
+>     2      0.908  0.866
+>     3      0.804  0.779
 >
 > | [Layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) reading the pixels | [Gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping) | [Test](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-test-set) [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) |
 > |:---|:---|---:|
-> | `nn.RNN` | None | 31.0% |
-> | `nn.RNN` | To 1 | 65.5% |
-> | `nn.LSTM` | None | 76.5% |
-> | `nn.GRU` | None | 79.9% |
+> | `nn.RNN` | None | 61.3% |
+> | `nn.RNN` | To 1 | 64.5% |
+> | `nn.LSTM` | None | 82.9% |
+> | `nn.GRU` | None | 83.9% |
 >
-> The [GRU](#def-gru) reader classifies 79.9% of the test digits correctly, 3.4 percentage points above the [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) reader, with 75% as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) in its [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer). So in this run, yes: the two readers differ by 20 of the 597 test digits. Over initialization [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed) 1 to 3, the GRU reader is ahead on 2 of the 3, with mean accuracy 83.4% against 81.1% for the LSTM reader. Three runs are too few to settle which layer is better, and [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) results differ between computers. In the table’s runs, both gated readers beat the plain recurrent readers. On other tasks, Chung et al. [\[14\]](#ref-chung2014empirical) found neither gated layer consistently better than the other.
+> The [GRU](#def-gru) reader classifies 83.9% of the test digits correctly, 1.0 percentage points above the [LSTM](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-lstm) reader, with 75% as many [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) in its [recurrent layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-recurrent-layer). So in this run, yes: the two readers differ by 6 of the 597 test digits. Over initialization [random seeds](https://morrison-lab.github.io/sds/model-validation.html#def-random-seed) 1 to 3, the GRU reader is ahead on 3 of the 3, with mean accuracy 85.0% against 82.5% for the LSTM reader. Three runs are too few to settle which layer is better, and [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training) results differ between computers. In the table’s runs, both gated readers beat the plain recurrent readers. On other tasks, Chung et al. [\[14\]](#ref-chung2014empirical) found neither gated layer consistently better than the other.
+
+> **NOTE:**
+>
+> Two common designs join a pair of recurrent networks. A bidirectional network reads the input forward and backward. An encoder-decoder network reads one sequence and writes another, such as its translation.
+>
+> - The [DATA 471 notes](https://morrison-lab.github.io/lds/) define the [bidirectional recurrent network](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-bidirectional-rnn), which reads a sequence in both directions.
+> - Zhang et al. [\[15, Secs. 10.4, 10.6, 10.7\]](#ref-zhang2023dive) cover [bidirectional networks](https://d2l.ai/chapter_recurrent-modern/bi-rnn.html), the [encoder-decoder architecture](https://d2l.ai/chapter_recurrent-modern/encoder-decoder.html), and [machine translation](https://d2l.ai/chapter_recurrent-modern/seq2seq.html) with one.
+> - *Deep Learning* covers [both designs](https://www.deeplearningbook.org/contents/rnn.html) [\[11, Secs. 10.3, 10.4\]](#ref-goodfellow2016deep).
 
 # 7 Symbols as vectors
 
@@ -987,13 +995,22 @@ print(v_h, v_x, sep="\n")
 >
 >     tensor([ 3,  4,  4, 15]) torch.Size([4, 4]) True
 >
-> `nn.Embedding(27, 4)` is an [embedding layer](#def-embedding) for the 27 characters, with a $27 \times 4$ matrix `weight` [\[15\]](#ref-pytorch_embedding). It takes a [tensor](../chapters/pytorch-basics.llms.md#def-tensor) of whole-number indices, here the indices of the letters of `"deep"`, and returns one row of `weight` for each. For the 4 letters the result has [shape](../chapters/pytorch-basics.llms.md#def-shape) $4 \times 4$. The two `"e"`s get the same vector. The returned rows equal the rows of `embed.weight` at those indices.
+> `nn.Embedding(27, 4)` is an [embedding layer](#def-embedding) for the 27 characters, with a $27 \times 4$ matrix `weight` [\[16\]](#ref-pytorch_embedding). It takes a [tensor](../chapters/pytorch-basics.llms.md#def-tensor) of whole-number indices, here the indices of the letters of `"deep"`, and returns one row of `weight` for each. For the 4 letters the result has [shape](../chapters/pytorch-basics.llms.md#def-shape) $4 \times 4$. The two `"e"`s get the same vector. The returned rows equal the rows of `embed.weight` at those indices.
+
+> **NOTE:**
+>
+> - Zhang et al. [\[15, Secs. 15.1, 15.4, 15.5, 15.7\]](#ref-zhang2023dive) train [word2vec](https://d2l.ai/chapter_natural-language-processing-pretraining/word2vec-pretraining.html), explain [GloVe](https://d2l.ai/chapter_natural-language-processing-pretraining/glove.html), and [compare words](https://d2l.ai/chapter_natural-language-processing-pretraining/similarity-analogy.html) with pretrained GloVe vectors.
+> - [CS224N](https://web.stanford.edu/class/cs224n/)’s second lecture covers word vectors, with two sets of notes [\[17\]](#ref-yang2026cs224n).
 
 ## 7.2 Further reading
 
 > **NOTE:**
 >
-> *Deep Learning*’s [chapter 10](https://www.deeplearningbook.org/contents/rnn.html) covers recurrent networks, LSTMs and gradient clipping [\[11\]](#ref-goodfellow2016deep). Cho et al. [\[12\]](#ref-cho2014gru) introduced the GRU, and Chung et al. [\[14\]](#ref-chung2014empirical) compared it with the LSTM.
+> - Zhang et al. [\[15\]](#ref-zhang2023dive) cover [recurrent networks](https://d2l.ai/chapter_recurrent-neural-networks/index.html) in chapter 9 and [gated and deep ones](https://d2l.ai/chapter_recurrent-modern/index.html) in chapter 10.
+> - [CS231n](https://cs231n.stanford.edu/schedule.html) covers recurrent networks and image captioning in lecture 7 [\[18, lecture 7\]](#ref-adeli2026cs231n).
+> - *Deep Learning*’s [chapter 10](https://www.deeplearningbook.org/contents/rnn.html) covers recurrent networks, LSTMs, and [gradient clipping](../chapters/training-deep-networks.llms.md#def-gradient-clipping) [\[11, Ch. 10\]](#ref-goodfellow2016deep).
+> - Cho et al. [\[12\]](#ref-cho2014gru) introduced the [GRU](#def-gru).
+> - Chung et al. [\[14\]](#ref-chung2014empirical) compared the GRU with the LSTM.
 
 # 8 References
 
@@ -1055,6 +1072,18 @@ J. Chung, C. Gulcehre, K. Cho, and Y. Bengio, “Empirical evaluation of gated r
 
 \[15\]
 
+A. Zhang, Z. C. Lipton, M. Li, and A. J. Smola, *Dive into deep learning*. Cambridge University Press, 2023. Available: <https://d2l.ai/>
+
+\[16\]
+
 PyTorch Contributors, “Torch.nn.Embedding.” PyTorch documentation, 2026. Available: <https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html>
+
+\[17\]
+
+D. Yang and Y. Choi, “CS224N: Natural language processing with deep learning, winter 2026.” Stanford University, course website, 2026. Available: <https://web.stanford.edu/class/cs224n/>
+
+\[18\]
+
+F.-F. Li and E. Adeli, “CS231n: Deep learning for computer vision, spring 2026.” Stanford University, course website, 2026. Available: <https://cs231n.stanford.edu/>
 
 Back to top

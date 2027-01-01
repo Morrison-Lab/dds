@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26
+Last modified: 2027-01-01
 
 > **NOTE:**
 >
@@ -1162,7 +1162,7 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 > print(np.linalg.norm(x_rc), np.linalg.norm(h_plain_rc), np.linalg.norm(h_resid_rc))
 > ```
 >
->     2.3048861143232218 3.0444300019616162e-09 6.5117504592403
+>     2.3048861143232218 3.0444300019616166e-09 6.5117504592403
 >
 > The [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) has [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) 2.30. After 20 plain layers it has norm 3.0e-09: each layer shrank the signal, and little of the input survives. The residual stack still has norm 6.51, because every layer starts from its input and only adds a correction. The same holds for [gradients](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) going backward, since the identity path contributes a factor of $1$ at each layer.
 
@@ -1377,6 +1377,12 @@ $\sigmoid$ and [ReLU](../chapters/feedforward-networks.llms.md#def-relu) are two
 >
 > *Remark 2* (Shattered gradients). A [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) can be the right size and still be useless. Balduzzi and colleagues compared the gradients of [deep](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) rectifier [networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network) at nearby [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input). In a plain network the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between them falls like $2^{-L}$ with [depth](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-depth) $L$, until the gradient resembles white [noise](https://morrison-lab.github.io/lds/chapters/noise.html#def-noise). [Residual connections](#def-residual-connection) like those of [Definition 7](#def-residual-connection) slow this decay to $(3/4)^{L}$, and with [batch normalization](../chapters/normalization.llms.md#def-batch-norm) added the correlation falls only like $1/\sqrt{L}$ [\[13, Secs. 3.1–3.3\]](#ref-balduzzi2017shattered). Descent on such a gradient makes no consistent progress, and checking the gradient’s [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm), which catches vanishing and [exploding gradients](#def-exploding-gradient), does not catch this shattering.
 
+> **NOTE:**
+>
+> - [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers initialization in section 7.5 and residual networks in chapter 11 [\[14, Ch. 7, 11\]](#ref-prince2023understanding).
+> - [Section 5.4](https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html) of Zhang et al. [\[15\]](#ref-zhang2023dive) covers [vanishing gradient](../chapters/backpropagation.llms.md#def-vanishing-gradient)s, [exploding gradient](#def-exploding-gradient)s, and initialization.
+> - *Deep Learning*’s [chapter 8](https://www.deeplearningbook.org/contents/optimization.html) covers what makes a deep network hard to train and how to choose its starting weights [\[9, Secs. 8.2, 8.4\]](#ref-goodfellow2016deep).
+
 # 6 Gradients with respect to the input
 
 Back-propagation differentiates the [loss](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-loss-function) with respect to the *[weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter)*, but the chain rule works for any variable it is applied to. Run the same backward sweep one step further, across $\mnnwt$, and it returns the [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) with respect to the **[input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)**:
@@ -1393,7 +1399,7 @@ That [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#d
 
 > **NOTE:**
 >
-> **Example 7 (Which pixels decide a 3 versus an 8)** Scikit-learn’s `digits` data [\[14\]](#ref-pedregosa2011scikit) are $8 \times 8$ gray-scale images of handwritten digits. Fit a [logistic regression](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-logistic-regression) that tells 3s from 8s, and take one 8. The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of its [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) of “8” with respect to the 64 pixels is the [saliency map](#def-saliency-map) of [Definition 8](#def-saliency-map). For a logistic regression, $p = \sigmoidf{\dprod{\vw}{\vx} + b}$, so $\grad_{\vx}\, p = p(1 - p)\,\vw$:
+> **Example 7 (Which pixels decide a 3 versus an 8)** Scikit-learn’s `digits` data [\[16\]](#ref-pedregosa2011scikit) are $8 \times 8$ gray-scale images of handwritten digits. Fit a [logistic regression](https://morrison-lab.github.io/lds/chapters/logistic-regression.html#def-logistic-regression) that tells 3s from 8s, and take one 8. The [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient) of its [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) of “8” with respect to the 64 pixels is the [saliency map](#def-saliency-map) of [Definition 8](#def-saliency-map). For a logistic regression, $p = \sigmoidf{\dprod{\vw}{\vx} + b}$, so $\grad_{\vx}\, p = p(1 - p)\,\vw$:
 >
 > Show code
 >
@@ -1437,9 +1443,17 @@ That [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#d
 
 > **NOTE:**
 >
-> GeeksforGeeks explains [saliency maps](https://www.geeksforgeeks.org/machine-learning/what-is-saliency-map/) [\[15\]](#ref-gfg2021saliency).
+> GeeksforGeeks explains [saliency maps](https://www.geeksforgeeks.org/machine-learning/what-is-saliency-map/) [\[17\]](#ref-gfg2021saliency).
 
 A [saliency map](#def-saliency-map) costs one backward sweep and one extra [matrix-vector product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matvec-mult), because the computation already exists for [training](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-training).
+
+> **NOTE:**
+>
+> A small change to an input, chosen with the network’s [gradient](https://morrison-lab.github.io/lds/chapters/linear-regression-derivation.html#def-gradient), can make the network misread it. An input changed on purpose in this way is an adversarial example.
+>
+> - [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) has a notebook on [adversarial attacks](https://github.com/udlbook/udlbook/blob/main/Notebooks/Chap20/20_4_Adversarial_Attacks.ipynb) [\[14, Ch. 20\]](#ref-prince2023understanding).
+> - [CS231n](https://cs231n.stanford.edu/schedule.html) covers adversarial examples with feature visualization in lecture 9 [\[18, lecture 9\]](#ref-adeli2026cs231n).
+> - *Deep Learning*’s [section 7.13](https://www.deeplearningbook.org/contents/regularization.html) covers training a network on such inputs [\[9, Sec. 7.13\]](#ref-goodfellow2016deep).
 
 # 7 References
 
@@ -1497,10 +1511,22 @@ D. Balduzzi, M. Frean, L. Leary, J. P. Lewis, K. W.-D. Ma, and B. McWilliams, �
 
 \[14\]
 
-F. Pedregosa *et al.*, “Scikit-learn: Machine learning in Python,” *Journal of Machine Learning Research*, vol. 12, pp. 2825–2830, 2011, Available: <https://jmlr.org/papers/v12/pedregosa11a.html>
+S. J. D. Prince, *Understanding deep learning*. MIT Press, 2023. Available: <https://udlbook.github.io/udlbook/>
 
 \[15\]
 
+A. Zhang, Z. C. Lipton, M. Li, and A. J. Smola, *Dive into deep learning*. Cambridge University Press, 2023. Available: <https://d2l.ai/>
+
+\[16\]
+
+F. Pedregosa *et al.*, “Scikit-learn: Machine learning in Python,” *Journal of Machine Learning Research*, vol. 12, pp. 2825–2830, 2011, Available: <https://jmlr.org/papers/v12/pedregosa11a.html>
+
+\[17\]
+
 GeeksforGeeks, “What is saliency map?” GeeksforGeeks, tutorial article, 2021. Available: <https://www.geeksforgeeks.org/machine-learning/what-is-saliency-map/>
+
+\[18\]
+
+F.-F. Li and E. Adeli, “CS231n: Deep learning for computer vision, spring 2026.” Stanford University, course website, 2026. Available: <https://cs231n.stanford.edu/>
 
 Back to top

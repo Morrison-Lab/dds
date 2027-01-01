@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27
+Last modified: 2027-01-01
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; this page covers the part of his module on recurrent networks that deals with language modeling. The exercises are new.
 
@@ -79,13 +79,21 @@ print(text[:120])
 
 The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), of the first 100,000 characters of the [tiny Shakespeare text](https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt). Karpathy [\[1\]](#ref-karpathy2015charrnn) collected that text from Shakespeare’s plays. `tools/get-shakespeare.py` rebuilds the copy. The script keeps only the first 100,000 characters, the opening of *Coriolanus*, and changes nothing else. The copy has 61 distinct characters, counting capitals, punctuation, the space and the line break separately. `ids` numbers each character by its place in the sorted list `chars`. The first 90,000 characters are for training, and the remaining 10,000 are the [validation set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-validation-set).
 
+> **NOTE:**
+>
+> Text can be split into characters, into words, or into pieces of words called subwords [\[2, Ch. 2\]](#ref-jurafsky2026slp).
+>
+> - [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers tokens in section 12.1, and has a notebook on [tokenization](https://github.com/udlbook/udlbook/blob/main/Notebooks/Chap12/12_3_Tokenization.ipynb) [\[3, Sec. 12.1\]](#ref-prince2023understanding).
+> - [Section 15.6](https://d2l.ai/chapter_natural-language-processing-pretraining/subword-embedding.html) of Zhang et al. [\[4\]](#ref-zhang2023dive) builds byte pair encoding step by step.
+> - [CS224N](https://web.stanford.edu/class/cs224n/) has a guest lecture on tokenization and multilingual models [\[5\]](#ref-yang2026cs224n).
+
 # 2 Counting
 
 ## 2.1 The probability of a string
 
 > **NOTE:**
 >
-> **Definition 1 (Language model)** A **language model** gives, for each position $t$ in a sequence of symbols $x_1, \dots, x_n$, a probability distribution $\condPr{X_t = x}{x_1, \dots, x_{t-1}}$ over the symbol $x$ at that position, given the symbols before it [\[2, Sec. 12.4\]](#ref-goodfellow2016deep). The symbols, often called tokens, can be characters or words; these notes use characters.
+> **Definition 1 (Language model)** A **language model** gives, for each position $t$ in a sequence of symbols $x_1, \dots, x_n$, a probability distribution $\condPr{X_t = x}{x_1, \dots, x_{t-1}}$ over the symbol $x$ at that position, given the symbols before it [\[6, Sec. 12.4\]](#ref-goodfellow2016deep). The symbols, often called tokens, can be characters or words; these notes use characters.
 
 > **NOTE:**
 >
@@ -171,11 +179,11 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Definition 2 (Bigram model)** A **bigram model** is a [language model](#def-language-model) in which the distribution of each symbol depends only on the symbol before it [\[2, Sec. 12.4.1\]](#ref-goodfellow2016deep). Counting in a training text estimates it as
+> **Definition 2 (Bigram model)** A **bigram model** is a [language model](#def-language-model) in which the distribution of each symbol depends only on the symbol before it [\[6, Sec. 12.4.1\]](#ref-goodfellow2016deep). Counting in a training text estimates it as
 >
 > $$\Est{\Pr}\paren{X_t = b \given X_{t-1} = a} = \frac{N(a, b)}{N(a)},$$
 >
-> where $N(a, b)$ counts how often $a$ is followed by $b$, and $N(a)$ counts how often $a$ is followed by any symbol [\[3, Sec. 3.1.2\]](#ref-jurafsky2026slp).
+> where $N(a, b)$ counts how often $a$ is followed by $b$, and $N(a)$ counts how often $a$ is followed by any symbol [\[2, Sec. 3.1.2\]](#ref-jurafsky2026slp).
 
 > **NOTE:**
 >
@@ -262,7 +270,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 >
 > $$\Est{\Pr}\paren{X_t = b \given X_{t-1} = a} = \frac{N(a, b) + 1}{N(a) + K},$$
 >
-> so every pair gets a probability above 0, including pairs the training text never shows [\[3, Sec. 3.6.1\]](#ref-jurafsky2026slp).
+> so every pair gets a probability above 0, including pairs the training text never shows [\[2, Sec. 3.6.1\]](#ref-jurafsky2026slp).
 
 > **NOTE:**
 >
@@ -326,7 +334,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 >
 > **Definition 4 (Perplexity)**
 >
-> The **[perplexity](https://morrison-lab.github.io/itds/entropy.html#def-perplexity)** of a [language model](#def-language-model) on a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $x_1, \dots, x_n$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the average negative [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) per symbol [\[3, Sec. 3.3\]](#ref-jurafsky2026slp), [\[4\]](#ref-wiktionary_perplexity):
+> The **[perplexity](https://morrison-lab.github.io/itds/entropy.html#def-perplexity)** of a [language model](#def-language-model) on a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $x_1, \dots, x_n$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the average negative [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) per symbol [\[2, Sec. 3.3\]](#ref-jurafsky2026slp), [\[7\]](#ref-wiktionary_perplexity):
 >
 > $$\perplexity \eqdef \expf{-\avgtof{t}{n}{\logf{\condPr{X_t = x_t}{x_1, \dots, x_{t-1}}}}}.
 > \tag{2}$$
@@ -412,7 +420,7 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> *Remark 1* (Comparing two perplexities). A [perplexity](#def-perplexity) belongs to a [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) and a text together. Of two [language models](#def-language-model) that use the same symbols and are scored on the same text, the one with the lower perplexity gives that text the higher [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), by [Theorem 2](#thm-perplexity-root). Perplexities are comparable only between models with the same set of possible symbols [\[3, Sec. 3.3\]](#ref-jurafsky2026slp). So the perplexity of a model of characters says nothing about whether it beats a model of words.
+> *Remark 1* (Comparing two perplexities). A [perplexity](#def-perplexity) belongs to a [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) and a text together. Of two [language models](#def-language-model) that use the same symbols and are scored on the same text, the one with the lower perplexity gives that text the higher [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), by [Theorem 2](#thm-perplexity-root). Perplexities are comparable only between models with the same set of possible symbols [\[2, Sec. 3.3\]](#ref-jurafsky2026slp). So the perplexity of a model of characters says nothing about whether it beats a model of words.
 
 ## 3.2 Longer contexts
 
@@ -485,11 +493,11 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> **Definition 5 (**$n$-gram model) An $n$-gram model is a [language model](#def-language-model) in which the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of each symbol depends only on the $n - 1$ symbols before it [\[2, Sec. 12.4.1\]](#ref-goodfellow2016deep). Counting in a training text estimates it as
+> **Definition 5 (**$n$-gram model) An $n$-gram model is a [language model](#def-language-model) in which the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of each symbol depends only on the $n - 1$ symbols before it [\[6, Sec. 12.4.1\]](#ref-goodfellow2016deep). Counting in a training text estimates it as
 >
 > $$\Est{\Pr}\paren{X_t = b \given x_{t-n+1}, \dots, x_{t-1}} = \frac{N(x_{t-n+1}, \dots, x_{t-1}, b)}{N(x_{t-n+1}, \dots, x_{t-1})},$$
 >
-> where the numerator counts how often the $n - 1$ symbols are followed by $b$, and the denominator counts how often they are followed by any symbol [\[3, Sec. 3.1.2\]](#ref-jurafsky2026slp). With $n = 2$ it is the [bigram model](#def-bigram-model), and with $n = 3$ it is called a trigram model.
+> where the numerator counts how often the $n - 1$ symbols are followed by $b$, and the denominator counts how often they are followed by any symbol [\[2, Sec. 3.1.2\]](#ref-jurafsky2026slp). With $n = 2$ it is the [bigram model](#def-bigram-model), and with $n = 3$ it is called a trigram model.
 
 > **NOTE:**
 >
@@ -519,7 +527,8 @@ The exercises use a local copy, [`data/shakespeare.txt`](data/shakespeare.txt), 
 
 > **NOTE:**
 >
-> *Deep Learning*’s [section 12.4](https://www.deeplearningbook.org/contents/applications.html) covers $n$-gram and neural language models [\[2\]](#ref-goodfellow2016deep).
+> - [Section 9.3](https://d2l.ai/chapter_recurrent-neural-networks/language-model.html) of Zhang et al. [\[4\]](#ref-zhang2023dive) covers [language model](#def-language-model)s that count words, and [perplexity](#def-perplexity).
+> - *Deep Learning*’s [section 12.4](https://www.deeplearningbook.org/contents/applications.html) covers language models that count words, and neural ones [\[6, Sec. 12.4\]](#ref-goodfellow2016deep).
 
 # 4 A recurrent language model
 
@@ -658,7 +667,7 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Definition 6 (Teacher forcing)** **Teacher forcing** trains a recurrent [language model](#def-language-model) on a text by feeding it the true text as input, and asking it at each position for the next symbol of the same text [\[2, Sec. 10.2.1\]](#ref-goodfellow2016deep). The targets are the inputs moved one position on. The model never reads its own predictions during training.
+> **Definition 6 (Teacher forcing)** **Teacher forcing** trains a recurrent [language model](#def-language-model) on a text by feeding it the true text as input, and asking it at each position for the next symbol of the same text [\[6, Sec. 10.2.1\]](#ref-goodfellow2016deep). The targets are the inputs moved one position on. The model never reads its own predictions during training.
 
 > **NOTE:**
 >
@@ -782,7 +791,7 @@ print(make_lm())
 
 > **NOTE:**
 >
-> Karpathy [\[5\]](#ref-karpathy2015unreasonable) trains character-level recurrent language models on Shakespeare, Wikipedia and source code, and shows what they write.
+> Karpathy [\[8\]](#ref-karpathy2015unreasonable) trains character-level recurrent language models on Shakespeare, Wikipedia and source code, and shows what they write.
 
 ## 5.2 The most likely character
 
@@ -841,7 +850,7 @@ print(make_lm())
 
 > **NOTE:**
 >
-> **Definition 7 (Greedy decoding)** **Greedy decoding** generates text from a [language model](#def-language-model) by taking the most likely next symbol at every step [\[3, Sec. 7.6.1\]](#ref-jurafsky2026slp). It draws nothing [at random](https://morrison-lab.github.io/pds/notation.html#def-random), so one [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) and one prompt always give the same text.
+> **Definition 7 (Greedy decoding)** **Greedy decoding** generates text from a [language model](#def-language-model) by taking the most likely next symbol at every step [\[2, Sec. 7.6.1\]](#ref-jurafsky2026slp). It draws nothing [at random](https://morrison-lab.github.io/pds/notation.html#def-random), so one [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) and one prompt always give the same text.
 
 > **NOTE:**
 >
@@ -860,6 +869,11 @@ print(make_lm())
 >     'the the the the the t'
 >
 > With the [bigram model](#def-bigram-model) of [Example 3](#exm-bigram-model), [greedy decoding](#def-greedy-decoding) from `t` repeats 4 characters forever. That [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) looks only at the last character, so the text starts to loop as soon as any character comes back.
+
+> **NOTE:**
+>
+> - [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) has a notebook on [decoding strategies](https://github.com/udlbook/udlbook/blob/main/Notebooks/Chap12/12_4_Decoding_Strategies.ipynb) [\[3, Ch. 12\]](#ref-prince2023understanding).
+> - [Section 10.8](https://d2l.ai/chapter_recurrent-modern/beam-search.html) of Zhang et al. [\[4\]](#ref-zhang2023dive) covers beam search, which keeps several candidate texts at each step instead of one.
 
 ## 5.3 Temperature
 
@@ -923,12 +937,12 @@ print(make_lm())
 >
 > **Definition 8 (Temperature)**
 >
-> Let $\vz$ be the [vector](https://morrison-lab.github.io/lads/#def-vector) of a [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model)’s [logits](../chapters/feedforward-networks.llms.md#def-logits) for the next symbol. Sampling at **temperature** $T > 0$ draws symbol $i$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_i(T)$, from the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of $\vz / T$ [\[6\]](#ref-wiktionary_temperature):
+> Let $\vz$ be the [vector](https://morrison-lab.github.io/lads/#def-vector) of a [model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model)’s [logits](../chapters/feedforward-networks.llms.md#def-logits) for the next symbol. Sampling at **temperature** $T > 0$ draws symbol $i$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_i(T)$, from the [softmax](https://morrison-lab.github.io/lds/chapters/multiclass-logistic-regression.html#def-softmax) of $\vz / T$ [\[9\]](#ref-wiktionary_temperature):
 >
 > $$p_i(T) \eqdef \softmaxf{\vz / T}_i.
 > \tag{6}$$
 >
-> Hinton et al. [\[7, Sec. 2\]](#ref-hinton2015distilling) use this softmax with temperature $T$, and note that a higher $T$ gives a softer distribution. At $T = 1$ sampling uses the model’s own distribution.
+> Hinton et al. [\[10, Sec. 2\]](#ref-hinton2015distilling) use this softmax with temperature $T$, and note that a higher $T$ gives a softer distribution. At $T = 1$ sampling uses the model’s own distribution.
 
 > **NOTE:**
 >
@@ -1121,7 +1135,7 @@ print(make_lm())
 > >
 > > Figure 4: [Probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the [network](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-neural-network)’s three most likely characters after the prompt, at [temperatures](#def-temperature) from 0.01 to 1.
 >
-> In [Figure 4](#fig-temperature-zero), the most likely character has nearly all the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at the lowest [temperature](#def-temperature). Sampling then nearly always takes the same character as [greedy decoding](#def-greedy-decoding) [\[3, Sec. 7.6.3\]](#ref-jurafsky2026slp).
+> In [Figure 4](#fig-temperature-zero), the most likely character has nearly all the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at the lowest [temperature](#def-temperature). Sampling then nearly always takes the same character as [greedy decoding](#def-greedy-decoding) [\[2, Sec. 7.6.3\]](#ref-jurafsky2026slp).
 
 > **NOTE:**
 >
@@ -1181,25 +1195,37 @@ A. Karpathy, “Char-rnn: Multi-layer recurrent neural networks for character-le
 
 \[2\]
 
-I. Goodfellow, Y. Bengio, and A. Courville, *Deep learning*. MIT Press, 2016. Available: <https://www.deeplearningbook.org/>
+D. Jurafsky and J. H. Martin, “Speech and language processing.” Draft of the 3rd edition, August 19, 2026, 2026. Available: <https://web.stanford.edu/~jurafsky/slp3/>
 
 \[3\]
 
-D. Jurafsky and J. H. Martin, “Speech and language processing.” Draft of the 3rd edition, August 19, 2026, 2026. Available: <https://web.stanford.edu/~jurafsky/slp3/>
+S. J. D. Prince, *Understanding deep learning*. MIT Press, 2023. Available: <https://udlbook.github.io/udlbook/>
 
 \[4\]
 
-Wiktionary contributors, “Perplexity — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/perplexity>
+A. Zhang, Z. C. Lipton, M. Li, and A. J. Smola, *Dive into deep learning*. Cambridge University Press, 2023. Available: <https://d2l.ai/>
 
 \[5\]
 
-A. Karpathy, “The unreasonable effectiveness of recurrent neural networks.” Blog post, 2015. Available: <https://karpathy.github.io/2015/05/21/rnn-effectiveness/>
+D. Yang and Y. Choi, “CS224N: Natural language processing with deep learning, winter 2026.” Stanford University, course website, 2026. Available: <https://web.stanford.edu/class/cs224n/>
 
 \[6\]
 
-Wiktionary contributors, “Temperature — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/temperature>
+I. Goodfellow, Y. Bengio, and A. Courville, *Deep learning*. MIT Press, 2016. Available: <https://www.deeplearningbook.org/>
 
 \[7\]
+
+Wiktionary contributors, “Perplexity — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/perplexity>
+
+\[8\]
+
+A. Karpathy, “The unreasonable effectiveness of recurrent neural networks.” Blog post, 2015. Available: <https://karpathy.github.io/2015/05/21/rnn-effectiveness/>
+
+\[9\]
+
+Wiktionary contributors, “Temperature — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/temperature>
+
+\[10\]
 
 G. Hinton, O. Vinyals, and J. Dean, “Distilling the knowledge in a neural network.” 2015. Available: <https://arxiv.org/abs/1503.02531>
 

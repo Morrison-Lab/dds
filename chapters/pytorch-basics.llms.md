@@ -594,7 +594,9 @@ All code in these notes, and in the homework, uses PyTorch [\[1\]](#ref-paszke20
 
 > **NOTE:**
 >
-> PyTorch’s [tensors tutorial](https://docs.pytorch.org/tutorials/beginner/basics/tensorqs_tutorial.html) shows more ways to make, index and combine tensors. Its notes on [broadcasting](https://docs.pytorch.org/docs/stable/notes/broadcasting.html) give the rules for an operation on two tensors of different [shapes](#def-shape).
+> - PyTorch’s [tensors tutorial](https://docs.pytorch.org/tutorials/beginner/basics/tensorqs_tutorial.html) shows more ways to make, index, and combine tensors.
+> - PyTorch’s notes on [broadcasting](https://docs.pytorch.org/docs/stable/notes/broadcasting.html) give the rules for an operation on two tensors of different [shapes](#def-shape).
+> - Zhang et al. [\[4, Secs. 2.1, 2.5, 6.7\]](#ref-zhang2023dive) cover [tensors](https://d2l.ai/chapter_preliminaries/ndarray.html), [automatic differentiation](https://d2l.ai/chapter_preliminaries/autograd.html), and [GPUs](https://d2l.ai/chapter_builders-guide/use-gpu.html).
 
 # 3 Automatic differentiation
 
@@ -1081,5 +1083,9 @@ E. Alpaydin and C. Kaynak, “Optical recognition of handwritten digits.” UCI 
 \[3\]
 
 I. Goodfellow, Y. Bengio, and A. Courville, *Deep learning*. MIT Press, 2016. Available: <https://www.deeplearningbook.org/>
+
+\[4\]
+
+A. Zhang, Z. C. Lipton, M. Li, and A. J. Smola, *Dive into deep learning*. Cambridge University Press, 2023. Available: <https://d2l.ai/>
 
 Back to top

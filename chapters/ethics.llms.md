@@ -645,10 +645,12 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> - Mitchell et al. [\[2\]](#ref-mitchell2019model) proposed model cards.
-> - Gebru et al. [\[14\]](#ref-gebru2021datasheets) proposed datasheets.
+> - [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers value alignment, misuse, and a case study in chapter 21 [\[16, Ch. 21\]](#ref-prince2023understanding).
+> - [Section 4.7](https://d2l.ai/chapter_linear-classification/environment-and-distribution-shift.html) of Zhang et al. [\[17\]](#ref-zhang2023dive) covers data that change between training and use, and fairness and accountability.
+> - Mitchell et al. [\[2\]](#ref-mitchell2019model) proposed [model card](#def-model-card)s.
+> - Gebru et al. [\[14\]](#ref-gebru2021datasheets) proposed [datasheet](#def-datasheet)s.
 > - Carlini et al. [\[9\]](#ref-carlini2021extracting) extracted training data from GPT-2.
-> - Patterson et al. [\[10\]](#ref-patterson2021carbon) estimated the energy and carbon cost of training large language models.
+> - Patterson et al. [\[10\]](#ref-patterson2021carbon) estimated the energy and carbon cost of training [large language model](../chapters/applications.llms.md#def-large-language-model)s.
 
 # 6 References
 
@@ -711,5 +713,13 @@ T. Gebru *et al.*, “Datasheets for datasets.” 2021. Available: <https://arxi
 \[15\]
 
 Wiktionary contributors, “Datasheet — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/datasheet>
+
+\[16\]
+
+S. J. D. Prince, *Understanding deep learning*. MIT Press, 2023. Available: <https://udlbook.github.io/udlbook/>
+
+\[17\]
+
+A. Zhang, Z. C. Lipton, M. Li, and A. J. Smola, *Dive into deep learning*. Cambridge University Press, 2023. Available: <https://d2l.ai/>
 
 Back to top

@@ -480,9 +480,9 @@ The exercises use the same digits, split and network as the [feedforward network
 > print(backprop_seconds, difference_seconds, fd_gap)
 > ```
 >
->     0.00034287980000158313 0.02725456200005283 0.00042344233952462673
+>     0.0007284259499897416 0.06226362200004587 0.00042344233952462673
 >
-> One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took 0.34 milliseconds, for every parameter of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network). Finite differences for only the 320 entries of $\mnnwtof{2}$ took 27 milliseconds, 79 times as long, and agree with backpropagation only to within 0.00042, mostly because rounding error in the loss is divided by the small step. Timings vary from run to run; the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
+> One forward and backward pass over the [training set](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-training-set) took 0.73 milliseconds, for every parameter of the [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network). Finite differences for only the 320 entries of $\mnnwtof{2}$ took 62 milliseconds, 85 times as long, and agree with backpropagation only to within 0.00042, mostly because rounding error in the loss is divided by the small step. Timings vary from run to run; the ratio grows with the number of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter).
 
 > **NOTE:**
 >
@@ -701,7 +701,9 @@ The exercises use the same digits, split and network as the [feedforward network
 
 > **NOTE:**
 >
-> *Deep Learning*’s [section 6.5](https://www.deeplearningbook.org/contents/mlp.html) covers [backpropagation](#def-backpropagation) on general [computational graph](#def-computational-graph)s [\[1, Sec. 6.5\]](#ref-goodfellow2016deep).
+> - [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) works through a toy example before the general algorithm in chapter 7 [\[5, Ch. 7\]](#ref-prince2023understanding).
+> - [Section 5.3](https://d2l.ai/chapter_multilayer-perceptrons/backprop.html) of Zhang et al. [\[6\]](#ref-zhang2023dive) derives the backward pass of a network with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer).
+> - *Deep Learning*’s [section 6.5](https://www.deeplearningbook.org/contents/mlp.html) covers [backpropagation](#def-backpropagation) on general [computational graph](#def-computational-graph)s [\[1, Sec. 6.5\]](#ref-goodfellow2016deep).
 
 # 6 References
 
@@ -720,5 +722,13 @@ D. E. Rumelhart, G. E. Hinton, and R. J. Williams, “Learning representations b
 \[4\]
 
 X. Glorot and Y. Bengio, “Understanding the difficulty of training deep feedforward neural networks,” in *Proceedings of the thirteenth international conference on artificial intelligence and statistics*, in Proceedings of machine learning research, vol. 9. PMLR, 2010, pp. 249–256. Available: <https://proceedings.mlr.press/v9/glorot10a.html>
+
+\[5\]
+
+S. J. D. Prince, *Understanding deep learning*. MIT Press, 2023. Available: <https://udlbook.github.io/udlbook/>
+
+\[6\]
+
+A. Zhang, Z. C. Lipton, M. Li, and A. J. Smola, *Dive into deep learning*. Cambridge University Press, 2023. Available: <https://d2l.ai/>
 
 Back to top

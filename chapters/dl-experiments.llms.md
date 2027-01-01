@@ -740,7 +740,10 @@ The exercises use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits
 
 > **NOTE:**
 >
-> The [Deep Learning Tuning Playbook](https://github.com/google-research/tuning_playbook) [\[2\]](#ref-godbole2023playbook) is the source of this lecture’s vocabulary, and covers choosing a batch size and a starting configuration as well. *Deep Learning*’s [chapter 11](https://www.deeplearningbook.org/contents/guidelines.html) covers manual and automatic hyperparameter search [\[4, Sec. 11.4\]](#ref-goodfellow2016deep).
+> - [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers choosing hyperparameters in section 8.5 [\[4, Sec. 8.5\]](#ref-prince2023understanding).
+> - The [Deep Learning Tuning Playbook](https://github.com/google-research/tuning_playbook) [\[2\]](#ref-godbole2023playbook) is the source of the names scientific, nuisance, and fixed hyperparameters, and covers choosing a batch size and a starting configuration as well.
+> - [Chapter 19](https://d2l.ai/chapter_hyperparameter-optimization/index.html) of Zhang et al. [\[5\]](#ref-zhang2023dive) covers search methods that stop poor settings early.
+> - *Deep Learning*’s [chapter 11](https://www.deeplearningbook.org/contents/guidelines.html) covers manual and automatic hyperparameter search, and how to find out why a network does not learn [\[6, Secs. 11.4, 11.5\]](#ref-goodfellow2016deep).
 
 # 7 References
 
@@ -757,6 +760,14 @@ V. Godbole, G. E. Dahl, J. Gilmer, C. J. Shallue, and Z. Nado, “Deep learning 
 PyTorch Contributors, “Reproducibility.” PyTorch documentation, 2026. Available: <https://docs.pytorch.org/docs/stable/notes/randomness.html>
 
 \[4\]
+
+S. J. D. Prince, *Understanding deep learning*. MIT Press, 2023. Available: <https://udlbook.github.io/udlbook/>
+
+\[5\]
+
+A. Zhang, Z. C. Lipton, M. Li, and A. J. Smola, *Dive into deep learning*. Cambridge University Press, 2023. Available: <https://d2l.ai/>
+
+\[6\]
 
 I. Goodfellow, Y. Bengio, and A. Courville, *Deep learning*. MIT Press, 2016. Available: <https://www.deeplearningbook.org/>
 

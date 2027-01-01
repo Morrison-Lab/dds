@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25
+Last modified: 2027-01-01
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission. His course has no module on these topics, so this page is new, exercises included.
 
@@ -149,6 +149,12 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 >
 > *Remark 1* (Spending a compute budget). For a fixed number of FLOPs, a larger model sees fewer tokens. Hoffmann et al. [\[5\]](#ref-hoffmann2022training) trained over 400 [language model](../chapters/language-models.llms.md#def-language-model)s to find the best split, and found that the number of [parameter](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter)s and the number of tokens should grow equally: each doubling of model size should come with a doubling of the tokens. Chinchilla’s 20 tokens per parameter follow that rule, and it outperformed Gopher, a model 4 times its size trained with the same compute on fewer tokens [\[5\]](#ref-hoffmann2022training).
 
+> **NOTE:**
+>
+> - Zhang et al. [\[7, Secs. 11.9, 13.5\]](#ref-zhang2023dive) cover [how loss falls with scale](https://d2l.ai/chapter_attention-mechanisms-and-transformers/large-pretraining-transformers.html) and [training on several GPUs](https://d2l.ai/chapter_computational-performance/multiple-gpus.html).
+> - [CS231n](https://cs231n.stanford.edu/schedule.html) covers large-scale distributed training in lecture 11 [\[8, lecture 11\]](#ref-adeli2026cs231n).
+> - [CS224N](https://web.stanford.edu/class/cs224n/) covers the scaling, systems, and data of pretraining in its fourth week [\[9\]](#ref-yang2026cs224n).
+
 ## 2.3 Tasks from the prompt
 
 > **NOTE:**
@@ -205,7 +211,7 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 
 > **NOTE:**
 >
-> **Definition 3 (Low-rank adaptation (LoRA))** **Low-rank adaptation**, or **LoRA**, adapts a [pretrained](../chapters/attention-transformers.llms.md#def-pretraining) [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt$ by keeping $\mnnwt$ fixed and learning an $m \times r$ matrix $\matr{B}$ and an $r \times n$ matrix $\matr{A}$, where $\mnnwt$ is $m \times n$ and the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) $r$ is much smaller than $m$ and $n$. The adapted layer [maps](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\vx$ to $\mnnwt \vx + \matr{B}\matr{A}\vx$ [\[7, Sec. 4.1\]](#ref-hu2022lora). $\matr{B}$ starts at zero, so the adapted network starts as the pretrained one. Hu et al. [\[7\]](#ref-hu2022lora) also scale $\matr{B}\matr{A}\vx$ by a constant.
+> **Definition 3 (Low-rank adaptation (LoRA))** **Low-rank adaptation**, or **LoRA**, adapts a [pretrained](../chapters/attention-transformers.llms.md#def-pretraining) [layer](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) with weight [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mnnwt$ by keeping $\mnnwt$ fixed and learning an $m \times r$ matrix $\matr{B}$ and an $r \times n$ matrix $\matr{A}$, where $\mnnwt$ is $m \times n$ and the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) $r$ is much smaller than $m$ and $n$. The adapted layer [maps](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\vx$ to $\mnnwt \vx + \matr{B}\matr{A}\vx$ [\[10, Sec. 4.1\]](#ref-hu2022lora). $\matr{B}$ starts at zero, so the adapted network starts as the pretrained one. Hu et al. [\[10\]](#ref-hu2022lora) also scale $\matr{B}\matr{A}\vx$ by a constant.
 
 > **NOTE:**
 >
@@ -261,15 +267,21 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 > print(lora_count, lora_acc, full_count_digits, full_acc, fresh_acc)
 > ```
 >
->     2560 0.8911222815513611 19210 0.9045225977897644 0.9195979833602905
+>     2560 0.8944723606109619 19210 0.9045225977897644 0.9195979833602905
 >
-> `base` is an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 256 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit), trained on the 1,000 training digits. It classifies 96% of the validation digits correctly, but only 44% of the same digits mirrored left to right. [LoRA](#def-lora) with [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) 8 on its first layer trains 2,560 numbers on 200 mirrored digits, and raises the [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) on the mirrored validation digits to 89%. [Fine-tuning](../chapters/cnns.llms.md#def-fine-tuning) all 19,210 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) on the same images reaches 90%. A new network trained on the 200 mirrored digits alone reaches 92%, so in this run the first training gains this small network nothing. LoRA pays off where a [pretrained](../chapters/attention-transformers.llms.md#def-pretraining) model is too large to copy and train for each task: Hu et al. [\[7\]](#ref-hu2022lora) report that, for GPT-3, it cuts the trainable parameters by a factor of 10,000.
+> `base` is an [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) with one [hidden layer](../chapters/feedforward-networks.llms.md#def-hidden-layer) of 256 [ReLU](../chapters/feedforward-networks.llms.md#def-relu) [units](../chapters/feedforward-networks.llms.md#def-unit), trained on the 1,000 training digits. It classifies 96% of the validation digits correctly, but only 44% of the same digits mirrored left to right. [LoRA](#def-lora) with [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) 8 on its first layer trains 2,560 numbers on 200 mirrored digits, and raises the [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) on the mirrored validation digits to 89%. [Fine-tuning](../chapters/cnns.llms.md#def-fine-tuning) all 19,210 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) on the same images reaches 90%. A new network trained on the 200 mirrored digits alone reaches 92%, so in this run the first training gains this small network nothing. LoRA pays off where a [pretrained](../chapters/attention-transformers.llms.md#def-pretraining) model is too large to copy and train for each task: Hu et al. [\[10\]](#ref-hu2022lora) report that, for GPT-3, it cuts the trainable parameters by a factor of 10,000.
 
 ## 3.2 Following instructions
 
 > **NOTE:**
 >
-> *Remark 2* (From predicting text to following instructions). A [pretrained](../chapters/attention-transformers.llms.md#def-pretraining) [language model](../chapters/language-models.llms.md#def-language-model) continues text; it does not answer a question just because it is asked one. Ouyang et al. [\[8\]](#ref-ouyang2022training) [fine-tune](../chapters/cnns.llms.md#def-fine-tuning) GPT-3 in two stages to follow instructions. First they train it on prompts paired with answers that people wrote. Then people rank several of the model’s answers to each prompt, a second network learns to predict those rankings, and [reinforcement learning](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-reinforcement) trains the model toward answers that the second network rates highly. The second stage is reinforcement learning from human feedback, or RLHF.
+> *Remark 2* (From predicting text to following instructions). A [pretrained](../chapters/attention-transformers.llms.md#def-pretraining) [language model](../chapters/language-models.llms.md#def-language-model) continues text; it does not answer a question just because it is asked one. Ouyang et al. [\[11\]](#ref-ouyang2022training) [fine-tune](../chapters/cnns.llms.md#def-fine-tuning) GPT-3 in two stages to follow instructions. First they train it on prompts paired with answers that people wrote. Then people rank several of the model’s answers to each prompt, a second network learns to predict those rankings, and [reinforcement learning](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-reinforcement) trains the model toward answers that the second network rates highly. The second stage is reinforcement learning from human feedback, or RLHF.
+
+> **NOTE:**
+>
+> - [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers reinforcement learning in chapter 19 [\[12, Ch. 19\]](#ref-prince2023understanding).
+> - [Chapter 17](https://d2l.ai/chapter_reinforcement-learning/index.html) of Zhang et al. [\[7\]](#ref-zhang2023dive) introduces reinforcement learning up to Q-learning.
+> - [CS224N](https://web.stanford.edu/class/cs224n/) covers instruction tuning, human feedback, prompting, retrieval, agents, and reasoning in its fourth to seventh weeks [\[9\]](#ref-yang2026cs224n).
 
 # 4 Speech
 
@@ -334,11 +346,11 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 > >
 > > Figure 1: A recording of the word “seven” and its [spectrogram](#def-spectrogram), on a log scale.
 >
-> [`data/7_jackson_0.wav`](data/7_jackson_0.wav) is one speaker saying “seven”, from the Free Spoken Digit Dataset [\[9\]](#ref-jackson2018fsdd). It holds 3,457 readings at 8,000 a second, 0.43 seconds. Windows of 256 readings, each starting 64 readings after the one before, give a [spectrogram](#def-spectrogram) with 129 frequency rows and 55 time columns. Frequencies below 1,000 hertz hold 93% of the recording’s power, in a few bright bands during the two vowels.
+> [`data/7_jackson_0.wav`](data/7_jackson_0.wav) is one speaker saying “seven”, from the Free Spoken Digit Dataset [\[13\]](#ref-jackson2018fsdd). It holds 3,457 readings at 8,000 a second, 0.43 seconds. Windows of 256 readings, each starting 64 readings after the one before, give a [spectrogram](#def-spectrogram) with 129 frequency rows and 55 time columns. Frequencies below 1,000 hertz hold 93% of the recording’s power, in a few bright bands during the two vowels.
 
 > **NOTE:**
 >
-> *Remark 3* (Spectrograms in speech recognition). Whisper, a speech recognizer, turns each recording into a [spectrogram](#def-spectrogram) on the mel scale, which spaces its rows more finely at low frequencies than at high ones, with 80 rows and one column every 10 milliseconds. An encoder of [Transformer block](../chapters/attention-transformers.llms.md#def-transformer-block)s reads the [spectrogram](#def-spectrogram), and a decoder writes out the text [\[10, Sec. 2.2\]](#ref-radford2023robust).
+> *Remark 3* (Spectrograms in speech recognition). Whisper, a speech recognizer, turns each recording into a [spectrogram](#def-spectrogram) on the mel scale, which spaces its rows more finely at low frequencies than at high ones, with 80 rows and one column every 10 milliseconds. An encoder of [Transformer block](../chapters/attention-transformers.llms.md#def-transformer-block)s reads the [spectrogram](#def-spectrogram), and a decoder writes out the text [\[14, Sec. 2.2\]](#ref-radford2023robust).
 
 # 5 Vision
 
@@ -375,7 +387,7 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 
 > **NOTE:**
 >
-> **Definition 5 (Vision Transformer (ViT))** A **vision Transformer**, or **ViT**, cuts an image into square patches, maps each patch to a vector with one linear layer, adds a learned [positional encoding](../chapters/attention-transformers.llms.md#def-positional-encoding), and passes the sequence through [Transformer block](../chapters/attention-transformers.llms.md#def-transformer-block)s [\[11, Sec. 3.1\]](#ref-dosovitskiy2021image). A classifier then reads one vector summarizing the sequence.
+> **Definition 5 (Vision Transformer (ViT))** A **vision Transformer**, or **ViT**, cuts an image into square patches, maps each patch to a vector with one linear layer, adds a learned [positional encoding](../chapters/attention-transformers.llms.md#def-positional-encoding), and passes the sequence through [Transformer block](../chapters/attention-transformers.llms.md#def-transformer-block)s [\[15, Sec. 3.1\]](#ref-dosovitskiy2021image). A classifier then reads one vector summarizing the sequence.
 
 > **NOTE:**
 >
@@ -417,15 +429,21 @@ One exercise and two examples use the 1,797 digits of [`data/optdigits-test.csv`
 > print(vit_count, vit_acc)
 > ```
 >
->     18090 0.9179229736328125
+>     18090 0.9313232898712158
 >
-> `TinyViT` is a [vision Transformer](#def-vision-transformer) with 2 [Transformer block](../chapters/attention-transformers.llms.md#def-transformer-block)s of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 32, 18,090 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) in all. It averages the block outputs over the sequence before its last linear layer, rather than reading a special extra vector as Dosovitskiy et al. [\[11\]](#ref-dosovitskiy2021image) do. Trained for 30 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) on the 1,000 training digits, it classifies 92% of the validation digits correctly. Dosovitskiy et al. [\[11, Sec. 4.3\]](#ref-dosovitskiy2021image) find that ResNets, convolutional networks, do better than [ViT](#def-vision-transformer)s when both are first trained on small sets of labelled images, and ViTs do better after first training on the 303 million labelled images of JFT-300M.
+> `TinyViT` is a [vision Transformer](#def-vision-transformer) with 2 [Transformer block](../chapters/attention-transformers.llms.md#def-transformer-block)s of [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width) 32, 18,090 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter) in all. It averages the block outputs over the sequence before its last linear layer, rather than reading a special extra vector as Dosovitskiy et al. [\[15\]](#ref-dosovitskiy2021image) do. Trained for 30 [epochs](https://morrison-lab.github.io/lds/chapters/gradient-descent-practice.html#def-epoch) on the 1,000 training digits, it classifies 93% of the validation digits correctly. Dosovitskiy et al. [\[15, Sec. 4.3\]](#ref-dosovitskiy2021image) find that ResNets, convolutional networks, do better than [ViT](#def-vision-transformer)s when both are first trained on small sets of labelled images, and ViTs do better after first training on the 303 million labelled images of JFT-300M.
 
 ## 5.2 Further reading
 
 > **NOTE:**
 >
-> Brown et al. [\[4\]](#ref-brown2020language) introduced few-shot prompting with GPT-3, Hu et al. [\[7\]](#ref-hu2022lora) LoRA, Radford et al. [\[10\]](#ref-radford2023robust) Whisper, and Dosovitskiy et al. [\[11\]](#ref-dosovitskiy2021image) the vision Transformer.
+> - [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers GPT-3 in section 12.7 and Transformers for images in section 12.10 [\[12, Secs. 12.7, 12.10\]](#ref-prince2023understanding).
+> - Zhang et al. [\[7, Secs. 11.8, 11.9\]](#ref-zhang2023dive) cover [Transformers for vision](https://d2l.ai/chapter_attention-mechanisms-and-transformers/vision-transformer.html) and [large-scale pretraining](https://d2l.ai/chapter_attention-mechanisms-and-transformers/large-pretraining-transformers.html).
+> - [CS231n](https://cs231n.stanford.edu/schedule.html) covers models that join vision and language in lecture 16 [\[8, lecture 16\]](#ref-adeli2026cs231n).
+> - Brown et al. [\[4\]](#ref-brown2020language) introduced few-shot prompting with GPT-3.
+> - Dosovitskiy et al. [\[15\]](#ref-dosovitskiy2021image) introduced the [vision Transformer](#def-vision-transformer).
+> - Hu et al. [\[10\]](#ref-hu2022lora) introduced [LoRA](#def-lora).
+> - Radford et al. [\[14\]](#ref-radford2023robust) introduced Whisper.
 
 # 6 References
 
@@ -455,21 +473,37 @@ J. Kaplan *et al.*, “Scaling laws for neural language models.” 2020. Availab
 
 \[7\]
 
-E. J. Hu *et al.*, “LoRA: Low-rank adaptation of large language models,” in *International conference on learning representations*, 2022. Available: <https://arxiv.org/abs/2106.09685>
+A. Zhang, Z. C. Lipton, M. Li, and A. J. Smola, *Dive into deep learning*. Cambridge University Press, 2023. Available: <https://d2l.ai/>
 
 \[8\]
 
-L. Ouyang *et al.*, “Training language models to follow instructions with human feedback.” 2022. Available: <https://arxiv.org/abs/2203.02155>
+F.-F. Li and E. Adeli, “CS231n: Deep learning for computer vision, spring 2026.” Stanford University, course website, 2026. Available: <https://cs231n.stanford.edu/>
 
 \[9\]
 
-Z. Jackson *et al.*, “Free spoken digit dataset (FSDD).” GitHub repository, release v1.0.10, 2018. doi: [10.5281/zenodo.1342401](https://doi.org/10.5281/zenodo.1342401).
+D. Yang and Y. Choi, “CS224N: Natural language processing with deep learning, winter 2026.” Stanford University, course website, 2026. Available: <https://web.stanford.edu/class/cs224n/>
 
 \[10\]
 
-A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and I. Sutskever, “Robust speech recognition via large-scale weak supervision,” in *Proceedings of the 40th international conference on machine learning*, in Proceedings of machine learning research, vol. 202. 2023, pp. 28492–28518. Available: <https://proceedings.mlr.press/v202/radford23a.html>
+E. J. Hu *et al.*, “LoRA: Low-rank adaptation of large language models,” in *International conference on learning representations*, 2022. Available: <https://arxiv.org/abs/2106.09685>
 
 \[11\]
+
+L. Ouyang *et al.*, “Training language models to follow instructions with human feedback.” 2022. Available: <https://arxiv.org/abs/2203.02155>
+
+\[12\]
+
+S. J. D. Prince, *Understanding deep learning*. MIT Press, 2023. Available: <https://udlbook.github.io/udlbook/>
+
+\[13\]
+
+Z. Jackson *et al.*, “Free spoken digit dataset (FSDD).” GitHub repository, release v1.0.10, 2018. doi: [10.5281/zenodo.1342401](https://doi.org/10.5281/zenodo.1342401).
+
+\[14\]
+
+A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and I. Sutskever, “Robust speech recognition via large-scale weak supervision,” in *Proceedings of the 40th international conference on machine learning*, in Proceedings of machine learning research, vol. 202. 2023, pp. 28492–28518. Available: <https://proceedings.mlr.press/v202/radford23a.html>
+
+\[15\]
 
 A. Dosovitskiy *et al.*, “An image is worth 16x16 words: Transformers for image recognition at scale,” in *International conference on learning representations*, 2021. Available: <https://arxiv.org/abs/2010.11929>
 

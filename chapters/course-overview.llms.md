@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25
+Last modified: 2027-01-01
 
 The order of topics in these notes follows Brian Hutchinson’s CSCI 481/581, used with his permission. The handwritten-digit exercises, the history and the road ahead are new.
 
@@ -560,6 +560,16 @@ The code in these notes, and in the homework, is Python with PyTorch [\[12\]](#r
 
 These notes build on [lds](https://morrison-lab.github.io/lds/), the [machine learning](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-machine-learning) notes for this course’s prerequisite, and link to its definitions rather than repeating them. Its chapters on [gradient descent](https://morrison-lab.github.io/lds/chapters/gradient-descent.html), [logistic regression](https://morrison-lab.github.io/lds/chapters/logistic-regression.html), [neural networks](https://morrison-lab.github.io/lds/chapters/neural-nets.html) and [backpropagation](https://morrison-lab.github.io/lds/chapters/backpropagation.html) are the ones these notes lean on most.
 
+## 5.3 Further reading
+
+> **NOTE:**
+>
+> - [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) introduces the field and its ethics in chapter 1 [\[13, Ch. 1\]](#ref-prince2023understanding).
+> - [Chapter 1](https://d2l.ai/chapter_introduction/index.html) of Zhang et al. [\[14\]](#ref-zhang2023dive) works from everyday examples to the parts of a learning problem.
+> - *Deep Learning*’s [chapter 1](https://www.deeplearningbook.org/contents/intro.html) tells the history of the field up to 2016 [\[2, Ch. 1\]](#ref-goodfellow2016deep).
+> - Stanford’s [CS231n](https://cs231n.stanford.edu/schedule.html) teaches deep learning through computer vision, and posts its slides [\[15\]](#ref-adeli2026cs231n).
+> - Stanford’s [CS224N](https://web.stanford.edu/class/cs224n/) teaches deep learning through natural language processing, and posts its slides and notes [\[16\]](#ref-yang2026cs224n).
+
 # References
 
 \[1\]
@@ -609,5 +619,21 @@ M. Minsky and S. Papert, *Perceptrons: An introduction to computational geometry
 \[12\]
 
 A. Paszke *et al.*, “PyTorch: An imperative style, high-performance deep learning library,” in *Advances in neural information processing systems*, 2019. Available: <https://arxiv.org/abs/1912.01703>
+
+\[13\]
+
+S. J. D. Prince, *Understanding deep learning*. MIT Press, 2023. Available: <https://udlbook.github.io/udlbook/>
+
+\[14\]
+
+A. Zhang, Z. C. Lipton, M. Li, and A. J. Smola, *Dive into deep learning*. Cambridge University Press, 2023. Available: <https://d2l.ai/>
+
+\[15\]
+
+F.-F. Li and E. Adeli, “CS231n: Deep learning for computer vision, spring 2026.” Stanford University, course website, 2026. Available: <https://cs231n.stanford.edu/>
+
+\[16\]
+
+D. Yang and Y. Choi, “CS224N: Natural language processing with deep learning, winter 2026.” Stanford University, course website, 2026. Available: <https://web.stanford.edu/class/cs224n/>
 
 Back to top

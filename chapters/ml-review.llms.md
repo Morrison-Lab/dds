@@ -457,7 +457,9 @@ The math these pieces rest on, derivatives and gradients, matrices, and probabil
 
 > **NOTE:**
 >
-> Chapter 5 of *Deep Learning*, [Machine Learning Basics](https://www.deeplearningbook.org/contents/ml.html), reviews these pieces at more length [\[3, Ch. 5\]](#ref-goodfellow2016deep).
+> - [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) reviews supervised learning in chapter 2, loss functions in chapter 5, and measuring performance in chapter 8 [\[3, Ch. 2, 5, 8\]](#ref-prince2023understanding).
+> - Zhang et al. [\[4, Secs. 3.6, 4.6\]](#ref-zhang2023dive) cover generalization for [regression](https://d2l.ai/chapter_linear-regression/generalization.html) and for [classification](https://d2l.ai/chapter_linear-classification/generalization-classification.html).
+> - Chapter 5 of *Deep Learning*, [Machine Learning Basics](https://www.deeplearningbook.org/contents/ml.html), reviews these pieces at more length [\[5, Ch. 5\]](#ref-goodfellow2016deep).
 
 # References
 
@@ -470,6 +472,14 @@ E. Alpaydin and C. Kaynak, “Optical recognition of handwritten digits.” UCI 
 C. Zhang, S. Bengio, M. Hardt, B. Recht, and O. Vinyals, “Understanding deep learning requires rethinking generalization,” in *International conference on learning representations*, 2017. Available: <https://arxiv.org/abs/1611.03530>
 
 \[3\]
+
+S. J. D. Prince, *Understanding deep learning*. MIT Press, 2023. Available: <https://udlbook.github.io/udlbook/>
+
+\[4\]
+
+A. Zhang, Z. C. Lipton, M. Li, and A. J. Smola, *Dive into deep learning*. Cambridge University Press, 2023. Available: <https://d2l.ai/>
+
+\[5\]
 
 I. Goodfellow, Y. Bengio, and A. Courville, *Deep learning*. MIT Press, 2016. Available: <https://www.deeplearningbook.org/>
 

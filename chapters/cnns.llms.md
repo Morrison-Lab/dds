@@ -7,7 +7,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26
+Last modified: 2027-01-01
 
 Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which follow it with his permission; this page covers his module on convolutional networks. The exercises are new.
 
@@ -671,10 +671,10 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 >
 > | Network | Test [accuracy](https://morrison-lab.github.io/lds/chapters/first-model.html#def-accuracy) | Shifted test accuracy |
 > |:---|---:|---:|
-> | Convolutional | 98.8% | 81.1% |
+> | Convolutional | 99.0% | 80.7% |
 > | [MLP](../chapters/feedforward-networks.llms.md#def-feedforward-network) | 96.1% | 44.4% |
 >
-> The MLP loses more: 51.8 percentage points, against 17.8 for the convolutional network. The MLP has a separate weight for each pixel. A stroke that moves to a new column meets weights trained on other strokes. The [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) are [translation equivariant](#def-equivariance). They find the same strokes one column over. The [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer is not translation equivariant ([Example 3](#exm-equivariance)). The last linear layer has a separate weight for each pooled position, as the MLP has for each pixel.
+> The MLP loses more: 51.8 percentage points, against 18.3 for the convolutional network. The MLP has a separate weight for each pixel. A stroke that moves to a new column meets weights trained on other strokes. The [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) are [translation equivariant](#def-equivariance). They find the same strokes one column over. The [pooling](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-pooling) layer is not translation equivariant ([Example 3](#exm-equivariance)). The last linear layer has a separate weight for each pooled position, as the MLP has for each pixel.
 
 # 5 Architectures
 
@@ -925,6 +925,15 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 >
 > The deeper ResNets use blocks like `bottleneck` [\[3, Sec. 4.1\]](#ref-he2016resnet). A [one-by-one convolution](#def-one-by-one-convolution) cuts 256 [channels](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-channel) to 64, a $3 \times 3$ [convolutional layer](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) works on those 64, and another one-by-one convolution restores 256. `plain_pair` stacks two $3 \times 3$ [layers](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-layer) on all 256 channels instead. Both read and return 256 channels. Neither has [biases](https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-affine-offset). The bottleneck has 69,632 [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), and the pair has 1,179,648, about 17 times as many.
 
+> **NOTE:**
+>
+> A convolutional network can do more than give one label to a whole image. Object detection draws a box around each object in an image and labels the object, and semantic segmentation labels every pixel.
+>
+> - [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers layers that make a grid larger again in section 10.4 [\[9, Sec. 10.4\]](#ref-prince2023understanding).
+> - Zhang et al. [\[10, Secs. 14.3, 14.9, 14.10, 14.12\]](#ref-zhang2023dive) cover [object detection](https://d2l.ai/chapter_computer-vision/bounding-box.html), [semantic segmentation](https://d2l.ai/chapter_computer-vision/semantic-segmentation-and-dataset.html), [transposed convolution](https://d2l.ai/chapter_computer-vision/transposed-conv.html), and [style transfer](https://d2l.ai/chapter_computer-vision/neural-style.html).
+> - [CS231n](https://cs231n.stanford.edu/schedule.html) covers object detection and segmentation in lecture 9 [\[11, lecture 9\]](#ref-adeli2026cs231n).
+> - *Deep Learning*’s [section 9.6](https://www.deeplearningbook.org/contents/convnets.html) covers networks whose output is a grid of labels [\[4, Sec. 9.6\]](#ref-goodfellow2016deep).
+
 # 6 Starting from another task
 
 ## 6.1 Few labels
@@ -1052,7 +1061,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Definition 5 (Transfer learning)** **Transfer learning** uses what a network learned on one task to start learning another task, usually one with far fewer labelled examples [\[4, Sec. 15.2\]](#ref-goodfellow2016deep). One common form keeps the early layers of a network trained on the first task, and trains a new last layer for the second. Networks trained on ImageNet are often reused this way: their first layers find edge-like patterns that are useful for many kinds of images [\[9\]](#ref-yosinski2014transferable).
+> **Definition 5 (Transfer learning)** **Transfer learning** uses what a network learned on one task to start learning another task, usually one with far fewer labelled examples [\[4, Sec. 15.2\]](#ref-goodfellow2016deep). One common form keeps the early layers of a network trained on the first task, and trains a new last layer for the second. Networks trained on ImageNet are often reused this way: their first layers find edge-like patterns that are useful for many kinds of images [\[12\]](#ref-yosinski2014transferable).
 
 > **NOTE:**
 >
@@ -1139,7 +1148,7 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 
 > **NOTE:**
 >
-> **Definition 6 (Fine-tuning)** **Fine-tuning** is [transfer learning](#def-transfer-learning) that trains every layer on the second task, starting from the weights learned on the first, rather than keeping the early layers fixed [\[9\]](#ref-yosinski2014transferable).
+> **Definition 6 (Fine-tuning)** **Fine-tuning** is [transfer learning](#def-transfer-learning) that trains every layer on the second task, starting from the weights learned on the first, rather than keeping the early layers fixed [\[12\]](#ref-yosinski2014transferable).
 
 > **NOTE:**
 >
@@ -1163,13 +1172,18 @@ The exercises use the UCI optical digits [\[1\]](#ref-alpaydin1998optdigits), fr
 >
 >     learning rates: [0.005, 0.05]
 >
-> [Solution 15](#sol-fine-tune) ran [fine-tuning](#def-fine-tuning) with one [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) for every layer. A PyTorch optimizer also takes a list of groups of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), each with its own options [\[10\]](#ref-pytorch_optim). `optimizer` here would move the reused [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with learning rate 0.005 and the new last layer with learning rate 0.05.
+> [Solution 15](#sol-fine-tune) ran [fine-tuning](#def-fine-tuning) with one [learning rate](https://morrison-lab.github.io/lds/chapters/gradient-descent.html#def-learning-rate) for every layer. A PyTorch optimizer also takes a list of groups of [parameters](https://morrison-lab.github.io/lds/chapters/big-ideas.html#def-parameter), each with its own options [\[13\]](#ref-pytorch_optim). `optimizer` here would move the reused [convolutional layers](https://morrison-lab.github.io/lds/chapters/cnn-rnn.html#def-convolutional-layer) with learning rate 0.005 and the new last layer with learning rate 0.05.
 
 ## 6.4 Further reading
 
 > **NOTE:**
 >
-> *Deep Learning*’s [chapter 9](https://www.deeplearningbook.org/contents/convnets.html) covers convolutional networks [\[4\]](#ref-goodfellow2016deep). Dumoulin and Visin [\[11\]](#ref-dumoulin2016guide) work through convolution arithmetic with diagrams. Yosinski et al. [\[9\]](#ref-yosinski2014transferable) measure how well each layer of an ImageNet network transfers to a new task.
+> - [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) builds from one-dimensional to two-dimensional convolutions in chapter 10 [\[9, Ch. 10\]](#ref-prince2023understanding).
+> - Zhang et al. [\[10\]](#ref-zhang2023dive) cover [convolutional networks](https://d2l.ai/chapter_convolutional-neural-networks/index.html) in chapter 7, [later architectures](https://d2l.ai/chapter_convolutional-modern/index.html) in chapter 8, and [fine-tuning](https://d2l.ai/chapter_computer-vision/fine-tuning.html) in chapter 14.
+> - [CS231n](https://cs231n.stanford.edu/schedule.html) covers convolutional networks and their architectures in lectures 5 and 6, and learning image features without labels in lecture 12 [\[11\]](#ref-adeli2026cs231n).
+> - *Deep Learning*’s [chapter 9](https://www.deeplearningbook.org/contents/convnets.html) covers convolutional networks [\[4, Ch. 9\]](#ref-goodfellow2016deep).
+> - Dumoulin and Visin [\[14\]](#ref-dumoulin2016guide) work through convolution arithmetic with diagrams.
+> - Yosinski et al. [\[12\]](#ref-yosinski2014transferable) measure how well each layer of an ImageNet network transfers to a new task.
 
 # 7 References
 
@@ -1207,13 +1221,25 @@ M. Lin, Q. Chen, and S. Yan, “Network in network,” in *International confere
 
 \[9\]
 
-J. Yosinski, J. Clune, Y. Bengio, and H. Lipson, “How transferable are features in deep neural networks?” in *Advances in neural information processing systems*, 2014. Available: <https://arxiv.org/abs/1411.1792>
+S. J. D. Prince, *Understanding deep learning*. MIT Press, 2023. Available: <https://udlbook.github.io/udlbook/>
 
 \[10\]
 
-PyTorch Contributors, “Torch.optim.” PyTorch documentation, 2026. Available: <https://docs.pytorch.org/docs/stable/optim.html>
+A. Zhang, Z. C. Lipton, M. Li, and A. J. Smola, *Dive into deep learning*. Cambridge University Press, 2023. Available: <https://d2l.ai/>
 
 \[11\]
+
+F.-F. Li and E. Adeli, “CS231n: Deep learning for computer vision, spring 2026.” Stanford University, course website, 2026. Available: <https://cs231n.stanford.edu/>
+
+\[12\]
+
+J. Yosinski, J. Clune, Y. Bengio, and H. Lipson, “How transferable are features in deep neural networks?” in *Advances in neural information processing systems*, 2014. Available: <https://arxiv.org/abs/1411.1792>
+
+\[13\]
+
+PyTorch Contributors, “Torch.optim.” PyTorch documentation, 2026. Available: <https://docs.pytorch.org/docs/stable/optim.html>
+
+\[14\]
 
 V. Dumoulin and F. Visin, “A guide to convolution arithmetic for deep learning.” 2016. Available: <https://arxiv.org/abs/1603.07285>
 
