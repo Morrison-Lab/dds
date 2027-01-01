@@ -8,12 +8,12 @@
 
 ```{python}
 #| code-fold: true
-#| fig-alt: "Two rows of three test pictures, each of two digits side by side, with a mark on every pixel that a network labels wrong. The top row shows the mistakes of DownUp, and the bottom row those of UNet on the same pictures. Over the three pictures, DownUp has more crosses, for ink confused with blank paper, than UNet, and they lie along the edges of the strokes."
+#| fig-alt: "Two rows of three test pictures, each of two digits side by side, with a mark on every pixel that a network labels wrong. The top row shows the mistakes of DownUp, and the bottom row those of UNet on the same pictures. Over the three pictures, DownUp has more crosses, for dark and light mixed up, than UNet, and they lie along the edges of the strokes."
 def draw_mistakes(ax, net, index):
     # Mark each mislabeled pixel of one test picture.
-    ink_wrong, digit_wrong = find_mistakes(net)
+    shade_wrong, digit_wrong = find_mistakes(net)
     ax.imshow(pairs_test[index, 0], cmap="gray_r", vmin=0, vmax=2)
-    marks = [(ink_wrong, "x", "#b2182b"), (digit_wrong, "o", "#2166ac")]
+    marks = [(shade_wrong, "x", "#b2182b"), (digit_wrong, "o", "#2166ac")]
     for wrong, marker, color in marks:
         rows, columns = torch.nonzero(wrong[index], as_tuple=True)
         ax.scatter(columns, rows, marker=marker, color=color, s=22)
@@ -43,7 +43,7 @@ assert down_up_crosses > unet_crosses
 ```
 
 Mistakes of two [networks](@lds:def-neural-network) on three [test](@lds:def-test-set) pictures:
-a red cross for ink confused with blank paper,
+a red cross where dark and light are mixed up,
 and a blue circle for the wrong digit. <!-- check-term-links: allow: the shape of a mark in the figure -->
 
 :::

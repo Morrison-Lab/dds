@@ -6,8 +6,9 @@
 
 `UNet` has a connection from `first` to `mix` that skips the [layers](@lds:def-layer) between them.
 It is called a skip connection, <!-- check-term-links: allow: the other meaning of the name, which the next line tells apart -->
-and so is a [residual connection](training-deep-networks.qmd#def-residual-connection).
-The two combine the earlier and the later values in different ways:
+which is also another name for a [residual connection](training-deep-networks.qmd#def-residual-connection).
+Despite the shared name,
+the two combine the earlier and the later values in different ways:
 
 - a residual connection adds them, <!-- check-term-links: allow: the operation of its linked definition -->
   so both must have the same number of [channels](@lds:def-channel);

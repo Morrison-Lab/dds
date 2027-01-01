@@ -7,8 +7,9 @@ It reads a [vector](@lads:def-column-vector) of numbers instead of a grid.
 
 ```{python}
 #| code-fold: show
-# One picture, with one channel, and one vector of numbers.
+# One filter, from one channel to one channel.
 line_filter = torch.tensor([[[1.0, 2.0, 3.0]]])
+# One input with one channel.
 z = torch.tensor([[[2.0, 3.0]]])
 spread = nn.functional.conv_transpose1d(z, line_filter, stride=2)
 print(spread)

@@ -4,24 +4,24 @@
 
 ```{python}
 #| code-fold: show
-BLANK = 10
+LIGHT = 10
 
 
 def pair_digits(images, classes, seed):
     # Put a second digit, chosen at random, to the right of each digit,
-    # and label every pixel with its digit, or BLANK if it is under half dark.
+    # and label every pixel with its digit, or LIGHT if its value is under 0.5.
     generator = torch.Generator().manual_seed(seed)
     n_images = len(images)
     right = torch.randperm(n_images, generator=generator)
     pictures = torch.cat([images, images[right]], dim=3)
     left_classes = classes.reshape(-1, 1, 1).expand(-1, 8, 8)
     pixel_classes = torch.cat([left_classes, left_classes[right]], dim=2)
-    return pictures, torch.where(pictures[:, 0] >= 0.5, pixel_classes, BLANK)
+    return pictures, torch.where(pictures[:, 0] >= 0.5, pixel_classes, LIGHT)
 
 
 pairs_train, labels_train = pair_digits(x_train, y_train, seed=0)
 pairs_test, labels_test = pair_digits(x_test, y_test, seed=1)
-blank_share = (labels_test == BLANK).float().mean().item()
+light_share = (labels_test == LIGHT).float().mean().item()
 print("pictures:", tuple(pairs_train.shape))
 print("labels:", tuple(labels_train.shape))
 ```
@@ -30,15 +30,15 @@ print("labels:", tuple(labels_train.shape))
 
 ```{python}
 #| code-fold: true
-#| fig-alt: "Two panels for one picture of two handwritten digits side by side, 8 rows by 16 columns. The left panel shows the picture in gray. The right panel shows its labels: each dark pixel holds the number of its digit, one number in the left half and one in the right half, and the blank pixels are empty."
+#| fig-alt: "Two panels for one picture of two handwritten digits side by side, 8 rows by 16 columns. The left panel shows the picture in gray. The right panel shows its labels: each dark pixel holds the number of its digit, one number in the left half and one in the right half, and the light pixels are empty."
 def draw_labels(ax, labels):
-    # Write each pixel's digit in its cell, and leave blank pixels empty.
-    ax.imshow(labels != BLANK, cmap="Blues", vmin=0, vmax=3);
+    # Write each pixel's digit in its cell, and leave light pixels empty.
+    ax.imshow(labels != LIGHT, cmap="Blues", vmin=0, vmax=3);
     style = {"ha": "center", "va": "center", "fontsize": 8}
     for row in range(labels.shape[0]):
         for column in range(labels.shape[1]):
             label = labels[row, column].item()
-            if label != BLANK:
+            if label != LIGHT:
                 ax.text(column, row, f"{label}", **style);
 
 
@@ -57,7 +57,7 @@ plt.show()
 #| include: false
 # The alt text says that each half holds one digit, and that the two differ.
 for half in [labels_test[0, :, :8], labels_test[0, :, 8:]]:
-    assert half[half != BLANK].unique().numel() == 1
+    assert half[half != LIGHT].unique().numel() == 1
 assert labels_test[0, :, :8].min() != labels_test[0, :, 8:].min()
 ```
 
@@ -68,8 +68,10 @@ A [test](@lds:def-test-set) picture and the [label](@lds:def-output-variable) of
 `pair_digits()` puts two digits side by side
 and gives each pixel a [label](@lds:def-output-variable),
 as [semantic segmentation](#def-semantic-segmentation) needs.
+`pair_digits()` treats values of at least 0.5 as dark,
+and all others as light, pale gray included.
 @fig-pixel-labels shows one picture:
-each dark pixel holds its digit, and the blank pixels are left empty.
-Of the pixels in the [test](@lds:def-test-set) pictures, `r sprintf("%.0f%%", 100 * py$blank_share)` are blank.
+each dark pixel holds its digit, and the light pixels are left empty.
+Of the pixels in the [test](@lds:def-test-set) pictures, `r sprintf("%.0f%%", 100 * py$light_share)` are light.
 
 :::

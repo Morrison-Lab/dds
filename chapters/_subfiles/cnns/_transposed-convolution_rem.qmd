@@ -7,7 +7,9 @@
 A [transposed convolution](#def-transposed-convolution) is sometimes called a deconvolution.
 That word also names the inverse of a [convolution](@lds:def-convolution), <!-- check-term-links: allow: a way to undo it, not an inverse matrix -->
 which is not what a transposed convolution computes [@dumoulin2016guide, section 4.2].
-In @exr-transpose-product, $\matr{M} \tprod{\matr{M}}{\vz}$ is not $\vz$: <!-- check-macro-expansions: allow: the product of a matrix, its transpose, and a vector, not an outer product -->
+If the transposed convolution undid the convolution of @exr-conv-matrix,
+then the convolution of its [output](@mcs:def-value) would be its [input](@pds:def-input) again.
+But in @exr-transpose-product, $\matr{M} \tprod{\matr{M}}{\vz}$ is not $\vz$: <!-- check-macro-expansions: allow: the product of a matrix, its transpose, and a vector, not an outer product -->
 its first number is $1 \times 2 + 2 \times 4 + 3 \times 9 = 37$, not 2.
 
 :::

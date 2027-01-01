@@ -1,6 +1,6 @@
 ::: {#sol-down-up}
 
-Confusing ink with blank paper is more common.
+Mixing up dark and light is more common.
 
 ```{python}
 #| code-fold: show
@@ -22,37 +22,37 @@ def train_labeler(make_net, seed, n_epochs=10):
 
 
 def find_mistakes(net):
-    # For each test pixel: is ink confused with blank, and is the digit wrong?
+    # For each test pixel: are dark and light mixed up, or is the digit wrong?
     with torch.no_grad():
         guesses = net(pairs_test).argmax(dim=1)
-    ink_wrong = (guesses == BLANK) != (labels_test == BLANK)
-    digit_wrong = (guesses != labels_test) & ~ink_wrong
-    return ink_wrong, digit_wrong
+    shade_wrong = (guesses == LIGHT) != (labels_test == LIGHT)
+    digit_wrong = (guesses != labels_test) & ~shade_wrong
+    return shade_wrong, digit_wrong
 
 
 def mistake_rates(nets):
     # Share of the test pixels with each kind of mistake, averaged over nets.
     mistakes = [find_mistakes(net) for net in nets]
-    ink_rates = [ink.float().mean().item() for ink, _ in mistakes]
+    shade_rates = [shade.float().mean().item() for shade, _ in mistakes]
     digit_rates = [digit.float().mean().item() for _, digit in mistakes]
-    return sum(ink_rates) / len(nets), sum(digit_rates) / len(nets)
+    return sum(shade_rates) / len(nets), sum(digit_rates) / len(nets)
 
 
 down_ups = [train_labeler(DownUp, seed) for seed in range(3)]
-down_up_ink, down_up_digit = mistake_rates(down_ups)
-print(f"ink or blank wrong: {down_up_ink:.3f}")
+down_up_shade, down_up_digit = mistake_rates(down_ups)
+print(f"dark or light wrong: {down_up_shade:.3f}")
 print(f"digit wrong: {down_up_digit:.3f}")
 ```
 
 ```{python}
 #| include: false
 # The prose says which kind of mistake is more common.
-assert down_up_ink > 1.5 * down_up_digit
-assert down_up_ink + down_up_digit < 0.5 * (1 - blank_share)
+assert down_up_shade > 1.5 * down_up_digit
+assert down_up_shade + down_up_digit < 0.5 * (1 - light_share)
 ```
 
 [Averaged](@lads:def-mean) over three [random](@pds:def-random) starts,
-the [network](@lds:def-neural-network) confuses ink with blank paper at `r sprintf("%.1f%%", 100 * py$down_up_ink)` of the [test](@lds:def-test-set) pixels,
+the [network](@lds:def-neural-network) mixes up dark and light at `r sprintf("%.1f%%", 100 * py$down_up_shade)` of the [test](@lds:def-test-set) pixels,
 and names the wrong digit at `r sprintf("%.1f%%", 100 * py$down_up_digit)`.
 It usually knows which digit it sees,
 but not exactly where the strokes are.

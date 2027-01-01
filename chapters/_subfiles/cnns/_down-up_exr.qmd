@@ -46,8 +46,8 @@ assert tuple(scores.shape) == (1, 11, 8, 16)
 [Train](@lds:def-training) this [network](@lds:def-neural-network) to [label](@lds:def-output-variable) the pixels of `pairs_train`.
 It makes two kinds of mistakes on the [test](@lds:def-test-set) pictures:
 
-- it confuses ink with blank paper;
-- it sees the ink but names the wrong digit.
+- it takes a dark pixel for a light one, or a light pixel for a dark one;
+- it sees that the pixel is dark, but names the wrong digit.
 
 Which kind is more common?
 
