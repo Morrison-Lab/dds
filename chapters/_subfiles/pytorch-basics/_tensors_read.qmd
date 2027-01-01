@@ -1,5 +1,5 @@
 ::: {.reading #read-tensors-tutorial}
-- PyTorch's [tensors tutorial](https://docs.pytorch.org/tutorials/beginner/basics/tensorqs_tutorial.html) shows more ways to make, index, and combine tensors.
+- PyTorch's [tensors tutorial](https://docs.pytorch.org/tutorials/beginner/basics/tensorqs_tutorial.html) shows more ways to make, index, and combine tensors. <!-- check-term-links: allow: to index a tensor is to pick out entries, not the index of a sum -->
 - PyTorch's notes on [broadcasting](https://docs.pytorch.org/docs/stable/notes/broadcasting.html) give the rules for an operation on two tensors of different [shapes](#def-shape).
 - @zhang2023dive [sections 2.1, 2.5, 6.7] cover [tensors](https://d2l.ai/chapter_preliminaries/ndarray.html),
   [automatic differentiation](https://d2l.ai/chapter_preliminaries/autograd.html),
