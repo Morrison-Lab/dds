@@ -15,7 +15,7 @@ Brian Hutchinson’s CSCI 481/581 sets the order of topics in these notes, which
 
 ## 1.1 Plan for this lecture
 
-The [recurrent networks chapter](../chapters/rnns.llms.md) [classified](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-classification) whole [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence). The topic here is [predicting](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) text one character at a time:
+The [recurrent networks chapter](../chapters/rnns.llms.md) [classified](https://morrison-lab.github.io/lds/chapters/learning-with-and-without-labels.html#def-classification) whole [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence). The topic here is [predicting](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction) text one character at a time:
 
 1.  the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a string;
 2.  [models](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-model) that count which character follows which;

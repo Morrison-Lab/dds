@@ -294,7 +294,7 @@ The examples use the 1,797 digits of [`data/optdigits-test.csv`](data/optdigits-
 
 > **NOTE:**
 >
-> **Exercise 3 (Choosing a threshold for the loss)** The attacker of [Exercise 2](#exr-membership) knows how the network was trained: its architecture, its [width](https://morrison-lab.github.io/lds/chapters/neural-nets.html#def-width), its number of [training steps](../chapters/pytorch-basics.llms.md#def-training-step), and that it saw 100 digits. The attacker does not know which [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) counts as small for this network. How could the attacker choose a threshold?
+> **Exercise 3 (Choosing a threshold for the loss)** The attacker of [Exercise 2](#exr-membership) knows how the network was trained: its architecture, its [width](https://morrison-lab.github.io/lds/chapters/neural-nets-representation.html#def-width), its number of [training steps](../chapters/pytorch-basics.llms.md#def-training-step), and that it saw 100 digits. The attacker does not know which [loss](https://morrison-lab.github.io/lds/chapters/first-model.html#def-loss-function) counts as small for this network. How could the attacker choose a threshold?
 
 > **NOTE:**
 >
