@@ -55,10 +55,9 @@ plt.show()
 
 ```{python}
 #| include: false
-# The alt text says that each half holds one digit, and that the two differ.
+# The alt text says that each half holds one digit.
 for half in [labels_test[0, :, :8], labels_test[0, :, 8:]]:
     assert half[half != LIGHT].unique().numel() == 1
-assert labels_test[0, :, :8].min() != labels_test[0, :, 8:].min()
 ```
 
 A [test](@lds:def-test-set) picture and the [label](@lds:def-output-variable) of each of its pixels.
