@@ -382,6 +382,10 @@ format:
       # run earlier, it adds a second break and leaves an empty slide.
       - path: filters/section-slide-break.lua
         at: post-quarto
+      # Last, once every slide break is in place: drops the breaks that would
+      # make a blank slide.
+      - path: _extensions/Morrison-Lab/qwx/drop-blank-slides.lua
+        at: post-quarto
     theme: [dark, custom.scss, slides-palette.scss]
     include-in-header:
       - deck-theme.html
