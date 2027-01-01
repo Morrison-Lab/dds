@@ -87,6 +87,16 @@ jobs:
       # since that publish, so only those pages re-execute (gha#1022). The
       # saved cache also seeds each new PR's preview.
       freeze-cache: true
+      # Run the module pages again when a chapter changes, so their links to
+      # its headings stay right. Keep these lines the same as preview.yml's
+      # `incremental-page-dependencies`, which says why.
+      page-dependencies: |
+        chapters/*.qmd chapters/module-basics.qmd
+        chapters/*.qmd chapters/module-feedforward.qmd
+        chapters/*.qmd chapters/module-optimization.qmd
+        chapters/*.qmd chapters/module-cnns-rnns.qmd
+        chapters/*.qmd chapters/module-practice.qmd
+        chapters/*.qmd chapters/module-generative.qmd
       # The default 12 GB V8 heap ceiling leaves too little of the 16 GB runner
       # for Deno's native memory, R, Python and LuaLaTeX, so V8 delays
       # full garbage collection until the Linux OOM killer stops the runner

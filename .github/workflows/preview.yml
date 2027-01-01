@@ -105,6 +105,24 @@ jobs:
       # into PDF for the handout render.
       apt-packages: librsvg2-bin
 
+      # Each module page's tables link to the headings of its lecture pages.
+      # tools/module-table.R builds those page names from _modules.yml at render
+      # time, so gha cannot tell which pages a module page reads. Without these
+      # pairs, a renamed heading kept the module page's frozen links to the old
+      # one, and they stayed dead on the published site (#251). With them, a
+      # change to any .qmd file under chapters/ runs the module pages again: the
+      # links follow a changed id, and a renamed heading that _modules.yml does
+      # not have stops the build. The module pages only build tables, so running
+      # them adds little time.
+      # A new module page needs a line here and in publish.yml.
+      incremental-page-dependencies: |
+        chapters/*.qmd chapters/module-basics.qmd
+        chapters/*.qmd chapters/module-feedforward.qmd
+        chapters/*.qmd chapters/module-optimization.qmd
+        chapters/*.qmd chapters/module-cnns-rnns.qmd
+        chapters/*.qmd chapters/module-practice.qmd
+        chapters/*.qmd chapters/module-generative.qmd
+
       # Known-benign render warnings, one Python regular expression per line.
       # Quarto counts a page's `{ojs}` blocks in the page's own source, so a
       # page whose OJS block sits in an included subfile (course-overview.qmd
