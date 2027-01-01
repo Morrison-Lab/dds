@@ -28,6 +28,10 @@ filters:
   # folded callout opens from the keyboard, links in text are underlined, and
   # page labels and breadcrumbs have enough contrast. Fix it in qwx, never here.
   - _extensions/Morrison-Lab/qwx/a11y.lua
+  # Last, once every slide break is resolved: drops the breaks that would make
+  # a blank slide.
+  - path: _extensions/Morrison-Lab/qwx/drop-blank-slides.lua
+    at: post-quarto
 
 # Embedded videos are cross-referenced as `@vid-...`, with their own "Video N"
 # counter, so a video never takes a number from the figures. Wrap the
