@@ -1,5 +1,9 @@
-::: {.reading}
-The [Deep Learning Tuning Playbook](https://github.com/google-research/tuning_playbook) [@godbole2023playbook] is the source of this lecture's vocabulary, <!-- check-term-links: allow -->
-and covers choosing a batch size and a starting configuration as well.
-*Deep Learning*'s [chapter 11](https://www.deeplearningbook.org/contents/guidelines.html) covers manual and automatic hyperparameter search [@goodfellow2016deep, section 11.4]. <!-- check-term-links: allow -->
+::: {.reading #read-deep-learning-tuning-playbook}
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers choosing hyperparameters in section 8.5 [@prince2023understanding, section 8.5]. <!-- check-term-links: allow: names what a source covers -->
+- The [Deep Learning Tuning Playbook](https://github.com/google-research/tuning_playbook) [@godbole2023playbook] is the source of the names scientific, nuisance, and fixed hyperparameters, <!-- check-term-links: allow: names what a source covers -->
+  and covers choosing a batch size and a starting configuration as well.
+- [Chapter 19](https://d2l.ai/chapter_hyperparameter-optimization/index.html) of @zhang2023dive
+  covers search methods that stop poor settings early.
+- *Deep Learning*'s [chapter 11](https://www.deeplearningbook.org/contents/guidelines.html) covers manual and automatic hyperparameter search, <!-- check-term-links: allow: names what a source covers -->
+  and how to find out why a network does not learn [@goodfellow2016deep, sections 11.4, 11.5]. <!-- check-term-links: allow: names what a source covers -->
 :::

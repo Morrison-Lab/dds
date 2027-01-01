@@ -45,6 +45,12 @@ so never link the videos or name the login here.
 - `chapters/` --- the Quarto pages, the source of truth.
 - `chapters/_subfiles/<chapter>/` --- the units each chapter includes, one div per file.
 - `chapters/data/` --- local copies of datasets pages use, each listed under its page's `resources:`.
+- `data/` --- planning data that no page renders:
+  `coverage.csv` compares these notes with three textbooks and two Stanford courses, one row per topic,
+  with a decision for each topic
+  (`covered`, `covered-elsewhere`, `add`, `link`, or `leave-out`; dds#48).
+  Update a topic's row when a page starts or stops covering it.
+  `sources.csv` records each of those works, its license, and the pages that link it.
 - `chapters/outtakes/` --- removed content kept for reuse:
   move good content there rather than deleting it,
   as a `_`-prefixed subfile, and leave its include disabled where it used to be,

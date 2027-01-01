@@ -1,5 +1,10 @@
-::: {.reading}
-@vaswani2017attention introduced the Transformer. <!-- check-term-links: allow -->
-@bahdanau2015neural introduced attention for translation. <!-- check-term-links: allow -->
-The draft of @jurafsky2026slp has chapters on Transformers and large language models. <!-- check-term-links: allow -->
+::: {.reading #read-vaswani2017attention}
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers [self-attention](#def-self-attention), encoders, decoders, and Transformers for images in chapter 12
+  [@prince2023understanding, chapter 12].
+- [Chapter 11](https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html) of @zhang2023dive
+  starts from averages weighted by similarity and ends with pretrained Transformers. <!-- check-term-links: allow: names what a source covers -->
+- [CS224N](https://web.stanford.edu/class/cs224n/) covers Transformers and pretraining in its third and fourth weeks [@yang2026cs224n]. <!-- check-term-links: allow: names what a source covers -->
+- The draft of @jurafsky2026slp has chapters on Transformers and on the [language model](language-models.qmd#def-language-model)s built from them.
+- @bahdanau2015neural introduced attention for translation. <!-- check-term-links: allow: names what a source covers -->
+- @vaswani2017attention introduced the Transformer.
 :::

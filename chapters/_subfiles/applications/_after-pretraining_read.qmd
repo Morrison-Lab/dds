@@ -1,0 +1,7 @@
+::: {.reading #read-after-pretraining}
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers reinforcement learning in chapter 19 [@prince2023understanding, chapter 19]. <!-- check-term-links: allow: names what a source covers -->
+- [Chapter 17](https://d2l.ai/chapter_reinforcement-learning/index.html) of @zhang2023dive
+  introduces reinforcement learning up to Q-learning. <!-- check-term-links: allow: names what a source covers -->
+- [CS224N](https://web.stanford.edu/class/cs224n/) covers instruction tuning, human feedback, prompting, <!-- check-term-links: allow: names what a source covers -->
+  retrieval, agents, and reasoning in its fourth to seventh weeks [@yang2026cs224n].
+:::

@@ -1,0 +1,67 @@
+topic,goodfellow_sections,d2l_sections,udl_sections,cs231n_lectures,cs224n_sessions,dds_pages,decision,note
+Tensors and automatic differentiation,2.1,"2.1, 2.5",,PyTorch review session,PyTorch tutorial session,pytorch-basics,covered,
+"Supervised learning, capacity and held-out data","5.1, 5.2, 5.3","3.6, 4.6","2.1, 8.2, 8.5",2,,ml-review,covered,lds teaches this in full
+Maximum likelihood losses,"5.5, 6.2",22.7,"5.1, 5.2, 5.7",2,,feedforward-networks,covered,lds derives the losses
+Feedforward networks and activation functions,"6.1, 6.3, 6.4","5.1, 5.2","3.1, 3.2, 4.3",4,Backpropagation and Neural Network Basics,feedforward-networks,covered,
+Backpropagation,6.5,5.3,7.4,4,Backpropagation and Neural Network Basics,backpropagation,covered,
+"Initialization, vanishing and exploding gradients","8.2, 8.4",5.4,"7.5, 11.3",,Language Models and RNNs,"training-deep-networks, optimization",covered,
+"Minibatch gradient descent, momentum and Adam","8.3, 8.5","12.5, 12.6, 12.10","6.2, 6.3, 6.4",3,,optimization,covered,
+Learning rate schedules,8.3,12.11,,3,,optimization,covered,
+Second-order and approximate second-order methods,8.6,12.3,,,,,covered-elsewhere,lds teaches Newton's method
+Data loaders,,"3.3, 4.2",,,,data-loading,covered,
+"Weight decay, dropout and early stopping","7.1, 7.8, 7.12","3.7, 5.5, 5.6","9.1, 9.3",3,,regularization,covered,
+Data augmentation,7.4,14.1,9.3,,,regularization,covered,
+Ensembles of networks,7.11,,9.3,,,,covered-elsewhere,"lds, neural-nets-fitting; linked from regularization"
+Double descent,,5.5,8.4,,,,covered-elsewhere,"lds, neural-nets-fitting; linked from regularization"
+Implicit regularization,,,9.2,,,,link,one source; linked from regularization
+Multi-task learning,7.7,,9.3,,,,covered-elsewhere,"lds, neural nets; linked from regularization"
+Noise injection,7.5,,9.3,,,regularization,covered,an exercise adds noise to the images; lds has the definition
+Label smoothing,7.5,,9.3,,,,link,in the chapters linked from regularization
+Bayesian neural networks,5.6,,"9.3, notebook 9.4",,,,link,linked from regularization
+Batch and layer normalization,8.7,8.5,11.4,6,Transformers,normalization,covered,
+Residual connections,,8.6,11.2,6,,"training-deep-networks, normalization",covered,
+Convolution and pooling,"9.1, 9.3, 9.5","7.2, 7.3, 7.5","10.1, 10.2, 10.3",5,,cnns,covered,
+Landmark convolutional architectures,9.11,"8.1, 8.2, 8.4, 8.6",11.5,6,,cnns,covered,GoogLeNet and DenseNet are only linked
+Transfer learning and fine-tuning,15.2,14.2,9.3,6,,cnns,covered,
+Object detection,,"14.3, 14.7, 14.8",10.5,9,,,link,"linked from cnns; a computer vision course teaches it; Prince's 10.5 is matched by its title (Applications), not read"
+Semantic segmentation,9.6,"14.9, 14.11",10.5,9,,,link,linked from cnns; a computer vision course teaches it
+"Upsampling, transposed convolution and U-Nets",9.5,14.10,10.4,,,,add,the networks here that output images are fully connected; no page explains a convolutional one
+Style transfer and feature visualization,,14.12,,9,,"training-deep-networks, cnns",link,"saliency maps are covered; feature visualization is linked beside them, and style transfer from cnns"
+Adversarial examples,7.13,,notebook 20.4,9,,,add,"one short exercise after saliency maps, which already compute the gradient it needs"
+Recurrent networks and backpropagation through time,"10.2, 10.5","9.4, 9.7, 10.3",,7,Language Models and RNNs,rnns,covered,
+LSTM and GRU,10.10,"10.1, 10.2",,7,,rnns,covered,
+Bidirectional recurrent networks,10.3,10.4,,,,,covered-elsewhere,"lds, cnn-rnn; linked from rnns"
+Encoder-decoder networks and translation,10.4,"10.6, 10.7",12.8,7,,"attention-transformers, rnns",link,cross-attention is covered; the recurrent version is linked from rnns
+n-gram and neural language models,12.4,9.3,,7,Language Models and RNNs,language-models,covered,
+Greedy decoding and temperature,,10.8,notebook 12.4,,,language-models,covered,
+Beam search and other decoding methods,,10.8,notebook 12.4,,,,link,linked from language-models
+Learned word vectors (word2vec and GloVe),12.4,"15.1, 15.4, 15.5",,,Word Vectors,"rnns, attention-overview",link,embedding layers are covered; training word vectors alone is linked from rnns
+Subword tokenization,,15.6,"12.1, notebook 12.3",,Tokenization and Multilinguality,,add,"a short exercise on byte pair encoding, since the notes count the tokens of GPT-2 and GPT-3"
+Attention and Transformers,12.4,"11.1, 11.3, 11.5, 11.6, 11.7","12.2, 12.3, 12.4",8,Transformers,"attention-overview, attention-transformers",covered,
+"Pretraining, masked and causal",15.1,"11.9, 15.8","12.6, 12.7",12,Pretraining,attention-transformers,covered,
+Self-supervised learning from images,,,9.3,12,,,link,linked from cnns; masked and causal pretraining on text has its own row
+Vision Transformers,,11.8,12.10,8,,applications,covered,
+Vision and language models,,,,16,Multimodality,,link,linked from applications
+Prompting and parameter-efficient fine-tuning,,11.9,12.7,,Efficient Adaptation,applications,covered,
+Human feedback and preference tuning,,,,,Post-training,applications,covered,a remark; CS224N's lecture is linked
+"Retrieval, agents and reasoning",,,,,"Agents, Tool Use, and RAG, Reasoning 1",,link,one source; linked from applications
+Scaling laws and distributed training,12.1,"11.9, 13.5, 13.7",,11,Pretraining,applications,link,compute-optimal training is covered; the rest is linked from applications
+Running and comparing experiments,11.4,19.1,8.5,,Practical Tips,dl-experiments,covered,
+Automated hyperparameter search,11.4,"19.3, 19.4, 19.5",8.5,,,dl-experiments,link,random search is covered; the rest is linked from dl-experiments
+Debugging a network that does not learn,11.5,,,,Practical Tips,,add,"useful whenever a student trains a network, and no page gives a procedure"
+Distribution shift,15.2,4.7,,,,,link,linked from ethics
+Autoencoders and variational autoencoders,"14.1, 20.10",,"17.3, 17.6, 17.7",13,,generative-models,covered,
+Regularized and denoising autoencoders,"14.2, 14.5, 14.7",,,,,,leave-out,one source
+Generative adversarial networks,20.10,"20.1, 20.2","15.1, 15.2",13,,generative-models,covered,
+Diffusion models,,,"18.2, 18.3, 18.4",14,,generative-models,covered,
+Evaluating generative models,20.14,,"14.2, 14.3",,,,link,linked from generative-models
+Normalizing flows,,,"16.1, 16.2, 16.3",,,,leave-out,one source
+Boltzmann machines and deep belief networks,"20.1, 20.2, 20.3, 20.4",,,,,,leave-out,"one source, and little used now"
+Graph neural networks,,,"13.3, 13.4",,,,leave-out,one source; the strongest candidate if a lecture ever opens up
+Reinforcement learning,,"17.1, 17.2, 17.3","19.1, 19.3, 19.4, 19.5",,,,link,a course of its own; linked from applications
+Gaussian processes,,"18.1, 18.2, 18.3",,,,,covered-elsewhere,"lds, gaussian-processes"
+Recommender systems,12.5,"21.1, 21.3, 21.6",,,,,leave-out,lds teaches matrix completion; the rest is an application
+Speech recognition,12.3,,,,,applications,covered,
+Video and 3D vision,,,,"10, 15",,,leave-out,one source
+Why deep networks generalize,"5.11, 15.5",5.5,"20.1, 20.4, 20.5",,,,link,an open question; linked from regularization
+Ethics and social impact,,4.7,"21.1, 21.2, 21.3",18,Social and Broader Impacts,ethics,covered,

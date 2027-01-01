@@ -1,4 +1,8 @@
-::: {.reading}
-Chapter 5 of *Deep Learning*, [Machine Learning Basics](https://www.deeplearningbook.org/contents/ml.html), <!-- check-term-links: allow -->
-reviews these pieces at more length [@goodfellow2016deep, Ch. 5].
+::: {.reading #read-machine-learning-basics}
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) reviews supervised learning in chapter 2, loss functions in chapter 5, <!-- check-term-links: allow: names what a source covers -->
+  and measuring performance in chapter 8 [@prince2023understanding, chapters 2, 5, 8].
+- @zhang2023dive [sections 3.6, 4.6] cover generalization for [regression](https://d2l.ai/chapter_linear-regression/generalization.html) <!-- check-term-links: allow: names what a source covers -->
+  and for [classification](https://d2l.ai/chapter_linear-classification/generalization-classification.html).
+- Chapter 5 of *Deep Learning*, [Machine Learning Basics](https://www.deeplearningbook.org/contents/ml.html),
+  reviews these pieces at more length [@goodfellow2016deep, chapter 5]. <!-- check-term-links: allow: names what a source covers -->
 :::

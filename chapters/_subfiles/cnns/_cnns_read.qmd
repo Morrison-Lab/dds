@@ -1,5 +1,11 @@
-::: {.reading}
-*Deep Learning*'s [chapter 9](https://www.deeplearningbook.org/contents/convnets.html) covers convolutional networks [@goodfellow2016deep]. <!-- check-term-links: allow -->
-@dumoulin2016guide work through convolution arithmetic with diagrams.
-@yosinski2014transferable measure how well each layer of an ImageNet network transfers to a new task.
+::: {.reading #read-chapter-9}
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) builds from one-dimensional to two-dimensional convolutions in chapter 10 [@prince2023understanding, chapter 10]. <!-- check-term-links: allow: names what a source covers -->
+- @zhang2023dive cover [convolutional networks](https://d2l.ai/chapter_convolutional-neural-networks/index.html) in chapter 7,
+  [later architectures](https://d2l.ai/chapter_convolutional-modern/index.html) in chapter 8,
+  and [fine-tuning](https://d2l.ai/chapter_computer-vision/fine-tuning.html) in chapter 14.
+- [CS231n](https://cs231n.stanford.edu/schedule.html) covers convolutional networks and their architectures in lectures 5 and 6,
+  and learning image features without labels in lecture 12 [@adeli2026cs231n]. <!-- check-term-links: allow: names what a source covers -->
+- *Deep Learning*'s [chapter 9](https://www.deeplearningbook.org/contents/convnets.html) covers convolutional networks [@goodfellow2016deep, chapter 9].
+- @dumoulin2016guide work through convolution arithmetic with diagrams. <!-- check-term-links: allow: names what a source covers -->
+- @yosinski2014transferable measure how well each layer of an ImageNet network transfers to a new task. <!-- check-term-links: allow: names what a source covers -->
 :::

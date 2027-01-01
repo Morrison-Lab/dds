@@ -1,4 +1,8 @@
-::: {.reading}
-*Deep Learning*'s [chapter 10](https://www.deeplearningbook.org/contents/rnn.html) covers recurrent networks, LSTMs and gradient clipping [@goodfellow2016deep]. <!-- check-term-links: allow -->
-@cho2014gru introduced the GRU, and @chung2014empirical compared it with the LSTM. <!-- check-term-links: allow -->
+::: {.reading #read-chapter-10}
+- @zhang2023dive cover [recurrent networks](https://d2l.ai/chapter_recurrent-neural-networks/index.html) in chapter 9
+  and [gated and deep ones](https://d2l.ai/chapter_recurrent-modern/index.html) in chapter 10.
+- [CS231n](https://cs231n.stanford.edu/schedule.html) covers recurrent networks and image captioning in lecture 7 [@adeli2026cs231n, {lecture 7}].
+- *Deep Learning*'s [chapter 10](https://www.deeplearningbook.org/contents/rnn.html) covers recurrent networks, LSTMs, and [gradient clipping](training-deep-networks.qmd#def-gradient-clipping) [@goodfellow2016deep, chapter 10]. <!-- check-term-links: allow: names what a source covers -->
+- @cho2014gru introduced the [GRU](#def-gru).
+- @chung2014empirical compared the GRU with the LSTM. <!-- check-term-links: allow: names what a source covers -->
 :::

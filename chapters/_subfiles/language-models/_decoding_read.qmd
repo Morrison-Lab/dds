@@ -1,0 +1,5 @@
+::: {.reading #read-decoding}
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) has a notebook on [decoding strategies](https://github.com/udlbook/udlbook/blob/main/Notebooks/Chap12/12_4_Decoding_Strategies.ipynb) [@prince2023understanding, chapter 12].
+- [Section 10.8](https://d2l.ai/chapter_recurrent-modern/beam-search.html) of @zhang2023dive covers beam search,
+  which keeps several candidate texts at each step instead of one. <!-- check-term-links: allow: names what a source covers -->
+:::

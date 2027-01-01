@@ -1,0 +1,9 @@
+::: {.reading #read-adversarial}
+A small change to an input, chosen with the network's [gradient](@lds:def-gradient), can make the network misread it. <!-- check-term-links: allow: names what a source covers -->
+An input changed on purpose in this way is an adversarial example. <!-- check-term-links: allow: names what a source covers -->
+
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) has a notebook on [adversarial attacks](https://github.com/udlbook/udlbook/blob/main/Notebooks/Chap20/20_4_Adversarial_Attacks.ipynb) [@prince2023understanding, chapter 20].
+- [CS231n](https://cs231n.stanford.edu/schedule.html) covers adversarial examples with feature visualization in lecture 9 [@adeli2026cs231n, {lecture 9}]. <!-- check-term-links: allow: names what a source covers -->
+- *Deep Learning*'s [section 7.13](https://www.deeplearningbook.org/contents/regularization.html)
+  covers training a network on such inputs [@goodfellow2016deep, section 7.13]. <!-- check-term-links: allow: names what a source covers -->
+:::

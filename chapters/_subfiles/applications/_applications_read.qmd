@@ -1,6 +1,11 @@
-::: {.reading}
-@brown2020language introduced few-shot prompting with GPT-3, <!-- check-term-links: allow -->
-@hu2022lora LoRA, <!-- check-term-links: allow -->
-@radford2023robust Whisper, <!-- check-term-links: allow -->
-and @dosovitskiy2021image the vision Transformer. <!-- check-term-links: allow -->
+::: {.reading #read-brown2020language}
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers GPT-3 in section 12.7
+  and Transformers for images in section 12.10 [@prince2023understanding, sections 12.7, 12.10].
+- @zhang2023dive [sections 11.8, 11.9] cover [Transformers for vision](https://d2l.ai/chapter_attention-mechanisms-and-transformers/vision-transformer.html)
+  and [large-scale pretraining](https://d2l.ai/chapter_attention-mechanisms-and-transformers/large-pretraining-transformers.html).
+- [CS231n](https://cs231n.stanford.edu/schedule.html) covers models that join vision and language in lecture 16 [@adeli2026cs231n, {lecture 16}]. <!-- check-term-links: allow: names what a source covers -->
+- @brown2020language introduced few-shot prompting with GPT-3.
+- @dosovitskiy2021image introduced the [vision Transformer](#def-vision-transformer).
+- @hu2022lora introduced [LoRA](#def-lora).
+- @radford2023robust introduced Whisper.
 :::

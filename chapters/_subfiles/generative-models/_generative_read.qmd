@@ -1,4 +1,12 @@
-::: {.reading}
-*Deep Learning*'s [chapter 20](https://www.deeplearningbook.org/contents/generative_models.html) covers variational autoencoders and GANs [@goodfellow2016deep, sections 20.10.3, 20.10.4]. <!-- check-term-links: allow -->
-@kingma2014auto introduced the variational autoencoder, @goodfellow2014generative the GAN, and @ho2020denoising the denoising diffusion model. <!-- check-term-links: allow -->
+::: {.reading #read-chapter-20}
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) gives [GAN](#def-gan)s, [variational autoencoder](#def-vae)s, and diffusion models a chapter each, <!-- check-term-links: allow: names what a source covers -->
+  and covers how to measure a generative model in chapter 14 [@prince2023understanding, chapters 14, 15, 17, 18]. <!-- check-term-links: allow: names what a source covers -->
+- [Chapter 20](https://d2l.ai/chapter_generative-adversarial-networks/index.html) of @zhang2023dive
+  trains a GAN on points, then on images. <!-- check-term-links: allow: names what a source covers -->
+- [CS231n](https://cs231n.stanford.edu/schedule.html) covers generative models in lectures 13 and 14 [@adeli2026cs231n]. <!-- check-term-links: allow: names what a source covers -->
+- *Deep Learning*'s [chapter 20](https://www.deeplearningbook.org/contents/generative_models.html) covers variational autoencoders and GANs,
+  and why generative models are hard to compare [@goodfellow2016deep, sections 20.10.3, 20.10.4, 20.14]. <!-- check-term-links: allow: names what a source covers -->
+- @kingma2014auto introduced the variational autoencoder.
+- @goodfellow2014generative introduced the GAN.
+- @ho2020denoising introduced the [denoising diffusion model](#def-diffusion-model).
 :::

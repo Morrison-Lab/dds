@@ -1,0 +1,8 @@
+::: {.reading #read-deep-networks}
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers initialization in section 7.5
+  and residual networks in chapter 11 [@prince2023understanding, chapters 7, 11]. <!-- check-term-links: allow: names what a source covers -->
+- [Section 5.4](https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html) of @zhang2023dive
+  covers [vanishing gradient](backpropagation.qmd#def-vanishing-gradient)s, [exploding gradient](#def-exploding-gradient)s, and initialization.
+- *Deep Learning*'s [chapter 8](https://www.deeplearningbook.org/contents/optimization.html) covers what makes a deep network hard to train <!-- check-term-links: allow: names what a source covers -->
+  and how to choose its starting weights [@goodfellow2016deep, sections 8.2, 8.4]. <!-- check-term-links: allow: names what a source covers -->
+:::

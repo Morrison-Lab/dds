@@ -1,5 +1,19 @@
-::: {.reading}
-*Deep Learning*'s [Chapter 7](https://www.deeplearningbook.org/contents/regularization.html) <!-- check-term-links: allow -->
-covers [early stopping](#def-early-stopping), [weight decay](https://morrison-lab.github.io/lds/chapters/regularization.html#def-weight-decay), [sparse representations](#def-sparse-representation), [dropout](#def-dropout), [DropConnect](#def-dropconnect) and [data augmentation](#def-data-augmentation) [@goodfellow2016deep, Ch. 7].
-[lds's chapter on regularization](https://morrison-lab.github.io/lds/chapters/regularization.html) covers penalties on the weights in linear models. <!-- check-term-links: allow -->
+::: {.reading #read-chapter-7}
+- The chapter on [regularization](https://morrison-lab.github.io/lds/chapters/regularization.html) in the [DATA 471 notes](https://morrison-lab.github.io/lds/) covers penalties on the weights in linear models. <!-- check-term-links: allow: names what a source covers -->
+- The same notes cover three topics that this page leaves out:
+  [averaging several networks](@lds:sec-ensembling-networks),
+  [double descent](@lds:sec-double-descent),
+  and [multi-task learning](@lds:def-multi-task-learning).
+  They also define [noise injection](@lds:def-noise-injection), of which adding noise to each image is one kind. <!-- check-term-links: allow: names what a source covers -->
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers explicit penalties, implicit regularization, <!-- check-term-links: allow: names what a source covers -->
+  and heuristics such as [dropout](#def-dropout) in chapter 9,
+  and has a notebook on the [Bayesian approach](https://github.com/udlbook/udlbook/blob/main/Notebooks/Chap09/9_4_Bayesian_Approach.ipynb) [@prince2023understanding, chapter 9].
+- @zhang2023dive [sections 3.7, 5.5, 5.6, 14.1] cover [weight decay](https://d2l.ai/chapter_linear-regression/weight-decay.html),
+  [generalization in deep networks](https://d2l.ai/chapter_multilayer-perceptrons/generalization-deep.html),
+  [dropout](https://d2l.ai/chapter_multilayer-perceptrons/dropout.html),
+  and [image augmentation](https://d2l.ai/chapter_computer-vision/image-augmentation.html).
+- *Deep Learning*'s [chapter 7](https://www.deeplearningbook.org/contents/regularization.html) covers [early stopping](#def-early-stopping),
+  [weight decay](@lds:def-weight-decay),
+  [sparse representations](#def-sparse-representation), [dropout](#def-dropout), [DropConnect](#def-dropconnect),
+  and [data augmentation](#def-data-augmentation) [@goodfellow2016deep, chapter 7].
 :::

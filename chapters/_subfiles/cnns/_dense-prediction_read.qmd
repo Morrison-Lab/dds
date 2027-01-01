@@ -1,0 +1,13 @@
+::: {.reading #read-dense-prediction}
+A convolutional network can do more than give one label to a whole image. <!-- check-term-links: allow: names what a source covers -->
+Object detection draws a box around each object in an image and labels the object, <!-- check-term-links: allow: names what a source covers -->
+and semantic segmentation labels every pixel. <!-- check-term-links: allow: names what a source covers -->
+
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers layers that make a grid larger again in section 10.4 [@prince2023understanding, section 10.4]. <!-- check-term-links: allow: names what a source covers -->
+- @zhang2023dive [sections 14.3, 14.9, 14.10, 14.12] cover [object detection](https://d2l.ai/chapter_computer-vision/bounding-box.html),
+  [semantic segmentation](https://d2l.ai/chapter_computer-vision/semantic-segmentation-and-dataset.html),
+  [transposed convolution](https://d2l.ai/chapter_computer-vision/transposed-conv.html),
+  and [style transfer](https://d2l.ai/chapter_computer-vision/neural-style.html).
+- [CS231n](https://cs231n.stanford.edu/schedule.html) covers object detection and segmentation in lecture 9 [@adeli2026cs231n, {lecture 9}].
+- *Deep Learning*'s [section 9.6](https://www.deeplearningbook.org/contents/convnets.html) covers networks whose output is a grid of labels [@goodfellow2016deep, section 9.6]. <!-- check-term-links: allow: names what a source covers -->
+:::

@@ -1,0 +1,6 @@
+::: {.reading #read-scale}
+- @zhang2023dive [sections 11.9, 13.5] cover [how loss falls with scale](https://d2l.ai/chapter_attention-mechanisms-and-transformers/large-pretraining-transformers.html)
+  and [training on several GPUs](https://d2l.ai/chapter_computational-performance/multiple-gpus.html).
+- [CS231n](https://cs231n.stanford.edu/schedule.html) covers large-scale distributed training in lecture 11 [@adeli2026cs231n, {lecture 11}].
+- [CS224N](https://web.stanford.edu/class/cs224n/) covers the scaling, systems, and data of pretraining in its fourth week [@yang2026cs224n]. <!-- check-term-links: allow: names what a source covers -->
+:::

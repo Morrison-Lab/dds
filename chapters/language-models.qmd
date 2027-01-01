@@ -37,6 +37,8 @@ The exercises are new.
 
 {{< include _subfiles/language-models/_text-setup_sec.qmd >}}
 
+{{< include _subfiles/language-models/_tokenization_read.qmd >}}
+
 # Counting
 
 ## The probability of a string
@@ -226,6 +228,8 @@ The exercises are new.
 {{< slidebreak >}}
 
 {{< include _subfiles/language-models/_greedy-decoding_exm.qmd >}}
+
+{{< include _subfiles/language-models/_decoding_read.qmd >}}
 
 ## Temperature
 

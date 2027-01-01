@@ -1,6 +1,9 @@
-::: {.reading}
-*Deep Learning*'s [section 8.7.1](https://www.deeplearningbook.org/contents/optimization.html) covers batch normalization [@goodfellow2016deep]. <!-- check-term-links: allow -->
-@ioffe2015batch introduced batch normalization,
-@ba2016layer [layer normalization](#def-layer-norm),
-and @he2016resnet residual networks.
+::: {.reading #read-section-8-7-1}
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers [residual connection](training-deep-networks.qmd#def-residual-connection)s and [batch normalization](#def-batch-norm) together in chapter 11 [@prince2023understanding, chapter 11].
+- @zhang2023dive [sections 8.5, 8.6] cover [batch normalization](https://d2l.ai/chapter_convolutional-modern/batch-norm.html), with [layer normalization](#def-layer-norm) beside it,
+  and [residual networks](https://d2l.ai/chapter_convolutional-modern/resnet.html).
+- *Deep Learning*'s [section 8.7.1](https://www.deeplearningbook.org/contents/optimization.html) covers batch normalization [@goodfellow2016deep, section 8.7.1].
+- @ioffe2015batch introduced batch normalization.
+- @ba2016layer introduced [layer normalization](#def-layer-norm).
+- @he2016resnet introduced residual networks.
 :::

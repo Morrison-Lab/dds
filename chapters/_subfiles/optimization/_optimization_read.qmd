@@ -1,5 +1,8 @@
-::: {.reading}
-*Deep Learning*'s [Chapter 8](https://www.deeplearningbook.org/contents/optimization.html) <!-- check-term-links: allow -->
-covers minibatches,
-[momentum](@vcods:def-momentum), [Adam](@vcods:def-adam) and starting weights for deep networks [@goodfellow2016deep, Ch. 8].
+::: {.reading #read-chapter-8}
+- [*Understanding Deep Learning*](https://udlbook.github.io/udlbook/) covers minibatches, momentum, and Adam in chapter 6 [@prince2023understanding, chapter 6]. <!-- check-term-links: allow: names what a source covers -->
+- [Chapter 12](https://d2l.ai/chapter_optimization/index.html) of @zhang2023dive gives each optimizer its own section,
+  with code, and ends with learning rate schedules. <!-- check-term-links: allow: names what a source covers -->
+- *Deep Learning*'s [chapter 8](https://www.deeplearningbook.org/contents/optimization.html) covers minibatches, <!-- check-term-links: allow: names what a source covers -->
+  [momentum](@vcods:def-momentum), [Adam](@vcods:def-adam),
+  and starting weights for deep networks [@goodfellow2016deep, chapter 8]. <!-- check-term-links: allow: names what a source covers -->
 :::
