@@ -6,7 +6,8 @@
 
 <!-- no-figure: the example compares two shapes -->
 
-When $k = s$, the copies of the [filter](@lds:def-filter) sit side by side without overlapping,
+When $k = s$,
+the copies of the [filter](@lds:def-filter) sit side by side without overlapping,
 and @thm-transposed-size gives $(n - 1) s + s = n s$ rows. <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
 
 ```{python}

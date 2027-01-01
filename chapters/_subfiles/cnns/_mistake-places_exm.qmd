@@ -43,7 +43,8 @@ assert down_up_crosses > unet_crosses
 ```
 
 Mistakes of two [networks](@lds:def-neural-network) on three [test](@lds:def-test-set) pictures:
-a red cross where dark and light are mixed up,
+a red cross
+where dark and light are mixed up,
 and a blue circle for the wrong digit. <!-- check-term-links: allow: the shape of a mark in the figure -->
 
 :::

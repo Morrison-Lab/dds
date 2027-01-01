@@ -2,7 +2,8 @@
 
 <!-- no-figure: @fig-unet draws the connection -->
 
-`first` made 16 [feature maps](@lds:def-feature-map) before anything was shrunk.
+`first` made 16 [feature maps](@lds:def-feature-map)
+before anything was shrunk.
 Each has one number per pixel of the picture,
 and so has each of the 16 that `up` returns.
 So the 32 can be stacked as [channels](@lds:def-channel),

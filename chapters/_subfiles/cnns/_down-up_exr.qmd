@@ -47,7 +47,8 @@ assert tuple(scores.shape) == (1, 11, 8, 16)
 It makes two kinds of mistakes on the [test](@lds:def-test-set) pictures:
 
 - it takes a dark pixel for a light one, or a light pixel for a dark one;
-- it sees that the pixel is dark, but names the wrong digit.
+- it sees that the pixel is dark,
+  but names the wrong digit.
 
 Which kind is more common?
 
