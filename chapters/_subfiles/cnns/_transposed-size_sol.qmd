@@ -1,0 +1,24 @@
+::: {#sol-transposed-size}
+
+<!-- check-literal-math-letters: ignore-file: n, k and s are the sizes of the input and the filter and the stride, as in the DATA 471 notes -->
+
+<!-- no-figure: @fig-filter-copies shows the copies that the solution counts -->
+
+Count to the last row of the last copy of the [filter](@lds:def-filter). <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+By @def-transposed-convolution, the copies for row $n$ of the [input](@pds:def-input) start at row $(n - 1) s + 1$ of the [output](@mcs:def-value). <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+Each copy has $k$ rows, <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+so these copies end at row <!-- check-term-links: allow: a row of pixels, in the ordinary sense -->
+
+$$
+\begin{aligned}
+(n - 1) s + 1 + (k - 1)
+&= (n - 1) s + k
+&& \text{(} 1 - 1 = 0 \text{)}
+\end{aligned}
+$$ {#eq-transposed-size-sol}
+
+With $s \le k$, each copy starts no later than one row after the previous copy ends. <!-- check-term-links: allow: a row of pixels, in the ordinary sense -->
+So no row is left out, <!-- check-term-links: allow: a row of pixels, in the ordinary sense -->
+and the output has $(n - 1) s + k$ rows. <!-- check-term-links: allow: rows of pixels, in the ordinary sense -->
+
+:::

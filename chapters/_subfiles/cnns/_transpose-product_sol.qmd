@@ -1,0 +1,29 @@
+::: {#sol-transpose-product}
+
+<!-- check-literal-math-letters: ignore-file: M is the matrix of this one example -->
+
+<!-- no-figure: the example after the definition draws these copies -->
+
+Each [column of $\tp{\matr{M}}$](@lads:def-matrix-column) holds one copy of the [filter](@lds:def-filter) $(1, 2, 3)$.
+So the product is 2 times the first copy plus 3 times the second:
+
+$$
+\begin{aligned}
+\dims{\tp{\matr{M}}}{5 \times 2} \, \dims{\vz}{2 \times 1}
+&= \sbmat{1 & 0 \\ 2 & 0 \\ 3 & 1 \\ 0 & 2 \\ 0 & 3} \sbmat{2 \\ 3}
+&& \text{(transpose } \matr{M} \text{)}\\
+&= 2 \sbmat{1 \\ 2 \\ 3 \\ 0 \\ 0} + 3 \sbmat{0 \\ 0 \\ 1 \\ 2 \\ 3}
+&& \text{(combine the columns)}\\
+&= \sbmat{2 \\ 4 \\ 6 \\ 0 \\ 0} + \sbmat{0 \\ 0 \\ 3 \\ 6 \\ 9}
+&& \text{(multiply)}\\
+&= \sbmat{2 \\ 4 \\ 9 \\ 6 \\ 9}
+&& \text{(add)}
+\end{aligned}
+$$ {#eq-transpose-product}
+
+The first number in $\vz$ multiplies a copy of the filter that starts in cell 1.
+The second multiplies a copy that starts 2 cells later.
+The copies overlap in cell 3,
+where the product is $6 + 3 = 9$.
+
+:::

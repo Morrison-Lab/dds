@@ -117,6 +117,7 @@ sections:
   "9.2": "Motivation"
   "9.3": "Pooling"
   "9.5": "Variants of the Basic Convolution Function"
+  "9.6": "Structured Outputs"
   "9.11": "Convolutional Networks and the History of Deep Learning"
   "10.2": "Recurrent Neural Networks"
   "10.5": "Deep Recurrent Networks"
@@ -205,7 +206,7 @@ modules:
         "Convolution and pooling in PyTorch": ["9.1", "9.3", "9.5"]
         "What one output can see": ["9.2"]
         "Shifted digits": ["9.2"]
-        "Architectures": ["9.11"]
+        "Architectures": ["9.5", "9.6", "9.11"]
         "Starting from another task": ["15.2"]
       rnns:
         "Recurrent layers in PyTorch": ["10.2"]

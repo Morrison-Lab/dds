@@ -1,0 +1,23 @@
+::: {#exm-upsampling}
+
+#### Copying each number
+
+<!-- no-figure: the matrices show every number -->
+
+The simplest [upsampling](#def-upsampling) copies each number into a block of cells: <!-- check-term-links: allow: a block of cells, not a block matrix -->
+
+$$
+\sbmat{5 & 7 \\ 0 & 2}
+\quad \text{becomes} \quad
+\sbmat{
+5 & 5 & 7 & 7 \\
+5 & 5 & 7 & 7 \\
+0 & 0 & 2 & 2 \\
+0 & 0 & 2 & 2
+}.
+$$ {#eq-copy-upsampling}
+
+This method is called nearest-neighbor upsampling.
+It has no [weights](@lds:def-parameter) to learn.
+
+:::

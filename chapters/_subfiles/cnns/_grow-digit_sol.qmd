@@ -1,0 +1,58 @@
+::: {#sol-grow-digit}
+
+No: the [layer](@lds:def-layer) brings back the size of the digit, but not its detail.
+
+```{python}
+#| code-fold: show
+copy_grow = nn.ConvTranspose2d(1, 1, 2, stride=2, bias=False)
+nn.init.ones_(copy_grow.weight);
+grown_digit = copy_grow(max_pooled).detach()
+n_changed = (grown_digit != one_digit).sum().item()
+n_pixels = one_digit.numel()
+print(f"{n_changed} of {n_pixels} pixels differ from the digit")
+```
+
+::: {#fig-grow-digit}
+
+```{python}
+#| code-fold: true
+#| fig-alt: "Three grayscale images side by side: the 8 by 8 test digit, its 4 by 4 max-pooled version, and the 8 by 8 picture grown back from it. The grown picture is made of 2 by 2 squares of one gray level, so its strokes are thicker and blockier than the digit's."
+def show_three(pictures):
+    # Draw three named pictures side by side.
+    fig, axes = plt.subplots(1, 3, figsize=(6, 2.3), layout="constrained")
+    for ax, name in zip(axes, pictures, strict=True):
+        ax.imshow(pictures[name][0, 0], cmap="gray_r", vmin=0, vmax=1)
+        ax.set_title(name)
+        ax.set_xticks([])
+        ax.set_yticks([])
+    plt.show()
+
+
+show_three(
+    {"digit": one_digit, "max pooling": max_pooled, "grown back": grown_digit}
+)
+```
+
+```{python}
+#| include: false
+# The prose says that the layer copies each pixel, and that strokes get thicker.
+assert torch.equal(grown_digit[:, :, ::2, ::2], max_pooled)
+assert torch.equal(grown_digit[:, :, 1::2, 1::2], max_pooled)
+assert n_changed > 0
+assert (grown_digit >= one_digit).all()
+```
+
+One digit, its [max-pooled](@lds:def-pooling) version,
+and the picture that a [transposed convolution](#def-transposed-convolution) grows back from it.
+
+:::
+
+With [weights](@lds:def-parameter) of 1,
+the [layer](@lds:def-layer) copies each pixel into a $2 \times 2$ square, <!-- check-term-links: allow: the shape, not a square matrix or a squared number -->
+as in @exm-upsampling.
+So the strokes in @fig-grow-digit are thicker and blockier than the digit's.
+No other weights would bring every picture back.
+Many different $8 \times 8$ pictures have the same $4 \times 4$ version,
+and the layer returns the same picture for each of them.
+
+:::

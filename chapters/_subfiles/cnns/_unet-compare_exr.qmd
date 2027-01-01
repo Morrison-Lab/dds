@@ -1,0 +1,9 @@
+::: {#exr-unet-compare}
+
+#### Fixing one kind of mistake
+
+[Train](@lds:def-training) `UNet` the same way as `DownUp`.
+
+Which of the two kinds of mistakes in @exr-down-up does `UNet` make less often?
+
+:::

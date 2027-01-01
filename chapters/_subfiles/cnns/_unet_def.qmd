@@ -1,0 +1,14 @@
+::: {#def-unet}
+
+#### U-Net
+
+<!-- def-prose-ok: a shape of network, described by its steps -->
+
+A **U-Net** is a [convolutional network](@lds:def-cnn) that shrinks its [feature maps](@lds:def-feature-map) one or more times
+and then [upsamples](#def-upsampling) them as many times.
+After it upsamples,
+it puts the larger feature maps together with the ones that it had before the matching shrinking,
+as extra [channels](@lds:def-channel) for its next [layer](@lds:def-layer)
+[@ronneberger2015unet, section 2; @wikipedia_u_net].
+
+:::

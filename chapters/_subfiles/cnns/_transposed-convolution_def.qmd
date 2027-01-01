@@ -1,0 +1,21 @@
+::: {#def-transposed-convolution}
+
+#### Transposed convolution, fractionally strided convolution
+
+<!-- check-literal-math-letters: ignore-file: the DATA 471 notes define a convolution with the letters X, K, k, b and s -->
+
+Let $X$ be a grid of numbers, $K$ a $k \times k$ [filter](@lds:def-filter), and $s$ a [stride](@lds:def-stride).
+The **transposed convolution** of $X$ with $K$ and [bias](@lads:def-affine-offset) $b$ is the sum of $b$ and one copy of $K$ for each entry of $X$. <!-- check-term-links: allow: adding numbers, as the equation shows -->
+The copy for $X_{ij}$ is multiplied by $X_{ij}$,
+and in the [output](@mcs:def-value) it starts at [row](@lads:def-matrix-row) $(i - 1) s + 1$ and [column](@lads:def-matrix-column) $(j - 1) s + 1$.
+The output $Z$ has entries
+
+$$
+Z_{uv} = b + \sum_{i, j} X_{ij} \, K_{u - (i - 1) s, \, v - (j - 1) s},
+$$ {#eq-transposed-convolution}
+
+counting $K$ as 0 outside its $k \times k$ entries.
+It is also called a **fractionally strided convolution**
+[@dumoulin2016guide, section 4.2].
+
+:::

@@ -1,0 +1,36 @@
+::: {#sol-unet-compare}
+
+`UNet` confuses ink with blank paper less often.
+
+```{python}
+#| code-fold: show
+unets = [train_labeler(UNet, seed) for seed in range(3)]
+unet_ink, unet_digit = mistake_rates(unets)
+print(f"ink or blank wrong: {unet_ink:.3f}")
+print(f"digit wrong: {unet_digit:.3f}")
+```
+
+```{python}
+#| include: false
+# The prose says that only the first kind of mistake gets rarer.
+assert unet_ink < 0.5 * down_up_ink
+assert unet_ink + unet_digit < down_up_ink + down_up_digit
+assert unet_digit > 0.8 * down_up_digit
+```
+
+@tbl-unet-compare compares the two [networks](@lds:def-neural-network) on the [test](@lds:def-test-set) pixels,
+[averaged](@lads:def-mean) over three [random](@pds:def-random) starts.
+
+| Network | Ink or blank wrong | Digit wrong | All mistakes |
+|:--|--:|--:|--:|
+| `DownUp` | `r sprintf("%.1f%%", 100 * py$down_up_ink)` | `r sprintf("%.1f%%", 100 * py$down_up_digit)` | `r sprintf("%.1f%%", 100 * (py$down_up_ink + py$down_up_digit))` |
+| `UNet` | `r sprintf("%.1f%%", 100 * py$unet_ink)` | `r sprintf("%.1f%%", 100 * py$unet_digit)` | `r sprintf("%.1f%%", 100 * (py$unet_ink + py$unet_digit))` |
+
+: Share of the test pixels with each kind of mistake, averaged over three random starts. {#tbl-unet-compare}
+
+Only the first kind of mistake gets rarer.
+The early [feature maps](@lds:def-feature-map) show `mix` where the strokes are.
+They do little to name the digit,
+since each of their [units](feedforward-networks.qmd#def-unit) sees only $3 \times 3$ pixels.
+
+:::

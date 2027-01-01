@@ -1,0 +1,34 @@
+::: {#exm-transposed-size}
+
+#### A filter as wide as the stride
+
+<!-- check-literal-math-letters: ignore-file: n, k and s are the sizes of the input and the filter and the stride, as in the DATA 471 notes -->
+
+<!-- no-figure: the example compares two shapes -->
+
+When $k = s$, the copies of the [filter](@lds:def-filter) sit side by side without overlapping,
+and @thm-transposed-size gives $(n - 1) s + s = n s$ rows. <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+
+```{python}
+#| code-fold: show
+grow_4 = nn.ConvTranspose2d(64, 16, 4, stride=4)
+small_maps = torch.zeros(1, 64, 2, 4)
+with torch.no_grad():
+    grown_shape = tuple(grow_4(small_maps).shape)
+print("input:", tuple(small_maps.shape))
+print("output:", grown_shape)
+```
+
+```{python}
+#| include: false
+# The prose gives these sizes; stop the render if they differ.
+assert grown_shape == (1, 16, 8, 16)
+```
+
+`grow_4` has $4 \times 4$ [filters](@lds:def-filter) and [stride](@lds:def-stride) 4,
+so it turns 2 rows into 8 and 4 columns into 16. <!-- check-term-links: allow: rows and columns of pixels, in the ordinary sense -->
+It also turns 64 [channels](@lds:def-channel) into 16:
+each output channel adds up the [transposed convolutions](#def-transposed-convolution) of all 64 input channels, <!-- check-term-links: allow: linked in this paragraph -->
+with its own filter for each.
+
+:::

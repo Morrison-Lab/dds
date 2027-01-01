@@ -1,0 +1,12 @@
+::: {#sol-pixel-outputs}
+
+<!-- no-figure: the solution is a count -->
+
+Each pixel has 11 possible answers: the ten digits and blank.
+So the [network](@lds:def-neural-network) must return 11 numbers for each pixel.
+The picture has $8 \times 16 = 128$ pixels,
+which makes $11 \times 128 = 1408$ numbers in all.
+They fit in a [tensor](pytorch-basics.qmd#def-tensor) of [shape](pytorch-basics.qmd#def-shape) $11 \times 8 \times 16$,
+with one [channel](@lds:def-channel) for each answer.
+
+:::

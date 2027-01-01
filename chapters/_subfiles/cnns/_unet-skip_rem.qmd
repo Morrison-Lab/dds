@@ -1,0 +1,21 @@
+::: {#rem-unet-skip}
+
+#### Two kinds of skip connection
+
+<!-- one-point-remark-ok: the whole remark compares two kinds of connection -->
+
+`UNet` has a connection from `first` to `mix` that skips the [layers](@lds:def-layer) between them.
+It is called a skip connection, <!-- check-term-links: allow: the other meaning of the name, which the next line tells apart -->
+and so is a [residual connection](training-deep-networks.qmd#def-residual-connection).
+The two combine the earlier and the later values in different ways:
+
+- a residual connection adds them, <!-- check-term-links: allow: the operation of its linked definition -->
+  so both must have the same number of [channels](@lds:def-channel);
+- a [U-Net](#def-unet) puts the earlier channels beside the later ones,
+  and the next layer learns how to weigh them.
+
+One [network](@lds:def-neural-network) can use both:
+residual connections between layers of one size,
+and a U-Net's connections across the sizes.
+
+:::

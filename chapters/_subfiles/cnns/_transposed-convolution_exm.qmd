@@ -1,0 +1,66 @@
+::: {#exm-transposed-convolution}
+
+#### Two copies of a filter
+
+PyTorch's `conv_transpose1d()` computes a one-dimensional [transposed convolution](#def-transposed-convolution).
+It reads a [vector](@lads:def-column-vector) of numbers instead of a grid.
+
+```{python}
+#| code-fold: show
+# One picture, with one channel, and one vector of numbers.
+line_filter = torch.tensor([[[1.0, 2.0, 3.0]]])
+z = torch.tensor([[[2.0, 3.0]]])
+spread = nn.functional.conv_transpose1d(z, line_filter, stride=2)
+print(spread)
+```
+
+```{python}
+#| include: false
+# The prose says that this is the product of @eq-transpose-product.
+conv_matrix = torch.tensor([[1.0, 2, 3, 0, 0], [0, 0, 1, 2, 3]])
+assert torch.equal(spread[0, 0], conv_matrix.T @ z[0, 0])
+assert spread[0, 0].tolist() == [2, 4, 9, 6, 9]
+```
+
+::: {#fig-filter-copies}
+
+```{python}
+#| code-fold: true
+#| fig-alt: "Three rows of five cells. The first row, 2 times the filter, holds 2, 4, and 6 in cells 1 to 3. The second row, 3 times the filter, holds 3, 6, and 9 in cells 3 to 5. The last row, their sum, holds 2, 4, 9, 6, and 9."
+def draw_copies():
+    # One row of cells for each scaled copy of the filter, and one for the sum.
+    copies = torch.zeros(3, 5)
+    copies[0, 0:3] = z[0, 0, 0] * line_filter
+    copies[1, 2:5] = z[0, 0, 1] * line_filter
+    copies[2] = copies[0] + copies[1]
+    used = torch.tensor([[1, 1, 1, 0, 0], [0, 0, 1, 1, 1], [2, 2, 2, 2, 2]])
+    lines = {"edgecolors": "gray", "linewidth": 0.5}
+    fig, ax = plt.subplots(figsize=(5, 2.2), layout="constrained")
+    ax.pcolormesh(used, cmap="Blues", vmin=0, vmax=5, **lines)
+    for row in range(3):
+        for cell in range(5):
+            if used[row, cell] > 0:
+                text = f"{copies[row, cell]:.0f}"
+                ax.text(cell + 0.5, row + 0.5, text, ha="center", va="center")
+    ax.set_xticks([0.5, 1.5, 2.5, 3.5, 4.5], ["1", "2", "3", "4", "5"])
+    ax.set_yticks([0.5, 1.5, 2.5], ["2 × filter", "3 × filter", "sum"])
+    ax.set_xlabel("output cell")
+    ax.invert_yaxis()
+    plt.show()
+
+
+draw_copies()
+```
+
+Each number of the [input](@pds:def-input) $(2, 3)$ multiplies its own copy of the [filter](@lds:def-filter) $(1, 2, 3)$.
+With [stride](@lds:def-stride) 2, the second copy starts 2 cells after the first.
+
+:::
+
+@fig-filter-copies shows the two copies and their [sum](@lads:def-vector-addition),
+which is the product in @eq-transpose-product.
+In general, a transposed convolution without a [bias](@lads:def-affine-offset)
+multiplies by the [transpose](@lads:def-matrix-transpose) of the matrix of a [convolution](@lds:def-convolution) <!-- check-term-links: allow: the matrix of @eq-conv-matrix, in general form -->
+with the same [filter](@lds:def-filter) and [stride](@lds:def-stride) [@dumoulin2016guide, sections 4.1, 4.2].
+
+:::

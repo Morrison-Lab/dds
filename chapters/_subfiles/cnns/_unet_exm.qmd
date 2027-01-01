@@ -1,0 +1,86 @@
+::: {#exm-unet}
+
+#### Down once and up once
+
+```{python}
+#| code-fold: show
+class UNet(DownUp):
+    # DownUp, except that `mix` also reads the feature maps of `first`.
+
+    def __init__(self):
+        super().__init__(n_mix_in=32)
+
+    def forward(self, x):
+        early = self.first(x).relu()
+        grown = self.shrink_and_grow(early)
+        both = torch.cat([grown, early], dim=1)
+        mixed = self.mix(both).relu()
+        return self.answer(mixed)
+
+
+u_net = UNet()
+n_down_up = n_params(down_up)
+n_unet = n_params(u_net)
+print("DownUp:", n_down_up)
+print("UNet:", n_unet)
+```
+
+```{python}
+#| include: false
+# The prose says where the extra parameters are: 16 more input channels for
+# each of the 32 filters of 3 x 3 in `mix`.
+assert n_unet - n_down_up == 16 * 32 * 9
+```
+
+::: {#fig-unet}
+
+```{python}
+#| code-fold: true
+#| fig-alt: "A diagram shaped like the letter U. At the top left, the picture goes into a box named first. An arrow leads down from first to a box named down, then right to a box named middle and a box named up, then up to a box named mix at the top right. From mix, arrows lead right to a box named answer and to the 11 numbers for each pixel. A dashed arrow runs straight across the top from first to mix."
+def draw_unet():
+    # Boxes for the layers, solid arrows for the path through all of them,
+    # and a dashed arrow for the connection that skips the small maps.
+    spots = {
+        "picture": (0, 1), "first": (1.2, 1), "down": (1.8, 0),
+        "middle": (3, 0), "up": (4.2, 0), "mix": (4.8, 1),
+        "answer": (6, 1), "11 numbers\nper pixel": (7.4, 1),
+    }
+    names = [*spots]
+    fig, ax = plt.subplots(figsize=(7.5, 2.8), layout="constrained")
+    for name in names:
+        is_layer = name in names[1:-1]
+        box = {"boxstyle": "round,pad=0.5", "ec": "black"}
+        box["fc"] = "#dbe9f6" if is_layer else "white"
+        ax.text(*spots[name], name, ha="center", va="center", bbox=box)
+    arrow = {"arrowstyle": "->", "shrinkA": 24, "shrinkB": 24}
+    wide_end = {**arrow, "shrinkB": 38}
+    for start, end in zip(names[:-1], names[1:], strict=True):
+        style = wide_end if end == names[-1] else arrow
+        ax.annotate("", spots[end], spots[start], arrowprops=style)
+    red = "#b2182b"
+    skip = {**arrow, "linestyle": "--", "color": red}
+    ax.annotate("", spots["mix"], spots["first"], arrowprops=skip)
+    ax.text(3, 1.08, "early maps, full size", ha="center", color=red)
+    ax.set_xlim(-0.5, 8.1)
+    ax.set_ylim(-0.4, 1.4)
+    ax.axis("off")
+    plt.show()
+
+
+draw_unet()
+```
+
+The [layers](@lds:def-layer) of `UNet`.
+The solid arrows go down, across, and up, which gives the [U-Net](#def-unet) its name.
+The dashed arrow carries the early [feature maps](@lds:def-feature-map) straight to `mix`.
+
+:::
+
+`UNet` is a [U-Net](#def-unet) that shrinks and grows once (@fig-unet).
+It has `r format(py$n_unet, big.mark = ",")` [parameters](@lds:def-parameter),
+against `r format(py$n_down_up, big.mark = ",")` for `DownUp`.
+The extra ones are in `mix`,
+which now reads 32 [channels](@lds:def-channel) instead of 16.
+The original U-Net shrinks and grows four times [@ronneberger2015unet, figure 1].
+
+:::
